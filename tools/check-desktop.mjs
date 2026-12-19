@@ -55,6 +55,17 @@ const testCases = [
 
 await mkdir(out, { recursive: true });
 
+async function captureWineChooser(name) {
+  const screenshot = path.join(out, name + '-desktop-before-input.png');
+  for (let attempt = 0; attempt < 30; attempt++) {
+    execFileSync('import', ['-window', 'root', screenshot]);
+    const colors = execFileSync('magick', [screenshot, '-sample', '320x240', '-format', '%c', 'histogram:info:-'], { encoding: 'utf8' });
+    if (colors.includes('#E6C483')) return;
+    await delay(500);
+  }
+  throw Error('Wine did not paint the visible edition chooser');
+}
+
 async function launchWine(name, env) {
   // Pipe-based Node inspection is unreliable through Wine. Attach to Chromium's
   // local DevTools port and drive the same visible, packaged renderer directly.
@@ -74,14 +85,37 @@ async function launchWine(name, env) {
       if (!endpoint) await delay(250);
     }
     if (!endpoint) throw Error('Wine DevTools did not become ready');
+    // Attaching before the first paint can leave Playwright with an empty
+    // target URL on a warm Wine start. Observe the actual screen first.
+    if (process.env.MMB_DESKTOP_CAPTURE === '1') await captureWineChooser(name);
     browser = await chromium.connectOverCDP(endpoint, { timeout: 10000 });
     const context = browser.contexts()[0];
-    const page = context.pages()[0] ?? await context.waitForEvent('page', { timeout: 10000 });
-    const runtime = /Electron\/([\d.]+)/.exec(await page.evaluate(() => navigator.userAgent))?.[1];
+    let page, documentState;
+    for (let attempt = 0; attempt < 12 && !page; attempt++) {
+      for (const candidate of context.pages()) {
+        const inspector = await context.newCDPSession(candidate);
+        const info = await Promise.race([
+          inspector.send('Runtime.evaluate', {
+            expression: '({url:location.href, agent:navigator.userAgent, visible:document.visibilityState==="visible"})',
+            returnByValue: true,
+          }).then(response => response.result.value).catch(() => null),
+          delay(1000, null),
+        ]);
+        await inspector.detach().catch(() => {});
+        if (info?.url === 'my-make-believe://game/') {
+          page = candidate;
+          documentState = info;
+          break;
+        }
+      }
+      if (!page) await delay(250);
+    }
+    if (!page) throw Error('Wine game renderer was not attached: ' + JSON.stringify(context.pages().map(target => target.url())));
+    const runtime = /Electron\/([\d.]+)/.exec(documentState.agent)?.[1];
     const { version } = JSON.parse(await readFile(path.join(path.dirname(exe), 'resources', 'app', 'package.json'), 'utf8'));
     const details = {
       version, electron: runtime, packaged: Boolean(runtime), arch: 'x64',
-      platform: 'win32 via Wine', visible: await page.evaluate(() => document.visibilityState === 'visible'),
+      platform: 'win32 via Wine', visible: documentState.visible,
     };
     return {
       page, details,
@@ -105,6 +139,9 @@ async function launchWine(name, env) {
       },
     };
   } catch (error) {
+    if (process.env.MMB_DESKTOP_CAPTURE === '1') {
+      execFileSync('import', ['-window', 'root', path.join(out, name + '-desktop-attach-timeout.png')]);
+    }
     await browser?.close().catch(() => {});
     if (child.exitCode === null) child.kill();
     throw error;
@@ -119,9 +156,10 @@ async function launch(name) {
   const started = Date.now();
   const wineApp = wine ? await launchWine(name, env) : null;
   const app = wineApp?.app ?? await _electron.launch({ executablePath: exe, env, args, timeout: 60000 });
+  let page;
   try {
-    const page = wineApp?.page ?? await app.firstWindow({ timeout: 30000 });
-    await page.locator('[data-edition="castle-en"]').waitFor({ timeout: 15000 });
+    page = wineApp?.page ?? await app.firstWindow({ timeout: 30000 });
+    await page.locator('[data-edition="castle-en"]').waitFor({ timeout: wine ? 22000 : 15000 });
     const details = wineApp?.details ?? await app.evaluate(async ({ app, BrowserWindow }) => {
       const window = BrowserWindow.getAllWindows()[0];
       for (let attempt = 0; attempt < 30 && !window.isVisible(); attempt++) {
@@ -135,18 +173,8 @@ async function launch(name) {
     const editions = await page.locator('[data-edition]').evaluateAll(nodes => nodes.map(node => node.dataset.edition));
     report.starts.push({ name, ...details, elapsedMs: Date.now() - started, editions });
     await page.screenshot({ path: path.join(out, name + '-before-input.png') });
-    if (process.env.MMB_DESKTOP_CAPTURE === '1') {
-      const screenshot = path.join(out, name + '-desktop-before-input.png');
-      for (let attempt = 0; ; attempt++) {
-        execFileSync('import', ['-window', 'root', screenshot]);
-        if (!wine) break;
-        // A render capture can lead the Wine compositor. Wait for the
-        // chooser's edition buttons on the actual desktop before sending input.
-        const colors = execFileSync('magick', [screenshot, '-sample', '320x240', '-format', '%c', 'histogram:info:-'], { encoding: 'utf8' });
-        if (colors.includes('#E6C483')) break;
-        if (attempt === 29) throw Error('Wine did not paint the visible edition chooser');
-        await delay(500);
-      }
+    if (!wine && process.env.MMB_DESKTOP_CAPTURE === '1') {
+      execFileSync('import', ['-window', 'root', path.join(out, name + '-desktop-before-input.png')]);
     }
     assert.ok(details.packaged && details.visible, 'The packaged desktop window must start visibly');
     assert.equal(await page.evaluate(() => crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined'), true);
@@ -161,6 +189,19 @@ async function launch(name) {
     }), true);
     return { app, page };
   } catch (error) {
+    if (wine && process.env.MMB_DESKTOP_CAPTURE === '1') {
+      execFileSync('import', ['-window', 'root', path.join(out, name + '-desktop-render-timeout.png')]);
+      if (page && !page.isClosed()) {
+        const sample = await Promise.race([
+          page.evaluate(() => ({
+            url: location.href, status: document.querySelector('#status')?.textContent,
+            editions: document.querySelectorAll('[data-edition]').length,
+          })).catch(() => null),
+          delay(2000, null),
+        ]);
+        await writeFile(path.join(out, name + '-renderer-timeout.json'), JSON.stringify(sample) + '\n');
+      }
+    }
     await app.close().catch(() => {});
     throw error;
   }
