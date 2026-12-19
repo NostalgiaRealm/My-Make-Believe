@@ -11,6 +11,12 @@ on:
         description: SHA-256 of the frozen browser staging ZIP
         required: true
         type: string
+      browser_overlay_sha256:
+        description: SHA-256 of an optional bootstrap-only browser ZIP
+        type: string
+      browser_tree_sha256:
+        description: Expected staged file tree fingerprint (required for an overlay)
+        type: string
       platform:
         description: Native operating systems to verify
         default: all
@@ -38,6 +44,8 @@ jobs:
       DESKTOP_TARGET: ${{ matrix.target }}
       CANDIDATE_TAG: ${{ inputs.candidate_tag }}
       BROWSER_SHA256: ${{ inputs.browser_sha256 }}
+      BROWSER_OVERLAY_SHA256: ${{ inputs.browser_overlay_sha256 }}
+      BROWSER_TREE_SHA256: ${{ inputs.browser_tree_sha256 }}
     steps:
       - name: Check out the selected application revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -55,7 +63,7 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Download the private browser payload and verify its checksum
+      - name: Reconstruct and verify the private browser payload
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,7 +71,18 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
           test "$(gh release view --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft -- "$CANDIDATE_TAG")" = true
           gh release download --repo "$GITHUB_REPOSITORY" --pattern My-Make-Believe-browser-staging.zip -- "$CANDIDATE_TAG"
-          python -I tools/verify-desktop-staging.py My-Make-Believe-browser-staging.zip candidate-site "$BROWSER_SHA256"
+          staging_args=()
+          if [[ -n "$BROWSER_TREE_SHA256" ]]; then
+            staging_args+=(--tree-sha256 "$BROWSER_TREE_SHA256")
+          fi
+          if [[ -n "$BROWSER_OVERLAY_SHA256" ]]; then
+            [[ "$BROWSER_OVERLAY_SHA256" =~ ^[0-9a-f]{64}$ ]]
+            test -n "$BROWSER_TREE_SHA256"
+            overlay="My-Make-Believe-browser-overlay-$BROWSER_OVERLAY_SHA256.zip"
+            gh release download --repo "$GITHUB_REPOSITORY" --pattern "$overlay" -- "$CANDIDATE_TAG"
+            staging_args+=(--overlay "$overlay" --overlay-sha256 "$BROWSER_OVERLAY_SHA256")
+          fi
+          python -I tools/verify-desktop-staging.py My-Make-Believe-browser-staging.zip candidate-site "$BROWSER_SHA256" "${staging_args[@]}"
 
       - name: Install native build and test dependencies
         shell: bash
