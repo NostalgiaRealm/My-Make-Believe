@@ -1,43 +1,378 @@
 [
-  {"id": "world-and-character-tray", "game": "castle", "title": "Front room, Castle exterior, character tray and selection and audible launch", "browser": ["castle-pick", ["audio", 20]], "checks": [["changed", "front-room", "exterior", [160, 95, 520, 425], 0.55], ["changed", "exterior", "tray", [48, 65, 123, 250], 0.35], ["changed", "tray", "selected", [54, 72, 95, 118], 0.05], ["audio", 0.002]], "retail": true},
-  {"id": "world-and-character-tray", "game": "isle", "title": "Original intro, front room, beach, character tray and selection and audible launch", "browser": ["isle-pick", ["audio", 20]], "checks": [["changed", "front-room", "beach", [160, 95, 520, 425], 0.55], ["changed", "beach", "tray", [50, 72, 120, 330], 0.35], ["changed", "tray", "selected", [61, 76, 110, 125], 0.05], ["audio", 0.002]], "retail": true},
-  {"id": "save-reopen", "game": "isle", "title": "Place a dragon, save slot 1 and restore after independent restart", "retail": true, "browser": ["isle-save"], "checks": [["changed", "selected", "placed", [262, 200, 400, 351], 0.07], ["save", "saved", "restored-long"], ["changed", "beach", "restored-long", [129, 135, 640, 431], 0.006]]},
-  {"id": "save-reopen", "game": "castle", "title": "Place a dragon, save slot 1 and restore after independent restart", "retail": true, "browser": ["castle-save"], "checks": [["changed", "selected", "placed", [264, 324, 367, 435], 0.06], ["save", "saved", "restored"], ["stable", "placed", "restored", [230, 308, 397, 445], 0.12], ["changed", "exterior", "restored", [264, 324, 367, 435], 0.06]]},
-  {"id": "demo-opening", "game": "castle", "demo": true, "title": "Localized original demo warning, dismiss it and use the toy entrance", "browser": ["castle-world"], "checks": [["frame", "demo-notice", "front-room"], ["changed", "front-room", "exterior", [150, 105, 525, 410], 0.5]]},
-  {"id": "demo-opening", "game": "isle", "demo": true, "title": "Localized original demo warning, dismiss it and use the toy entrance", "browser": ["isle-world"], "checks": [["frame", "demo-notice", "front-room"], ["changed", "front-room", "beach", [150, 105, 525, 410], 0.5]]},
-  {"id": "courtyard-route", "game": "castle", "retail": true, "title": "Lower the drawbridge and enter the Castle courtyard", "browser": ["castle-courtyard"], "checks": [["changed", "exterior", "drawbridge", [315, 222, 432, 405], 0.15], ["changed", "drawbridge", "courtyard", [107, 119, 615, 450], 0.6]]},
-  {"id": "treehouse-route", "game": "isle", "retail": true, "title": "Use the original arrow and enter the Tree House from the beach", "browser": ["isle-treehouse"], "checks": [["changed", "beach", "treehouse", [100, 96, 623, 451], 0.6]]},
-  {"id": "character-help-illustrations", "game": "castle", "retail": true, "title": "Open localized illustrated instructions for placing Nicky and assigning actions", "browser": ["castle-help"], "checks": [["changed", "exterior", "help", [75, 113, 585, 441], 0.6]]},
-  {"id": "character-help-illustrations", "game": "isle", "retail": true, "title": "Open localized illustrated instructions for placing Nicky and assigning actions", "browser": ["isle-help"], "checks": [["changed", "beach", "help", [75, 113, 585, 441], 0.6]]},
-  {"id": "intro-natural", "game": "isle", "retail": true, "title": "Play the original video naturally and reach an interactive front room", "browser": [["launch", "natural"], ["wait", 1050], ["click", 434, 358], ["wait", 850], ["shot", "front-room"], ["audio", 12]], "checks": [["frame", "front-room"], ["audio", 0.002]]},
-  {"id": "record-dialog", "game": "castle", "retail": true, "title": "Use the microphone tool on Nicky to open the original record/stop/play dialog", "browser": ["castle-record-open"], "checks": [["changed", "placed", "record-dialog", [185, 140, 470, 328], 0.25]]},
-  {"id": "family-crest-edit", "game": "castle", "retail": true, "title": "Open and recolor an original facade crest", "browser": ["castle-crest-paint"], "checks": [["changed", "exterior", "editor", [87, 142, 495, 267], 0.5], ["changed", "editor", "painted", [92, 173, 165, 245], 0.45]]},
-  {"id": "pirate-banner-stroke", "game": "isle", "retail": true, "title": "Board the ship and draw an actual colored Banner stroke", "browser": ["isle-banner-paint"], "checks": [["changed", "beach", "ship", [97, 94, 590, 371], 0.6], ["changed", "ship", "editor", [97, 94, 590, 371], 0.6], ["changed", "editor", "painted", [270, 198, 460, 260], 0.003], ["changed", "ship", "applied", [377, 379, 633, 475], 0.005]]},
-  {"id": "great-hall-route", "game": "castle", "retail": true, "title": "Open the east door and reach the original Great Hall", "browser": ["castle-hall"], "checks": [["changed", "courtyard", "hall", [115, 99, 601, 441], 0.6]]},
-  {"id": "dungeon-route", "game": "castle", "retail": true, "title": "Open the courtyard hatch and reach the original dungeon", "browser": ["castle-dungeon"], "checks": [["changed", "courtyard", "dungeon", [115, 99, 601, 441], 0.6]]},
-  {"id": "bedroom-route", "game": "castle", "retail": true, "title": "Enter the original bedroom from Great Hall", "browser": ["castle-bedroom"], "checks": [["changed", "hall", "bedroom", [115, 99, 601, 441], 0.6]]},
-  {"id": "cave-route", "game": "isle", "retail": true, "title": "Enter the original cave from the beach", "browser": ["isle-cave"], "checks": [["changed", "beach", "cave", [115, 99, 601, 441], 0.6]]},
-  {"id": "treehouse-puzzle-piece", "game": "isle", "retail": true, "title": "Open the original Tree House picture puzzle and drag a piece into the first square", "browser": ["isle-treehouse-puzzle"], "checks": [["changed", "treehouse", "puzzle", [115, 99, 601, 441], 0.6], ["changed", "puzzle", "piece", [160, 82, 206, 129], 0.12]]},
-  {"id": "catapult-bulls-eye", "game": "castle", "retail": true, "title": "Courtyard Catapult and Bull’s Eye", "manual": "Open and launch repeatedly, aim for a hit and confirm the feedback."},
-  {"id": "great-hall-harp", "game": "castle", "retail": true, "title": "Great Hall Harp", "manual": "Play and compare notes and timing, including replay."},
-  {"id": "woods-maze", "game": "castle", "retail": true, "title": "Woods Maze", "manual": "Play a correct route and a dead end, then complete a maze."},
-  {"id": "dungeon-memory", "game": "castle", "retail": true, "title": "Dungeon Memory Matching", "manual": "Make a mistaken pair then find all pairs and compare the reward."},
-  {"id": "bedroom-painting", "game": "castle", "retail": true, "title": "Bedroom Painting", "manual": "Change colors, undo or clear, and reopen the saved artwork."},
-  {"id": "family-crest", "game": "castle", "retail": true, "title": "Outside Family Crest", "manual": "Edit the crest, return to the exterior and check saved art."},
-  {"id": "record-assign-and-reopen", "game": "castle", "retail": true, "title": "Record speech, assign it to Nicky, replay and reopen", "manual": "Exercise permission allow/deny and device release, then check recorded audio in the game and after a save/reopen."},
-  {"id": "print-preview-and-cancel", "game": "castle", "retail": true, "title": "Print original art or layout, preview and cancel", "manual": "Use the original print action, compare output content with its guest reference and check cancellation."},
-  {"id": "character-action-state", "game": "castle", "retail": true, "title": "Character actions, interactions, editing, pause and leave", "manual": "Compare walking, action assignment, movement around props, interaction, removal and pause/restart without progression loss."},
-  {"id": "demo-bounds", "game": "castle", "demo": true, "title": "Polish demo scope, localized art and speech, and edition-specific end", "manual": "Establish the demo's actual supported activity and save/printing limits against the original. Verify the localized warning and playable scope separately."},
-  {"id": "beach-rhythm", "game": "isle", "retail": true, "title": "Beach Rhythm", "manual": "Write and replay a rhythm, then compare its cues."},
-  {"id": "pirate-banner", "game": "isle", "retail": true, "title": "Pirate Ship Banner", "manual": "Create and display a banner, then reopen the saved art."},
-  {"id": "treehouse-puzzle", "game": "isle", "retail": true, "title": "Tree House Puzzle", "manual": "Move a piece to a wrong position, retry and finish the picture."},
-  {"id": "cave-treasure-map", "game": "isle", "retail": true, "title": "Cave Treasure Map", "manual": "Edit a treasure map and complete its original path."},
-  {"id": "rain-forest-maze", "game": "isle", "retail": true, "title": "Rain Forest Maze", "manual": "Play correct and incorrect branches through completion."},
-  {"id": "lagoon-tangram", "game": "isle", "retail": true, "title": "Lagoon Tangram", "manual": "Try invalid and valid placements, rotate pieces and complete a picture."},
-  {"id": "record-assign-and-reopen", "game": "isle", "retail": true, "title": "Record speech, assign it to Nicky, replay and reopen", "manual": "Exercise permission allow/deny and device release, then check recorded audio in the game and after a save/reopen."},
-  {"id": "print-preview-and-cancel", "game": "isle", "retail": true, "title": "Print original art or layout, preview and cancel", "manual": "Use the original print action, compare output content with its guest reference and check cancellation."},
-  {"id": "character-action-state", "game": "isle", "retail": true, "title": "Character actions, interactions, editing, pause and leave", "manual": "Compare walking, action assignment, movement around props, interaction, removal and pause/restart without progression loss."},
-  {"id": "demo-bounds", "game": "isle", "demo": true, "title": "Polish demo scope, localized art and speech, and edition-specific end", "manual": "Establish the demo's actual supported activity and save/printing limits against the original. Verify the localized warning and playable scope separately."},
-  {"id": "original-world-and-character-tray", "game": "castle", "title": "Compare front room, play area and Nicky selection against original Windows 3.1", "browser": ["castle-pick", ["audio", 20]], "checks": [["changed", "front-room", "exterior", [160, 95, 520, 425], 0.55], ["changed", "exterior", "tray", [48, 65, 123, 250], 0.35], ["changed", "tray", "selected", [54, 72, 95, 118], 0.05], ["audio", 0.002]], "match": [["front-room", [65, 51, 575, 431], 0.25], ["exterior", [124, 110, 622, 452], 0.2], ["selected", [45, 58, 125, 287], 0.3]], "native": ["native-castle-tray"], "retail": true},
-  {"id": "original-world-and-character-tray", "game": "isle", "title": "Compare front room, play area and Nicky selection against original Windows 3.1", "browser": ["isle-pick", ["audio", 20]], "checks": [["changed", "front-room", "beach", [160, 95, 520, 425], 0.55], ["changed", "beach", "tray", [50, 72, 120, 330], 0.35], ["changed", "tray", "selected", [61, 76, 110, 125], 0.05], ["audio", 0.002]], "match": [["front-room", [65, 51, 575, 431], 0.25], ["beach", [124, 110, 622, 452], 0.2], ["selected", [49, 60, 122, 285], 0.3]], "native": ["native-isle-tray"], "retail": true}
+  {
+    "id": "world-and-character-tray",
+    "game": "castle",
+    "title": "Front room, Castle exterior, character tray and selection and audible launch",
+    "browser": ["castle-pick", ["audio", 20]],
+    "checks": [["changed", "front-room", "exterior", [160, 95, 520, 425], 0.55], ["changed", "exterior", "tray", [48, 65, 123, 250], 0.35], ["changed", "tray", "selected", [54, 72, 95, 118], 0.05], ["audio", 0.002]],
+    "retail": true
+  },
+  {
+    "id": "world-and-character-tray",
+    "game": "isle",
+    "title": "Original intro, front room, beach, character tray and selection and audible launch",
+    "browser": ["isle-pick", ["audio", 20]],
+    "checks": [["changed", "front-room", "beach", [160, 95, 520, 425], 0.55], ["changed", "beach", "tray", [50, 72, 120, 330], 0.35], ["changed", "tray", "selected", [61, 76, 110, 125], 0.05], ["audio", 0.002]],
+    "retail": true
+  },
+  {
+    "id": "moving-nicky-exterior",
+    "game": "castle",
+    "retail": true,
+    "title": "Place Nicky in the Castle exterior, start the original action and verify live animation",
+    "browser": ["castle-moving-nicky"],
+    "checks": [["advanced", "placed", "moving", 5], ["changed", "placed", "moving", [250, 310, 380, 445], 0.04]]
+  },
+  {
+    "id": "save-reopen",
+    "game": "isle",
+    "title": "Place a dragon, save slot 1 and restore after independent restart",
+    "retail": true,
+    "browser": ["isle-save"],
+    "checks": [["changed", "selected", "placed", [262, 200, 400, 351], 0.07], ["save", "saved", "restored-long"], ["changed", "beach", "restored-long", [129, 135, 640, 431], 0.006]]
+  },
+  {
+    "id": "save-reopen",
+    "game": "castle",
+    "title": "Place a dragon, save slot 1 and restore after independent restart",
+    "retail": true,
+    "browser": ["castle-save"],
+    "checks": [["changed", "selected", "placed", [264, 324, 367, 435], 0.06], ["save", "saved", "restored"], ["stable", "placed", "restored", [230, 308, 397, 445], 0.12], ["changed", "exterior", "restored", [264, 324, 367, 435], 0.06]]
+  },
+  {
+    "id": "demo-opening",
+    "game": "castle",
+    "demo": true,
+    "title": "Localized original demo warning, dismiss it and use the toy entrance",
+    "browser": ["castle-world"],
+    "checks": [["frame", "demo-notice", "front-room"], ["changed", "front-room", "exterior", [150, 105, 525, 410], 0.5]]
+  },
+  {
+    "id": "demo-opening",
+    "game": "isle",
+    "demo": true,
+    "title": "Localized original demo warning, dismiss it and use the toy entrance",
+    "browser": ["isle-world"],
+    "checks": [["frame", "demo-notice", "front-room"], ["changed", "front-room", "beach", [150, 105, 525, 410], 0.5]]
+  },
+  {
+    "id": "courtyard-route",
+    "game": "castle",
+    "retail": true,
+    "title": "Lower the drawbridge and enter the Castle courtyard",
+    "browser": ["castle-courtyard"],
+    "checks": [["changed", "exterior", "drawbridge", [315, 222, 432, 405], 0.15], ["changed", "drawbridge", "courtyard", [107, 119, 615, 450], 0.6]]
+  },
+  {
+    "id": "treehouse-route",
+    "game": "isle",
+    "retail": true,
+    "title": "Use the original arrow and enter the Tree House from the beach",
+    "browser": ["isle-treehouse"],
+    "checks": [["changed", "beach", "treehouse", [100, 96, 623, 451], 0.6]]
+  },
+  {
+    "id": "character-help-illustrations",
+    "game": "castle",
+    "retail": true,
+    "title": "Open localized illustrated instructions for placing Nicky and assigning actions",
+    "browser": ["castle-help"],
+    "checks": [["changed", "exterior", "help", [75, 113, 585, 441], 0.6]]
+  },
+  {
+    "id": "character-help-illustrations",
+    "game": "isle",
+    "retail": true,
+    "title": "Open localized illustrated instructions for placing Nicky and assigning actions",
+    "browser": ["isle-help"],
+    "checks": [["changed", "beach", "help", [75, 113, 585, 441], 0.6]]
+  },
+  {
+    "id": "intro-natural",
+    "game": "isle",
+    "retail": true,
+    "title": "Play the original video naturally and reach an interactive front room",
+    "browser": [["launch", "natural"], ["wait", 1050], ["click", 434, 358], ["wait", 850], ["shot", "front-room"], ["audio", 12]],
+    "checks": [["frame", "front-room"], ["audio", 0.002]]
+  },
+  {
+    "id": "record-dialog",
+    "game": "castle",
+    "retail": true,
+    "title": "Use the microphone tool on Nicky to open the original record/stop/play dialog",
+    "browser": ["castle-record-open"],
+    "checks": [["changed", "placed", "record-dialog", [185, 140, 470, 328], 0.25]]
+  },
+  {
+    "id": "family-crest-edit",
+    "game": "castle",
+    "retail": true,
+    "title": "Open and recolor an original facade crest",
+    "browser": ["castle-crest-paint"],
+    "checks": [["changed", "exterior", "editor", [87, 142, 495, 267], 0.5], ["changed", "editor", "painted", [92, 173, 165, 245], 0.45]]
+  },
+  {
+    "id": "pirate-banner-stroke",
+    "game": "isle",
+    "retail": true,
+    "title": "Board the ship and draw an actual colored Banner stroke",
+    "browser": ["isle-banner-paint"],
+    "checks": [["changed", "beach", "ship", [97, 94, 590, 371], 0.6], ["changed", "ship", "editor", [97, 94, 590, 371], 0.6], ["changed", "editor", "painted", [270, 198, 460, 260], 0.003], ["changed", "ship", "applied", [377, 379, 633, 475], 0.005]]
+  },
+  {
+    "id": "great-hall-route",
+    "game": "castle",
+    "retail": true,
+    "title": "Open the east door and reach the original Great Hall",
+    "browser": ["castle-hall"],
+    "checks": [["changed", "courtyard", "hall", [115, 99, 601, 441], 0.6]]
+  },
+  {
+    "id": "dungeon-route",
+    "game": "castle",
+    "retail": true,
+    "title": "Open the courtyard hatch and reach the original dungeon",
+    "browser": ["castle-dungeon"],
+    "checks": [["changed", "courtyard", "dungeon", [115, 99, 601, 441], 0.6]]
+  },
+  {
+    "id": "bedroom-route",
+    "game": "castle",
+    "retail": true,
+    "title": "Enter the original bedroom from Great Hall",
+    "browser": ["castle-bedroom"],
+    "checks": [["changed", "hall", "bedroom", [115, 99, 601, 441], 0.6]]
+  },
+  {
+    "id": "cave-route",
+    "game": "isle",
+    "retail": true,
+    "title": "Enter the original cave from the beach",
+    "browser": ["isle-cave"],
+    "checks": [["changed", "beach", "cave", [115, 99, 601, 441], 0.6]]
+  },
+  {
+    "id": "treehouse-puzzle-piece",
+    "game": "isle",
+    "retail": true,
+    "title": "Open the original Tree House picture puzzle and drag a piece into the first square",
+    "browser": ["isle-treehouse-puzzle"],
+    "checks": [["changed", "treehouse", "puzzle", [115, 99, 601, 441], 0.6], ["changed", "puzzle", "piece", [160, 82, 206, 129], 0.12]]
+  },
+  {
+    "id": "bedroom-pencil-stroke",
+    "game": "castle",
+    "retail": true,
+    "title": "Draw and retain a thick yellow stroke on the original Bedroom painting",
+    "browser": ["castle-bedroom-pencil"],
+    "checks": [["changed", "canvas", "stroke", [224, 170, 400, 361], 0.04], ["stable", "canvas", "stroke", [78, 77, 205, 97], 0.03]]
+  },
+  {
+    "id": "dungeon-memory-first-card",
+    "game": "castle",
+    "retail": true,
+    "title": "Reveal a picture by clicking an original dungeon brick",
+    "browser": ["castle-dungeon-reveal"],
+    "checks": [["changed", "dungeon", "first-card", [126, 96, 164, 122], 0.06]]
+  },
+  {
+    "id": "woods-maze-initial-ant",
+    "game": "castle",
+    "retail": true,
+    "title": "Use the original Woods entrance to open the ant maze",
+    "browser": ["castle-woods-maze"],
+    "checks": [["changed", "woods", "maze", [120, 100, 599, 405], 0.6]]
+  },
+  {
+    "id": "lagoon-tangram-drag",
+    "game": "isle",
+    "retail": true,
+    "title": "Drag an original Tangram piece to its matching position without exposing Lagoon scenery",
+    "browser": ["isle-lagoon-tangram"],
+    "checks": [["changed", "lagoon", "tangram", [120, 98, 608, 400], 0.65], ["changed", "tangram", "dragged", [8, 61, 97, 145], 0.35], ["changed", "tangram", "dragged", [345, 135, 430, 221], 0.025], ["stable", "tangram", "dragged", [214, 95, 330, 215], 0.02], ["stable", "tangram", "dragged", [205, 5, 280, 86], 0.02]]
+  },
+  {
+    "id": "beach-rhythm-sequence",
+    "game": "isle",
+    "retail": true,
+    "title": "Open the original rhythm instrument and place two beats in the grid and play them",
+    "browser": ["isle-beach-rhythm"],
+    "checks": [["changed", "beach", "board", [89, 73, 581, 405], 0.6], ["changed", "board", "pattern", [92, 80, 170, 111], 0.04], ["audio", 0.02, "rhythm-playback"]]
+  },
+  {
+    "id": "rainforest-maze-entry",
+    "game": "isle",
+    "retail": true,
+    "title": "Open the timed original Rain Forest maze under the tree root",
+    "browser": ["isle-forest-maze"],
+    "checks": [["changed", "forest", "maze", [120, 100, 599, 405], 0.65]]
+  },
+  {
+    "id": "cave-shovel-to-map",
+    "game": "isle",
+    "retail": true,
+    "title": "Give Nicky the Cave shovel and enter the original treasure-map view",
+    "browser": ["isle-cave-shovel"],
+    "checks": [["changed", "nicky", "map", [120, 100, 599, 405], 0.4]]
+  },
+  {
+    "id": "catapult-bulls-eye",
+    "game": "castle",
+    "retail": true,
+    "title": "Courtyard Catapult and Bull’s Eye",
+    "manual": "Open and launch repeatedly, aim for a hit and confirm the feedback."
+  },
+  {
+    "id": "great-hall-harp",
+    "game": "castle",
+    "retail": true,
+    "title": "Great Hall Harp",
+    "manual": "Play and compare notes and timing, including replay."
+  },
+  {
+    "id": "woods-maze",
+    "game": "castle",
+    "retail": true,
+    "title": "Woods Maze",
+    "manual": "Play a correct route and a dead end, then complete a maze."
+  },
+  {
+    "id": "dungeon-memory",
+    "game": "castle",
+    "retail": true,
+    "title": "Dungeon Memory Matching",
+    "manual": "Make a mistaken pair then find all pairs and compare the reward."
+  },
+  {
+    "id": "bedroom-painting",
+    "game": "castle",
+    "retail": true,
+    "title": "Bedroom Painting",
+    "manual": "Change colors, undo or clear, and reopen the saved artwork."
+  },
+  {
+    "id": "family-crest",
+    "game": "castle",
+    "retail": true,
+    "title": "Outside Family Crest",
+    "manual": "Edit the crest, return to the exterior and check saved art."
+  },
+  {
+    "id": "record-assign-and-reopen",
+    "game": "castle",
+    "retail": true,
+    "title": "Record speech, assign it to Nicky, replay and reopen",
+    "manual": "Exercise permission allow/deny and device release, then check recorded audio in the game and after a save/reopen."
+  },
+  {
+    "id": "print-preview-and-cancel",
+    "game": "castle",
+    "retail": true,
+    "title": "Print original art or layout, preview and cancel",
+    "manual": "Use the original print action, compare output content with its guest reference and check cancellation."
+  },
+  {
+    "id": "character-action-state",
+    "game": "castle",
+    "retail": true,
+    "title": "Character actions, interactions, editing, pause and leave",
+    "manual": "Compare walking, action assignment, movement around props, interaction, removal and pause/restart without progression loss."
+  },
+  {
+    "id": "demo-bounds",
+    "game": "castle",
+    "demo": true,
+    "title": "Polish demo scope, localized art and speech, and edition-specific end",
+    "manual": "Establish the demo's actual supported activity and save/printing limits against the original. Verify the localized warning and playable scope separately."
+  },
+  {
+    "id": "beach-rhythm",
+    "game": "isle",
+    "retail": true,
+    "title": "Beach Rhythm",
+    "manual": "Write and replay a rhythm, then compare its cues."
+  },
+  {
+    "id": "pirate-banner",
+    "game": "isle",
+    "retail": true,
+    "title": "Pirate Ship Banner",
+    "manual": "Create and display a banner, then reopen the saved art."
+  },
+  {
+    "id": "treehouse-puzzle",
+    "game": "isle",
+    "retail": true,
+    "title": "Tree House Puzzle",
+    "manual": "Move a piece to a wrong position, retry and finish the picture."
+  },
+  {
+    "id": "cave-treasure-map",
+    "game": "isle",
+    "retail": true,
+    "title": "Cave Treasure Map",
+    "manual": "Edit a treasure map and complete its original path."
+  },
+  {
+    "id": "rain-forest-maze",
+    "game": "isle",
+    "retail": true,
+    "title": "Rain Forest Maze",
+    "manual": "Play correct and incorrect branches through completion."
+  },
+  {
+    "id": "lagoon-tangram",
+    "game": "isle",
+    "retail": true,
+    "title": "Lagoon Tangram",
+    "manual": "Try invalid and valid placements, rotate pieces and complete a picture."
+  },
+  {
+    "id": "record-assign-and-reopen",
+    "game": "isle",
+    "retail": true,
+    "title": "Record speech, assign it to Nicky, replay and reopen",
+    "manual": "Exercise permission allow/deny and device release, then check recorded audio in the game and after a save/reopen."
+  },
+  {
+    "id": "print-preview-and-cancel",
+    "game": "isle",
+    "retail": true,
+    "title": "Print original art or layout, preview and cancel",
+    "manual": "Use the original print action, compare output content with its guest reference and check cancellation."
+  },
+  {
+    "id": "character-action-state",
+    "game": "isle",
+    "retail": true,
+    "title": "Character actions, interactions, editing, pause and leave",
+    "manual": "Compare walking, action assignment, movement around props, interaction, removal and pause/restart without progression loss."
+  },
+  {
+    "id": "demo-bounds",
+    "game": "isle",
+    "demo": true,
+    "title": "Polish demo scope, localized art and speech, and edition-specific end",
+    "manual": "Establish the demo's actual supported activity and save/printing limits against the original. Verify the localized warning and playable scope separately."
+  },
+  {
+    "id": "original-world-and-character-tray",
+    "game": "castle",
+    "title": "Compare front room, play area and Nicky selection against original Windows 3.1",
+    "browser": ["castle-pick", ["audio", 20]],
+    "checks": [["changed", "front-room", "exterior", [160, 95, 520, 425], 0.55], ["changed", "exterior", "tray", [48, 65, 123, 250], 0.35], ["changed", "tray", "selected", [54, 72, 95, 118], 0.05], ["audio", 0.002]],
+    "match": [["front-room", [65, 51, 575, 431], 0.25], ["exterior", [124, 110, 622, 452], 0.2], ["selected", [45, 58, 125, 287], 0.3]],
+    "native": ["native-castle-tray"],
+    "retail": true
+  },
+  {
+    "id": "original-world-and-character-tray",
+    "game": "isle",
+    "title": "Compare front room, play area and Nicky selection against original Windows 3.1",
+    "browser": ["isle-pick", ["audio", 20]],
+    "checks": [["changed", "front-room", "beach", [160, 95, 520, 425], 0.55], ["changed", "beach", "tray", [50, 72, 120, 330], 0.35], ["changed", "tray", "selected", [61, 76, 110, 125], 0.05], ["audio", 0.002]],
+    "match": [["front-room", [65, 51, 575, 431], 0.25], ["beach", [124, 110, 622, 452], 0.2], ["selected", [49, 60, 122, 285], 0.3]],
+    "native": ["native-isle-tray"],
+    "retail": true
+  }
 ]

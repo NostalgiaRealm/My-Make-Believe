@@ -5,7 +5,6 @@ import shutil
 import statistics
 import subprocess
 import sys
-import urllib.request
 
 from PIL import Image, ImageChops
 
@@ -57,8 +56,15 @@ def assert_browser(case, trace, directory):
         kind, *args = step
         if kind == "frame":
             exists(args)
+        elif kind == "advanced":
+            before, after, required = args
+            if exists([before, after]):
+                advanced = capture[after]["frame"] - capture[before]["frame"]
+                verify(advanced >= required, f"{advanced} new original game frames from {before} to {after}")
         elif kind == "audio":
-            verify(trace["audioPeak"] >= args[0], f"Non-silent output: peak {trace['audioPeak']:.4f}")
+            label = args[1] if len(args) > 1 else "whole route"
+            peak = trace.get("audioWindows", {}).get(label, 0) if len(args) > 1 else trace["audioPeak"]
+            verify(peak >= args[0], f"Non-silent output during {label}: peak {peak:.4f}")
         elif kind == "video":
             if exists([args[0]]):
                 movie = capture[args[0]]["movie"]
@@ -100,7 +106,7 @@ def load_route(case):
     def expand(items):
         for item in items:
             if isinstance(item, str):
-                yield from expand(overrides.get(item, steps[item]))
+                yield from expand(overrides[item] if item in overrides else steps[item])
             else:
                 yield item
 

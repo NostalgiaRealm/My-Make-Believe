@@ -1,33 +1,354 @@
 {
   "steps": {
-    "castle-launch": [["launch"], ["wait", 900], ["click", 440, 360], ["wait", 700], ["shot", "front-room"]],
-    "castle-world": ["castle-launch", ["click", 439, 377], ["wait", 1500], ["shot", "exterior"]],
-    "castle-pick": ["castle-world", ["click", 72, 46], ["wait", 450], ["shot", "tray"], ["click", 70, 88], ["wait", 450], ["shot", "selected"]],
-    "castle-place": ["castle-pick", ["click", 310, 388], ["wait", 750], ["shot", "placed"]],
-    "isle-launch": [["launch"], ["wait", 900], ["click", 434, 358], ["wait", 700], ["shot", "front-room"]],
-    "isle-world": ["isle-launch", ["click", 439, 377], ["wait", 1300], ["shot", "beach"]],
-    "isle-pick": ["isle-world", ["click", 88, 55], ["wait", 450], ["shot", "tray"], ["click", 85, 90], ["wait", 450], ["shot", "selected"]],
-    "isle-place": ["isle-pick", ["click", 310, 307], ["wait", 700], ["shot", "placed"]],
-    "isle-save": ["isle-place", ["click", 613, 56], ["wait", 700], ["click", 613, 56], ["wait", 650], ["click", 536, 150], ["wait", 650], ["shot", "slots"], ["click", 140, 120], ["wait", 900], ["shot", "saved"], ["reopen"], "isle-launch", ["click", 450, 128], ["wait", 550], ["shot", "occupied"], ["click", 140, 120], ["wait", 850], ["shot", "restored"], ["wait", 2500], ["shot", "restored-long"]],
-    "castle-save": ["castle-place", ["click", 617, 52], ["wait", 650], ["click", 617, 52], ["wait", 650], ["click", 520, 134], ["wait", 650], ["shot", "slots"], ["click", 133, 172], ["wait", 850], ["shot", "saved"], ["reopen"], "castle-launch", ["click", 452, 102], ["wait", 550], ["shot", "occupied"], ["click", 133, 172], ["wait", 850], ["shot", "restored"]],
-    "native-castle-world": [["wait-for-front-room"], ["shot", "front-room"], ["click", 439, 377], ["wait", 850], ["shot", "exterior"]],
-    "native-castle-tray": ["native-castle-world", ["click", 72, 46], ["wait", 400], ["shot", "tray"], ["click", 70, 88], ["wait", 450], ["shot", "selected"]],
-    "native-castle-place": ["native-castle-tray", ["click", 310, 388], ["wait", 650], ["shot", "placed"]],
-    "native-isle-world": [["wait-for-front-room"], ["shot", "front-room"], ["click", 439, 377], ["wait", 850], ["shot", "beach"]],
-    "native-isle-tray": ["native-isle-world", ["click", 88, 55], ["wait", 400], ["shot", "tray"], ["click", 85, 90], ["wait", 450], ["shot", "selected"]],
-    "native-isle-place": ["native-isle-tray", ["click", 310, 307], ["wait", 650], ["shot", "placed"]],
-    "castle-courtyard": ["castle-world", ["click", 375, 262], ["wait", 650], ["shot", "drawbridge"], ["click", 375, 262], ["wait", 700], ["shot", "courtyard"]],
-    "isle-treehouse": ["isle-world", ["click", 156, 23], ["wait", 250], ["click", 524, 260], ["wait", 850], ["shot", "treehouse"]],
-    "castle-help": ["castle-world", ["click", 20, 22], ["wait", 500], ["shot", "help"]],
-    "isle-help": ["isle-world", ["click", 16, 22], ["wait", 500], ["shot", "help"]],
-    "castle-record-open": ["castle-place", ["click", 237, 60], ["wait", 400], ["click", 310, 388], ["wait", 500], ["shot", "record-dialog"]],
-    "castle-crest-paint": ["castle-world", ["hold", "Shift"], ["click", 283, 231], ["release", "Shift"], ["wait", 550], ["shot", "editor"], ["drag", 201, 308, 133, 204], ["wait", 550], ["shot", "painted"]],
-    "isle-banner-paint": ["isle-world", ["click", 156, 23], ["wait", 240], ["click", 23, 222], ["wait", 750], ["shot", "ship"], ["click", 530, 446], ["wait", 550], ["shot", "editor"], ["click", 30, 170], ["click", 80, 298], ["click", 28, 350], ["drag", 293, 221, 432, 237], ["wait", 550], ["shot", "painted"], ["click", 605, 460], ["wait", 650], ["shot", "applied"]],
-    "castle-hall": ["castle-courtyard", ["click", 578, 344], ["wait", 650], ["click", 578, 344], ["wait", 700], ["shot", "hall"]],
-    "castle-dungeon": ["castle-courtyard", ["click", 480, 429], ["wait", 650], ["click", 480, 429], ["wait", 700], ["shot", "dungeon"]],
-    "castle-bedroom": ["castle-hall", ["click", 580, 262], ["wait", 620], ["click", 580, 262], ["wait", 700], ["shot", "bedroom"]],
-    "isle-cave": ["isle-world", ["click", 156, 23], ["wait", 200], ["click", 350, 138], ["wait", 700], ["shot", "cave"]],
-    "isle-treehouse-puzzle": ["isle-treehouse", ["click", 557, 130], ["wait", 650], ["shot", "puzzle"], ["drag", 31, 90, 184, 106], ["wait", 600], ["shot", "piece"]]
+    "castle-launch": [
+      ["launch"],
+      ["wait", 900],
+      ["click", 440, 360],
+      ["wait", 700],
+      ["shot", "front-room"]
+    ],
+    "castle-world": [
+      "castle-launch",
+      ["click", 439, 377],
+      ["wait", 1500],
+      ["shot", "exterior"]
+    ],
+    "castle-pick": [
+      "castle-world",
+      ["click", 72, 46],
+      ["wait", 450],
+      ["shot", "tray"],
+      ["click", 70, 88],
+      ["wait", 450],
+      ["shot", "selected"]
+    ],
+    "castle-place": [
+      "castle-pick",
+      ["click", 310, 388],
+      ["wait", 750],
+      ["shot", "placed"]
+    ],
+    "isle-launch": [
+      ["launch"],
+      ["wait", 900],
+      ["click", 434, 358],
+      ["wait", 700],
+      ["shot", "front-room"]
+    ],
+    "isle-world": [
+      "isle-launch",
+      ["click", 439, 377],
+      ["wait", 1300],
+      ["shot", "beach"]
+    ],
+    "isle-pick": [
+      "isle-world",
+      ["click", 88, 55],
+      ["wait", 450],
+      ["shot", "tray"],
+      ["click", 85, 90],
+      ["wait", 450],
+      ["shot", "selected"]
+    ],
+    "isle-place": [
+      "isle-pick",
+      ["click", 310, 307],
+      ["wait", 700],
+      ["shot", "placed"]
+    ],
+    "isle-save": [
+      "isle-place",
+      ["click", 613, 56],
+      ["wait", 700],
+      ["click", 613, 56],
+      ["wait", 650],
+      ["click", 536, 150],
+      ["wait", 650],
+      ["shot", "slots"],
+      ["click", 140, 120],
+      ["wait", 900],
+      ["shot", "saved"],
+      ["reopen"],
+      "isle-launch",
+      ["click", 450, 128],
+      ["wait", 550],
+      ["shot", "occupied"],
+      ["click", 140, 120],
+      ["wait", 850],
+      ["shot", "restored"],
+      ["wait", 2500],
+      ["shot", "restored-long"]
+    ],
+    "castle-save": [
+      "castle-place",
+      ["click", 617, 52],
+      ["wait", 650],
+      ["click", 617, 52],
+      ["wait", 650],
+      ["click", 520, 134],
+      ["wait", 650],
+      ["shot", "slots"],
+      ["click", 133, 172],
+      ["wait", 850],
+      ["shot", "saved"],
+      ["reopen"],
+      "castle-launch",
+      ["click", 452, 102],
+      ["wait", 550],
+      ["shot", "occupied"],
+      ["click", 133, 172],
+      ["wait", 850],
+      ["shot", "restored"]
+    ],
+    "native-castle-world": [
+      ["wait-for-front-room"],
+      ["shot", "front-room"],
+      ["click", 439, 377],
+      ["wait", 850],
+      ["shot", "exterior"]
+    ],
+    "native-castle-tray": [
+      "native-castle-world",
+      ["click", 72, 46],
+      ["wait", 400],
+      ["shot", "tray"],
+      ["click", 70, 88],
+      ["wait", 450],
+      ["shot", "selected"]
+    ],
+    "native-castle-place": [
+      "native-castle-tray",
+      ["click", 310, 388],
+      ["wait", 650],
+      ["shot", "placed"]
+    ],
+    "native-isle-world": [
+      ["wait-for-front-room"],
+      ["shot", "front-room"],
+      ["click", 439, 377],
+      ["wait", 850],
+      ["shot", "beach"]
+    ],
+    "native-isle-tray": [
+      "native-isle-world",
+      ["click", 88, 55],
+      ["wait", 400],
+      ["shot", "tray"],
+      ["click", 85, 90],
+      ["wait", 450],
+      ["shot", "selected"]
+    ],
+    "native-isle-place": [
+      "native-isle-tray",
+      ["click", 310, 307],
+      ["wait", 650],
+      ["shot", "placed"]
+    ],
+    "castle-courtyard": [
+      "castle-world",
+      ["click", 375, 262],
+      ["wait", 650],
+      ["shot", "drawbridge"],
+      ["click", 375, 262],
+      ["wait", 700],
+      ["shot", "courtyard"]
+    ],
+    "isle-treehouse": [
+      "isle-world",
+      ["click", 156, 23],
+      ["wait", 250],
+      ["click", 524, 260],
+      ["wait", 850],
+      ["shot", "treehouse"]
+    ],
+    "castle-help": [
+      "castle-world",
+      ["click", 20, 22],
+      ["wait", 500],
+      ["shot", "help"]
+    ],
+    "isle-help": [
+      "isle-world",
+      ["click", 16, 22],
+      ["wait", 500],
+      ["shot", "help"]
+    ],
+    "castle-record-open": [
+      "castle-place",
+      ["click", 237, 60],
+      ["wait", 400],
+      ["click", 310, 388],
+      ["wait", 500],
+      ["shot", "record-dialog"]
+    ],
+    "castle-crest-paint": [
+      "castle-world",
+      ["hold", "Shift"],
+      ["click", 283, 231],
+      ["release", "Shift"],
+      ["wait", 550],
+      ["shot", "editor"],
+      ["drag", 201, 308, 133, 204],
+      ["wait", 550],
+      ["shot", "painted"]
+    ],
+    "isle-banner-paint": [
+      "isle-world",
+      ["click", 156, 23],
+      ["wait", 240],
+      ["click", 23, 222],
+      ["wait", 750],
+      ["shot", "ship"],
+      ["click", 530, 446],
+      ["wait", 550],
+      ["shot", "editor"],
+      ["click", 30, 170],
+      ["click", 80, 298],
+      ["click", 28, 350],
+      ["drag", 293, 221, 432, 237],
+      ["wait", 550],
+      ["shot", "painted"],
+      ["click", 605, 460],
+      ["wait", 650],
+      ["shot", "applied"]
+    ],
+    "castle-hall": [
+      "castle-courtyard",
+      ["click", 578, 344],
+      ["wait", 650],
+      ["click", 578, 344],
+      ["wait", 700],
+      ["shot", "hall"]
+    ],
+    "castle-dungeon": [
+      "castle-courtyard",
+      ["click", 480, 429],
+      ["wait", 650],
+      ["click", 480, 429],
+      ["wait", 700],
+      ["shot", "dungeon"]
+    ],
+    "castle-bedroom": [
+      "castle-hall",
+      ["click", 580, 262],
+      ["wait", 620],
+      ["click", 580, 262],
+      ["wait", 700],
+      ["shot", "bedroom"]
+    ],
+    "isle-cave": [
+      "isle-world",
+      ["click", 156, 23],
+      ["wait", 200],
+      ["click", 350, 138],
+      ["wait", 700],
+      ["shot", "cave"]
+    ],
+    "isle-treehouse-puzzle": [
+      "isle-treehouse",
+      ["click", 557, 130],
+      ["wait", 650],
+      ["shot", "puzzle"],
+      ["visible-puzzle-piece", 184, 106],
+      ["wait", 600],
+      ["shot", "piece"]
+    ],
+    "castle-bedroom-pencil": [
+      "castle-bedroom",
+      ["hold", "Shift"],
+      ["click", 177, 150],
+      ["release", "Shift"],
+      ["wait", 650],
+      ["shot", "canvas"],
+      ["click", 108, 103],
+      ["click", 160, 240],
+      ["click", 110, 308],
+      ["drag", 247, 231, 369, 285],
+      ["wait", 650],
+      ["shot", "stroke"]
+    ],
+    "castle-dungeon-reveal": [
+      "castle-dungeon",
+      ["click", 143, 106],
+      ["wait", 320],
+      ["shot", "first-card"]
+    ],
+    "castle-woods-maze": [
+      "castle-world",
+      ["click", 65, 212],
+      ["wait", 650],
+      ["click", 65, 212],
+      ["wait", 650],
+      ["shot", "woods"],
+      ["hold", "Shift"],
+      ["click", 305, 444],
+      ["release", "Shift"],
+      ["wait", 650],
+      ["shot", "maze"],
+      ["click", 230, 238],
+      ["wait", 650],
+      ["shot", "ant-moved"]
+    ],
+    "isle-lagoon-tangram": [
+      "isle-world",
+      ["click", 249, 311],
+      ["wait", 700],
+      ["shot", "lagoon"],
+      ["click", 496, 339],
+      ["wait", 750],
+      ["shot", "tangram"],
+      ["paced-drag", 55, 102, 391, 183],
+      ["wait", 850],
+      ["shot", "dragged"]
+    ],
+    "isle-beach-rhythm": [
+      "isle-world",
+      ["click", 528, 446],
+      ["wait", 650],
+      ["shot", "board"],
+      ["click", 145, 37],
+      ["click", 112, 92],
+      ["click", 151, 92],
+      ["wait", 550],
+      ["shot", "pattern"],
+      ["click", 113, 226],
+      ["audio", 12, "rhythm-playback"],
+      ["shot", "playing"]
+    ],
+    "isle-forest-maze": [
+      "isle-world",
+      ["click", 156, 23],
+      ["wait", 250],
+      ["click", 595, 137],
+      ["wait", 650],
+      ["shot", "forest"],
+      ["click", 180, 291],
+      ["wait", 650],
+      ["shot", "maze"]
+    ],
+    "isle-cave-shovel": [
+      "isle-cave",
+      ["click", 84, 20],
+      ["wait", 300],
+      ["click", 88, 55],
+      ["wait", 350],
+      ["click", 85, 90],
+      ["wait", 350],
+      ["click", 346, 338],
+      ["wait", 400],
+      ["shot", "nicky"],
+      ["click", 156, 23],
+      ["wait", 450],
+      ["drag", 610, 410, 349, 298],
+      ["wait", 750],
+      ["shot", "map"]
+    ],
+    "castle-moving-nicky": [
+      "castle-place",
+      ["click", 14, 32],
+      ["wait", 5000],
+      ["shot", "moving"]
+    ]
   },
   "editions": {}
 }

@@ -112,6 +112,7 @@ async function capture(name) {
 
 let failure;
 let audioPeak = 0;
+const audioWindows = {};
 try {
   await open();
   for (const step of route.browser) {
@@ -160,26 +161,68 @@ try {
         await delay(120);
         await page.mouse.up();
         break;
-      case 'drag':
-        await page.mouse.move(...await locate(args[0], args[1]));
+      case 'visible-puzzle-piece':
+      case 'paced-drag':
+      case 'drag': {
+        let start = args.slice(0, 2), end = args.slice(2);
+        if (action === 'visible-puzzle-piece') {
+          start = await page.locator('canvas').evaluate(canvas => {
+            const context = canvas.getContext('2d');
+            const sx = canvas.width / 640, sy = canvas.height / 480;
+            for (const x of [31, 101, 530, 601]) {
+              for (const y of [91, 161, 220, 280, 353]) {
+                const image = context.getImageData(Math.round(x * sx) - 5, Math.round(y * sy) - 5, 11, 11);
+                let colorful = 0;
+                for (let i = 0; i < image.data.length; i += 4) {
+                  const red = image.data[i], green = image.data[i + 1], blue = image.data[i + 2];
+                  if (Math.max(red, green, blue) - Math.min(red, green, blue) > 24) colorful++;
+                }
+                if (colorful > 30) return [x, y];
+              }
+            }
+            throw new Error('No visible Tree House puzzle piece found.');
+          });
+          end = args;
+        }
+        await page.mouse.move(...await locate(...start));
         await delay(100);
         await page.mouse.down();
-        await delay(120);
-        await page.mouse.move(...await locate(args[2], args[3]), { steps: 12 });
-        await delay(100);
+        if (action === 'paced-drag') {
+          // Tangram follows the old viewer's timer. Let each movement be consumed before releasing it.
+          await delay(350);
+          for (let step = 1; step <= 34; step++) {
+            const x = start[0] + (end[0] - start[0]) * step / 34;
+            const y = start[1] + (end[1] - start[1]) * step / 34;
+            await page.mouse.move(...await locate(x, y));
+            await delay(126);
+          }
+          for (const delta of [1, -1, 1, 0]) {
+            await page.mouse.move(...await locate(end[0] + delta, end[1]));
+            await delay(160);
+          }
+        } else {
+          await delay(120);
+          await page.mouse.move(...await locate(...end), { steps: 12 });
+          await delay(100);
+        }
         await page.mouse.up();
         break;
+      }
       case 'wait': await delay(args[0]); break;
       case 'key': await page.keyboard.press(args[0]); break;
       case 'type': await page.keyboard.type(args[0], { delay: 50 }); break;
       case 'shot': await capture(args[0]); break;
       case 'print-close': await page.locator('#print-cancel').click(); break;
-      case 'audio':
+      case 'audio': {
+        let peak = 0;
         for (let sample = 0; sample < args[0]; sample++) {
-          audioPeak = Math.max(audioPeak, await page.evaluate(() => globalThis.parityAudio()));
+          peak = Math.max(peak, await page.evaluate(() => globalThis.parityAudio()));
           await delay(80);
         }
+        audioPeak = Math.max(audioPeak, peak);
+        if (args[1]) audioWindows[args[1]] = peak;
         break;
+      }
       case 'reopen':
         await browser.close();
         await open();
@@ -197,5 +240,5 @@ try {
 } finally {
   if (browser) await browser.close();
   audioPeak = Math.max(audioPeak, ...Object.values(captures).map(capture => capture.peak));
-  await writeFile(join(out, 'trace.json'), JSON.stringify({ actions, errors, captures, audioPeak, failure }, null, 2));
+  await writeFile(join(out, 'trace.json'), JSON.stringify({ actions, errors, captures, audioPeak, audioWindows, failure }, null, 2));
 }

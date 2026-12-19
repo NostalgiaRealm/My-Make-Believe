@@ -1,57 +1,13 @@
 """Replay a case against the unmodified original program in an isolated Windows 3.1 guest."""
-import ctypes as ct
 import json
 import os
 from pathlib import Path, PureWindowsPath
-import re
 import shutil
 import subprocess
 import sys
 import time
 
 from compare import changed_share
-
-
-def focus_guest():
-    x11 = ct.CDLL("libX11.so.6")
-    x11.XOpenDisplay.argtypes = [ct.c_char_p]
-    x11.XOpenDisplay.restype = ct.c_void_p
-    x11.XDefaultRootWindow.argtypes = [ct.c_void_p]
-    x11.XDefaultRootWindow.restype = ct.c_ulong
-    x11.XQueryTree.argtypes = [ct.c_void_p, ct.c_ulong, ct.POINTER(ct.c_ulong), ct.POINTER(ct.c_ulong),
-                              ct.POINTER(ct.POINTER(ct.c_ulong)), ct.POINTER(ct.c_uint)]
-    x11.XSetInputFocus.argtypes = [ct.c_void_p, ct.c_ulong, ct.c_int, ct.c_ulong]
-    x11.XSync.argtypes = [ct.c_void_p, ct.c_int]
-    x11.XFree.argtypes = [ct.c_void_p]
-    x11.XCloseDisplay.argtypes = [ct.c_void_p]
-    display = x11.XOpenDisplay(None)
-
-    root = x11.XDefaultRootWindow(display)
-    returned_root = ct.c_ulong()
-    parent = ct.c_ulong()
-    children = ct.POINTER(ct.c_ulong)()
-    count = ct.c_uint()
-    try:
-        x11.XQueryTree(display, root, ct.byref(returned_root), ct.byref(parent),
-                        ct.byref(children), ct.byref(count))
-        if count.value:
-            x11.XSetInputFocus(display, children[count.value - 1], 1, 0)
-            x11.XSync(display, 0)
-    finally:
-        x11.XFree(children)
-        x11.XCloseDisplay(display)
-
-
-def move_to(x, y):
-    return [f"mousemove {x} {y}", "usleep 140000"]
-
-
-def click(x, y):
-    return [*move_to(x, y), "mousedown 1", "usleep 120000", "mouseup 1"]
-
-
-def input_device(commands):
-    subprocess.run(["xte", *commands], check=True)
 
 
 def capture(path):
@@ -88,32 +44,21 @@ def prepare(stage, out, case):
             shutil.copyfile(origin, target)
         else:
             target.symlink_to(origin)
-    driver = Path("work/parity/reference-input/VBMOUSE.DRV")
-    dest = drives["C"] / "WINDOWS/SYSTEM/VBMOUSE.DRV"
-    shutil.copyfile(driver, dest)
-    system = drives["C"] / "WINDOWS/SYSTEM.INI"
-    configuration = system.read_bytes()
-    system.write_bytes(re.sub(rb"mouse\.drv=mouse\.drv", b"mouse.drv=vbmouse.drv", configuration, flags=re.I))
     guest = next(iter(profile["modulePaths"].values()))
     return drives, guest
 
 
-def start(drives, guest, out, log):
+def start(drives, out, log):
     command = [
         "dosbox", "-noprimaryconf", "-nolocalconf", "-fullscreen",
         "-set", "sdl output=texture", "-set", "sdl texture_renderer=software",
-        "-set", "mouse mouse_capture=seamless", "-set", "mouse mouse_raw_input=false",
         "-set", "cpu cpu_cycles_protected=60000", "-set", f"capture capture_dir={out}",
         "-c", f'mount c "{drives["C"]}"',
         "-c", f'mount d "{drives["D"]}" -t cdrom',
-        "-c", "c:", "-c", f"cd {PureWindowsPath(guest).parent}", "-c", f"C:\\WINDOWS\\WIN {guest}",
+        "-c", "c:", "-c", "C:\\WINDOWS\\WIN C:\\PROBE\\INPUT.EXE",
     ]
     launch_env = dict(os.environ, SDL_VIDEODRIVER="x11", SDL_AUDIODRIVER="dummy")
     emulator = subprocess.Popen(command, env=launch_env, stdout=log, stderr=subprocess.STDOUT)
-    time.sleep(3.2)
-    if emulator.poll() is not None:
-        raise RuntimeError(f"DOSBox exited with status {emulator.returncode}")
-    focus_guest()
     return emulator
 
 
@@ -126,48 +71,69 @@ def stop(emulator):
         emulator.wait()
 
 
+def route_input(steps, probe, guest):
+    script = [guest]
+    captures = {}
+    for action, *args in steps:
+        if action == "wait":
+            script.append(f"s {args[0]}")
+        elif action == "wait-for-front-room":
+            script.append("g ready")
+        elif action == "shot":
+            tag = f"s{len(captures):03}"
+            captures[tag.upper()] = args[0]
+            script.append(f"p {tag}")
+        elif action == "click":
+            script.append("c " + " ".join(map(str, args)))
+        elif action == "drag":
+            script.append("d " + " ".join(map(str, args)))
+        else:
+            raise ValueError(f"Unknown reference action {action}")
+    (probe / "ROUTE.TXT").write_bytes(("\r\n".join(script) + "\r\n").encode("ascii"))
+    return captures
+
+
+def collect(emulator, out, probe, reference, requested):
+    deadline = time.monotonic() + 135
+    gate_check = 0
+    remaining = set(requested)
+    while time.monotonic() < deadline:
+        if emulator.poll() is not None:
+            raise RuntimeError(f"DOSBox exited with status {emulator.returncode}")
+        now = time.monotonic()
+        if (probe / "READY.TAG").exists() and not (probe / "READY.GO").exists() and now >= gate_check:
+            sample = out / "front-room-check.png"
+            capture(sample)
+            if changed_share(reference / "front-room.png", sample, (423, 55, 574, 187), 45) < 0.24:
+                (probe / "READY.GO").touch()
+            gate_check = now + 0.85
+        for tag in tuple(remaining):
+            if (probe / f"{tag}.TAG").exists():
+                capture(out / f"{requested[tag]}.png")
+                remaining.remove(tag)
+        if (probe / "FINISHED.TAG").exists() and not remaining:
+            return
+        time.sleep(0.10)
+    raise RuntimeError(f"Awaiting original front room or remaining screens {sorted(remaining)}")
+
+
 def main():
     attempt, stage = map(Path, sys.argv[1:])
     case = json.loads((attempt / "route.json").read_text())
     out = attempt / "native"
     out.mkdir()
     drives, guest = prepare(stage, out, case)
+    probe = drives["C"] / "PROBE"
+    probe.mkdir()
+    helper = Path("work/parity/reference-input/input.exe")
+    if not helper.is_file():
+        raise FileNotFoundError("Compile tools/parity/win16-input.c for Win16 to " + str(helper))
+    shutil.copyfile(helper, probe / "INPUT.EXE")
+    screenshots = route_input(case["native"], probe, guest)
     with (out / "dosbox.log").open("w") as log:
-        emulator = start(drives, guest, out, log)
+        emulator = start(drives, out, log)
         try:
-            for index, (action, *args) in enumerate(case["native"]):
-                print(f"Native {index}: {action} {args}", flush=True)
-                if action == "click":
-                    input_device(click(*args))
-                elif action == "drag":
-                    x, y, tx, ty = args
-                    distances = [f"mousemove {x + (tx - x) * n // 12} {y + (ty - y) * n // 12}"
-                                 for n in range(1, 13)]
-                    movements = [event for step in distances for event in [step, "usleep 50000"]]
-                    input_device([*move_to(x, y), "mousedown 1", "usleep 120000",
-                                  *movements, "mouseup 1"])
-                elif action == "key":
-                    input_device([f"key {args[0]}"])
-                elif action == "wait":
-                    time.sleep(args[0] / 1000)
-                elif action == "shot":
-                    capture(out / f"{args[0]}.png")
-                elif action == "reopen":
-                    stop(emulator)
-                    emulator = start(drives, guest, out, log)
-                elif action == "wait-for-front-room":
-                    # Keep the original opening reviewable by letting it finish naturally.
-                    compare_to = attempt / "browser/front-room.png"
-                    sample = out / "front-room.png"
-                    for _ in range(84):
-                        capture(sample)
-                        if changed_share(compare_to, sample, (423, 55, 574, 187), 45) < 0.24:
-                            break
-                        time.sleep(0.9)
-                    else:
-                        raise RuntimeError("The original front-room controls were not reached.")
-                else:
-                    raise ValueError(f"Unknown reference action {action}")
+            collect(emulator, out, probe, attempt / "browser", screenshots)
         finally:
             stop(emulator)
 
