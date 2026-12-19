@@ -52,7 +52,7 @@ def start(drives, out, log):
     command = [
         "dosbox", "-noprimaryconf", "-nolocalconf", "-fullscreen",
         "-set", "sdl output=texture", "-set", "sdl texture_renderer=software",
-        "-set", "cpu cpu_cycles_protected=60000", "-set", f"capture capture_dir={out}",
+        "-set", "cpu cpu_cycles_protected=60000", "-set", f"capture capture_dir={out.resolve()}",
         "-c", f'mount c "{drives["C"]}"',
         "-c", f'mount d "{drives["D"]}" -t cdrom',
         "-c", "c:", "-c", "C:\\WINDOWS\\WIN C:\\PROBE\\INPUT.EXE",

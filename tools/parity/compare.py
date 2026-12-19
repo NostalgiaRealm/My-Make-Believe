@@ -1,5 +1,6 @@
 """Run one recorded input sequence and check its saved visual and drive evidence."""
 import json
+import os
 from pathlib import Path
 import shutil
 import statistics
@@ -130,7 +131,9 @@ def compare_native(case, attempt, stage):
         return "browser verified", "Browser assertions passed. Native runner unavailable.", {}
     if not shutil.which("xvfb-run") or not shutil.which("dosbox"):
         return "blocked", "Native reference dependencies are unavailable.", {}
-    run = subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 640x480x24",
+    # Give concurrent comparisons distinct displays. xvfb-run discovery can race on a busy host.
+    display = str(1000 + os.getpid())
+    run = subprocess.run(["xvfb-run", "-n", display, "-s", "-screen 0 640x480x24",
                           sys.executable, "-B", str(runner), str(attempt), str(stage)], check=False)
     if run.returncode:
         return "blocked", f"Native reference stopped with status {run.returncode}.", {}

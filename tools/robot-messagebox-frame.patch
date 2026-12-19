@@ -1,0 +1,35 @@
+diff --git a/source/host/controls16.js b/source/host/controls16.js
+--- a/source/host/controls16.js
++++ b/source/host/controls16.js
+@@ -1294,9 +1294,10 @@
+     const maxW = Math.max(...lines.map(l => T.extent(f, l)), 0);
+     // dialog units with the system font (8 x 16)
+     const toDU = px => Math.ceil(px * 4 / 8);
+-    const textW = Math.min(toDU(320), toDU(maxW) + 4);
++    const textW = Math.min(toDU(360), toDU(maxW) + 4);
+     const iconW = icon ? 24 : 0;
+-    const bw = 40, bh = 14, gap = 6;
++    const buttonTextW = Math.max(...btns.map(id => T.extent(f, labels[id].replace('&', ''))));
++    const bw = Math.max(30, toDU(buttonTextW) + 8), bh = 14, gap = 6;
+     const allBtnW = btns.length * bw + (btns.length - 1) * gap;
+     const cx = Math.max(textW + iconW + 16, allBtnW + 16, Math.min(toDU(560), toDU(T.extent(f, caption)) + 24));
+     const actualTextW = cx - 16 - iconW;
+@@ -1308,11 +1309,13 @@
+     let bx = (cx - allBtnW) >> 1;
+     btns.forEach((id, k) => { items.push({ x: bx, y: cy - bh - 6, cx: bw, cy: bh, id, style: WS.VISIBLE | WS.TABSTOP | (k === 0 ? WS.GROUP : 0) | (k === defIdx ? 1 : 0), cls: 'BUTTON', text: labels[id], extra: new Uint8Array(0) }); bx += bw + gap; });
+     const owner = hwnd && W(hwnd) ? hwnd : U.active;
+-    const ow = W(owner);
+-    const pxW = cx * 2 + 8, pxH = cy * 2 + 24;
+-    const x = Math.max(0, (640 - pxW) >> 1), y = Math.max(0, (480 - pxH) >> 1);
+-    const relX = ow ? x - ow.client.l : x, relY = ow ? y - ow.client.t : y;
+-    const tpl = { style: (WS.POPUP | WS.CAPTION | WS.SYSMENU | 0x80) >>> 0, x: Math.round(relX / 2), y: Math.round(relY / 2), cx, cy, menu: '', cls: '', caption, items };
++    const style = (WS.POPUP | WS.CAPTION | WS.SYSMENU | 0x80) >>> 0;
++    const frame = U.ncSizes({ style, exStyle: 1, menu: 0, parent: U.desktop });
++    const width = cx * 2 + frame.l + frame.r, height = cy * 2 + frame.t + frame.b;
++    // The synthesized coordinates are absolute client coordinates. Center the full framed window.
++    const x = Math.round((Math.max(0, (640 - width) >> 1) + frame.l) / 2);
++    const y = Math.round((Math.max(0, (480 - height) >> 1) + frame.t) / 2);
++    const tpl = { style: (style | 1 /* DS_ABSALIGN */) >>> 0, x, y, cx, cy, menu: '', cls: '', caption, items };
+     const proc = m.hostProc((h, msg, wp) => {
+       // Windows 3.1 puts the focus on the default button (MB_DEFBUTTON1..3)
+       if (msg === WM.INITDIALOG) { const d = W(h), b = d && dlgItem(d, btns[Math.min(defIdx, btns.length - 1)]); if (!b) return 1; dlgSetFocus(d, b); return 0; }

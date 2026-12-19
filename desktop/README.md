@@ -26,7 +26,7 @@ unshare -Urn sh -c 'ip link set lo up && exec env MMB_XVFB_ISOLATED=1 xvfb-run -
 
 ## Verification on native runners
 
-The [native workflow](../.github/workflows/desktop-candidates.yml) is manually dispatched in the private candidate repository. It takes the SHA-256 of `My-Make-Believe-browser-staging.zip` and the private draft tag containing that asset. The ZIP must contain the frozen site's top-level files and its `release.json`. Dispatch from the matching revision. Packages are built, extracted, and smoke-tested on the requested native systems. The workflow attaches a passing package to the private draft with the run number in its filename. Its small verification artifacts include screenshots, a test summary and the package integrity report.
+The [native workflow](../.github/workflows/desktop-candidates.yml) is manually dispatched with the SHA-256 of `My-Make-Believe-browser-staging.zip` and the private draft containing that asset. The ZIP must contain the frozen site's top-level files and its `release.json`. Dispatch from the matching revision. Packages are built, extracted, and smoke-tested on the requested native systems. The workflow attaches a passing package to the private draft with the run number in its filename. On a private repository the workflow also retains screenshots, a test summary and the package integrity report.
 
 If a new browser build changes only `index.html`, `release.json` and files
 under `versions/`, keep the full base ZIP on the same private draft and

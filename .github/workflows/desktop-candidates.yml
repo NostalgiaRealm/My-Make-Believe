@@ -68,7 +68,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
           test "$(gh release view --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft -- "$CANDIDATE_TAG")" = true
           gh release download --repo "$GITHUB_REPOSITORY" --pattern My-Make-Believe-browser-staging.zip -- "$CANDIDATE_TAG"
           staging_args=()
@@ -117,7 +116,7 @@ jobs:
           esac
 
       - name: Retain launch evidence and integrity report
-        if: always()
+        if: always() && github.event.repository.private
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ matrix.target }}-verification
@@ -132,7 +131,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
           test "$(gh release view --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft -- "$CANDIDATE_TAG")" = true
           shopt -s nullglob
           archives=(candidate-package/*.zip candidate-package/*.tar.gz)

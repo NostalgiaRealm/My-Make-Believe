@@ -35,6 +35,7 @@ def stage(robot, out, baseline=False, host_patch=None, operand_patch=None):
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-create-window.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-regions.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-dialog-labels.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-messagebox-frame.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-global-handle.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-set-palette.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-defer-paint.patch"))
