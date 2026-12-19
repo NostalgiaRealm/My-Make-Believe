@@ -36,6 +36,7 @@ const testCases = [
     red: [460, 100, 1000],
     slot: [110, 170],
     name: 'CASTLE00.MMB',
+    actor: [260, 335, 140, 125],
   },
   {
     edition: 'isle-en',
@@ -46,6 +47,7 @@ const testCases = [
     red: [450, 128, 850],
     slot: [140, 120],
     name: 'ISLE00.MMB',
+    actor: [295, 200, 125, 125],
   },
 ];
 
@@ -269,17 +271,23 @@ async function saveBytes(page, { edition, name }) {
   }, { edition, name });
 }
 
-async function paletteSample(page) {
-  return page.locator('#stage canvas').evaluate(canvas => {
+async function paletteSample(page, region = [140, 96, 500, 384]) {
+  return page.locator('#stage canvas').evaluate((canvas, [x, y, w, h]) => {
     const copy = document.createElement('canvas');
     copy.width = 32;
     copy.height = 24;
+    const scale = Math.min(canvas.width / 640, canvas.height / 480);
+    const left = (canvas.width - scale * 640) / 2;
+    const top = (canvas.height - scale * 480) / 2;
     const context = copy.getContext('2d');
-    context.imageSmoothingEnabled = false;
-    context.drawImage(canvas, 0, 0, copy.width, copy.height);
+    // Average dithered pixels after normalizing the guest area. Tray state and
+    // small viewport changes differ across display servers and window sizes.
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(canvas, left + x * scale, top + y * scale, w * scale, h * scale,
+      0, 0, copy.width, copy.height);
     return [...context.getImageData(0, 0, copy.width, copy.height).data]
       .filter((_, index) => index % 4 !== 3);
-  });
+  }, region);
 }
 
 function visualMatch(before, after) {
@@ -299,9 +307,13 @@ try {
       const audio = await startEdition(opened.page, edition, true);
       await opened.page.waitForTimeout(2700);
       await clickList(opened.page, init);
-      await clickList(opened.page, save);
+      await clickList(opened.page, save.slice(0, -1));
+      game.emptyActor = await paletteSample(opened.page, game.actor);
+      await clickList(opened.page, save.slice(-1));
       const scene = await paletteSample(opened.page);
+      game.placedActor = await paletteSample(opened.page, game.actor);
       assert.ok(new Set(scene).size > 16, edition + ' scene is visibly rendered');
+      assert.ok(visualMatch(game.emptyActor, game.placedActor) < 0.90, edition + ' moved an actor into the scene');
       const pathFor = stage => path.join(out, edition + '-' + stage + '.png');
       await opened.page.screenshot({ path: pathFor('placed') });
       await clickList(opened.page, leave);
@@ -332,9 +344,13 @@ try {
       const restored = await paletteSample(opened.page);
       const match = visualMatch(scene, restored);
       const differentFromFront = 1 - visualMatch(front, restored);
-      report.games[edition].restore = { match, differentFromFront };
+      const restoredActor = await paletteSample(opened.page, game.actor);
+      const actorMatch = visualMatch(game.placedActor, restoredActor);
+      const actorVsEmpty = actorMatch - visualMatch(game.emptyActor, restoredActor);
+      report.games[edition].restore = { match, differentFromFront, actorMatch, actorVsEmpty };
       await opened.page.screenshot({ path: path.join(out, edition + '-reopened.png') });
-      assert.ok(match > 0.70 && differentFromFront > 0.15, edition + ' restored the placed scene');
+      assert.ok(match > 0.70 && differentFromFront > 0.15, edition + ' restored the scene');
+      assert.ok(actorMatch > 0.60 && actorVsEmpty > 0.06, edition + ' restored the placed actor');
       if (edition !== 'isle-en') await opened.page.locator('#leave').click();
     }
   } finally {

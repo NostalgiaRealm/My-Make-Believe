@@ -33,7 +33,7 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(inputs.platform == 'macos' && '{"include":[{"target":"macos-x64","runner":"macos-15-intel"},{"target":"macos-arm64","runner":"macos-15"}]}' || inputs.platform == 'windows' && '{"include":[{"target":"windows-x64","runner":"windows-2025"}]}' || inputs.platform == 'linux' && '{"include":[{"target":"linux-x64","runner":"ubuntu-24.04"}]}' || '{"include":[{"target":"macos-x64","runner":"macos-15-intel"},{"target":"macos-arm64","runner":"macos-15"},{"target":"windows-x64","runner":"windows-2025"},{"target":"linux-x64","runner":"ubuntu-24.04"}]}') }}
+      matrix: ${{ fromJSON(inputs.platform == 'macos' && '{"include":[{"target":"macos-x64","runner":"macos-15-intel"},{"target":"macos-arm64","runner":"macos-15"}]}' || inputs.platform == 'windows' && '{"include":[{"target":"windows-x64","runner":"windows-2025"}]}' || inputs.platform == 'linux' && '{"include":[{"target":"linux-x64","runner":"ubuntu-22.04"}]}' || '{"include":[{"target":"macos-x64","runner":"macos-15-intel"},{"target":"macos-arm64","runner":"macos-15"},{"target":"windows-x64","runner":"windows-2025"},{"target":"linux-x64","runner":"ubuntu-22.04"}]}') }}
     env:
       DESKTOP_TARGET: ${{ matrix.target }}
       CANDIDATE_TAG: ${{ inputs.candidate_tag }}
@@ -93,7 +93,7 @@ jobs:
               mkdir candidate-extracted
               tar -xf candidate-package/*.tar.gz -C candidate-extracted
               exe="candidate-extracted/My Make Believe/my-make-believe"
-              xvfb-run -a node tools/check-desktop.mjs "$exe" candidate-evidence
+              DEBUG=pw:browser xvfb-run -a node tools/check-desktop.mjs "$exe" candidate-evidence
               ;;
           esac
 
