@@ -34,6 +34,10 @@ The RC3 repeat paired the simulated predecessor `6391ffcad44eda018556f67534d1ae5
 
 A separate exact RC3 check denied the first new courtyard block seven times after the player placed Nicky without saving. Retry resumed the original worker, and Nicky still stood outside when the player returned from the courtyard. The trace and screenshots are in `work/net-scene-live/`. The Back to games cancellation passed with the same player and download code in `work/net-scene-resume/`.
 
+A later Castle replay changed the default renderer from GDI (`use_wing=NO`) to WinG (`use_wing=YES`) at the same origin. Candidate `4597efa3d7e1f624a254479457c479c3f7a642e1edc760843bf7c2af0dc53a3d` reopened the 76,449-byte GDI save with the original dragon visible, kept the first slot byte-identical and wrote a separate 74,467-byte WinG save. After restarting Chrome, the second slot reopened and the placed dragon was visible when the player returned to the courtyard. Clean WinG wrote and reopened a 74,329-byte save. The old open GDI tab still fetched one 1 MiB block and retained its worker. The report at `work/hosting-check-gdi-to-wing/report.json` has SHA-256 `f07a089bb3a428797597e43c6a479b00a7b49c7b019ee78bb33910379153b5db`.
+
+An integrated repeat after the Treasure Map correction exercised 59 checked ranges. It passed the clean launch and independent save reopen, returning save update, active old worker, HTTP 429 and 503 recovery, and controlled retry after exhaustion. The report for `6ca43ed85554cdf1ea9006d1da28a3603b7da25ce1ee5d9b95f845a2ab93421b` is `work/hosting-check-integrated/report.json` with SHA-256 `3b6acec0c3a34125c3f25248cd4560be7302c68c0be583eaaf1231e0a9139633`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:

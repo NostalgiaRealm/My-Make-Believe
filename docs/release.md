@@ -25,6 +25,8 @@ The four retail Treasure Isle selections use one compiled artifact. Each title a
 
 Wine 16-bit import metadata follows the [Wine specs](https://github.com/wine-mirror/wine/tree/wine-11.21/dlls), available under the Wine project’s LGPL terms. The [bundled runtime notices](../source/third-party.txt) credit the Liberation font family and the Fluid R3 GM SoundFont. The Windows reference environment, outer disc archives, unrelated bonus titles and build-time FFmpeg and FluidSynth binaries stay outside the playable packages. Desktop archives carry Electron’s own notices.
 
+LCSI and the regional publishers are credited for the original game programs and data. Publication of the regional game files follows Rick's standing authorization for this collection. The shared Win16 code comes from Rick's Robot Spot project at the pinned revision above. The original programs and artwork retain their original copyright. Liberation Fonts 2.1.5 use the SIL Open Font License 1.1. Setup uses the system Fluid R3 GM bank for derived audio renditions. The player ships the renditions and the applicable bank notice. Electron 45.3.2 and its bundled Chromium components provide desktop playback and ship their upstream notices.
+
 ## Verify the candidates
 
 Use the [functional report](functional-parity.md), [hosting rehearsal](hosting.md) and [desktop build and verification steps](../desktop/README.md). Record the browser generation hash and the SHA-256 of every final desktop archive. Keep screenshot, trace and profile evidence under `work/`. Keep the long test job pausable and preserve finished results across runs.
