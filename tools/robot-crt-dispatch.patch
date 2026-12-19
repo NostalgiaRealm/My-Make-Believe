@@ -1,0 +1,106 @@
+diff --git a/original-game-decompiled/scripts/disasm16.py b/original-game-decompiled/scripts/disasm16.py
+index 8e078c2..668a162 100644
+--- a/original-game-decompiled/scripts/disasm16.py
++++ b/original-game-decompiled/scripts/disasm16.py
+@@ -119,6 +119,11 @@ def explore(m, f, known_entries, noreturn_funcs, jt_out):
+                     f.tables.append((a, T, ents)); jt_out.append((seg, a, T, ents))
+                     for e in ents: work.append(e)
+                     break
++                entries = crt_math_jump_targets(m, seg, a)
++                if entries:
++                    f.tables.append((a, 0, entries)); jt_out.append((seg, a, 0, entries))
++                    work.extend(entries)
++                    break
+                 f.indirect.append((a, i.mnemonic + ' ' + i.op_str)); break
+             if mn == 'ljmp':
+                 if i.operands[0].type == X.X86_OP_IMM:
+@@ -204,6 +209,38 @@ def jumptable(m, seg, site, T, f):
+             ents.append(struct.unpack_from('<H', data, T + 2*k)[0])
+     return ents
+ 
++def crt_math_jump_targets(m, seg, site):
++    """Resolve the Microsoft x87 CRT's DS-relative table of local code offsets."""
++    code = m.code[seg]
++    # The dispatcher reads [DX + classification_byte_offset + 0x10].
++    suffix = bytes.fromhex('8b da 03 d8 83 c3 10 ff 27')
++    start = site + 2 - len(suffix)
++    if not m.ne.autodata or start < 11 or code.data[start:site + 2] != suffix:
++        return []
++    classifier = code.data[start - 11:start]
++    if classifier.endswith(bytes.fromhex('8a c1 24 0f d7 98 81 e1 04 04')):
++        names, count = (b'sqrt', b'exp', b'log', b'log10'), 4
++    elif classifier.endswith(bytes.fromhex('d0 e4 d0 e4 0a c4 98 81 e1 04 04')):
++        names, count = (b'pow',), 16
++    else:
++        return []
++
++    data = m.ne.segs[m.ne.autodata - 1].data
++    targets = set()
++    for name in names:
++        header = bytes([len(name)]) + name.ljust(6, b'\0')
++        offset = data.find(header)
++        if offset < 0 or data.find(header, offset + 1) != -1:
++            return []
++        start = offset + 0x10
++        if start + count * 2 > len(data):
++            return []
++        entries = struct.unpack_from('<' + 'H' * count, data, start)
++        if any(target >= code.length or not m.decode(seg, target) for target in entries):
++            return []
++        targets.update(entries)
++    return sorted(targets)
++
+ def is_prologue(b):
+     if len(b) < 4: return False
+     if b[0] == 0x55 and b[1] == 0x8b and b[2] == 0xec: return True
+diff --git a/tools/recomp/lift16.py b/tools/recomp/lift16.py
+index 935580b..715e2c4 100644
+--- a/tools/recomp/lift16.py
++++ b/tools/recomp/lift16.py
+@@ -92,7 +92,9 @@ class Insn:
+     __slots__ = ('a', 'i', 'size', 'name', 'prefix', 'succ', 'uses', 'defs', 'live_out', 'kind_in', 'kind', 'leader', 'block', 'term')
+ 
+     def __init__(self, a, i):
+-        self.a = a; self.i = i; self.size = i.size; self.name = ALIAS.get(i.insn_name(), i.insn_name()); self.prefix = i.prefix
++        # Capstone shares the FADD instruction ID with the popping FADDP form.
++        name = i.mnemonic if i.mnemonic == 'faddp' else i.insn_name()
++        self.a = a; self.i = i; self.size = i.size; self.name = ALIAS.get(name, name); self.prefix = i.prefix
+         self.succ = []; self.uses = 0; self.defs = 0; self.live_out = 0; self.kind_in = None; self.kind = None
+         self.leader = False; self.block = None; self.term = None
+ 
+@@ -995,6 +997,16 @@ class FuncLifter:
+             self.store_regs(c); c.call(idx); c.op(W.RETURN); return
+         if ins.term == 'table':
+             tgts = self.tables[ins.a]
++            if o[0].mem.segment != X.X86_REG_CS:
++                # The CRT loads an offset from DS. Keep the jump in the current
++                # function and use the actual value read from the guest table.
++                target = self.t()
++                self.read(o[0]); c.set(target)
++                for offset in tgts:
++                    c.get(target); c.i32(offset); c.op(W.I32_EQ)
++                    c.if_(); self.goto_depth_extra(offset, 1); c.end()
++                c.i32(0x7); c.call(self.ctx.helper('trap'))
++                return
+             # index = bx / 2 (the generated code scales bx before the jump)
+             n = len(tgts)
+             for _ in range(n + 1): c.block()
+@@ -1267,6 +1279,8 @@ class FuncLifter:
+     def i_fild(self, ins, i, o): self.fpush(lambda: self.fmem_read(o[0], True))
+     def i_fld1(self, ins, i, o): self.fpush(lambda: self.c.f64(1.0))
+     def i_fldz(self, ins, i, o): self.fpush(lambda: self.c.f64(0.0))
++    def i_fldlg2(self, ins, i, o):
++        self.fpush(lambda: self.c.f64(0.3010299956639812))  # log10(2)
+     def i_fldpi(self, ins, i, o):
+         import math; self.fpush(lambda: self.c.f64(math.pi))
+     def i_fldl2e(self, ins, i, o):
+@@ -1305,7 +1319,8 @@ class FuncLifter:
+     def i_fsqrt(self, ins, i, o): self.fset(0, lambda: (self.fst(0), self.c.op(W.F64_SQRT)))
+     def i_frndint(self, ins, i, o): self.fset(0, lambda: (self.fst(0), self.c.call(self.ctx.helper('fround'))))
+     def i_fxch(self, ins, i, o):
+-        c = self.c; k = self.stidx(o[0]) if o else 1; f = F0
++        # Some Capstone versions include implicit ST(0) before the displayed operand.
++        c = self.c; k = self.stidx(o[-1]) if o else 1; f = F0
+         self.fst(0); c.set(f); self.fset(0, lambda: self.fst(k)); self.fset(k, lambda: c.get(f))
+     def _fcom(self, ins, o, pops, integer=False):
+         c = self.c; f = F0

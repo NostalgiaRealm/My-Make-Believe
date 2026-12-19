@@ -168,9 +168,8 @@ def main():
 def inspect_and_build(args, snapshot, patches):
     discovery_patches = []
     if args.build and not (args.stock or args.baseline):
-        discovery_patches.append(robot_snapshot.apply(
-            snapshot, ROOT / "tools" / "robot-indirect-code.patch"
-        ))
+        for name in ("robot-indirect-code.patch", "robot-crt-dispatch.patch"):
+            discovery_patches.append(robot_snapshot.apply(snapshot, ROOT / "tools" / name))
     sys.path[:0] = [str(snapshot / "original-game-decompiled" / "scripts"),
                     str(snapshot / "tools" / "recomp")]
     global NE, sites, disasm, builder
