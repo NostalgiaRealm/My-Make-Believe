@@ -1,0 +1,17 @@
+address	result	evidence
+1000:0066	created	reloc:callf;callf:0001:0e5c
+1000:01c0	created	reloc:codedata_farptr:1:0ea8
+1000:0408	created	reloc:callf;callf:0001:0e5c
+1000:0444	created	reloc:codedata_farptr:1:004e
+1000:04e0	created	reloc:codedata_farptr:1:0030
+1000:054e	created	reloc:call:0001:0444;call:0001:04e0;call:0001:05dc
+1000:05dc	created	reloc:codedata_farptr:1:0044
+1000:066e	created	reloc:codedata_farptr:1:003a
+1000:0684	created	reloc:call:0001:066e;call:0001:06bc
+1000:06bc	created	reloc:codedata_farptr:1:0058
+1000:0ada	created	reloc:gap_after_return
+1000:0c45	created	reloc:gap_after_return
+1000:0d7a	created	reloc:callf
+1000:0e40	created	reloc:codedata_farptr:1:0e94
+1000:0e4e	created	reloc:codedata_farptr:1:0edc
+1000:0e5c	created	reloc:codedata_farptr:1:0e90

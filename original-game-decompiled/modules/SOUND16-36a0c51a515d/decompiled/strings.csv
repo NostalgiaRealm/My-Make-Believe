@@ -1,0 +1,31 @@
+address,length,type,value,referenced_from_functions
+1010:0043,27,string,"
+MCISEQ.DRV is not loaded",
+1010:005e,31,string,"
+Maximum MIDI buffers reached",
+1010:007d,26,string,"
+global page lock failed",
+1010:0097,27,string,"
+object already unlocked!",
+1010:00b2,20,string,open %s alias music,
+1010:00c6,11,string,stop music,
+1010:00d1,12,string,close music,
+1010:00dd,25,string,play music from 0 notify,
+1010:00f6,12,string,pause music,
+1010:0102,18,string,play music notify,
+1010:040e,26,string,"R6000
+- stack overflow
+",1000:33ce
+1010:042a,31,string,"R6003
+- integer divide by 0
+",
+1010:044b,44,string,"R6009
+- not enough space for environment
+",
+1010:0479,33,string,"R6018
+- unexpected heap error
+",
+1010:04a1,16,string,run-time error ,
+1010:04b3,45,string,"R6002
+- floating-point support not loaded
+",

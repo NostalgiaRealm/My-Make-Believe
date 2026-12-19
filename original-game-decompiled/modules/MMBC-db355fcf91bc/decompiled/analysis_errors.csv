@@ -1,0 +1,8 @@
+address,category,comment
+1008:0011,Bad Instruction,Failed to disassemble at 1008:0011 due to conflicting instruction at 1008:0012 (flow from 1008:0010)
+1008:278a,Bad Instruction,Failed to disassemble at 1008:278a due to conflicting instruction at 1008:278c (flow from 1008:2789)
+1008:401f,Bad Instruction,Unable to resolve constructor at 1008:401f (flow from 1008:401c)
+1008:0fff,Bad Instruction,Failed to disassemble at 1008:0fff due to conflicting instruction at 1008:1000 (flow from 1008:0ffe)
+1008:1001,Bad Instruction,Failed to disassemble at 1008:1001 due to conflicting instruction at 1008:1000 (flow from 1008:0fe5)
+1008:1c0a,Bad Instruction,Failed to disassemble at 1008:1c0a due to conflicting instruction at 1008:1c10 (flow from 1008:1c09)
+1028:4ffe,Bad Instruction,Maximum run of repeated byte instructions exceeded (flow from 1028:4ffd)

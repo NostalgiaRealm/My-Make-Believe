@@ -1,0 +1,5 @@
+seg,function,site,instruction
+1,0000,000d,lcall ss:[0x2c]
+1,0066,007a,lcall ss:[0x30]
+1,0bec,0c07,lcall [0x9a]
+1,0cbc,0cca,lcall [di]

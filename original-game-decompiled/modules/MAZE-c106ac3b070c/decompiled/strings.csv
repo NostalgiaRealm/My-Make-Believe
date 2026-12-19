@@ -1,0 +1,17 @@
+address,length,type,value,referenced_from_functions
+1010:00a6,26,string,"R6000
+- stack overflow
+",1000:03c4
+1010:00c2,31,string,"R6003
+- integer divide by 0
+",
+1010:00e3,44,string,"R6009
+- not enough space for environment
+",
+1010:0111,33,string,"R6018
+- unexpected heap error
+",
+1010:0139,16,string,run-time error ,
+1010:014b,45,string,"R6002
+- floating-point support not loaded
+",

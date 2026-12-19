@@ -1,0 +1,231 @@
+address,length,type,value,referenced_from_functions
+1000:0da4,8,string,CObject,
+1000:0dac,6,string,CFile,
+1000:0e25,15,string,AfxFrameOrView,
+1000:0e34,12,string,AfxMDIFrame,
+1000:0e40,14,string,AfxControlBar,
+1000:0e89,15,string,FCCmdTarget,
+1000:0ede,8,string,CWinApp,
+1000:45ae,10,string,CPtrArray,
+1000:45b8,9,string,CObArray,
+1000:45c2,10,string,CPtrList,
+1000:5168,23,string,CNotSupportedException,
+1000:517f,17,string,CMemoryException,
+1000:5190,12,string,CException,
+1000:519c,18,string,CArchiveException,
+1000:51ae,15,string,CFileException,
+1000:62c2,15,string,RegisterPenApp,
+1000:62d2,13,string,PreviewPages,
+1000:62df,9,string,Settings,
+1000:62ef,17,string,Recent File List,
+1000:6c50,14,string,CMapPtrToWord,
+1000:6c5e,14,string,CMapWordToPtr,
+1000:7568,12,string,CControlBar,
+1000:757a,10,string,CFrameWnd,
+1000:922e,10,string,CClientDC,
+1000:923c,15,string,CUserException,
+1000:924b,19,string,CResourceException,
+1000:9263,9,string,CPalette,
+1000:926c,8,string,CBitmap,
+1000:9274,6,string,CFont,
+1000:9286,11,string,CGdiObject,
+1000:9291,9,string,CPaintDC,
+1000:929a,10,string,CWindowDC,
+1000:92a4,12,string,combobox,
+1010:ab7c,16,string,Meine Traumburg,
+1010:ac64,8,string,PALETTE,
+1010:ac6c,10,string,mwpalette,
+1010:ac7a,10,string,use_wing,
+1010:ac84,8,string,config,
+1010:ac94,16,string,ProfileMessage,
+1010:acaa,10,string,wing.dll,
+1010:acb4,13,string,WinGCreateDC,
+1010:acc2,18,string,WinGCreateBitmap,
+1010:acd4,18,string,WinGGetDIBPointer,
+1010:ace6,23,string,WinGRecommendDIBFormat,
+1010:acfe,15,string,WinGStretchBlt,
+1010:b99c,26,string,open %s%s.wav alias sound,
+1010:b9b6,16,string,play sound wait,
+1010:b9c6,11,string,stop sound,
+1010:b9d2,12,string,close sound,
+1010:b9e6,27,string,"
+MCISEQ.DRV is not loaded",
+1010:ba02,31,string,"
+Maximum MIDI buffers reached",
+1010:ba22,26,string,"
+global page lock failed",
+1010:ba3c,28,string,"
+object already unlocked!",
+1010:ba58,12,string,stop music,
+1010:ba64,12,string,close music,
+1010:ba70,25,string,play music from 0 notify,
+1010:ba8a,12,string,pause music,
+1010:ba96,18,string,play music notify,
+1010:baa8,24,string,open %s.mid alias music,
+1010:c8a0,8,string,ERROR!,
+1010:c8a8,18,string,Can't save a DIB.,
+1018:0d68,9,string,cutspeak,
+1018:373c,12,string,Courier New,
+1018:d5b8,13,string,resource.dat,1018:d212;1018:d37c
+1018:d5c6,12,string,bitmaps.dat,
+1018:d784,12,string,frames.dat,
+1020:b3d0,8,string,outside,
+1020:b3de,8,string,dungeon,
+1020:b3e6,6,string,woods,
+1020:b3ec,8,string,bedroom,
+1020:b3fa,7,string,course,
+1020:b408,6,string,ERROR,
+1020:b40e,32,string,I can't save a function. (init),
+1020:b42e,34,string,I can't save a function. (click),
+1020:b450,38,string,I can't save a function. (shiftclick),
+1020:b476,36,string,I can't save a function. (calcnewz),
+1020:b49a,35,string,I can't save a function. (onestep),
+1020:b4be,42,string,I can't save a function. (checkplacement),
+1020:b4e8,37,string,I can't save a function. (getcursor),
+1020:b50e,38,string,I can't save a function. (ismoveable),
+1028:229c,17,string,%scastle%02d.mmb,
+1028:22ae,48,string,There is not enough space to open this project.,
+1028:403c,13,string,Der Zauberer,
+1028:404a,10,string,Die Hexe,
+1028:4054,16,string,Der gute Ritter,
+1028:406a,10,string,se Ritter,
+1028:4074,12,string,Der Hofnarr,
+1028:4080,10,string,Das Pferd,
+1028:408a,14,string,den Zauberer,
+1028:4098,9,string,die Hexe,
+1028:40a2,18,string,den guten Ritter,
+1028:40ba,11,string,sen Ritter,
+1028:40c6,14,string,den Hofnarren,
+1028:40d4,10,string,das Pferd,
+1028:40f0,20,string,"wenn %s %s trifft
+",
+1028:4104,6,string,Arial,
+1028:67fe,10,string,hlpouts3,
+1028:68da,10,string,hlphals3,
+1028:68e4,9,string,hlphals2,
+1028:68ee,10,string,hlphals1,
+1028:68f8,9,string,hlphala4,
+1028:6902,10,string,hlphala3,
+1028:690c,9,string,hlphala2,
+1028:6916,10,string,hlphala1,
+1028:69a2,10,string,hlpints4,
+1028:69ac,9,string,hlpints3,
+1028:69b6,10,string,hlpints2,
+1028:69c0,9,string,hlpints1,
+1028:69ca,10,string,hlpinta5,
+1028:69d4,9,string,hlpinta4,
+1028:69de,10,string,hlpinta3,
+1028:69e8,9,string,hlpinta2,
+1028:69f2,10,string,hlpinta1,
+1028:6a42,10,string,hlptops2,
+1028:6a4c,9,string,hlptops1,
+1028:7574,12,string,splash.dat,
+1038:4a1e,14,string,_C_FILE_INFO=,1008:04f0
+1038:4ccc,8,string,Sunday,
+1038:4cd6,10,string,Monday,
+1038:4ce0,8,string,Tuesday,
+1038:4cea,10,string,Wednesday,
+1038:4cf4,9,string,Thursday,
+1038:4cfe,10,string,Friday,
+1038:4d08,9,string,Saturday,
+1038:4d42,10,string,January,
+1038:4d4c,9,string,February,
+1038:4d56,6,string,March,
+1038:4d60,8,string,April,
+1038:4d88,8,string,August,
+1038:4d92,10,string,September,
+1038:4d9c,8,string,October,
+1038:4da6,10,string,November,
+1038:4db0,9,string,December,
+1038:529c,26,string,"R6000
+- stack overflow
+",1008:05f6
+1038:52b8,31,string,"R6003
+- integer divide by 0
+",
+1038:52d9,44,string,"R6009
+- not enough space for environment
+",
+1038:5307,33,string,"R6018
+- unexpected heap error
+",
+1038:532a,37,string,"R6020
+- unexpected QuickWin error
+",
+1038:5351,42,string,"R6008
+- not enough space for arguments
+",
+1038:537d,29,string,"R6021
+- no main procedure
+",
+1038:53a1,16,string,run-time error ,
+1038:53b3,45,string,"R6002
+- floating-point support not loaded
+",
+1038:53e0,29,string,ABNORMAL PROGRAM TERMINATION,
+1038:53ff,16,string,"_DOMAIN error
+",
+1038:5411,14,string,"_SING error
+",
+1038:5421,15,string,"_TLOSS error
+",
+1038:5432,47,string,"M6101: MATH
+- floating-point error: invalid
+",
+1038:5463,48,string,"M6102: MATH
+- floating-point error: denormal
+",
+1038:5495,51,string,"M6103: MATH
+- floating-point error: divide by 0
+",
+1038:54ca,48,string,"M6104: MATH
+- floating-point error: overflow
+",
+1038:54fc,49,string,"M6105: MATH
+- floating-point error: underflow
+",
+1038:552f,47,string,"M6106: MATH
+- floating-point error: inexact
+",
+1038:5560,50,string,"M6107: MATH
+- floating-point error: unemulated
+",
+1038:5594,51,string,"M6108: MATH
+- floating-point error: square root
+",
+1038:55c9,56,string,"M6109: MATH
+- floating-point error: integer overflow
+",
+1038:5603,54,string,"M6110: MATH
+- floating-point error: stack overflow
+",
+1038:563b,55,string,"M6111: MATH
+- floating-point error: stack underflow
+",
+1038:5674,60,string,"M6100: MATH
+- floating-point error: explicitly generated
+",
+1138:0002,14,string,MMBCastle 0.12,
+1138:0011,7,string,mtb.ini,
+1138:0019,42,string,Meine Traumburg ben�tigt den 256-Farbmodus,
+1138:0044,23,string,Meine Traumburg Warnung,
+1138:005c,102,string,Es ist zu wenig Arbeitsspeicher vorhanden. Verlasse das Programm und schlie�e alle anderen Anwendungen,
+1138:00c3,96,string,Meine Traumburg ermittelt die optimale Geschwindigkeit f�r den Bildschirm. Hab ein wenig Geduld.,
+1138:0124,24,string,Die Festplatte ist voll.,
+1138:013d,23,string,Meine Traumburg FEHLER!,
+1138:0155,147,string,"Die Datei kann nicht ge�ffnet werden, weil zur Zeit zu viele andere Dateien ge�ffnet sind. Um diese Datei zu �ffnen, mu�t du die anderen schlie�en.",
+1138:01e9,42,string,Der Zugriff auf die Datei wird verweigert.,
+1138:0214,25,string,Das Verzeichnis ist voll.,
+1138:022e,74,string,Es gibt ein Hardware-Problem. Rufe die Hotline des Computerherstellers an.,
+1138:0279,70,string,"Diese Datei kann nicht aufgerufen werden, da sie bereits ge�ffnet ist.",
+1138:02c0,135,string,"Es ist nicht genug Arbeitsspeicher f�r Meine Traumburg vorhanden. Schlie�e alle ge�ffneten Programme, und starte Meine Traumburg erneut",
+1138:0348,50,string,Lege die Traumburg-CD in dein CD-ROM-Laufwerk ein.,
+1140:0001,79,string,"Die CD kann nicht gelesen werden. Um die Anwendung zu verlassen, klicke auf OK.",
+1140:0051,147,string,"We hope you have enjoyed
+
+	My Make Believe Castle
+
+For ordering info:
+
+Call  1-800-321-5646 [9-5 EST]
+Or E-mail to:    lcsi@CAM.ORG on the internet",

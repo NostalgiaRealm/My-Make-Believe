@@ -61,11 +61,11 @@ def extract_resources(module, destination, ne):
             rows.writerow([kind, rid, offset, length, hex(flags), hashlib.sha256(data).hexdigest(), filename])
 
 
-def export(module, ghidra, scripts, ne, log_dir):
+def export(module, ghidra, scripts, ne, log_dir, refresh):
     identity = module["id"]
     original = ROOT / module["input"]
     out = ROOT / "modules" / identity
-    if (out / "complete.json").is_file():
+    if (out / "complete.json").is_file() and not refresh:
         print(f"{identity}: previously exported", flush=True)
         return
     shutil.rmtree(out, ignore_errors=True)
@@ -98,6 +98,7 @@ def main():
     parser.add_argument("--ghidra", default=str(Path.home() / ".local/bin/ghidra-headless"))
     parser.add_argument("--only", default="", help="Optional substring of module ID")
     parser.add_argument("--jobs", type=int, default=2, choices=(1, 2, 3))
+    parser.add_argument("--refresh", action="store_true", help="Replace generated analysis for the selected modules")
     args = parser.parse_args()
     modules = inventory(args.translation.resolve())
     log_dir = robot_snapshot.ROOT / "work/ghidra-logs"
@@ -117,7 +118,7 @@ def main():
 
         def analyze(module):
             try:
-                export(module, args.ghidra, scripts / "ghidra", ne, log_dir)
+                export(module, args.ghidra, scripts / "ghidra", ne, log_dir, args.refresh)
                 return None
             except (OSError, ValueError, subprocess.SubprocessError) as error:
                 print(f"{module['id']}: {error}", file=sys.stderr, flush=True)

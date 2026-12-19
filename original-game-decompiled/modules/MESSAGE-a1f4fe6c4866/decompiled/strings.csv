@@ -1,0 +1,19 @@
+address,length,type,value,referenced_from_functions
+1010:005e,6,string,Arial,
+1010:0076,14,string,: Ghis et Dan,
+1010:0100,26,string,"R6000
+- stack overflow
+",1000:0d88
+1010:011c,31,string,"R6003
+- integer divide by 0
+",
+1010:013d,44,string,"R6009
+- not enough space for environment
+",
+1010:016b,33,string,"R6018
+- unexpected heap error
+",
+1010:0193,16,string,run-time error ,
+1010:01a5,45,string,"R6002
+- floating-point support not loaded
+",

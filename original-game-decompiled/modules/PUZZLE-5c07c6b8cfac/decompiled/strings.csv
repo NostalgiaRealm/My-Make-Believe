@@ -1,0 +1,53 @@
+address,length,type,value,referenced_from_functions
+1010:05d4,26,string,"R6000
+- stack overflow
+",1000:23a0
+1010:05f0,31,string,"R6003
+- integer divide by 0
+",
+1010:0611,44,string,"R6009
+- not enough space for environment
+",
+1010:063f,33,string,"R6018
+- unexpected heap error
+",
+1010:0667,16,string,run-time error ,
+1010:0679,47,string,"M6101: MATH
+- floating-point error: invalid
+",
+1010:06aa,48,string,"M6102: MATH
+- floating-point error: denormal
+",
+1010:06dc,51,string,"M6103: MATH
+- floating-point error: divide by 0
+",
+1010:0711,48,string,"M6104: MATH
+- floating-point error: overflow
+",
+1010:0743,49,string,"M6105: MATH
+- floating-point error: underflow
+",
+1010:0776,47,string,"M6106: MATH
+- floating-point error: inexact
+",
+1010:07a7,50,string,"M6107: MATH
+- floating-point error: unemulated
+",
+1010:07db,51,string,"M6108: MATH
+- floating-point error: square root
+",
+1010:0810,56,string,"M6109: MATH
+- floating-point error: integer overflow
+",
+1010:084a,54,string,"M6110: MATH
+- floating-point error: stack overflow
+",
+1010:0882,55,string,"M6111: MATH
+- floating-point error: stack underflow
+",
+1010:08bb,60,string,"M6100: MATH
+- floating-point error: explicitly generated
+",
+1010:08f9,45,string,"R6002
+- floating-point support not loaded
+",

@@ -1,0 +1,2005 @@
+{
+"module": "SOUND16.DLL",
+"sha256": "5f308fc5fdb912ccb6d295bfb49c64e26b7c6c94ba83a56d419dceb6923d32c2",
+"ghidra_selector_rule": "0x1000+8*(seg-1)",
+"functions": [
+{
+"seg": 1,
+"off": 0,
+"addr": "1000:0000",
+"evidence": [
+"callf",
+"callf:0001:0dd6",
+"callf:0001:0e5c"
+],
+"insns": 30,
+"bytes": 73,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MFC250",
+534
+]
+],
+"tables": [],
+"indirect": [
+[
+27,
+"lcall es:[bx]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 136,
+"addr": "1000:0088",
+"evidence": [
+"callf",
+"callf:0001:15c2",
+"callf:0001:36e2"
+],
+"insns": 30,
+"bytes": 73,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MFC250",
+534
+]
+],
+"tables": [],
+"indirect": [
+[
+163,
+"lcall es:[bx]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 210,
+"addr": "1000:00d2",
+"evidence": [
+"callf",
+"callf:0001:0fde"
+],
+"insns": 20,
+"bytes": 41,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [
+[
+240,
+"lcall es:[bx]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 296,
+"addr": "1000:0128",
+"evidence": [
+"callf",
+"callf:0001:2aa8"
+],
+"insns": 12,
+"bytes": 20,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 316,
+"addr": "1000:013c",
+"evidence": [
+"callf",
+"callf:0001:2cb2"
+],
+"insns": 19,
+"bytes": 40,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MFC250",
+516
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 382,
+"addr": "1000:017e",
+"evidence": [
+"export:3:?DEFAULTENDSOUND@@ZCXPBUHWAVE__@@IKKK@Z"
+],
+"insns": 19,
+"bytes": 44,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 1046,
+"addr": "1000:0416",
+"evidence": [
+"callf",
+"callf:0001:11cc",
+"callf:0001:15c2"
+],
+"insns": 138,
+"bytes": 356,
+"calls": [],
+"farcalls": [
+[
+1,
+11276
+]
+],
+"imports": [
+[
+"MMSYSTEM",
+1212
+],
+[
+"MMSYSTEM",
+1223
+],
+[
+"MMSYSTEM",
+1224
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 2426,
+"addr": "1000:097a",
+"evidence": [
+"callf",
+"callf:0001:11cc",
+"callf:0001:194c",
+"callf:0001:1af0"
+],
+"insns": 174,
+"bytes": 554,
+"calls": [],
+"farcalls": [
+[
+1,
+11370
+]
+],
+"imports": [
+[
+"MMSYSTEM",
+403
+],
+[
+"MMSYSTEM",
+404
+],
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+406
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+408
+],
+[
+"MMSYSTEM",
+411
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 2980,
+"addr": "1000:0ba4",
+"evidence": [
+"callf",
+"callf:0001:27b0"
+],
+"insns": 101,
+"bytes": 309,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"KERNEL",
+47
+],
+[
+"KERNEL",
+115
+],
+[
+"KERNEL",
+191
+],
+[
+"TOOLHELP",
+51
+],
+[
+"TOOLHELP",
+52
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 3542,
+"addr": "1000:0dd6",
+"evidence": [
+"export:17:SNDINITSOUND"
+],
+"insns": 51,
+"bytes": 134,
+"calls": [],
+"farcalls": [
+[
+1,
+0
+],
+[
+1,
+11216
+]
+],
+"imports": [
+[
+"MFC250",
+289
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 3676,
+"addr": "1000:0e5c",
+"evidence": [
+"export:1:SNDLOADTABLE"
+],
+"insns": 130,
+"bytes": 385,
+"calls": [],
+"farcalls": [
+[
+1,
+0
+],
+[
+1,
+11276
+]
+],
+"imports": [
+[
+"KERNEL",
+15
+],
+[
+"KERNEL",
+18
+],
+[
+"MFC250",
+285
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 4062,
+"addr": "1000:0fde",
+"evidence": [
+"export:20:SNDCLEANSOUND"
+],
+"insns": 102,
+"bytes": 326,
+"calls": [],
+"farcalls": [
+[
+1,
+210
+]
+],
+"imports": [
+[
+"KERNEL",
+17
+],
+[
+"KERNEL",
+19
+],
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+411
+]
+],
+"tables": [],
+"indirect": [
+[
+4323,
+"lcall es:[bx + 4]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 4388,
+"addr": "1000:1124",
+"evidence": [
+"export:10:SNDSETLANGUAGE"
+],
+"insns": 14,
+"bytes": 28,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 4416,
+"addr": "1000:1140",
+"evidence": [
+"export:18:SNDISSOUNDPLAYING"
+],
+"insns": 45,
+"bytes": 140,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+411
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 4556,
+"addr": "1000:11cc",
+"evidence": [
+"export:16:SNDPLAYSOUND"
+],
+"insns": 326,
+"bytes": 1013,
+"calls": [],
+"farcalls": [
+[
+1,
+1046
+],
+[
+1,
+2426
+],
+[
+1,
+11370
+]
+],
+"imports": [
+[
+"MFC250",
+1491
+],
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+411
+],
+[
+"MMSYSTEM",
+1210
+],
+[
+"MMSYSTEM",
+1211
+]
+],
+"tables": [],
+"indirect": [
+[
+5265,
+"lcall es:[bx + 0x20]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 5570,
+"addr": "1000:15c2",
+"evidence": [
+"export:15:SNDLOADSOUND"
+],
+"insns": 296,
+"bytes": 905,
+"calls": [],
+"farcalls": [
+[
+1,
+136
+],
+[
+1,
+1046
+],
+[
+1,
+11276
+],
+[
+1,
+11370
+]
+],
+"imports": [
+[
+"MFC250",
+1491
+],
+[
+"MMSYSTEM",
+1210
+],
+[
+"MMSYSTEM",
+1211
+]
+],
+"tables": [],
+"indirect": [
+[
+6082,
+"lcall es:[bx + 0x20]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 6476,
+"addr": "1000:194c",
+"evidence": [
+"export:24:SNDPLAYSOUNDDATA"
+],
+"insns": 117,
+"bytes": 420,
+"calls": [],
+"farcalls": [
+[
+1,
+2426
+],
+[
+1,
+11276
+]
+],
+"imports": [
+[
+"KERNEL",
+18
+],
+[
+"KERNEL",
+19
+],
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+411
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 6896,
+"addr": "1000:1af0",
+"evidence": [
+"export:23:SNDPLAYMIXSOUND"
+],
+"insns": 589,
+"bytes": 1853,
+"calls": [],
+"farcalls": [
+[
+1,
+2426
+],
+[
+1,
+11370
+]
+],
+"imports": [
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+411
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 8750,
+"addr": "1000:222e",
+"evidence": [
+"export:4:SNDSTOPSOUND"
+],
+"insns": 32,
+"bytes": 95,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+411
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 8846,
+"addr": "1000:228e",
+"evidence": [
+"export:9:SNDTERMINATESOUND"
+],
+"insns": 38,
+"bytes": 116,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MMSYSTEM",
+405
+],
+[
+"MMSYSTEM",
+407
+],
+[
+"MMSYSTEM",
+411
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 8962,
+"addr": "1000:2302",
+"evidence": [
+"export:22:SNDRECORDSOUND"
+],
+"insns": 178,
+"bytes": 609,
+"calls": [],
+"farcalls": [
+[
+1,
+11370
+]
+],
+"imports": [
+[
+"KERNEL",
+15
+],
+[
+"KERNEL",
+17
+],
+[
+"KERNEL",
+18
+],
+[
+"KERNEL",
+19
+],
+[
+"MMSYSTEM",
+504
+],
+[
+"MMSYSTEM",
+505
+],
+[
+"MMSYSTEM",
+506
+],
+[
+"MMSYSTEM",
+507
+],
+[
+"MMSYSTEM",
+508
+],
+[
+"MMSYSTEM",
+509
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 9572,
+"addr": "1000:2564",
+"evidence": [
+"export:13:SNDSTOPRECORD"
+],
+"insns": 43,
+"bytes": 134,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"KERNEL",
+19
+],
+[
+"MMSYSTEM",
+505
+],
+[
+"MMSYSTEM",
+507
+],
+[
+"MMSYSTEM",
+511
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 9706,
+"addr": "1000:25ea",
+"evidence": [
+"export:14:SNDSAVESOUNDDATA"
+],
+"insns": 81,
+"bytes": 235,
+"calls": [],
+"farcalls": [
+[
+1,
+11276
+]
+],
+"imports": [
+[
+"KERNEL",
+18
+],
+[
+"KERNEL",
+19
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 9942,
+"addr": "1000:26d6",
+"evidence": [
+"export:19:SNDLOADSOUNDDATA"
+],
+"insns": 74,
+"bytes": 217,
+"calls": [],
+"farcalls": [
+[
+1,
+11276
+]
+],
+"imports": [
+[
+"KERNEL",
+15
+],
+[
+"KERNEL",
+18
+],
+[
+"KERNEL",
+19
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 10160,
+"addr": "1000:27b0",
+"evidence": [
+"export:5:SNDOPENMUSIC"
+],
+"insns": 65,
+"bytes": 180,
+"calls": [],
+"farcalls": [
+[
+1,
+2980
+],
+[
+1,
+11106
+]
+],
+"imports": [
+[
+"KERNEL",
+15
+],
+[
+"KERNEL",
+17
+],
+[
+"MMSYSTEM",
+702
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 10340,
+"addr": "1000:2864",
+"evidence": [
+"export:21:SNDCLOSEMUSIC"
+],
+"insns": 109,
+"bytes": 299,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"KERNEL",
+20
+],
+[
+"KERNEL",
+115
+],
+[
+"KERNEL",
+192
+],
+[
+"MMSYSTEM",
+204
+],
+[
+"MMSYSTEM",
+205
+],
+[
+"MMSYSTEM",
+208
+],
+[
+"MMSYSTEM",
+702
+],
+[
+"TOOLHELP",
+54
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 10640,
+"addr": "1000:2990",
+"evidence": [
+"export:6:SNDREPLAYMUSIC"
+],
+"insns": 25,
+"bytes": 58,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MMSYSTEM",
+702
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 10698,
+"addr": "1000:29ca",
+"evidence": [
+"export:12:SNDPAUSEMUSIC"
+],
+"insns": 25,
+"bytes": 56,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MMSYSTEM",
+702
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 10754,
+"addr": "1000:2a02",
+"evidence": [
+"export:7:SNDRESUMEMUSIC"
+],
+"insns": 25,
+"bytes": 58,
+"calls": [],
+"farcalls": [],
+"imports": [
+[
+"MMSYSTEM",
+702
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 10812,
+"addr": "1000:2a3c",
+"evidence": [
+"export:8:SNDISMUSICPLAYING"
+],
+"insns": 13,
+"bytes": 23,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 10920,
+"addr": "1000:2aa8",
+"evidence": [
+"cs:ip"
+],
+"insns": 59,
+"bytes": 162,
+"calls": [],
+"farcalls": [
+[
+1,
+296
+],
+[
+1,
+11442
+],
+[
+1,
+11486
+]
+],
+"imports": [
+[
+"KERNEL",
+3
+],
+[
+"KERNEL",
+4
+],
+[
+"KERNEL",
+23
+],
+[
+"KERNEL",
+102
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11082,
+"addr": "1000:2b4a",
+"evidence": [
+"gap_after_return"
+],
+"insns": 14,
+"bytes": 24,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11106,
+"addr": "1000:2b62",
+"evidence": [
+"callf",
+"callf:0001:27b0"
+],
+"insns": 46,
+"bytes": 109,
+"calls": [],
+"farcalls": [
+[
+1,
+11766
+],
+[
+1,
+13036
+]
+],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11216,
+"addr": "1000:2bd0",
+"evidence": [
+"callf",
+"callf:0001:0dd6"
+],
+"insns": 33,
+"bytes": 60,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11276,
+"addr": "1000:2c0c",
+"evidence": [
+"callf",
+"callf:0001:0416",
+"callf:0001:0e5c",
+"callf:0001:15c2",
+"callf:0001:194c",
+"callf:0001:25ea",
+"callf:0001:26d6"
+],
+"insns": 50,
+"bytes": 94,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11370,
+"addr": "1000:2c6a",
+"evidence": [
+"callf",
+"callf:0001:097a",
+"callf:0001:11cc",
+"callf:0001:15c2",
+"callf:0001:1af0",
+"callf:0001:2302"
+],
+"insns": 35,
+"bytes": 72,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11442,
+"addr": "1000:2cb2",
+"evidence": [
+"callf",
+"callf:0001:2aa8"
+],
+"insns": 19,
+"bytes": 44,
+"calls": [],
+"farcalls": [
+[
+1,
+316
+]
+],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11486,
+"addr": "1000:2cde",
+"evidence": [
+"callf",
+"callf:0001:2aa8"
+],
+"insns": 62,
+"bytes": 135,
+"calls": [
+11694,
+11714,
+13262,
+13317
+],
+"farcalls": [],
+"imports": [
+[
+"KERNEL",
+137
+]
+],
+"tables": [],
+"indirect": [
+[
+11513,
+"lcall [0x216]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11558,
+"addr": "1000:2d26",
+"evidence": [
+"callf",
+"callf:0001:3800"
+],
+"insns": 38,
+"bytes": 80,
+"calls": [
+11694,
+14048
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11575,
+"addr": "1000:2d37",
+"evidence": [
+"gap_after_return"
+],
+"insns": 37,
+"bytes": 78,
+"calls": [
+11694,
+14048
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11694,
+"addr": "1000:2dae",
+"evidence": [
+"call:0001:2cde",
+"call:0001:2d26",
+"call:0001:2d37"
+],
+"insns": 9,
+"bytes": 19,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [
+[
+11708,
+"lcall [di]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11714,
+"addr": "1000:2dc2",
+"evidence": [
+"call:0001:2cde",
+"call:0001:343c"
+],
+"insns": 21,
+"bytes": 35,
+"calls": [
+13317
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 11766,
+"addr": "1000:2df6",
+"evidence": [
+"callf",
+"callf:0001:2b62",
+"jumptable_unbounded:2e50"
+],
+"insns": 422,
+"bytes": 1062,
+"calls": [
+12817,
+12826,
+12840,
+12918,
+12948,
+12976,
+13372
+],
+"farcalls": [],
+"imports": [],
+"tables": [
+[
+11856,
+11750,
+[
+11861,
+11872,
+11894,
+11946,
+11990,
+11998,
+12039,
+12089
+]
+]
+],
+"indirect": [
+[
+12410,
+"lcall [0x1ee]"
+],
+[
+12445,
+"lcall [0x1e6]"
+],
+[
+12466,
+"lcall [0x1e2]"
+],
+[
+12420,
+"lcall [0x1da]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 12817,
+"addr": "1000:3211",
+"evidence": [
+"call:0001:2df6",
+"call:0001:3228"
+],
+"insns": 4,
+"bytes": 9,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 12826,
+"addr": "1000:321a",
+"evidence": [
+"call:0001:2df6",
+"call:0001:3228"
+],
+"insns": 7,
+"bytes": 14,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 12840,
+"addr": "1000:3228",
+"evidence": [
+"call:0001:2df6"
+],
+"insns": 15,
+"bytes": 29,
+"calls": [
+12817,
+12826
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 3,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 12869,
+"addr": "1000:3245",
+"evidence": [
+"call:0001:3276",
+"call:0001:3294"
+],
+"insns": 27,
+"bytes": 49,
+"calls": [
+13036
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 12918,
+"addr": "1000:3276",
+"evidence": [
+"call:0001:2df6"
+],
+"insns": 14,
+"bytes": 30,
+"calls": [
+12869
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 12948,
+"addr": "1000:3294",
+"evidence": [
+"call:0001:2df6"
+],
+"insns": 13,
+"bytes": 28,
+"calls": [
+12869
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 12976,
+"addr": "1000:32b0",
+"evidence": [
+"call:0001:2df6"
+],
+"insns": 30,
+"bytes": 49,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 13036,
+"addr": "1000:32ec",
+"evidence": [
+"call:0001:3245",
+"callf",
+"callf:0001:2b62"
+],
+"insns": 108,
+"bytes": 226,
+"calls": [
+13430,
+13630,
+14050
+],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 13262,
+"addr": "1000:33ce",
+"evidence": [
+"call:0001:2cde",
+"call:0001:343c"
+],
+"insns": 34,
+"bytes": 55,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 13317,
+"addr": "1000:3405",
+"evidence": [
+"call:0001:2cde",
+"call:0001:2dc2",
+"call:0001:343c"
+],
+"insns": 15,
+"bytes": 23,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 13372,
+"addr": "1000:343c",
+"evidence": [
+"call:0001:2df6",
+"call:0001:353e"
+],
+"insns": 53,
+"bytes": 115,
+"calls": [
+11714,
+13262,
+13317
+],
+"farcalls": [
+[
+1,
+14032
+]
+],
+"imports": [
+[
+"KERNEL",
+137
+]
+],
+"tables": [],
+"indirect": [
+[
+13420,
+"ljmp [0x1d4]"
+]
+],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 13430,
+"addr": "1000:3476",
+"evidence": [
+"call:0001:32ec"
+],
+"insns": 79,
+"bytes": 218,
+"calls": [
+14257
+],
+"farcalls": [],
+"imports": [
+[
+"KERNEL",
+102
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 13630,
+"addr": "1000:353e",
+"evidence": [
+"call:0001:32ec"
+],
+"insns": 185,
+"bytes": 413,
+"calls": [
+13372,
+13834,
+14257
+],
+"farcalls": [
+[
+1,
+14316
+]
+],
+"imports": [
+[
+"KERNEL",
+102
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 2,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 13834,
+"addr": "1000:360a",
+"evidence": [
+"call:0001:353e"
+],
+"insns": 66,
+"bytes": 136,
+"calls": [
+14257
+],
+"farcalls": [],
+"imports": [
+[
+"KERNEL",
+102
+]
+],
+"tables": [],
+"indirect": [],
+"returns": 2,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14032,
+"addr": "1000:36d0",
+"evidence": [
+"callf",
+"callf:0001:343c"
+],
+"insns": 6,
+"bytes": 16,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 2,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14048,
+"addr": "1000:36e0",
+"evidence": [
+"call:0001:2d26",
+"call:0001:2d37"
+],
+"insns": 1,
+"bytes": 1,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14050,
+"addr": "1000:36e2",
+"evidence": [
+"call:0001:32ec"
+],
+"insns": 28,
+"bytes": 75,
+"calls": [],
+"farcalls": [
+[
+1,
+136
+]
+],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14257,
+"addr": "1000:37b1",
+"evidence": [
+"call:0001:3476",
+"call:0001:353e",
+"call:0001:360a"
+],
+"insns": 19,
+"bytes": 38,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14296,
+"addr": "1000:37d8",
+"evidence": [
+"export:11:___EXPORTEDSTUB"
+],
+"insns": 13,
+"bytes": 19,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14316,
+"addr": "1000:37ec",
+"evidence": [
+"callf",
+"callf:0001:353e"
+],
+"insns": 12,
+"bytes": 20,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14336,
+"addr": "1000:3800",
+"evidence": [
+"export:2:WEP"
+],
+"insns": 28,
+"bytes": 60,
+"calls": [],
+"farcalls": [
+[
+1,
+11558
+],
+[
+1,
+14396
+]
+],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+},
+{
+"seg": 1,
+"off": 14396,
+"addr": "1000:383c",
+"evidence": [
+"callf",
+"callf:0001:3800"
+],
+"insns": 14,
+"bytes": 24,
+"calls": [],
+"farcalls": [],
+"imports": [],
+"tables": [],
+"indirect": [],
+"returns": 1,
+"noreturn": false,
+"bad": null,
+"tailjumps": []
+}
+],
+"rejected": [
+{
+"seg": 1,
+"off": 14026,
+"reason": "inside_known_code",
+"evidence": [
+"data_farptr:3:01da",
+"data_farptr:3:01de",
+"data_farptr:3:01e2",
+"data_farptr:3:01e6",
+"data_farptr:3:01ea",
+"data_farptr:3:01ee",
+"data_farptr:3:01f2"
+]
+},
+{
+"seg": 1,
+"off": 47617,
+"reason": "invalid instruction at ba01",
+"evidence": [
+"codedata_farptr:1:09b9"
+]
+}
+]
+}

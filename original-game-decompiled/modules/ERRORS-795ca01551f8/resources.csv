@@ -1,0 +1,2 @@
+type,id,file_offset,length,flags,sha256,file
+DIALOG,101,38432,32,0x1c30,10f8c4b0691f552ec4633c27d0c51fca8f2b7f71e35fa97e9476d51f7d72114a,resources/0000.bin

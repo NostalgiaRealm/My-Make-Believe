@@ -1,0 +1,66 @@
+address,length,type,value,referenced_from_functions
+1000:1efe,7,string,ERROR!,Entry Point
+1000:1f06,18,string,Can't save a DIB.,Entry Point
+1008:00da,26,string,"R6000
+- stack overflow
+",1000:0d12
+1008:00f6,31,string,"R6003
+- integer divide by 0
+",
+1008:0117,44,string,"R6009
+- not enough space for environment
+",
+1008:0145,33,string,"R6018
+- unexpected heap error
+",
+1008:016d,16,string,run-time error ,
+1008:017f,45,string,"R6002
+- floating-point support not loaded
+",
+1068:0063,7,string,Cancel,
+1070:0001,9,string,File Open,
+1070:000b,12,string,File Save As,
+1070:0018,15,string,All Files (*.*),
+1070:0028,8,string,Untitled,
+1078:0001,17,string,Invalid filename.,
+1078:0013,24,string,Failed to open document.,
+1078:002c,24,string,Failed to save document.,
+1078:0045,19,string,Save Changes to %1?,
+1078:0059,32,string,Failed to create empty document.,
+1078:007a,30,string,The file is too large to open.,
+1078:0099,26,string,Could not start print job.,
+1078:00b4,22,string,Failed to launch help.,
+1078:00cb,27,string,Internal application error.,
+1078:00e7,15,string,Command failed.,
+1078:00f7,41,string,Insufficient memory to perform operation.,
+1078:0121,64,string,"VBX control called a VB 2.0 API
+Unpredictable actions may occur.",
+1080:000d,35,string,Unable to read write-only property.,
+1080:0031,35,string,Unable to write read-only property.,
+1088:0001,23,string,Unexpected file format.,
+1088:0019,86,string,"%1
+Cannot find this file.
+Please verify that the correct path and file name are given.",
+1088:0070,31,string,Destination disk drive is full.,
+1088:0090,53,string,"Unable to read from %1, it is opened by someone else.",
+1088:00c6,65,string,"Unable to write to %1, it is read-only or opened by someone else.",
+1088:0108,46,string,An unexpected error occurred while reading %1.,
+1088:0137,46,string,An unexpected error occurred while writing %1.,
+1090:0001,24,string,Please enter an integer.,
+1090:001a,22,string,Please enter a number.,
+1090:0031,42,string,Please enter an integer between %1 and %2.,
+1090:005c,40,string,Please enter a number between %1 and %2.,
+1090:0085,40,string,Please enter no more than %1 characters.,
+1090:00ae,23,string,Please select a button.,
+1098:0001,5,string,"OK
+50",
+1098:0007,9,string,"Cancel
+50",
+1098:0011,9,string,"&Apply
+50",
+1098:001b,8,string,"&Help
+50",
+1098:0024,5,string,Close,
+10a0:0001,35,string,Unable to load mail system support.,
+10a0:0025,27,string,Mail system DLL is invalid.,
+10a0:0041,33,string,Send Mail failed to send message.,

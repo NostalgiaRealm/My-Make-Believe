@@ -1,0 +1,9 @@
+address,category,comment
+1008:0011,Bad Instruction,Failed to disassemble at 1008:0011 due to conflicting instruction at 1008:0012 (flow from 1008:0010)
+1008:280e,Bad Instruction,Failed to disassemble at 1008:280e due to conflicting instruction at 1008:2810 (flow from 1008:280d)
+1008:3d62,Bad Instruction,"Failed to resolve varnode <Sreg>, index=6 (flow from 1008:3d5f)"
+1008:3ff3,Bad Instruction,Unable to resolve constructor at 1008:3ff3 (flow from 1008:3ff0)
+1008:0fff,Bad Instruction,Failed to disassemble at 1008:0fff due to conflicting instruction at 1008:1000 (flow from 1008:0ffe)
+1008:1001,Bad Instruction,Failed to disassemble at 1008:1001 due to conflicting instruction at 1008:1000 (flow from 1008:0fe5)
+1008:1c0a,Bad Instruction,Failed to disassemble at 1008:1c0a due to conflicting instruction at 1008:1c10 (flow from 1008:1c09)
+1028:4b4a,Bad Instruction,Maximum run of repeated byte instructions exceeded (flow from 1028:4b49)

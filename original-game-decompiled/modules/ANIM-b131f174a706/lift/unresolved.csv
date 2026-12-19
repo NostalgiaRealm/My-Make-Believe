@@ -1,0 +1,12 @@
+seg,function,site,instruction
+1,01a8,01c3,lcall [0x11e]
+1,0278,0286,lcall [di]
+1,02c0,0544,lcall [0xf6]
+1,02c0,0567,lcall [0xee]
+1,02c0,057c,lcall [0xea]
+1,02c0,054e,lcall [0xe2]
+1,0906,0936,ljmp [0xdc]
+1,0d4a,0d57,lcall ss:[0x2c]
+1,0e7e,0e8b,lcall ss:[0x2c]
+1,0ee6,0f0d,lcall es:[bx + 0x2c]
+1,0ee6,0f42,lcall es:[bx + 0x2c]

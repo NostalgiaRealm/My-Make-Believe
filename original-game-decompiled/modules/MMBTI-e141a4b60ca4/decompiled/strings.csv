@@ -1,0 +1,68 @@
+address,length,type,value,referenced_from_functions
+1008:4394,12,string,ClickLadder,
+1008:43a0,16,string,CollisionLadder,
+1008:43b0,12,string,ChangeRoom,
+1008:43bc,12,string,NewProject,
+1008:43c8,12,string,SaveProject,
+1008:43d4,12,string,OpenProject,
+1008:43e0,9,string,ShowExit,
+1008:43ea,11,string,ShowPuzzle,
+1008:43f6,10,string,ShowMaze,
+1008:4400,10,string,ShowRythm,
+1008:440a,12,string,ShowTangram,
+1008:4416,12,string,ShowMessage,
+1008:4422,10,string,ShowIcon,
+1008:442c,14,string,ChangeOldRoom,
+1008:443a,14,string,ShowTelescope,
+1008:4448,9,string,ShowHelp,
+1008:4452,8,string,ShowMap,
+1008:445a,15,string,RandomSpinpath,
+1008:446a,12,string,ToggleMusic,
+1008:4476,10,string,MoveIBall,
+1008:4480,16,string,SwitchLanguage,
+1008:72e0,8,string,AppPath,
+1008:72f0,10,string,resources,1008:55f8
+1008:72fa,14,string,resource.dat,1008:55f8
+1008:7308,12,string,tables.dat,1008:55f8
+1008:7318,8,string,splash,
+1008:7320,8,string,config,
+1008:7328,8,string,PALETTE,
+1008:7330,10,string,mwpalette,
+1008:d7c2,15,string,%sisle%02d.mmb,
+1008:d7d2,7,string,ERROR!,
+1008:d7da,48,string,There is not enough space to open this project.,
+1008:dd04,12,string,stop movie,
+1008:dd10,12,string,close movie,
+1008:dd1c,20,string,update movie hdc %d,
+1008:dd30,14,string,realize movie,
+1008:dd3e,30,string,open %sintro.avi alias movie,
+1008:dd5c,24,string,window movie handle %d,
+1008:dd74,37,string,put movie destination at %d %d %d %d,
+1008:dd9a,18,string,play movie notify,
+1038:0244,14,string,_C_FILE_INFO=,1000:0762
+1038:034c,26,string,"R6000
+- stack overflow
+",1000:0868
+1038:0368,31,string,"R6003
+- integer divide by 0
+",
+1038:0389,44,string,"R6009
+- not enough space for environment
+",
+1038:03b7,33,string,"R6018
+- unexpected heap error
+",
+1038:03da,37,string,"R6020
+- unexpected QuickWin error
+",
+1038:0401,42,string,"R6008
+- not enough space for arguments
+",
+1038:042d,29,string,"R6021
+- no main procedure
+",
+1038:0451,16,string,run-time error ,
+1038:0463,45,string,"R6002
+- floating-point support not loaded
+",
+1038:0490,29,string,ABNORMAL PROGRAM TERMINATION,

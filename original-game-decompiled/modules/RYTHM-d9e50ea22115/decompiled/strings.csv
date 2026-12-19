@@ -1,0 +1,27 @@
+address,length,type,value,referenced_from_functions
+1010:00a0,12,string,Blue_all,
+1010:00ac,12,string,Walt_all,
+1010:00b8,8,string,Reg_all,
+1010:00c4,8,string,Jig_all,
+1010:00d0,12,string,Jazz_all,
+1010:00e8,8,string,Mid_all,
+1010:00f4,8,string,Sam_all,
+1010:0100,8,string,Pop_all,
+1010:010c,12,string,Tang_all,
+1010:0118,8,string,Rap_all,
+1010:09a2,26,string,"R6000
+- stack overflow
+",1000:2fda
+1010:09be,31,string,"R6003
+- integer divide by 0
+",
+1010:09df,44,string,"R6009
+- not enough space for environment
+",
+1010:0a0d,33,string,"R6018
+- unexpected heap error
+",
+1010:0a35,16,string,run-time error ,
+1010:0a47,45,string,"R6002
+- floating-point support not loaded
+",

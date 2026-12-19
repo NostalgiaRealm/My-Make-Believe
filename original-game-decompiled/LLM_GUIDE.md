@@ -4,6 +4,8 @@
 
 The [native module index](modules.json) groups the linked Win16 inputs by SHA-256. For an exported module, `modules/<id>/lift/` contains the translator's function and jump-table indexes. `decompiled/` contains the Ghidra address index, disassembly, analysis gaps and generated pseudocode, and `ghidra/` contains the corresponding analysis project. Generated pseudocode uses inferred symbols and types and includes an assembly fallback for functions the decompiler could not recover. `resources.csv` locates each extracted resource inside the original file. Generate these records with `tools/export-native-analysis.py` and verify their integrity with `tools/audit-research.py`.
 
+The first audited export includes all 30 unique linked game modules. Ghidra indexed 17,060 functions, with 17,034 pseudocode entries and 26 assembly-only entries. Each module records unresolved disassembly ranges separately from the translator's runtime coverage.
+
 | Edition | Original volume | Launch input | Game code |
 | --- | --- | --- | --- |
 | English Castle | MMBC, hybrid ISO | `MMBC.EX_` → `MMBC.EXE` | One executable. No separately linked game DLLs were found. |

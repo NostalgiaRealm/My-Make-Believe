@@ -1,0 +1,223 @@
+address,length,type,value,referenced_from_functions
+1000:0da4,8,string,CObject,
+1000:0dac,6,string,CFile,
+1000:0e25,15,string,AfxFrameOrView,
+1000:0e34,12,string,AfxMDIFrame,
+1000:0e40,14,string,AfxControlBar,
+1000:0e89,15,string,FCCmdTarget,
+1000:0ede,8,string,CWinApp,
+1000:45ae,10,string,CPtrArray,
+1000:45b8,9,string,CObArray,
+1000:45c2,10,string,CPtrList,
+1000:5168,23,string,CNotSupportedException,
+1000:517f,17,string,CMemoryException,
+1000:5190,12,string,CException,
+1000:519c,18,string,CArchiveException,
+1000:51ae,15,string,CFileException,
+1000:62c2,15,string,RegisterPenApp,
+1000:62d2,13,string,PreviewPages,
+1000:62df,9,string,Settings,
+1000:62ef,17,string,Recent File List,
+1000:6c50,14,string,CMapPtrToWord,
+1000:6c5e,14,string,CMapWordToPtr,
+1000:7568,12,string,CControlBar,
+1000:757a,10,string,CFrameWnd,
+1000:922e,10,string,CClientDC,
+1000:923c,15,string,CUserException,
+1000:924b,19,string,CResourceException,
+1000:9263,9,string,CPalette,
+1000:926c,8,string,CBitmap,
+1000:9274,6,string,CFont,
+1000:9286,11,string,CGdiObject,
+1000:9291,9,string,CPaintDC,
+1000:929a,10,string,CWindowDC,
+1000:92a4,12,string,combobox,
+1010:ae30,8,string,PALETTE,
+1010:ae38,10,string,mwpalette,
+1010:ae46,10,string,use_wing,
+1010:ae50,8,string,config,
+1010:ae60,16,string,ProfileMessage,
+1010:ae76,10,string,wing.dll,
+1010:ae80,13,string,WinGCreateDC,
+1010:ae8e,18,string,WinGCreateBitmap,
+1010:aea0,18,string,WinGGetDIBPointer,
+1010:aeb2,23,string,WinGRecommendDIBFormat,
+1010:aeca,15,string,WinGStretchBlt,
+1010:bba6,26,string,open %s%s.wav alias sound,
+1010:bbc0,16,string,play sound wait,
+1010:bbd0,12,string,stop sound,
+1010:bbdc,12,string,close sound,
+1010:bbf0,28,string,"
+MCISEQ.DRV is not loaded",
+1010:bc0c,32,string,"
+Maximum MIDI buffers reached",
+1010:bc2c,26,string,"
+global page lock failed",
+1010:bc46,27,string,"
+object already unlocked!",
+1010:bc62,11,string,stop music,
+1010:bc6e,12,string,close music,
+1010:bc7a,26,string,play music from 0 notify,
+1010:bc94,12,string,pause music,
+1010:bca0,18,string,play music notify,
+1010:bcb2,24,string,open %s.mid alias music,
+1010:caaa,7,string,ERROR!,
+1010:cab2,18,string,Can't save a DIB.,
+1018:10f8,9,string,cutspeak,
+1018:1102,10,string,cutspea2,
+1018:3bb4,12,string,Courier New,
+1018:da8c,13,string,resource.dat,1018:d6b8;1018:d822
+1018:da9a,12,string,bitmaps.dat,
+1018:dc58,12,string,frames.dat,
+1020:b938,8,string,outside,
+1020:b946,8,string,dungeon,
+1020:b94e,6,string,woods,
+1020:b954,8,string,bedroom,
+1020:b962,7,string,course,
+1020:b970,6,string,ERROR,
+1020:b976,32,string,I can't save a function. (init),
+1020:b996,34,string,I can't save a function. (click),
+1020:b9b8,38,string,I can't save a function. (shiftclick),
+1020:b9de,36,string,I can't save a function. (calcnewz),
+1020:ba02,35,string,I can't save a function. (onestep),
+1020:ba26,42,string,I can't save a function. (checkplacement),
+1020:ba50,37,string,I can't save a function. (getcursor),
+1020:ba76,38,string,I can't save a function. (ismoveable),
+1028:289e,18,string,%scastle%02d.mmb,
+1028:28b0,48,string,There is not enough space to open this project.,
+1028:4646,11,string,The Wizard,
+1028:4652,10,string,The Witch,
+1028:465c,16,string,The Good Knight,
+1028:466c,16,string,The Bad Knight,
+1028:467c,17,string,The Court Jester,
+1028:468e,10,string,The Horse,
+1028:46aa,18,string,"When %s meets
+%s",
+1028:46bc,6,string,Arial,
+1028:6ac4,9,string,hlpouts3,
+1028:6b3c,9,string,hlphals3,
+1028:6b46,10,string,hlphals2,
+1028:6b50,9,string,hlphals1,
+1028:6ba0,9,string,hlpints4,
+1028:6baa,10,string,hlpints3,
+1028:6bb4,9,string,hlpints2,
+1028:6bbe,10,string,hlpints1,
+1028:6c04,9,string,hlptops2,
+1028:6c0e,10,string,hlptops1,
+1028:76fa,11,string,splash.dat,
+1030:02da,30,unicode,ABCDEFGHIJKLM,
+1030:02f8,28,unicode,NOPQRSTUVWXYZ,
+1038:4a1e,14,string,_C_FILE_INFO=,1008:04f0
+1038:4ccc,8,string,Sunday,
+1038:4cd6,10,string,Monday,
+1038:4ce0,8,string,Tuesday,
+1038:4cea,10,string,Wednesday,
+1038:4cf4,9,string,Thursday,
+1038:4cfe,10,string,Friday,
+1038:4d08,9,string,Saturday,
+1038:4d42,10,string,January,
+1038:4d4c,9,string,February,
+1038:4d56,6,string,March,
+1038:4d60,8,string,April,
+1038:4d88,8,string,August,
+1038:4d92,10,string,September,
+1038:4d9c,8,string,October,
+1038:4da6,10,string,November,
+1038:4db0,9,string,December,
+1038:52a4,26,string,"R6000
+- stack overflow
+",1008:05f6
+1038:52c0,31,string,"R6003
+- integer divide by 0
+",
+1038:52e1,44,string,"R6009
+- not enough space for environment
+",
+1038:530f,33,string,"R6018
+- unexpected heap error
+",
+1038:5332,37,string,"R6020
+- unexpected QuickWin error
+",
+1038:5359,42,string,"R6008
+- not enough space for arguments
+",
+1038:5385,29,string,"R6021
+- no main procedure
+",
+1038:53a9,16,string,run-time error ,
+1038:53bb,45,string,"R6002
+- floating-point support not loaded
+",
+1038:53e8,29,string,ABNORMAL PROGRAM TERMINATION,
+1038:5407,16,string,"_DOMAIN error
+",
+1038:5419,14,string,"_SING error
+",
+1038:5429,15,string,"_TLOSS error
+",
+1038:543a,47,string,"M6101: MATH
+- floating-point error: invalid
+",
+1038:546b,48,string,"M6102: MATH
+- floating-point error: denormal
+",
+1038:549d,51,string,"M6103: MATH
+- floating-point error: divide by 0
+",
+1038:54d2,48,string,"M6104: MATH
+- floating-point error: overflow
+",
+1038:5504,49,string,"M6105: MATH
+- floating-point error: underflow
+",
+1038:5537,47,string,"M6106: MATH
+- floating-point error: inexact
+",
+1038:5568,50,string,"M6107: MATH
+- floating-point error: unemulated
+",
+1038:559c,51,string,"M6108: MATH
+- floating-point error: square root
+",
+1038:55d1,56,string,"M6109: MATH
+- floating-point error: integer overflow
+",
+1038:560b,54,string,"M6110: MATH
+- floating-point error: stack overflow
+",
+1038:5643,55,string,"M6111: MATH
+- floating-point error: stack underflow
+",
+1038:567c,60,string,"M6100: MATH
+- floating-point error: explicitly generated
+",
+1138:0002,14,string,MMBCastle 0.12,
+1138:0011,8,string,mmbc.ini,
+1138:001a,56,string,My Make Believe Castle should be used in 256 color mode.,
+1138:0053,30,string,My Make Believe Castle Warning,
+1138:0072,72,string,The system memory is low. Please quit and close other open applications.,
+1138:00bb,100,string,My Make Believe Castle is testing your display for optimal speed. This will take just a few minutes.,
+1138:0120,17,string,The disk is full.,
+1138:0132,29,string,My Make Believe Castle ERROR!,
+1138:0150,104,string,"File cannot be opened because too many other files are open. To open this file, close other files first.",
+1138:01b9,22,string,Access to file denied.,
+1138:01d0,22,string,The directory is full.,
+1138:01e7,73,string,A hardware problem has occurred. Contact your hardware technical support.,
+1138:0231,58,string,This file cannot be accessed because it is already in use.,
+1138:026c,92,string,There is not enough memory to run My Make Believe Castle. Close open applications and retry.,
+1138:02c9,69,string,Please insert the My Make Believe Castle disk into your CD-ROM drive.,
+1140:0001,48,string,Cannot read disk. Select OK to quit application.,
+1140:0032,147,string,"We hope you have enjoyed
+
+	My Make Believe Castle
+
+For ordering info:
+
+Call  1-800-321-5646 [9-5 EST]
+Or E-mail to:    lcsi@CAM.ORG on the internet",
+1140:00c6,99,string,"Unable to boot.
+
+Please place the My Make Believe Castle
+application in the MMB Castle Disk Folder.",
+1140:012a,22,string,My Make Believe Castle,

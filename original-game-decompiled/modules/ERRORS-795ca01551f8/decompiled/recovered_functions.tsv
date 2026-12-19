@@ -1,0 +1,13 @@
+address	result	evidence
+1000:017e	created	reloc:codedata_farptr:1:1248
+1000:052e	created	reloc:codedata_farptr:1:01a0
+1000:06ba	created	reloc:codedata_farptr:1:01aa
+1000:0d70	created	reloc:data_farptr:3:0188
+1000:101f	created	reloc:gap_after_return
+1000:1122	created	reloc:callf
+1000:12cc	created	reloc:codedata_farptr:1:11f8;codedata_farptr:1:120c;codedata_farptr:1:1220;codedata_farptr:1:1234
+1000:12e2	created	reloc:codedata_farptr:1:127c
+1000:12f8	created	reloc:codedata_farptr:1:121c
+1000:137c	created	reloc:codedata_farptr:1:11f4
+1000:13fa	created	reloc:codedata_farptr:1:1208
+1000:147a	created	reloc:codedata_farptr:1:1230

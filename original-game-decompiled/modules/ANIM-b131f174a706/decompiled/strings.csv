@@ -1,0 +1,19 @@
+address,length,type,value,referenced_from_functions
+1000:12b4,32,string,Error with animations %d and %d,
+1000:12d4,7,string,ERROR!,
+1008:0314,26,string,"R6000
+- stack overflow
+",1000:0898
+1008:0330,31,string,"R6003
+- integer divide by 0
+",
+1008:0351,44,string,"R6009
+- not enough space for environment
+",
+1008:037f,33,string,"R6018
+- unexpected heap error
+",
+1008:03a7,16,string,run-time error ,
+1008:03b9,45,string,"R6002
+- floating-point support not loaded
+",

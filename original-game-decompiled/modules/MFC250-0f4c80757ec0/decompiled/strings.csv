@@ -1,0 +1,446 @@
+address,length,type,value,referenced_from_functions
+1010:0000,16,string,CDynLinkLibrary,
+1010:0010,14,string,MS Sans Serif,
+1010:001e,15,string,CPropertySheet,
+1010:002d,12,string,CTabControl,
+1010:0039,15,string,CPropertyPage,
+1010:0053,15,string,RegisterPenApp,
+1010:0068,13,string,PreviewPages,
+1010:0075,9,string,Settings,
+1010:0085,17,string,Recent File List,
+1020:0000,12,string,CByteArray,
+1020:000c,12,string,CDWordArray,
+1020:0018,10,string,CPtrArray,
+1020:0022,10,string,CObArray,
+1020:002c,13,string,CStringArray,
+1020:003a,11,string,CUIntArray,
+1020:0046,11,string,CWordArray,
+1020:0052,8,string,CObList,
+1020:005a,10,string,CPtrList,
+1020:0064,12,string,CStringList,
+1030:0000,8,string,CObject,
+1030:0008,6,string,CFile,
+1030:000e,15,string,AfxFrameOrView,
+1030:001d,12,string,AfxMDIFrame,
+1030:0029,14,string,AfxControlBar,
+1030:00ee,8,string,CDialog,
+1030:0172,11,string,CCmdTarget,
+1030:017e,8,string,CWinApp,
+1040:0168,12,string,CControlBar,
+1040:017a,10,string,CFrameWnd,
+1040:0242,13,string,CMDIChildWnd,
+1040:024f,10,string,mdiclient,
+1040:0259,13,string,CMDIFrameWnd,
+1040:0266,22,string,oleinplaceborderwidth,
+1040:027c,8,string,windows,
+1040:0314,12,string,CSharedFile,
+1040:0320,11,string,CScrollBar,
+1040:032b,6,string,CEdit,
+1040:0331,10,string,CComboBox,
+1040:033b,9,string,CListBox,
+1040:0344,8,string,CButton,
+1040:034c,8,string,CStatic,
+1040:0359,20,string,commdlg_FindReplace,
+1040:036d,10,string,CEditView,
+1040:0377,7,string,system,
+1048:0000,23,string,CNotSupportedException,
+1048:0017,17,string,CMemoryException,
+1048:0028,12,string,CException,
+1048:0034,18,string,CArchiveException,
+1048:0046,11,string,CStdioFile,
+1048:0052,10,string,CMemFile,
+1048:005c,16,string,CFileException,
+1048:006c,14,string,CBitmapButton,
+1048:007a,7,string,CHEdit,
+1048:0081,7,string,CBEdit,
+1048:0088,12,string,CFileDialog,
+1048:0094,20,string,commdlg_SetRGBColor,
+1048:00a8,16,string,commdlg_ColorOK,
+1048:00b8,19,string,commdlg_FileNameOK,
+1048:00cb,23,string,commdlg_ShareViolation,
+1048:00e2,30,string,commdlg_LBSelChangedNotify,
+1048:0112,14,string,CPrintDialog,
+1048:0134,13,string,CColorDialog,
+1048:0142,12,string,CFontDialog,
+1048:014e,19,string,CFindReplaceDialog,
+1058:0000,13,string,CMapPtrToPtr,
+1058:000e,14,string,CMapPtrToWord,
+1058:001c,16,string,CMapStringToOb,
+1058:002c,16,string,CMapStringToPtr,
+1058:003c,20,string,CMapStringToString,
+1058:0050,13,string,CMapWordToOb,
+1058:005e,14,string,CMapWordToPtr,
+1060:008c,12,string,CStatusBar,
+1060:00de,9,string,CToolBar,
+1060:0100,12,string,CDialogBar,
+1068:0000,12,string,CPreviewDC,
+1068:000c,12,string,CMetaFileDC,
+1068:00e0,13,string,CPreviewView,
+1078:0000,8,string,CBitmap,
+1078:0008,6,string,CFont,
+1078:001a,11,string,CGdiObject,
+1078:0025,9,string,CPaintDC,
+1078:002e,10,string,CWindowDC,
+1078:0038,10,string,CClientDC,
+1078:0046,15,string,CUserException,
+1078:0055,19,string,CResourceException,
+1078:006d,9,string,CPalette,
+1078:0076,10,string,combobox,
+1078:00a8,10,string,CDocument,
+1078:00b2,14,string,CDocTemplate,
+1078:00c0,20,string,CSingleDocTemplate,
+1078:00d4,18,string,CMultiDocTemplate,
+1078:015e,14,string,CSplitterWnd,
+1078:0194,12,string,CScrollView,
+1078:01be,10,string,CFormView,
+1078:023d,8,string,command,
+1078:024d,17,string,%s\shell\open\%s,
+1078:025e,7,string,system,
+1088:0000,7,string,Parent,
+1088:0007,9,string,TabIndex,
+1088:0010,9,string,FontSize,
+1088:0019,14,string,FontUnderline,
+1088:0027,15,string,FontStrikethru,
+1088:0036,11,string,FontItalic,
+1088:0049,9,string,FontBold,
+1088:005e,9,string,FontName,
+1088:006f,8,string,Caption,
+1088:0083,13,string,MousePointer,
+1088:0098,8,string,Visible,
+1088:00ac,8,string,Enabled,
+1088:00c0,7,string,Height,
+1088:00c7,6,string,Width,
+1088:00f2,10,string,ForeColor,
+1088:0104,10,string,BackColor,
+1088:011b,6,string,Index,
+1088:012d,8,string,CtlName,
+1088:0135,8,string,MouseUp,
+1088:0145,10,string,MouseDown,
+1088:0157,10,string,MouseMove,
+1088:0169,10,string,LostFocus,
+1088:0181,9,string,KeyPress,
+1088:0192,8,string,KeyDown,
+1088:01a2,9,string,GotFocus,
+1088:01b7,9,string,DragOver,
+1088:01c0,9,string,DragDrop,
+1088:01d8,9,string,DblClick,
+1088:01ed,6,string,Click,
+1088:03ad,8,string,TabStop,
+1088:03b5,12,string,BorderStyle,
+1088:03c1,9,string,DragIcon,
+1088:03ca,10,string,DragMode,
+1088:03dd,9,string,VBINITCC,
+1088:0403,11,string,CVBControl,
+1088:040f,8,string,Thunder,
+1088:0417,16,string,Default VBEvent,
+1088:0439,7,string,System,
+1088:0470,10,string,VBControl,
+1088:05e4,32,string,"Error Setting Picture Property
+",
+1088:0604,59,string,"  Initial Message = 0x%04x, wParam 0x%04x, lParam 0x%08lx
+",
+1088:063f,55,string,"  Stack on initial message = 0x%x, Recursion Level %d
+",
+1088:0676,23,string,"  Top of Stack = 0x%x
+",
+1088:068d,41,string,"Stack Fault on VBX control '%s' ID 0x%x
+",
+1088:06b6,27,string,"Drag Method not supported
+",
+1088:06d1,49,string,"Error:  %d parameters not valid for Move Method
+",
+1088:0702,39,string,"RemoveItem Method: No default support
+",
+1088:0729,36,string,"AddItem Method: No default support
+",
+1088:074d,37,string,"Wrong Type passed to GetStrProperty
+",
+1088:0772,47,string,"Property Index out of range in GetStrProperty
+",
+1088:07a1,46,string,"Wrong type passed to GetNumPropertyWithType.
+",
+1088:07cf,47,string,"Property Index Out of Range in GetNumProperty
+",
+1088:07fe,40,string,"BorderStyle read before window created
+",
+1088:0826,50,string,"Standard Property 0x%x not supported by control.
+",
+1088:0858,26,string,"DT_SHORT %d out of range
+",
+1088:0872,35,string,"Packed data %ld out of range 0-%d
+",
+1088:0895,35,string,"Enum Value %ld out of range 0-255
+",
+1088:08b8,104,string,"WARNING: Setting NoRuntimeWrite property %s on %s Control.
+  May cause undefined behaviour in control.
+",
+1088:0920,43,string,"Wrong type passed to SetPropertyWithType.
+",
+1088:094b,45,string,"Property Index Out of Range in SetProperty.
+",
+1088:0978,33,string,"Error during Control Recreation
+",
+1088:0999,40,string,"Recursive call of CVBControl::Recreate
+",
+1088:09c1,48,string,"Error Deleting control in CVBControl::Recreate
+",
+1088:09f1,44,string,"Error Deleting control in CVBControl::Load
+",
+1088:0a1d,40,string,"Recursive call of CVBControl::SaveProp
+",
+1088:0afd,40,string,"Recursive call of CVBControl::LoadProp
+",
+1088:0b25,45,string,"Picture Property not deleted... Cleaning up
+",
+1088:0b52,25,string,"Unknown Picture type %d
+",
+1088:0b6b,30,string,"Could not create new picture
+",
+1088:0b89,15,string,"lpPic == NULL
+",
+1088:0b98,45,string,"Invalid VB Heap pointer passed to Free: %Fp
+",
+1088:0bc5,17,string,"Invalid VBXHEAP
+",
+1088:0bd6,47,string,"VB Version2 API calls not supported in MFC2.0
+",
+1088:0c05,42,string,"Form File could not seek to %ld relative
+",
+1088:0c2f,33,string,"Form File could not seek to %ld
+",
+1088:0c50,42,string,"Subclassing a VBX control is not allowed
+",
+1088:0c7a,31,string,"Control is a subclass of '%s'
+",
+1088:0c99,32,string,"Control %s Already Registered.
+",
+1088:0cb9,62,string,"Trying to Unload VBXFile '%s' with %d outstanding References
+",
+1088:0cf7,34,string,"Error during load of VBX file...
+",
+1088:0d19,27,string,"Invalid CVBControl Object
+",
+1088:0d34,33,string,"ERROR: Unable to load file '%s'
+",
+1088:0d55,44,string,"ERROR: Control '%s' not found in file '%s'
+",
+1088:0d81,26,string,"    instead of file '%s'
+",
+1088:0d9b,49,string,"ERROR: Control '%s' already loaded in file '%s'
+",
+1090:084a,14,string,StayDisabled,
+1090:0e54,8,string,STATIC,
+1090:0e5c,8,string,BUTTON,
+1090:0e64,8,string,LISTBOX,
+1090:0e6c,9,string,COMBOBOX,
+1090:0e7c,10,string,SCROLLBAR,
+1090:0e8e,6,string,HEDIT,
+1090:0e94,6,string,BEDIT,
+1090:1130,8,string,button,
+1090:16ac,9,string,MAPI.DLL,
+1090:16b6,14,string,MAPISendMail,
+1098:0584,9,string,combobox,
+1098:0f0c,40,string,"R6025
+- pure virtual function call
+",1000:4390
+1098:0f34,26,string,"R6000
+- stack overflow
+",
+1098:0f50,31,string,"R6003
+- integer divide by 0
+",
+1098:0f71,44,string,"R6009
+- not enough space for environment
+",
+1098:0f9f,33,string,"R6018
+- unexpected heap error
+",
+1098:0fc7,16,string,run-time error ,
+1098:0fd9,45,string,"R6002
+- floating-point support not loaded
+",
+1098:1008,47,string,"M6101: MATH
+- floating-point error: invalid
+",
+1098:1039,48,string,"M6102: MATH
+- floating-point error: denormal
+",
+1098:106b,51,string,"M6103: MATH
+- floating-point error: divide by 0
+",
+1098:10a0,48,string,"M6104: MATH
+- floating-point error: overflow
+",
+1098:10d2,49,string,"M6105: MATH
+- floating-point error: underflow
+",
+1098:1105,47,string,"M6106: MATH
+- floating-point error: inexact
+",
+1098:1136,50,string,"M6107: MATH
+- floating-point error: unemulated
+",
+1098:116a,51,string,"M6108: MATH
+- floating-point error: square root
+",
+1098:119f,56,string,"M6109: MATH
+- floating-point error: integer overflow
+",
+1098:11d9,54,string,"M6110: MATH
+- floating-point error: stack overflow
+",
+1098:1211,55,string,"M6111: MATH
+- floating-point error: stack underflow
+",
+1098:124a,60,string,"M6100: MATH
+- floating-point error: explicitly generated
+",
+1108:0063,7,string,Cancel,
+1110:0026,10,string,Printing,
+1110:0050,8,string,on the,
+1110:009a,10,string,Cancel,
+1118:0026,10,string,&Print...,
+1118:0040,12,string,&Next Page,
+1118:005b,11,string,Pre&v Page,
+1118:00a0,10,string,Zoom &Out,
+1118:00ba,10,string,&Close,
+1120:0001,9,string,File Open,
+1120:000b,12,string,File Save As,
+1120:0018,15,string,All Files (*.*),
+1120:0028,8,string,Untitled,
+1128:0001,17,string,Invalid filename.,
+1128:0013,24,string,Failed to open document.,
+1128:002c,24,string,Failed to save document.,
+1128:0045,19,string,Save Changes to %1?,
+1128:0059,32,string,Failed to create empty document.,
+1128:007a,30,string,The file is too large to open.,
+1128:0099,26,string,Could not start print job.,
+1128:00b4,22,string,Failed to launch help.,
+1128:00cb,27,string,Internal application error.,
+1128:00e7,15,string,Command failed.,
+1128:00f7,41,string,Insufficient memory to perform operation.,
+1128:0121,64,string,"VBX control called a VB 2.0 API
+Unpredictable actions may occur.",
+1130:000d,35,string,Unable to read write-only property.,
+1130:0031,35,string,Unable to write read-only property.,
+1138:0001,23,string,Unexpected file format.,
+1138:0019,86,string,"%1
+Cannot find this file.
+Please verify that the correct path and file name are given.",
+1138:0070,31,string,Destination disk drive is full.,
+1138:0090,53,string,"Unable to read from %1, it is opened by someone else.",
+1138:00c6,65,string,"Unable to write to %1, it is read-only or opened by someone else.",
+1138:0108,46,string,An unexpected error occurred while reading %1.,
+1138:0137,46,string,An unexpected error occurred while writing %1.,
+1140:0001,24,string,Please enter an integer.,
+1140:001a,22,string,Please enter a number.,
+1140:0031,42,string,Please enter an integer between %1 and %2.,
+1140:005c,40,string,Please enter a number between %1 and %2.,
+1140:0085,40,string,Please enter no more than %1 characters.,
+1140:00ae,23,string,Please select a button.,
+1148:0001,5,string,"OK
+50",
+1148:0007,9,string,"Cancel
+50",
+1148:0011,9,string,"&Apply
+50",
+1148:001b,8,string,"&Help
+50",
+1148:0024,5,string,Close,
+1150:0001,35,string,Unable to load mail system support.,
+1150:0025,27,string,Mail system DLL is invalid.,
+1150:0041,33,string,Send Mail failed to send message.,
+1158:0001,5,string,on %1,
+1158:0007,9,string,&One Page,
+1158:0011,9,string,&Two Page,
+1158:001b,7,string,Page %u,
+1158:0023,20,string,"Page %u
+Pages %u-%u
+",
+1160:0001,3,string,EXT,
+1160:0005,3,string,CAP,
+1160:0009,3,string,NUM,
+1160:000d,4,string,SCRL,
+1160:0012,3,string,OVR,
+1160:0016,3,string,REC,
+1168:0001,21,string,Create a new document,
+1168:0017,25,string,Open an existing document,
+1168:0031,25,string,Close the active document,
+1168:004b,24,string,Save the active document,
+1168:0064,40,string,Save the active document with a new name,
+1168:008d,27,string,Change the printing options,
+1168:00a9,39,string,Change the printer and printing options,
+1168:00d1,25,string,Print the active document,
+1168:00eb,18,string,Display full pages,
+1168:00fe,40,string,Update the container to show any changes,
+1168:0127,38,string,Save a copy of this document to a file,
+1168:014e,48,string,Send the active document through electronic mail,
+1170:0001,57,string,"Display program information, version number and copyright",
+1170:003b,47,string,Quit the application; prompts to save documents,
+1170:006b,16,string,List Help topics,
+1170:007c,42,string,Display instructions about how to use help,
+1170:00a7,54,string,"Display help for clicked on buttons, menus and windows",
+1170:00de,40,string,Display help for current task or command,
+1178:0001,18,string,Open this document,
+1178:0014,18,string,Open this document,
+1178:0027,18,string,Open this document,
+1178:003a,18,string,Open this document,
+1180:0001,30,string,Switch to the next window pane,
+1180:0020,39,string,Switch back to the previous window pane,
+1188:0001,43,string,Open another window for the active document,
+1188:002d,41,string,Arrange icons at the bottom of the window,
+1188:0057,31,string,Arrange windows so they overlap,
+1188:0077,40,string,Arrange windows as non-overlapping tiles,
+1188:00a0,40,string,Arrange windows as non-overlapping tiles,
+1188:00c9,34,string,Split the active window into panes,
+1190:0001,19,string,Erase the selection,
+1190:0015,16,string,Erase everything,
+1190:0026,46,string,Copy the selection and put it on the Clipboard,
+1190:0055,45,string,Cut the selection and put it on the Clipboard,
+1190:0083,23,string,Find the specified text,
+1190:009b,25,string,Insert Clipboard contents,
+1190:00b5,50,string,Insert Clipboard contents and a link to its source,
+1190:00e8,38,string,Insert Clipboard contents with options,
+1190:010f,22,string,Repeat the last action,
+1190:0126,41,string,Replace specific text with different text,
+1190:0150,26,string,Select the entire document,
+1190:016b,20,string,Undo the last action,
+1190:0180,33,string,Redo the previously undone action,
+1198:0001,24,string,Show or hide the toolbar,
+1198:001a,27,string,Show or hide the status bar,
+11a0:0001,26,string,Insert new embedded object,
+11a0:001c,19,string,Edit linked objects,
+11a0:0030,37,string,Convert selected object between types,
+11a0:0056,30,string,Change icon of selected object,
+11a8:0001,34,string,Activate embedded or linked object,
+11b0:0001,20,string,Move to first record,
+11b0:0016,20,string,Move to final record,
+11b0:002b,19,string,Move to next record,
+11b0:003f,23,string,Move to previous record,
+11b8:0001,22,string,Change the window size,
+11b8:0018,26,string,Change the window position,
+11b8:0033,28,string,Reduce the window to an icon,
+11b8:0050,31,string,Enlarge the window to full size,
+11b8:0070,34,string,Switch to the next document window,
+11b8:0093,38,string,Switch to the previous document window,
+11b8:00ba,57,string,Close the active window and prompts to save the documents,
+11c0:0003,33,string,Restore the window to normal size,
+11c0:0025,18,string,Activate Task List,
+11c0:0043,20,string,Activate this window,
+11c8:0004,16,string,VS_VERSION_INFO,
+11c8:004c,16,string,StringFileInfo,
+11c8:0070,12,string,CompanyName,
+11c8:007c,24,string,Microsoft Corporation,
+11c8:0098,16,string,FileDescription,
+11c8:00a8,40,string,MFCDLL Shared Library - Retail Version,
+11c8:00d4,12,string,FileVersion,
+11c8:00f0,16,string,InternalName,
+11c8:010c,16,string,LegalCopyright,
+11c8:0127,25,string, Microsoft Corp. 1993,
+11c8:0144,16,string,LegalTrademarks,
+11c8:015c,20,string,OriginalFilename,
+11c8:0180,12,string,ProductName,
+11c8:0196,14,string, Visual C++,
+11c8:01a8,16,string,ProductVersion,
+11c8:01c4,12,string,VarFileInfo,
+11c8:01d4,12,string,Translation,
