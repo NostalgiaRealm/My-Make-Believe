@@ -8,13 +8,15 @@ import { MidiPlayer } from './midi-player.js';
 import { closePrint, showPrint } from './print-preview.js';
 import { Microphone } from './microphone.js';
 import { editionAnsi } from './ansi.js';
-import { createNetwork } from './network.js';
+import { createNetwork, networkStateBytes } from './network.js';
 
 const launcher = document.querySelector('#launcher');
 const play = document.querySelector('#play');
 const canvas = document.querySelector('canvas');
 const stage = document.querySelector('#stage');
 const leave = document.querySelector('#leave');
+const shiftTap = document.querySelector('#shift-tap');
+const touchInput = matchMedia('(any-pointer: coarse)');
 const status = document.querySelector('#status');
 const retry = document.querySelector('#retry-download');
 const debug = new URLSearchParams(location.search).has('debug');
@@ -25,6 +27,23 @@ const video = new VideoPlayer(stage, canvas, renderer);
 let active;
 let skipGamepadHeld = false;
 let retryAction;
+const shiftLabels = {
+  English: 'Shift tap', Nederlands: 'Shift-tik', Español: 'Toque con Mayús',
+  Deutsch: 'Umschalt-Tipp', Polski: 'Dotknij z Shift',
+};
+
+function updateShiftTap() {
+  shiftTap.hidden = !touchInput.matches || active?.profile.game !== 'castle';
+  shiftTap.textContent = shiftLabels[active?.profile.language] ?? shiftLabels.English;
+  shiftTap.setAttribute('aria-pressed', String(Boolean(active?.shiftTap)));
+}
+touchInput.addEventListener('change', updateShiftTap);
+shiftTap.addEventListener('click', () => {
+  if (!active) return;
+  active.shiftTap = !active.shiftTap;
+  updateShiftTap();
+  canvas.focus();
+});
 const downloadText = {
   English: ['Waiting for the server…', 'Retry'],
   Nederlands: ['Wachten op de server…', 'Opnieuw proberen'],
@@ -61,18 +80,20 @@ async function start(profile) {
   if (!crossOriginIsolated) throw new Error('The game worker needs a cross-origin isolated page.');
   sound.unlock();
   const channel = createChannel();
-  const downloads = new SharedArrayBuffer(BigInt64Array.BYTES_PER_ELEMENT);
+  const downloads = new SharedArrayBuffer(networkStateBytes);
   const onNetwork = details => announceNetwork(details, profile.language);
   const network = createNetwork(downloads, onNetwork);
   const drive = await openDrive(profile);
   const worker = new Worker(new URL('./player-worker.js', import.meta.url), { type: 'module' });
   const session = {
+    profile,
     worker, drive, ctl: new Int32Array(channel.ctl), frame: new Uint8Array(channel.frame),
     ring: new RingWriter(channel), writes: Promise.resolve(), drawn: -1,
     microphone: new Microphone(sound.ctx, profile.language, announce),
     ansi: editionAnsi(profile.language),
   };
   active = session;
+  updateShiftTap();
   allowRetry();
   status.dataset.state = 'loading';
   delete status.dataset.frame;
@@ -91,7 +112,14 @@ async function start(profile) {
       if (data.buffer) session.microphone.start(data.buffer);
       else session.microphone.stop();
     }
-    if (data.type === 'network') onNetwork(data.details);
+    if (data.type === 'network' && status.dataset.state !== 'error') onNetwork(data.details);
+    if (data.type === 'download-paused') {
+      announce(data.message);
+      allowRetry(async () => {
+        onNetwork({});
+        network.resume();
+      }, downloadText[profile.language]?.[1]);
+    }
     if (data.type === 'movie') {
       if (data.movie) {
         const playMovie = () => video.play(data.movie, data.startMs, data.rect, network);
@@ -158,6 +186,7 @@ async function stopGame() {
   const session = active;
   if (!session) return;
   active = undefined;
+  updateShiftTap();
   session.microphone.stop();
   session.worker.terminate();
   closePrint();
@@ -241,10 +270,20 @@ function pointer(event, type) {
     sound.unlock();
     canvas.setPointerCapture(event.pointerId);
     canvas.focus();
+    if (event.pointerType === 'touch' && active.shiftTap) {
+      active.shiftTap = false;
+      active.shiftPointer = event.pointerId;
+      active.ring.event({ type: 'keydown', vk: 0x10, scan: 0x2a, ch: 0 });
+      updateShiftTap();
+    }
   }
   const x = Math.max(0, Math.min(W - 1, Math.floor(px * W / box.w)));
   const y = Math.max(0, Math.min(H - 1, Math.floor(py * H / box.h)));
   active.ring.event({ type, x, y, button: event.button });
+  if (type === 'up' && active.shiftPointer === event.pointerId) {
+    active.shiftPointer = undefined;
+    active.ring.event({ type: 'keyup', vk: 0x10, scan: 0x2a, ch: 0 });
+  }
 }
 
 for (const [name, type] of [['pointermove', 'move'], ['pointerdown', 'down'], ['pointerup', 'up'], ['pointercancel', 'up']]) {

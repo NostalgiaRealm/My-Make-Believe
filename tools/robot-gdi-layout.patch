@@ -1,0 +1,66 @@
+diff --git a/source/host/controls16.js b/source/host/controls16.js
+index 3d8bf35..3748bd5 100644
+--- a/source/host/controls16.js
++++ b/source/host/controls16.js
+@@ -1284,20 +1284,21 @@ export function installControls(m, sys) {
+     const icon = (type >> 4) & 0xf;
+     sys.beep?.(type & 0x70);
+     const f = T.realize({ face: 'System', height: 0, weight: 700 });
+-    const lines = text.split(/\r?\n/);
++    const lines = text.split(/\r\n|\n|\r/);
+     const maxW = Math.max(...lines.map(l => T.extent(f, l)), 0);
+     // dialog units with the system font (8 x 16)
+     const toDU = px => Math.ceil(px * 4 / 8);
+-    const textW = Math.min(toDU(560), toDU(maxW) + 4);
++    const textW = Math.min(toDU(320), toDU(maxW) + 4);
+     const iconW = icon ? 24 : 0;
+-    const textH = Math.ceil(lines.length * 16 * 8 / 16);
+     const bw = 40, bh = 14, gap = 6;
+     const allBtnW = btns.length * bw + (btns.length - 1) * gap;
+     const cx = Math.max(textW + iconW + 16, allBtnW + 16, Math.min(toDU(560), toDU(T.extent(f, caption)) + 24));
+-    const cy = Math.max(textH, icon ? 16 : 0) + 8 + bh + 12;
++    const actualTextW = cx - 16 - iconW;
++    const textH = toDU(sys.measureWrappedText(f, text, actualTextW * 2).h);
++    const cy = Math.min(224, Math.max(textH, icon ? 16 : 0) + 8 + bh + 12);
+     const items = [];
+     if (icon) items.push({ x: 8, y: 6, cx: 16, cy: 16, id: 0xffff, style: WS.VISIBLE | 3, cls: 'STATIC', text: '#' + (0x7f00 + [0, 1, 2, 3, 4][Math.min(4, icon)]), extra: new Uint8Array(0), sysIcon: icon });
+-    items.push({ x: 8 + iconW, y: 6, cx: cx - 16 - iconW, cy: textH + 2, id: 0xffff, style: WS.VISIBLE | 0x80 | (icon ? 0 : 1), cls: 'STATIC', text, extra: new Uint8Array(0) });
++    items.push({ x: 8 + iconW, y: 6, cx: actualTextW, cy: cy - bh - 18, id: 0xffff, style: WS.VISIBLE | 0x80 | (icon ? 0 : 1), cls: 'STATIC', text, extra: new Uint8Array(0) });
+     let bx = (cx - allBtnW) >> 1;
+     btns.forEach((id, k) => { items.push({ x: bx, y: cy - bh - 6, cx: bw, cy: bh, id, style: WS.VISIBLE | WS.TABSTOP | (k === 0 ? WS.GROUP : 0) | (k === defIdx ? 1 : 0), cls: 'BUTTON', text: MB_LABELS[id], extra: new Uint8Array(0) }); bx += bw + gap; });
+     const owner = hwnd && W(hwnd) ? hwnd : U.active;
+diff --git a/source/host/gdiapi16.js b/source/host/gdiapi16.js
+index aba4155..32dd1cd 100644
+--- a/source/host/gdiapi16.js
++++ b/source/host/gdiapi16.js
+@@ -240,6 +240,12 @@ export function installGdi(m, sys) {
+     const st = dc.saved[idx]; dc.saved.length = idx; Object.assign(dc, st); return 1;
+   };
+   H['GDI.MoveTo'] = (h, x, y) => { const dc = DC(h); const o = pair(dc.cx, dc.cy); dc.cx = s16(x); dc.cy = s16(y); return o; };
++  H['GDI.MoveToEx'] = (h, x, y, previous) => {
++    if (!DC(h)) return 0;
++    const pos = H['GDI.MoveTo'](h, x, y);
++    if (previous) { m.wr16(previous, pos & 0xffff); m.wr16(previous + 2, pos >>> 16); }
++    return 1;
++  };
+   H['GDI.GetCurrentPosition'] = h => { const dc = DC(h); return pair(dc.cx, dc.cy); };
+   H['GDI.MulDiv'] = (a, b, c) => { a = s16(a); b = s16(b); c = s16(c); if (!c) return 0xffff; const r = Math.round(a * b / c); return r & 0xffff; };
+ 
+@@ -595,8 +601,7 @@ export function installGdi(m, sys) {
+     if (fmt & 0x400) wrRect(prc, { l: r.l, t: r.t, r: r.l + res.w, b: r.t + res.h });
+     return res.h;
+   };
+-  function drawText(dc, s, r, fmt) {
+-    const f = physFont(dc);
++  function drawText(dc, s, r, fmt, f = physFont(dc)) {
+     const noPrefix = fmt & 0x800, single = fmt & 0x20, wrap = (fmt & 0x10) && !single;
+     const lines = [];
+     const width = r.r - r.l;
+@@ -635,6 +640,7 @@ export function installGdi(m, sys) {
+     return { w: maxW, h: lines.length * lh };
+   }
+   sys.drawText = drawText;
++  sys.measureWrappedText = (f, s, width) => drawText(null, s, { l: 0, t: 0, r: width, b: 0 }, 0xc50, f);
+   H['USER.GrayString'] = (h, hbr, proc, data, n, x, y, cx, cy) => {
+     const dc = DC(h); const s = m.str(data, n || 0xffff).slice(0, n || undefined);
+     const save = dc.text; dc.text = SYSCOLORS[17]; textAt(dc, s16(x), s16(y), s); dc.text = save; return 1;

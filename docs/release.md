@@ -1,0 +1,38 @@
+# Building and publishing the collection
+
+The browser route is [games.nostalgiarealm.com/my-make-believe/](https://games.nostalgiarealm.com/my-make-believe/). The release repositories are [GitHub](https://github.com/NostalgiaRealm/My-Make-Believe) and [GitLab](https://gitlab.com/Nostalgia_Realm/My-Make-Believe). Use the same annotated version tag, source revision, browser generation and desktop download checksums on both hosts.
+
+## Rebuild from source
+
+The [original input manifest](../original-game-decompiled/original/used-files.json) identifies the extracted retail and demo files used for the port. The corresponding disc and installer provenance is in the [original data index](../original-game-decompiled/LLM_GUIDE.md). No CD mount or Windows installation is needed for the build.
+
+Build on Linux with Git, Python 3.12 or later, Capstone 5.0.7, Node.js 24, FFmpeg with libvpx/libvorbis, FluidSynth, the Fluid R3 GM bank, and Liberation Sans, Serif and Mono 2.1.5. Fedora stores the fonts in `/usr/share/fonts/liberation-*-fonts` and the bank at `/usr/share/soundfonts/FluidR3_GM.sf2`. The [Robot Spot compatibility source](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/tree/248c954eccef0ed405e0c583e096bb74d529a456) is pinned at `248c954eccef0ed405e0c583e096bb74d529a456`. The build applies the collection’s compatibility patches to a temporary export.
+
+```sh
+git clone --filter=blob:none --no-checkout \
+  https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot.git work/robot-spot
+git -C work/robot-spot cat-file -e 248c954eccef0ed405e0c583e096bb74d529a456
+python tools/translate.py --robot work/robot-spot \
+  --intake original-game-decompiled/original --out work/release-translation \
+  --build castle-en isle-en castle-nl castle-es castle-de castle-pl-demo isle-pl-demo
+python tools/stage-host.py --robot work/robot-spot --out work/release-runtime
+MMB_INTAKE="$PWD/original-game-decompiled/original" node tools/stage-browser.mjs \
+  work/release-translation work/release-runtime work/browser-candidate
+python tools/serve-browser.py work/browser-candidate --mount /my-make-believe/ --port 0
+```
+
+The four retail Treasure Isle selections use one compiled artifact. Each title and edition keeps its original files and separate save drive. Original graphics and media, linked executables and Apple partitions have distinct provenance. The published runtime uses unmodified game files where consumed and locally generated WebM and Vorbis renditions where the browsers require them.
+
+Wine 16-bit import metadata follows the [Wine specs](https://github.com/wine-mirror/wine/tree/wine-11.21/dlls), available under the Wine project’s LGPL terms. The [bundled runtime notices](../source/third-party.txt) credit the Liberation font family and the Fluid R3 GM SoundFont. The Windows reference environment, outer disc archives, unrelated bonus titles and build-time FFmpeg and FluidSynth binaries stay outside the playable packages. Desktop archives carry Electron’s own notices.
+
+## Verify the candidates
+
+Use the [functional report](functional-parity.md), [hosting rehearsal](hosting.md) and [desktop build and verification steps](../desktop/README.md). Record the browser generation hash and the SHA-256 of every final desktop archive. Keep screenshot, trace and profile evidence under `work/`. Keep the long test job pausable and preserve finished results across runs.
+
+When using the private native workflow, create the temporary staging ZIP from inside the frozen browser candidate directory. Upload it to a private draft and dispatch from the exact source revision. Verify the run succeeded and the reported archive digests match the downloaded candidates. Rename each selected candidate to the normal versioned filename in `work/release-downloads/` without recompressing. Run Wine startup tests on the exact final Windows bytes. Candidate assets stay on the private draft and outside the public release.
+
+## Publish and verify
+
+Ensure that the tagged source includes the original-input manifest, game inputs, reconstruction indexes and tool source. Use `git diff --cached --stat` and review the exact staged paths. After tagging the validated revision, run `python tools/publish-downloads.py prepare v1.0.0 work/release-downloads GH_NOTES GL_NOTES` with the two release notes files. This pushes the same tag and stages the verified downloads. Once the browser deploy and platform evidence are ready, run the same command with `publish`. Use the scoped [site deployment and rollback](hosting.md) procedure for the browser.
+
+From a signed-out client, download both hosts’ checksums and verify every desktop file. Verify that both hosts serve the same tag commit and that their auto-generated source archives retain all published original-game analysis and build inputs. Open the production browser route in a clean Chrome profile and check both games, audio and saving.

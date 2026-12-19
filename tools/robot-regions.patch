@@ -1,0 +1,103 @@
+diff --git a/source/host/gdi16.js b/source/host/gdi16.js
+index 6858177..7b8cc02 100644
+--- a/source/host/gdi16.js
++++ b/source/host/gdi16.js
+@@ -28,6 +28,51 @@ export const R = {
+ export class Rgn {
+   constructor(rects = []) { this.rects = rects.filter(r => !R.empty(r)); }
+   static rect(l, t, r, b) { return new Rgn([{ l, t, r, b }]); }
++  static polygon(points, winding) {
++    if (points.length < 3) return new Rgn();
++    const segments = [];
++    let top = Infinity, bottom = -Infinity;
++    for (let i = 0; i < points.length; i++) {
++      const [x0, y0] = points[i], [x1, y1] = points[(i + 1) % points.length];
++      if (y0 === y1) continue;
++      const t = Math.min(y0, y1), b = Math.max(y0, y1);
++      segments.push({ x0, y0, t, b, slope: (x1 - x0) / (y1 - y0), dir: y1 > y0 ? 1 : -1 });
++      top = Math.min(top, t); bottom = Math.max(bottom, b);
++    }
++    const rects = [];
++    let lastRow = new Map();
++    for (let y = top; y < bottom; y++) {
++      const row = new Map(), crossings = [];
++      for (const edge of segments) {
++        if (edge.t <= y && y < edge.b) crossings.push([edge.x0 + (y + 0.5 - edge.y0) * edge.slope, edge.dir]);
++      }
++      crossings.sort((a, b) => a[0] - b[0]);
++      let count = 0, left;
++      for (const [x, direction] of crossings) {
++        const before = winding ? count !== 0 : Boolean(count & 1);
++        count += direction;
++        const after = winding ? count !== 0 : Boolean(count & 1);
++        if (!before && after) left = Math.round(x);
++        if (!before || after) continue;
++        const right = Math.round(x);
++        if (right <= left) continue;
++        const key = left + ',' + right;
++        const rect = lastRow.get(key) ?? { l: left, t: y, r: right, b: y };
++        if (rect.b === y && rect.t === y) rects.push(rect);
++        rect.b = y + 1;
++        row.set(key, rect);
++      }
++      lastRow = row;
++    }
++    return new Rgn(rects);
++  }
++  get type() {
++    if (this.empty) return 1; // NULLREGION
++    if (this.rects.length === 1) return 2; // SIMPLEREGION
++    const box = this.box();
++    const area = this.rects.reduce((sum, r) => sum + (r.r - r.l) * (r.b - r.t), 0);
++    return area === (box.r - box.l) * (box.b - box.t) ? 2 : 3;
++  }
+   clone() { return new Rgn(this.rects.map(r => ({ ...r }))); }
+   get empty() { return this.rects.length === 0; }
+   box() { return this.rects.reduce((a, r) => R.union(a, r), { l: 0, t: 0, r: 0, b: 0 }); }
+diff --git a/source/host/gdiapi16.js b/source/host/gdiapi16.js
+index 32dd1cd..9f89c12 100644
+--- a/source/host/gdiapi16.js
++++ b/source/host/gdiapi16.js
+@@ -131,6 +131,42 @@ export function installGdi(m, sys) {
+     for (let i = 0; i < n; i++) entries.push([m.rd8(p + 4 + 4 * i), m.rd8(p + 5 + 4 * i), m.rd8(p + 6 + 4 * i), m.rd8(p + 7 + 4 * i)]);
+     return gdi.createPalette(entries);
+   };
++  const region = h => { const object = gdi.get(h); return object?.type === OBJ_RGN ? object : null; };
++  H['GDI.CreatePolygonRgn'] = (p, count, mode) => {
++    if (!p || count < 0 || ![1, 2].includes(mode) || m.lin(p) + count * 4 > m.u8.length) return 0;
++    const points = Array.from({ length: count }, (_, i) => [m.rd16s(p + 4 * i), m.rd16s(p + 4 * i + 2)]);
++    return gdi.add({ type: OBJ_RGN, rgn: Rgn.polygon(points, mode === 2) });
++  };
++  H['GDI.PtInRegion'] = (h, x, y) => Number(region(h)?.rgn.contains(s16(x), s16(y)) ?? false);
++  H['GDI.OffsetRgn'] = (h, x, y) => {
++    const object = region(h);
++    if (!object) return 0;
++    object.rgn = object.rgn.offset(s16(x), s16(y));
++    return object.rgn.type;
++  };
++  H['GDI.GetRgnBox'] = (h, p) => {
++    const object = region(h);
++    if (!object || !p) return 0;
++    wrRect(p, object.rgn.box());
++    return object.rgn.type;
++  };
++  H['GDI.EqualRgn'] = (left, right) => {
++    const a = region(left)?.rgn, b = region(right)?.rgn;
++    return Number(Boolean(a && b && a.subtract(b).empty && b.subtract(a).empty));
++  };
++  H['GDI.CombineRgn'] = (target, left, right, mode) => {
++    const dest = region(target), a = region(left)?.rgn, b = region(right)?.rgn;
++    if (!dest || !a || (!b && mode !== 5)) return 0;
++    switch (mode) {
++      case 1: dest.rgn = a.intersect(b); break;
++      case 2: dest.rgn = a.union(b); break;
++      case 3: dest.rgn = a.subtract(b).union(b.subtract(a)); break;
++      case 4: dest.rgn = a.subtract(b); break;
++      case 5: dest.rgn = a.clone(); break;
++      default: return 0;
++    }
++    return dest.rgn.type;
++  };
+   H['GDI.CreateRectRgn'] = (l, t, r, b) => gdi.add({ type: OBJ_RGN, rgn: Rgn.rect(s16(l), s16(t), s16(r), s16(b)) });
+   H['GDI.SetRectRgn'] = (h, l, t, r, b) => { const o = gdi.get(h); if (o) o.rgn = Rgn.rect(s16(l), s16(t), s16(r), s16(b)); };
+   H['GDI.CreateBitmap'] = (w, h, planes, bpp, bits) => {

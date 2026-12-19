@@ -1,0 +1,31 @@
+diff --git a/original-game-decompiled/scripts/ghidra/ExportModule.java b/original-game-decompiled/scripts/ghidra/ExportModule.java
+index 04d5c58..11ded5d 100644
+--- a/original-game-decompiled/scripts/ghidra/ExportModule.java
++++ b/original-game-decompiled/scripts/ghidra/ExportModule.java
+@@ -34,7 +34,7 @@ public class ExportModule extends GhidraScript {
+ 
+     private Res decompile(DecompInterface d, Function f) {
+         Res r = new Res(); r.f = f;
+-        int[] budget = {60, 120};
++        int[] budget = {8, 15};
+         for (int t : budget) {
+             r.attempts++;
+             try {
+@@ -225,7 +225,7 @@ public class ExportModule extends GhidraScript {
+                     for (String s : new String[] {"normalize", "register"}) {
+                         if (styleD != null) styleD.dispose();
+                         styleD = newDecomp(s);
+-                        DecompileResults x = styleD.decompileFunction(f, 60, monitor);
++                        DecompileResults x = styleD.decompileFunction(f, 8, monitor);
+                         if (x.decompileCompleted() && x.getDecompiledFunction() != null && !x.getDecompiledFunction().getC().isBlank()) {
+                             r.code = x.getDecompiledFunction().getC(); r.ok = true; status = "decompiled_style_" + s; fallbackStyle++; fallback = s; break;
+                         }
+@@ -259,7 +259,7 @@ public class ExportModule extends GhidraScript {
+                 Address end = f.getBody().getMaxAddress();
+                 Function th = f.isThunk() ? f.getThunkedFunction(true) : null;
+                 idx.println(row(f.getEntryPoint(), end, f.getBody().getNumAddresses(), perFunc.getOrDefault(f.getEntryPoint(), 0L), f.getName(), f.getParentNamespace().getName(), f.getSignature(), f.getCallingConventionName(), f.isThunk(), th == null ? "" : th.getName(true), f.getSymbol().getSource(), f.getCallingFunctions(monitor).size(), f.getCalledFunctions(monitor).size(), status, r.attempts, "decompiled.c", start, line, pf, ranges(f.getBody()), r.error));
+-                if (++done % 1000 == 0) { println("exported " + done + "/" + funcs.size()); idx.flush(); all.flush(); }
++                if (++done % 250 == 0) { println("exported " + done + "/" + funcs.size()); idx.flush(); all.flush(); }
+                 fut.set(n, null);
+             }
+         } finally {

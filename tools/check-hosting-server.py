@@ -27,10 +27,15 @@ class Handler(serve.Handler):
     def send_head(self):
         plan = json.loads((evidence / 'plan.json').read_text())
         if plan.get('ignoreRange') and plan['ignoreRange'] in self.path:
-            if 'Range' in self.headers:
+            range_header = self.headers.get('Range')
+            if range_header:
                 del self.headers['Range']
-            return super().send_head()
-        if self.command == 'GET' and plan.get('match', '') in self.path and plan:
+            try:
+                return super().send_head()
+            finally:
+                if range_header:
+                    self.headers['Range'] = range_header
+        if self.command == 'GET' and plan.get('id') and plan.get('match', '') in self.path:
             global plan_id, remaining_refusals
             now = time()
             with lock:

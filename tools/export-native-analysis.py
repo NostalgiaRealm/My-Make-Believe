@@ -2,6 +2,7 @@
 """Export address-indexed Win16 analysis for the unique linked game modules."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import json
@@ -96,6 +97,7 @@ def main():
     parser.add_argument("--robot", type=Path, default=robot_snapshot.ROBOT)
     parser.add_argument("--ghidra", default=str(Path.home() / ".local/bin/ghidra-headless"))
     parser.add_argument("--only", default="", help="Optional substring of module ID")
+    parser.add_argument("--jobs", type=int, default=2, choices=(1, 2, 3))
     args = parser.parse_args()
     modules = inventory(args.translation.resolve())
     log_dir = robot_snapshot.ROOT / "work/ghidra-logs"
@@ -107,17 +109,22 @@ def main():
     with TemporaryDirectory(prefix="native-export-", dir=log_dir) as work:
         source = "original-game-decompiled/scripts"
         robot_snapshot.export(args.robot, work, source)
+        robot_snapshot.apply(Path(work), robot_snapshot.ROOT / "tools/robot-decompile.patch")
         scripts = Path(work) / source
         sys.path.insert(0, str(scripts))
         import ne
-        for module in modules:
-            if args.only.casefold() not in module["id"].casefold():
-                continue
+        selected = [module for module in modules if args.only.casefold() in module["id"].casefold()]
+
+        def analyze(module):
             try:
                 export(module, args.ghidra, scripts / "ghidra", ne, log_dir)
+                return None
             except (OSError, ValueError, subprocess.SubprocessError) as error:
-                failed.append(module["id"])
                 print(f"{module['id']}: {error}", file=sys.stderr, flush=True)
+                return module["id"]
+
+        with ThreadPoolExecutor(max_workers=args.jobs) as workers:
+            failed = [identity for identity in workers.map(analyze, selected) if identity]
     return bool(failed)
 
 

@@ -1,0 +1,35 @@
+diff --git a/source/host/kernel16.js b/source/host/kernel16.js
+index 5c53144..a320aed 100644
+--- a/source/host/kernel16.js
++++ b/source/host/kernel16.js
+@@ -117,6 +117,7 @@ export function installKernel(m, sys) {
+   H['KERNEL.GlobalAlloc'] = (flags, size) => m.globalAlloc(flags, size);
+   H['KERNEL.GlobalReAlloc'] = (h, size, flags) => m.globalReAlloc(h, size, flags);
+   H['KERNEL.GlobalFree'] = h => m.globalFree(h);
++  H['KERNEL.GlobalHandle'] = selector => m.globalHandle(selector);
+   H['KERNEL.GlobalLock'] = h => { const s = m.gsel(h); const g = m.globals.get(s); if (!g) return 0; g.lock++; return (s << 16) >>> 0; };
+   H['KERNEL.GlobalUnlock'] = h => { const g = m.globals.get(m.gsel(h)); if (g && g.lock) g.lock--; return g ? g.lock : 0; };
+   H['KERNEL.GlobalSize'] = h => m.globalSize(h);
+diff --git a/source/host/machine16.js b/source/host/machine16.js
+index 598eea0..fc15da7 100644
+--- a/source/host/machine16.js
++++ b/source/host/machine16.js
+@@ -162,6 +162,18 @@ export class Machine16 {
+     return (flags & GMEM_MOVEABLE) ? sel - 1 : sel;
+   }
+   gsel(h) { h &= 0xffff; if (!h) return 0; const s = h | 7; return this.globals.has(s) ? s : (this.globals.has(h) ? h : 0); }
++  globalHandle(value) {
++    if (!value) return 0;
++    const selector = (value & 0xfff8) | 7;
++    // Interior selectors of a large allocation belong to the same arena.
++    for (const [first, arena] of this.globals) {
++      if (selector < first || selector >= first + arena.nsel * 8) continue;
++      const handle = (arena.flags & GMEM_MOVEABLE) ? first - 1 : first;
++      return ((selector << 16) | handle) >>> 0;
++    }
++    const segment = this.meta.segments.find(entry => entry.sel === selector);
++    return segment ? ((selector << 16) | selector) >>> 0 : 0;
++  }
+   globalFree(h) {
+     const sel = this.gsel(h); const g = this.globals.get(sel);
+     if (!g) return h;

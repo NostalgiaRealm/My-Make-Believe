@@ -24,7 +24,7 @@ URL = f'https://games.nostalgiarealm.com/{SLUG}/'
 STATIC = ('versions', 'media', 'wasm', 'music', 'video')
 SHELL = ('index.html', 'release.json')
 DIGEST = re.compile(r'[a-f0-9]{64}')
-OBJECT = re.compile(r'([a-f0-9]{64})(?:\.(?:json|wasm|webm|ogg))?')
+OBJECT = re.compile(r'([a-f0-9]{64})(?:\.(?:json|wasm|webm|ogg|ttf))?')
 
 
 def checksum(path):
@@ -49,6 +49,19 @@ def inventory(directory):
     return entries
 
 
+
+def generation(directory, entries, prefix):
+    children = []
+    for path in sorted(directory.iterdir()):
+        key = prefix + path.name
+        digest = entries.get(key)
+        if digest is None:
+            digest = generation(path, entries, key + '/')
+        children.append([path.name, digest])
+    value = json.dumps(children, ensure_ascii=False, separators=(',', ':')).encode()
+    return hashlib.sha256(value).hexdigest()
+
+
 def load_build(directory, expected=None):
     if directory.is_symlink() or not directory.is_dir():
         raise ValueError(f'Invalid package directory: {directory}')
@@ -63,6 +76,8 @@ def load_build(directory, expected=None):
     required = {prefix + name for name in ('games.json', 'player.js', 'player-worker.js', 'style.css', 'third-party.txt')}
     if not required.issubset(entries):
         raise ValueError('Incomplete browser generation')
+    if generation(directory / prefix, entries, prefix) != version:
+        raise ValueError('Browser generation does not match its versioned file tree')
     index = (directory / 'index.html').read_text()
     if any(f'"{prefix}{name}"' not in index for name in ('player.js', 'style.css', 'third-party.txt')):
         raise ValueError('Mutable launcher does not use this generation')
@@ -72,6 +87,15 @@ def load_build(directory, expected=None):
             continue
         if group not in STATIC[1:] or not (match := OBJECT.fullmatch(name)) or match[1] != digest:
             raise ValueError(f'Invalid immutable object {path}')
+    editions = json.loads((directory / release['manifest']).read_text())
+    if not editions:
+        raise ValueError('Browser build has no editions')
+    for profile in editions.values():
+        media = [entry['url'] for group in ('index', 'movies', 'music') for entry in profile[group].values()]
+        fonts = [entry['url'] for entry in profile['fonts']]
+        for url in [profile['wasm'], profile['metadata'], *media, *fonts]:
+            if not url.startswith('../../') or url[6:] not in entries or url[6:].split('/')[0] not in STATIC[1:]:
+                raise ValueError(f'Edition {profile["edition"]} refers to missing or unexpected content: {url}')
     return version, entries
 
 
@@ -149,6 +173,8 @@ def activate(version):
         with tempfile.TemporaryDirectory(prefix='.upload-', dir=target.parent) as folder:
             temp = Path(folder) / target.name
             shutil.copy2(payload / name, temp)
+            if checksum(temp) != digest:
+                raise ValueError(f'Incoming asset changed during activation: {name}')
             temp.chmod(0o644)
             os.replace(temp, target)
     if not release.exists():
@@ -156,7 +182,10 @@ def activate(version):
             temp = Path(folder) / version
             (temp / SLUG).mkdir(parents=True)
             for name in SHELL:
-                shutil.copy2(payload / name, temp / SLUG / name)
+                target = temp / SLUG / name
+                shutil.copy2(payload / name, target)
+                if checksum(target) != hashes[name]:
+                    raise ValueError(f'Incoming launcher changed during activation: {name}')
             (temp / 'parent.json').write_text(json.dumps(old) + '\n')
             os.replace(temp, release)
     switch('current', version)
@@ -225,7 +254,7 @@ def verify(directory, version, files, full):
     prefix = f'versions/{version}/'
     desired = set(SHELL) | {prefix + name for name in
                            ('player.js', 'player-worker.js', 'games.json', 'third-party.txt', 'style.css')}
-    for extension in ('.wasm', '.webm', '.ogg'):
+    for extension in ('.wasm', '.webm', '.ogg', '.ttf'):
         path = next((name for name in files if name.endswith(extension)), None)
         if path:
             desired.add(path)

@@ -1,0 +1,81 @@
+diff --git a/source/host/user16.js b/source/host/user16.js
+index c5b802c..ce9ca88 100644
+--- a/source/host/user16.js
++++ b/source/host/user16.js
+@@ -239,37 +239,46 @@ export function installUser(m, sys) {
+     w.parent = par;
+     link(w, par, isCh ? 1 : 0);
+     w.style &= ~WS.VISIBLE;
+-    // CREATESTRUCT in task memory (lpCreateParams, hInstance, hMenu, hwndParent, cy, cx, y, x, style, lpszName, lpszClass, dwExStyle)
+-    if (!csBuf) csBuf = (m.gsel(m.globalAlloc(0x42, 0x200)) << 16) >>> 0;
+-    const cs = csFp || csBuf;
+-    if (!csFp) {
+-      m.wr32(cs, param); m.wr16(cs + 4, hInstance); m.wr16(cs + 6, isCh ? menu : w.menu); m.wr16(cs + 8, parent);
+-      m.wr16(cs + 10, cy); m.wr16(cs + 12, cx); m.wr16(cs + 14, y); m.wr16(cs + 16, x); m.wr32(cs + 18, style);
+-      m.putStr(cs + 0x40, title || '', 0x80); m.wr32(cs + 22, cs + 0x40); m.putStr(cs + 0xc0, cls.name, 0x40); m.wr32(cs + 26, cs + 0xc0);
+-      m.wr32(cs + 30, exStyle);
+-    }
+-    // CBT hook (MFC subclasses its windows here)
+-    if (!noHooks && U.hooks.some(h => h.type === 5 && !h.dead)) {
+-      const cbt = csBuf + 0x100; m.wr32(cbt, cs); m.wr16(cbt + 4, 0);
+-      if (callHooks(5, 3, w.hwnd, cbt)) { destroyNow(w); return 0; }
+-    }
+-    // WM_GETMINMAXINFO for top-level and sizable windows (MINMAXINFO: reserved, maxSize, maxPosition, minTrack, maxTrack)
+-    if ((style & WS.THICKFRAME) || !(style & (WS.POPUP | WS.CHILD))) {
+-      minMaxInfo(w);
++    // Keep creation data live across synchronous hooks and nested CreateWindow calls.
++    const titleBytes = csFp ? 0 : Math.min(0xfe00, title.length + 1);
++    const scratchHandle = m.globalAlloc(0x42, 0x200 + titleBytes);
++    if (!scratchHandle) { destroyNow(w); return 0; }
++    const scratch = (m.gsel(scratchHandle) << 16) >>> 0;
++    try {
++      // CREATESTRUCT in task memory (lpCreateParams, hInstance, hMenu, hwndParent, cy, cx, y, x, style, lpszName, lpszClass, dwExStyle)
++      const cs = csFp || scratch;
++      if (!csFp) {
++        m.wr32(cs, param); m.wr16(cs + 4, hInstance); m.wr16(cs + 6, isCh ? menu : w.menu); m.wr16(cs + 8, parent);
++        m.wr16(cs + 10, cy); m.wr16(cs + 12, cx); m.wr16(cs + 14, y); m.wr16(cs + 16, x); m.wr32(cs + 18, style);
++        m.putStr(scratch + 0x200, title, titleBytes);
++        m.wr32(cs + 22, scratch + 0x200);
++        m.putStr(scratch + 0xc0, cls.name, 0x40);
++        m.wr32(cs + 26, scratch + 0xc0);
++        m.wr32(cs + 30, exStyle);
++      }
++      // CBT hook (MFC subclasses its windows here)
++      if (!noHooks && U.hooks.some(h => h.type === 5 && !h.dead)) {
++        const cbt = scratch + 0x100; m.wr32(cbt, cs); m.wr16(cbt + 4, 0);
++        if (callHooks(5, 3, w.hwnd, cbt)) { destroyNow(w); return 0; }
++      }
++      // WM_GETMINMAXINFO for top-level and sizable windows (MINMAXINFO: reserved, maxSize, maxPosition, minTrack, maxTrack)
++      if ((style & WS.THICKFRAME) || !(style & (WS.POPUP | WS.CHILD))) {
++        minMaxInfo(w);
++        if (W_(w.hwnd) !== w) return 0;
++      }
++      if (!send(w.hwnd, WM.NCCREATE, 0, cs)) { destroyNow(w); return 0; }
++      // WM_NCCALCSIZE: the frame metrics are ours; the message is sent for the procedures that look at it
++      { const nc = scratch + 0x160; const pr = isCh ? pw.client : { l: 0, t: 0 }; wrRectRaw(nc, R.off(w.rect, -pr.l, -pr.t)); send(w.hwnd, WM.NCCALCSIZE, 0, nc); }
++      calcClient(w);
++      if ((send(w.hwnd, WM.CREATE, 0, cs) << 16 >> 16) === -1) { destroyWindow(w.hwnd); return 0; }
+       if (W_(w.hwnd) !== w) return 0;
+-    }
+-    if (!send(w.hwnd, WM.NCCREATE, 0, cs)) { destroyNow(w); return 0; }
+-    // WM_NCCALCSIZE: the frame metrics are ours; the message is sent for the procedures that look at it
+-    { const nc = csBuf + 0x160; const pr = isCh ? pw.client : { l: 0, t: 0 }; wrRectRaw(nc, R.off(w.rect, -pr.l, -pr.t)); send(w.hwnd, WM.NCCALCSIZE, 0, nc); }
+-    calcClient(w);
+-    if ((send(w.hwnd, WM.CREATE, 0, cs) << 16 >> 16) === -1) { destroyWindow(w.hwnd); return 0; }
+-    if (W_(w.hwnd) !== w) return 0;
+-    send(w.hwnd, WM.SIZE, 0, ((w.client.b - w.client.t) << 16) | (w.client.r - w.client.l));
+-    send(w.hwnd, WM.MOVE, 0, (((w.client.t - (isCh ? pw.client.t : 0)) & 0xffff) << 16) | ((w.client.l - (isCh ? pw.client.l : 0)) & 0xffff));
+-    if (isCh && !(w.exStyle & 4)) send(parent, WM.PARENTNOTIFY, WM.CREATE, ((w.hwnd << 16) | (w.id & 0xffff)) >>> 0);
+-    if (style & WS.MAXIMIZE) showWindow(w.hwnd, 3);
+-    if (style & WS.VISIBLE) showWindow(w.hwnd, style & WS.MAXIMIZE ? 3 : 5);
+-    return w.hwnd;
++      send(w.hwnd, WM.SIZE, 0, ((w.client.b - w.client.t) << 16) | (w.client.r - w.client.l));
++      send(w.hwnd, WM.MOVE, 0, (((w.client.t - (isCh ? pw.client.t : 0)) & 0xffff) << 16) | ((w.client.l - (isCh ? pw.client.l : 0)) & 0xffff));
++      if (isCh && !(w.exStyle & 4)) send(parent, WM.PARENTNOTIFY, WM.CREATE, ((w.hwnd << 16) | (w.id & 0xffff)) >>> 0);
++      if (style & WS.MAXIMIZE) showWindow(w.hwnd, 3);
++      if (style & WS.VISIBLE) showWindow(w.hwnd, style & WS.MAXIMIZE ? 3 : 5);
++      return w.hwnd;
++    } finally { m.globalFree(scratchHandle); }
+   }
+   U.createWindow = createWindow;
+   function destroyNow(w) {

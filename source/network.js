@@ -1,5 +1,6 @@
 const retryDelays = [1000, 2000, 4000, 8000, 16000, 30000];
 const maximumDelay = 60000;
+export const networkStateBytes = 2 * BigInt64Array.BYTES_PER_ELEMENT;
 
 function delayFor(header, attempt) {
   if (header !== null && /^\d+$/.test(header.trim())) {
@@ -23,7 +24,7 @@ export class DownloadError extends Error {
   }
 }
 
-export function createNetwork(buffer, report = () => {}) {
+export function createNetwork(buffer, report = () => {}, waitForPlayer) {
   const shared = buffer && new BigInt64Array(buffer);
   let localDeadline = 0;
   let queue = Promise.resolve();
@@ -68,12 +69,17 @@ export function createNetwork(buffer, report = () => {}) {
 
   return {
     wait,
+    resume() {
+      Atomics.add(shared, 1, 1n);
+      Atomics.notify(shared, 1);
+    },
     fetch(url, options, accepted = [200]) {
       const result = queue.then(() => download(url, options, accepted));
       queue = result.catch(() => {});
       return result;
     },
     read(url, accepted, range) {
+      let paused = false;
       for (let attempt = 0; ; attempt++) {
         for (let ms; (ms = remaining()) > 0;) {
           if (!shared) throw new Error('Synchronous downloads require worker isolation');
@@ -85,13 +91,22 @@ export function createNetwork(buffer, report = () => {}) {
         if (range) request.setRequestHeader('Range', range);
         request.send();
         if (accepted.includes(request.status)) {
-          if (attempt) report(null);
+          if (attempt || paused) report(null);
           return request;
         }
-        if (!allowedToRetry(request.status) || attempt === retryDelays.length) {
-          throw new DownloadError(url, request.status);
+        if (!allowedToRetry(request.status)) throw new DownloadError(url, request.status);
+        if (attempt === retryDelays.length) {
+          const error = new DownloadError(url, request.status);
+          if (!shared || !waitForPlayer) throw error;
+          const ticket = Atomics.load(shared, 1);
+          waitForPlayer(error);
+          Atomics.wait(shared, 1, ticket);
+          // Keep the Win16 call stack and virtual drive alive while the player decides.
+          attempt = -1;
+          paused = true;
+        } else {
+          pause(request.getResponseHeader('Retry-After'), attempt, url, request.status);
         }
-        pause(request.getResponseHeader('Retry-After'), attempt, url, request.status);
       }
     },
   };
@@ -133,7 +148,12 @@ export class RangedFile {
     const cached = this.chunks.get(start);
     if (cached) return cached;
     const end = Math.min(this.size, start + this.chunkSize) - 1;
-    const response = this.network.read(this.url, [200, 206], `bytes=${start}-${end}`);
+    const interval = `${start}-${end}`;
+    const url = new URL(this.url);
+    // Keep different blocks out of the same HTTP cache entry. Otherwise Chrome
+    // can attach an older block's If-Range validator to a new interval.
+    url.searchParams.set('block', interval);
+    const response = this.network.read(url, [200, 206], 'bytes=' + interval);
     const bytes = new Uint8Array(response.response);
     if (response.status === 200) {
       if (bytes.length !== this.size || response.getResponseHeader('Content-Range')) {

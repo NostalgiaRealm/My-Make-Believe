@@ -125,17 +125,23 @@ try {
           await page.waitForFunction(() => Number(document.querySelector('#status').dataset.frame) >= 1,
             null, { timeout: 5000 });
           await capture('demo-notice');
-          if (route.game === 'isle') await page.mouse.click(...await locate(320, 322));
+          if (route.game === 'isle') await page.mouse.click(...await locate(320, 322), { delay: 100 });
           else await page.keyboard.press('Enter');
         }
-        if (route.game === 'isle' && !route.edition.endsWith('-demo')) {
-          await video.waitFor({ state: 'visible', timeout: 5500 });
-          await delay(450);
-          if (args[0] === 'natural') await video.waitFor({ state: 'hidden', timeout: 90000 });
-          else {
+        if (route.game === 'isle') {
+          await page.waitForFunction(() => {
+            const status = document.querySelector('#status');
+            return !document.querySelector('video').hidden || status.dataset.state === 'error'
+              || Number(status.dataset.frame) >= 3;
+          }, null, { timeout: 8000 });
+          if (await video.isVisible()) {
+            await delay(450);
             await capture('intro');
-            await page.keyboard.press('KeyE');
-            await video.waitFor({ state: 'hidden', timeout: 5000 });
+            if (args[0] === 'natural') await video.waitFor({ state: 'hidden', timeout: 90000 });
+            else {
+              await page.keyboard.press('KeyE');
+              await video.waitFor({ state: 'hidden', timeout: 5000 });
+            }
           }
         }
         await page.waitForFunction(() => {
@@ -145,6 +151,8 @@ try {
         if (await status.getAttribute('data-state') !== 'running') throw new Error(await status.textContent());
         break;
       }
+      case 'hold': await page.keyboard.down(args[0]); break;
+      case 'release': await page.keyboard.up(args[0]); break;
       case 'click':
         await page.mouse.move(...await locate(args[0], args[1]));
         await delay(120);

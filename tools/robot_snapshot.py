@@ -19,5 +19,9 @@ def export(robot, destination, *paths):
 
 def apply(destination, patch, *selection):
     patch = Path(patch).resolve()
+    # Git run below a checked-out project limits patches to that subdirectory.
+    # The export is its own source root, including inside a release checkout.
+    if not (destination / ".git").exists():
+        subprocess.run(["git", "init", "--quiet"], cwd=destination, check=True)
     subprocess.run(["git", "apply", *selection, str(patch)], cwd=destination, check=True)
     return {"name": patch.name, "sha256": hashlib.sha256(patch.read_bytes()).hexdigest()}

@@ -58,6 +58,12 @@ class Handler(SimpleHTTPRequestHandler):
         self.root = Path(directory)
         super().__init__(*args, directory=directory, **kwargs)
 
+    def handle(self):
+        try:
+            super().handle()
+        except (BrokenPipeError, ConnectionResetError, ssl.SSLEOFError):
+            pass
+
     def send_response(self, code, message=None):
         self.status = int(code)
         self.response_info = {}

@@ -100,6 +100,24 @@ async function allowMicrophone() {
   }
 }
 
+function showNotices(parent, url) {
+  const notice = new BrowserWindow({
+    parent,
+    title: 'Third-party notices',
+    show: false,
+    width: 720,
+    height: 600,
+    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, javascript: false },
+  });
+  notice.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  notice.webContents.on('will-navigate', event => event.preventDefault());
+  notice.once('ready-to-show', () => notice.show());
+  notice.loadURL(url).catch(error => {
+    console.error(error.message);
+    notice.destroy();
+  });
+}
+
 function createWindow() {
   const window = new BrowserWindow({
     title: APP_NAME,
@@ -124,10 +142,20 @@ function createWindow() {
   window.on('closed', () => { mainWindow = null; });
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   for (const name of ['will-navigate', 'will-redirect']) {
-    window.webContents.on(name, (event, url) => { if (!isMainPage(url)) event.preventDefault(); });
+    window.webContents.on(name, (event, url) => {
+      if (isMainPage(url)) return;
+      event.preventDefault();
+      const resource = gameURL(url)?.pathname ?? '';
+      if (name === 'will-navigate' && /^\/(?:versions\/[0-9a-f]{64}\/)?third-party\.txt$/.test(resource)) {
+        showNotices(window, url);
+      }
+    });
   }
   window.webContents.on('will-attach-webview', event => event.preventDefault());
-  window.loadURL(START_URL).catch(error => {
+  window.loadURL(START_URL).then(() => {
+    // Desktop runners can defer a hidden window's first paint indefinitely.
+    if (!window.isDestroyed() && !window.isVisible()) window.show();
+  }).catch(error => {
     dialog.showErrorBox(APP_NAME, 'Could not open the offline collection.\n' + error.message);
     window.destroy();
   });

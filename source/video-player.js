@@ -44,13 +44,29 @@ export class VideoPlayer {
       video.src = url.href;
       video.currentTime = startMs / 1000;
       video.hidden = false;
-      await video.play();
+      let cleanup;
+      // A seek or subsequent range can fail after play() has already resolved.
+      const playback = new Promise((resolve, reject) => {
+        const failed = () => reject(new Error(video.error?.message || 'The video could not load'));
+        const aborted = () => reject(signal.reason);
+        video.addEventListener('ended', resolve, { once: true });
+        video.addEventListener('error', failed, { once: true });
+        signal.addEventListener('abort', aborted, { once: true });
+        cleanup = () => {
+          video.removeEventListener('ended', resolve);
+          video.removeEventListener('error', failed);
+          signal.removeEventListener('abort', aborted);
+        };
+      });
+      try { await Promise.all([video.play(), playback]); }
+      finally { cleanup(); }
     };
     try {
       await begin();
     } catch (error) {
       signal.throwIfAborted();
       if (error.name === 'NotAllowedError' || !video.error) throw error;
+      startMs = Math.max(startMs, video.currentTime * 1000);
       // The video element does not expose the HTTP status. Probe one byte before
       // letting it retry, so server limits and HTML error pages can be detected.
       const res = await network.fetch(url, { headers: { Range: 'bytes=0-0' }, signal }, [200, 206]);
@@ -70,5 +86,9 @@ export class VideoPlayer {
     this.movie?.abort();
     this.element.pause();
     this.element.hidden = true;
+    if (this.element.hasAttribute('src')) {
+      this.element.removeAttribute('src');
+      this.element.load();
+    }
   }
 }

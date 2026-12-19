@@ -102,15 +102,15 @@ def verify(archive, evidence):
             if any(start['firstVerifiedChooserSeconds'] is None for start in report['normalLaunches']):
                 raise RuntimeError('No chooser appeared on a normal Wine launch. See passive desktop captures.')
 
-            launcher = directory / 'playwright-wine'
-            launcher.write_text('#!/bin/sh\nexec wine "$MMB_WINDOWS_EXE" "$@"\n', encoding='utf-8')
-            launcher.chmod(0o700)
             profile = directory / 'saved-profile'
-            with (evidence / 'playwright-wine.log').open('w') as log:
-                run(['node', ROOT / 'tools' / 'check-desktop.mjs', launcher, evidence / 'interactive'],
-                    {**env, 'MMB_WINDOWS_EXE': winepath(exe), 'MMB_WINE': '1',
-                     'MMB_DESKTOP_CAPTURE': '1', 'MMB_DESKTOP_PROFILE': str(profile)},
-                    stdout=log, stderr=subprocess.STDOUT, timeout=160)
+            try:
+                with (evidence / 'playwright-wine.log').open('w') as log:
+                    run(['node', ROOT / 'tools' / 'check-desktop.mjs', exe, evidence / 'interactive'],
+                        {**env, 'MMB_WINE': '1', 'MMB_DESKTOP_CAPTURE': '1', 'MMB_DESKTOP_PROFILE': str(profile)},
+                        stdout=log, stderr=subprocess.STDOUT, timeout=180)
+            finally:
+                run(['wineserver', '-k'], env, timeout=10)
+                run(['wineserver', '-w'], env, timeout=12)
             report['normalLaunches'].append(observe('03-returning-profile', exe, winepath(profile), evidence, env))
             if report['normalLaunches'][-1]['firstVerifiedChooserSeconds'] is None:
                 raise RuntimeError('The returning Wine profile did not show a chooser before input.')

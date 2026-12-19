@@ -7,17 +7,11 @@ import { createNetwork, RangedFile, readMedia } from './network.js';
 
 const assetURL = path => new URL(path, import.meta.url);
 
-async function loadFonts(network) {
-  const families = [['PortSans', 'Sans'], ['PortSerif', 'Serif'], ['PortMono', 'Mono']];
-  for (const [family, file] of families) {
-    for (const [style, weight] of [['Regular', '400'], ['Bold', '700']]) {
-      const url = assetURL(`fonts/Liberation${file}-${style}.ttf`);
-      const res = await network.fetch(url, undefined, [200, 404]);
-      if (res.ok) {
-        const font = new FontFace(family, await res.arrayBuffer(), { weight });
-        self.fonts.add(await font.load());
-      }
-    }
+async function loadFonts(network, fonts) {
+  for (const { family, weight, url } of fonts) {
+    const response = await network.fetch(assetURL(url));
+    const font = new FontFace(family, await response.arrayBuffer(), { weight });
+    self.fonts.add(await font.load());
   }
 }
 
@@ -32,13 +26,13 @@ self.onmessage = async ({ data }) => {
 };
 
 async function start({ profile, channel, downloads, files, audio, microphone, debug }) {
-  const network = createNetwork(downloads, details => self.postMessage({ type: 'network', details }));
-  const [meta, module, api] = await Promise.all([
-    network.fetch(assetURL(profile.metadata)).then(r => r.json()),
-    WebAssembly.compileStreaming(network.fetch(assetURL(profile.wasm))),
-    network.fetch(assetURL('runtime/host/win16-api.json')).then(r => r.json()),
-    loadFonts(network),
-  ]);
+  const network = createNetwork(downloads,
+    details => self.postMessage({ type: 'network', details }),
+    error => self.postMessage({ type: 'download-paused', message: error.message }));
+  const meta = await network.fetch(assetURL(profile.metadata)).then(r => r.json());
+  const module = await WebAssembly.compileStreaming(network.fetch(assetURL(profile.wasm)));
+  const api = await network.fetch(assetURL('runtime/host/win16-api.json')).then(r => r.json());
+  await loadFonts(network, profile.fonts);
   const ctl = new Int32Array(channel.ctl);
   const buffer = new Uint8Array(channel.frame);
   const ring = new RingReader(channel);
@@ -71,6 +65,7 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
   }
 
   const { m, sys } = await createSystem({ meta, api, module, io: {
+    language: profile.language,
     ansi: editionAnsi(profile.language),
     clock, present,
     canvas: (w, h) => new OffscreenCanvas(w, h),

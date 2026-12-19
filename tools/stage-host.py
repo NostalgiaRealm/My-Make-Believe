@@ -31,6 +31,11 @@ def stage(robot, out, baseline=False, host_patch=None, operand_patch=None):
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-mmio.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-stream-archive.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-codepage.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-gdi-layout.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-create-window.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-regions.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-dialog-labels.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-global-handle.patch"))
         source = base / "source"
         if not baseline:
             subprocess.run([sys.executable, str(ROOT / "tools" / "extend-win16-api.py"),

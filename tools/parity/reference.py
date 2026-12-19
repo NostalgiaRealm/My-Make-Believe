@@ -88,7 +88,7 @@ def prepare(stage, out, case):
             shutil.copyfile(origin, target)
         else:
             target.symlink_to(origin)
-    driver = Path("work/parity/native-probe/C/WINDOWS/SYSTEM/VBMOUSE.DRV")
+    driver = Path("work/parity/reference-input/VBMOUSE.DRV")
     dest = drives["C"] / "WINDOWS/SYSTEM/VBMOUSE.DRV"
     shutil.copyfile(driver, dest)
     system = drives["C"] / "WINDOWS/SYSTEM.INI"
@@ -103,7 +103,7 @@ def start(drives, guest, out, log):
         "dosbox", "-noprimaryconf", "-nolocalconf", "-fullscreen",
         "-set", "sdl output=texture", "-set", "sdl texture_renderer=software",
         "-set", "mouse mouse_capture=seamless", "-set", "mouse mouse_raw_input=false",
-        "-set", "dosbox cycles=30000", "-set", f"capture capture_dir={out}",
+        "-set", "cpu cpu_cycles_protected=60000", "-set", f"capture capture_dir={out}",
         "-c", f'mount c "{drives["C"]}"',
         "-c", f'mount d "{drives["D"]}" -t cdrom',
         "-c", "c:", "-c", f"cd {PureWindowsPath(guest).parent}", "-c", f"C:\\WINDOWS\\WIN {guest}",
@@ -156,20 +156,16 @@ def main():
                     stop(emulator)
                     emulator = start(drives, guest, out, log)
                 elif action == "wait-for-front-room":
-                    # The timing of the guest's animated title depends on the platform.
-                    # Advance one skippable segment at a time until the flags and toy appear.
+                    # Keep the original opening reviewable by letting it finish naturally.
                     compare_to = attempt / "browser/front-room.png"
                     sample = out / "front-room.png"
-                    key = "Escape"
-                    for _ in range(20):
+                    for _ in range(84):
                         capture(sample)
-                        if changed_share(compare_to, sample, (423, 55, 574, 187), 45) < 0.28:
+                        if changed_share(compare_to, sample, (423, 55, 574, 187), 45) < 0.24:
                             break
-                        if case["game"] == "castle":
-                            input_device(click(450, 295))
-                        else:
-                            input_device([f"key {key}", *click(450, 295)])
-                        time.sleep(0.65)
+                        time.sleep(0.9)
+                    else:
+                        raise RuntimeError("The original front-room controls were not reached.")
                 else:
                     raise ValueError(f"Unknown reference action {action}")
         finally:

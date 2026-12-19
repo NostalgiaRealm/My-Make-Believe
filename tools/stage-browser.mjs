@@ -57,13 +57,16 @@ try {
   cpSync(resolve(root, 'source'), release, { recursive: true });
   cpSync(runtime, join(release, 'runtime'), { recursive: true });
   for (const dir of ['media', 'wasm', 'versions']) mkdirSync(join(staging, dir));
-  mkdirSync(join(release, 'fonts'));
+  const fonts = [];
   for (const family of ['sans', 'serif', 'mono']) {
     const title = family[0].toUpperCase() + family.slice(1);
-    for (const weight of ['Regular', 'Bold']) {
-      const file = 'Liberation' + title + '-' + weight + '.ttf';
+    for (const [style, weight] of [['Regular', '400'], ['Bold', '700']]) {
+      const file = 'Liberation' + title + '-' + style + '.ttf';
       const source = '/usr/share/fonts/liberation-' + family + '-fonts/' + file;
-      if (existsSync(source)) copyFileSync(source, join(release, 'fonts', file));
+      if (!existsSync(source)) continue;
+      const name = 'media/' + digestFile(source) + '.ttf';
+      copyFileSync(source, join(staging, name), constants.COPYFILE_FICLONE);
+      fonts.push({ family: 'Port' + title, weight, url: fromRelease(name) });
     }
   }
 
@@ -109,7 +112,9 @@ try {
       copyFileSync(base + '.wasm', join(staging, wasm));
     }
     if (!existsSync(join(staging, metadata))) copyFileSync(base + '.meta.json', join(staging, metadata));
-    profiles[profile.edition] = { ...profile, wasm: fromRelease(wasm), metadata: fromRelease(metadata), index, movies, music };
+    profiles[profile.edition] = {
+      ...profile, wasm: fromRelease(wasm), metadata: fromRelease(metadata), fonts, index, movies, music,
+    };
   }
   rmSync(intermediate, { recursive: true, force: true });
   writeFileSync(join(release, 'games.json'), JSON.stringify(profiles));

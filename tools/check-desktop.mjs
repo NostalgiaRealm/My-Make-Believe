@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { execFileSync, spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const [exeArg, evidenceArg] = process.argv.slice(2);
 if (!exeArg || !evidenceArg) {
@@ -13,13 +15,14 @@ if (!exeArg || !evidenceArg) {
 const require = createRequire(process.env.MMB_DESKTOP_DEPS
   ? path.resolve(process.env.MMB_DESKTOP_DEPS, 'package.json')
   : new URL('../desktop/package.json', import.meta.url));
-const { _electron } = require('playwright');
+const { _electron, chromium } = require('playwright');
+const wine = process.env.MMB_WINE === '1';
 const exe = path.resolve(exeArg);
 const out = path.resolve(evidenceArg);
 const evidenceProfile = process.env.MMB_DESKTOP_PROFILE;
 const profile = evidenceProfile ? path.resolve(evidenceProfile) : await mkdtemp(path.join(tmpdir(), 'mmb-desktop-profile-'));
 if (evidenceProfile) await mkdir(profile, { recursive: false });
-const profileForApp = process.env.MMB_WINE === '1'
+const profileForApp = wine
   ? execFileSync('winepath', ['-w', profile], { encoding: 'utf8' }).trim()
   : profile;
 const report = { platform: process.platform, arch: process.arch, exe, starts: [], games: {} };
@@ -48,23 +51,85 @@ const testCases = [
 
 await mkdir(out, { recursive: true });
 
+async function launchWine(name, env) {
+  // Pipe-based Node inspection is unreliable through Wine. Attach to Chromium's
+  // local DevTools port and drive the same visible, packaged renderer directly.
+  const log = path.join(out, name + '-wine-runtime.log');
+  const file = await open(log, 'w');
+  const child = spawn('wine', [exe, '--remote-debugging-port=0'], {
+    env, stdio: ['ignore', file.fd, file.fd],
+  });
+  const exited = once(child, 'exit');
+  await file.close();
+  let browser;
+  try {
+    let endpoint;
+    for (let attempt = 0; attempt < 120 && !endpoint; attempt++) {
+      if (child.exitCode !== null) throw Error('Wine exited before the game opened');
+      endpoint = /DevTools listening on (ws:\/\/127\.0\.0\.1:\d+\/devtools\/browser\/\S+)/.exec(await readFile(log, 'utf8'))?.[1];
+      if (!endpoint) await delay(250);
+    }
+    if (!endpoint) throw Error('Wine DevTools did not become ready');
+    browser = await chromium.connectOverCDP(endpoint, { timeout: 10000 });
+    const context = browser.contexts()[0];
+    const page = context.pages()[0] ?? await context.waitForEvent('page', { timeout: 10000 });
+    const runtime = /Electron\/([\d.]+)/.exec(await page.evaluate(() => navigator.userAgent))?.[1];
+    const { version } = JSON.parse(await readFile(path.join(path.dirname(exe), 'resources', 'app', 'package.json'), 'utf8'));
+    const details = {
+      version, electron: runtime, packaged: Boolean(runtime), arch: 'x64',
+      platform: 'win32 via Wine', visible: await page.evaluate(() => document.visibilityState === 'visible'),
+    };
+    return {
+      page, details,
+      app: {
+        async close() {
+          await browser.close().catch(() => {});
+          if (child.exitCode === null) child.kill();
+        },
+        async closeWindow() {
+          const inspector = await context.newCDPSession(page);
+          await Promise.all([
+            page.waitForEvent('close', { timeout: 10000 }),
+            inspector.send('Page.close').catch(error => {
+              if (!page.isClosed()) throw error;
+            }),
+          ]);
+          const naturalExit = await Promise.race([exited.then(() => true), delay(10000, false)]);
+          assert.equal(naturalExit, true, 'Windows process should exit when its window is closed');
+          await browser.close().catch(() => {});
+        },
+      },
+    };
+  } catch (error) {
+    await browser?.close().catch(() => {});
+    if (child.exitCode === null) child.kill();
+    throw error;
+  }
+}
+
 async function launch(name) {
   const env = { ...process.env, MMB_USER_DATA: profileForApp };
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.MMB_DESKTOP_SITE;
-  const args = process.platform === 'linux' && !process.env.MMB_WINE ? ['--ozone-platform=x11'] : [];
-  const app = await _electron.launch({ executablePath: exe, env, args, timeout: 60000 });
+  const args = process.platform === 'linux' ? ['--ozone-platform=x11'] : [];
+  const started = Date.now();
+  const wineApp = wine ? await launchWine(name, env) : null;
+  const app = wineApp?.app ?? await _electron.launch({ executablePath: exe, env, args, timeout: 60000 });
   try {
-    const page = await app.firstWindow({ timeout: 30000 });
-    const details = await app.evaluate(({ app, BrowserWindow }) => {
+    const page = wineApp?.page ?? await app.firstWindow({ timeout: 30000 });
+    await page.locator('[data-edition="castle-en"]').waitFor({ timeout: 15000 });
+    const details = wineApp?.details ?? await app.evaluate(async ({ app, BrowserWindow }) => {
       const window = BrowserWindow.getAllWindows()[0];
+      for (let attempt = 0; attempt < 30 && !window.isVisible(); attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
       return {
         version: app.getVersion(), electron: process.versions.electron, packaged: app.isPackaged,
         arch: process.arch, platform: process.platform, visible: window.isVisible(),
       };
     });
-    report.starts.push({ name, ...details });
-    await page.locator('[data-edition="castle-en"]').waitFor({ timeout: 15000 });
+    const editions = await page.locator('[data-edition]').evaluateAll(nodes => nodes.map(node => node.dataset.edition));
+    report.starts.push({ name, ...details, elapsedMs: Date.now() - started, editions });
     await page.screenshot({ path: path.join(out, name + '-before-input.png') });
     if (process.env.MMB_DESKTOP_CAPTURE === '1') {
       execFileSync('import', ['-window', 'root', path.join(out, name + '-desktop-before-input.png')]);
@@ -75,6 +140,7 @@ async function launch(name) {
     assert.equal(await page.evaluate(() => typeof mmbDesktop.print), 'function');
     assert.equal(await page.evaluate(() => typeof process), 'undefined');
     await page.context().setOffline(true);
+    assert.equal(await page.evaluate(() => navigator.onLine), false);
     assert.equal(await page.evaluate(async () => {
       try { await fetch('https://example.invalid/'); } catch { return true; }
       return false;
@@ -87,6 +153,7 @@ async function launch(name) {
 }
 
 async function closeWindow(app, page) {
+  if (wine) return app.closeWindow();
   const window = await app.browserWindow(page);
   try {
     await Promise.all([
@@ -265,7 +332,38 @@ try {
   }
 
   opened = await launch('03-cold-launch');
-  await closeWindow(opened.app, opened.page);
+  try {
+    report.editions = [];
+    for (const edition of report.starts[0].editions) {
+      if (testCases.some(game => game.edition === edition)) continue;
+      await opened.page.locator('[data-edition="' + edition + '"]').click();
+      if (edition.endsWith('-demo')) {
+        await opened.page.waitForFunction(() => Number(document.querySelector('#status').dataset.frame) >= 1);
+        if (edition === 'isle-pl-demo') await clickList(opened.page, [[320, 320, 300]]);
+        else await opened.page.keyboard.press('Enter');
+      }
+      if (edition.startsWith('isle-')) {
+        await opened.page.waitForFunction(() => {
+          const status = document.querySelector('#status');
+          return !document.querySelector('video').hidden || status.dataset.state === 'error'
+            || Number(status.dataset.frame) >= 3;
+        }, null, { timeout: 10000 });
+        if (await opened.page.locator('video').isVisible()) await opened.page.keyboard.press('KeyE');
+      }
+      const result = await opened.page.waitForFunction(() => {
+        const status = document.querySelector('#status');
+        return ['error', 'exited'].includes(status.dataset.state) || Number(status.dataset.frame) >= 3
+          ? { state: status.dataset.state, frame: Number(status.dataset.frame), notice: status.textContent }
+          : false;
+      }, null, { timeout: 10000 }).then(result => result.jsonValue());
+      report.editions.push({ edition, ...result });
+      assert.equal(result.state, 'running', edition + ' should boot offline');
+      assert.ok(result.frame >= 3, edition + ' should display original frames');
+      await opened.page.locator('#leave').click();
+    }
+  } finally {
+    await closeWindow(opened.app, opened.page);
+  }
   report.result = 'passed';
 } catch (error) {
   report.result = 'failed';
