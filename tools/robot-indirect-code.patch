@@ -30,3 +30,23 @@ diff --git a/original-game-decompiled/scripts/disasm16.py b/original-game-decomp
      n = None
      doubled = False
      for p in reversed(prev):
+@@ -199,6 +221,19 @@ def run(path, outdir):
+         _, _, atype, kind, tgt, add = st
+         if kind != 'internal' or atype != 2 or not isinstance(tgt[0], int) or tgt[0] not in m.code: continue
+         d = n.segs[seg-1].data
++        # The compiler can initialize a far callback with two word stores.
++        # The relocation identifies the selector immediate in the second
++        # `mov word ptr es:[disp16], imm16`. The previous store supplies the
++        # offset; the destinations must be adjacent words of that pointer.
++        if (
++            seg in m.code and site >= 12
++            and d[site-12:site-9] == d[site-5:site-2] == b'\x26\xc7\x06'
++        ):
++            low, off = struct.unpack_from('<HH', d, site-9)
++            high = struct.unpack_from('<H', d, site-2)[0]
++            if ((low + 2) & 0xFFFF) == high and off < m.code[tgt[0]].length:
++                cands[(tgt[0], off)].add('split_farptr:%d:%04x' % (seg, site))
++                continue
+         if seg in m.code and site >= 3 and d[site-3] == 0x9a:
+             roots[(tgt[0], struct.unpack_from('<H', d, site-2)[0])].add('callf')
+             continue

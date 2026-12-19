@@ -169,7 +169,7 @@ def inspect_and_build(args, snapshot, patches):
     discovery_patches = []
     if args.build and not (args.stock or args.baseline):
         discovery_patches.append(robot_snapshot.apply(
-            snapshot, ROOT / "tools" / "robot-quotient-tables.patch"
+            snapshot, ROOT / "tools" / "robot-indirect-code.patch"
         ))
     sys.path[:0] = [str(snapshot / "original-game-decompiled" / "scripts"),
                     str(snapshot / "tools" / "recomp")]
