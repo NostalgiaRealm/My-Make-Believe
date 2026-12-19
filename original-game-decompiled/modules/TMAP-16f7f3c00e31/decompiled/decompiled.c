@@ -1,8 +1,8 @@
 /* Ghidra 12.1.4 generated C-like pseudocode for TMAP.DLL.
  * Not original source. Names and types are inferred unless a header says otherwise. Not verified to compile. */
 
-/* ==== FUN_1000_0000 @ 1000:0000 ==== 
- * signature: undefined2 __cdecl16far FUN_1000_0000(void)
+/* ==== switchD_1000:0dab::caseD_10 @ 1000:0000 ==== 
+ * signature: undefined2 __cdecl16far caseD_10(void)
  * body: 1000:0000-1000:0029
  * note: Title:  TMAP Windows Dynamic Link Library Format: New Executable (NE) Windows CRC:    00000000  Program Entry Point (CS:IP):   0001:2df4 Initial Stack Pointer (SS:SP): 0000:0000 Auto Data Segment Index:       0003 Initial Heap Size:             0000 Initial Stack Size:            0000 Minimum Code Swap Size:        0000  Linker Version:  5.60 Target OS:       Windows Windows Version: 3.10  Program Flags:     01         Single Data Application Flags: 83         Windows P.M. API         Library Module Other Flags:       08 
  */
@@ -30,7 +30,7 @@
    Other Flags:       08
     */
 
-undefined2 __cdecl16far FUN_1000_0000(void)
+undefined2 __cdecl16far switchD_1000:0dab::caseD_10(void)
 
 {
   long lVar1;
@@ -861,6 +861,1089 @@ FUN_1000_0d22(undefined2 param_1,undefined2 param_2,undefined2 param_3,undefined
 
 
 
+/* ==== FUN_1000_0d52 @ 1000:0d52 ==== 
+ * signature: undefined1 * __stdcall16far FUN_1000_0d52(undefined1 * param_1, undefined2 param_2, int param_3)
+ * body: 1000:0050-1000:0082;1000:0d52-1000:0daf;1000:0dbe-1000:0dc2
+ */
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Instruction at (ram,0x10000e66) overlaps instruction at (ram,0x10000e64)
+    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined1 * __stdcall16far FUN_1000_0d52(undefined1 *param_1,undefined2 param_2,int param_3)
+
+{
+  byte *pbVar1;
+  uint *puVar2;
+  uint uVar3;
+  undefined3 uVar4;
+  char *pcVar5;
+  undefined1 *puVar6;
+  byte bVar7;
+  int iVar8;
+  uint uVar9;
+  undefined1 *puVar10;
+  char cVar12;
+  int iVar11;
+  int in_CX;
+  int in_DX;
+  byte bVar13;
+  undefined2 in_BX;
+  undefined1 uVar14;
+  undefined1 *puVar15;
+  undefined2 unaff_BP;
+  char *unaff_SI;
+  char *unaff_DI;
+  undefined2 unaff_ES;
+  undefined2 uVar16;
+  undefined2 unaff_SS;
+  undefined4 uVar17;
+  undefined2 in_stack_00000000;
+  int iStack_4;
+  
+  puVar15 = &stack0xfffe;
+  puVar10 = (undefined1 *)(param_3 - 10);
+  if ((undefined1 *)0x3c < puVar10) {
+    return puVar10;
+  }
+  uVar14 = (undefined1)((uint)in_BX >> 8);
+  uVar9 = CONCAT11(uVar14,10);
+  cVar12 = (char)((uint)puVar10 % 10);
+  puVar6 = (undefined1 *)CONCAT11(cVar12,(char)((uint)puVar10 / 10));
+  if (cVar12 != '\0') {
+    return puVar6;
+  }
+  pcVar5 = (char *)((int)puVar6 * 2);
+  bVar7 = (byte)in_DX;
+  bVar13 = (byte)pcVar5;
+  switch(puVar10) {
+  case (undefined1 *)0x0:
+    puVar10 = (undefined1 *)FUN_1000_0dc4();
+    break;
+  case (undefined1 *)0x1:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x2:
+    iVar8 = CONCAT11(uVar14,uRam10109a08);
+    pbVar1 = (byte *)(pcVar5 + (int)unaff_SI);
+    bVar7 = *pbVar1;
+    *pbVar1 = *pbVar1 + bVar13;
+    (&stack0x08c0)[(int)unaff_DI] =
+         (&stack0x08c0)[(int)unaff_DI] + (char)((uint)(iVar8 + -1) >> 8) + CARRY1(bVar7,bVar13);
+    _DAT_1010_08c2 = CONCAT22(in_DX,DAT_1010_08c2);
+    if (*(long *)(DAT_1010_0014 * 0x1a + 0x938) != 0) {
+      iVar8 = SPRGETUSERDATA();
+      iVar11 = SPRGETUSERDATA();
+      if (iVar11 == iVar8 + -0x15) {
+        puVar10 = (undefined1 *)FUN_1000_181a();
+        return puVar10;
+      }
+    }
+    puVar10 = (undefined1 *)FUN_1000_166e();
+    return puVar10;
+  case (undefined1 *)0x3:
+    *(uint *)(pcVar5 + 0x5e) = uVar9;
+    *(int *)(pcVar5 + 0x60) = in_DX;
+    uVar17 = DRAWGETTEMPOFFSCREEN();
+    *(int *)(param_1 + 0x62) = (int)uVar17;
+    *(int *)(param_1 + 100) = (int)((ulong)uVar17 >> 0x10);
+    uVar16 = CREATERECTRGN();
+    *(undefined2 *)(param_1 + 0x76) = uVar16;
+    FUN_1000_2162((int)param_1,param_2,0);
+    BRINGWINDOWTOTOP();
+    SHOWWINDOW();
+    FUN_1000_222c((undefined1 *)CONCAT22(param_2,param_1),(char *)0x10100708);
+    return param_1;
+  case (undefined1 *)0x4:
+  case (undefined1 *)0x1a:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x5:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x6:
+    puVar10 = (undefined1 *)Ordinal_399();
+    return puVar10;
+  case (undefined1 *)0x7:
+    Ordinal_828();
+  case (undefined1 *)0x20:
+switchD_1000_0dab_caseD_20:
+switchD_1000_0dab_caseD_34:
+    Ordinal_1585();
+    REALIZEPALETTE();
+    FUN_1000_08d6();
+    puVar10 = &stack0xfff2;
+    Ordinal_367();
+    return puVar10;
+  default:
+    Ordinal_1585();
+    REALIZEPALETTE();
+    uVar17 = DRAWGETTEMPOFFSCREEN();
+    *(int *)(param_1 + 0x5e) = (int)uVar17;
+    *(int *)(param_1 + 0x60) = (int)((ulong)uVar17 >> 0x10);
+    BRINGWINDOWTOTOP();
+    SHOWWINDOW();
+    Ordinal_367();
+    return param_1;
+  case (undefined1 *)0x9:
+    while( true ) {
+      bRam10105fc4 = bRam10105fc4 | (byte)(uVar9 >> 8);
+      (&stack0xfffe)[(int)unaff_DI] = (&stack0xfffe)[(int)unaff_DI] | (byte)uVar9;
+      DAT_1010_08ba = DAT_1010_08ba + (uVar9 & 0xff) * (uint)bRam1010008b;
+      uVar16 = (undefined2)((ulong)DAT_1010_08d0 >> 0x10);
+      iVar8 = (int)DAT_1010_08d0;
+      if (*(int *)((int)*(undefined4 *)(iVar8 + 10) + (DAT_1010_08e0 + 2) * 2) == 0xb) break;
+      DAT_1010_08b8 =
+           DAT_1010_08b8 + *(int *)((int)*(undefined4 *)(iVar8 + 10) + (DAT_1010_08e0 + 4) * 2);
+      DAT_1010_08e0 = DAT_1010_08e0 + 5;
+      uVar9 = *(uint *)((int)*(undefined4 *)(iVar8 + 10) + DAT_1010_08e0 * 2);
+    }
+    DAT_1010_08e0 = DAT_1010_08e0 + 2;
+    SPRSETIMAGE();
+    SPRSETPOS();
+    SPRGETX();
+    SPRGETY();
+    SPRSETPOS();
+    SPRREDISPLAY();
+    puVar10 = (undefined1 *)SETTIMER();
+    return puVar10;
+  case (undefined1 *)0xa:
+    puVar10 = (undefined1 *)FUN_1000_1014((undefined1 *)CONCAT22(param_2,param_1));
+    break;
+  case (undefined1 *)0xb:
+  case (undefined1 *)0x29:
+    SPRSETPOS();
+    puVar10 = (undefined1 *)SPRREDISPLAY();
+    DAT_1010_0898 = 1;
+    return puVar10;
+  case (undefined1 *)0xd:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0xf:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x10:
+  case (undefined1 *)0x25:
+    puVar15 = &stack0xfffa;
+    uVar17 = (*DAT_1010_002c)();
+    in_DX = (int)((ulong)uVar17 >> 0x10);
+    uVar9 = (uint)uVar17;
+  case (undefined1 *)0xc:
+    if (in_DX == 0 && uVar9 == 0) {
+      Ordinal_534();
+    }
+    return *(undefined1 **)(puVar15 + -4);
+  case (undefined1 *)0x11:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x12:
+  case (undefined1 *)0x18:
+  case (undefined1 *)0x2e:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x13:
+  case (undefined1 *)0x2d:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x14:
+  case (undefined1 *)0x1e:
+    puVar10 = (undefined1 *)FUN_1000_11ee(param_1,param_2,param_3);
+    break;
+  case (undefined1 *)0x15:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x16:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x17:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x19:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x1b:
+    pcVar5[(int)unaff_SI] = (pcVar5[(int)unaff_SI] - bVar7) - CARRY2((uint)puVar6,(uint)puVar6);
+    goto switchD_1000_0dab_caseD_20;
+  case (undefined1 *)0x1c:
+    if (in_CX == 1 || puVar6 == (undefined1 *)0x0) {
+      DAT_1010_08e0 = DAT_1010_08e0 + 1;
+    }
+    SPRSETPOS();
+    SPRSHOW();
+    SPRGETX();
+    SPRGETY();
+    SPRSETPOS();
+    SPRREDISPLAY();
+    puVar10 = (undefined1 *)KILLTIMER();
+    DAT_1010_0898 = 1;
+    return puVar10;
+  case (undefined1 *)0x1d:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x1f:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x21:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x22:
+  case (undefined1 *)0x35:
+  case (undefined1 *)0x38:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x23:
+    iVar8 = ISWINDOWVISIBLE();
+    puVar10 = (undefined1 *)0x0;
+    if (iVar8 != 0) {
+      puVar10 = (undefined1 *)SPRUPDATEALL();
+    }
+    return puVar10;
+  case (undefined1 *)0x26:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x27:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x28:
+  case (undefined1 *)0x32:
+    puVar10 = (undefined1 *)FUN_1000_1342(param_1,param_2,param_3);
+    break;
+  case (undefined1 *)0x2a:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x2b:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x2c:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x2f:
+    puVar2 = (uint *)(pcVar5 + (int)(unaff_SI + 1));
+    uVar9 = *puVar2;
+    *puVar2 = (uint)(pcVar5 + *puVar2);
+    (&stack0xfffe)[(int)unaff_DI] =
+         (&stack0xfffe)[(int)unaff_DI] + (char)in_CX + CARRY2(uVar9,(uint)pcVar5);
+    unaff_SI[0x14] = '\0';
+    SNDPLAYSOUND();
+    puVar10 = (undefined1 *)FUN_1000_2d26();
+    return puVar10;
+  case (undefined1 *)0x30:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x31:
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + bVar7;
+    uVar4 = SegmentLimit(*(undefined2 *)(pcVar5 + (int)unaff_SI));
+    *pcVar5 = *pcVar5 + bVar13;
+    *unaff_SI = *unaff_SI + (char)uVar4;
+    *(uint *)(pcVar5 + (int)unaff_SI) = *(uint *)(pcVar5 + (int)unaff_SI) | (uint)uVar4;
+    pcVar5[(int)unaff_DI] = pcVar5[(int)unaff_DI] + bVar7;
+    iVar8 = (uint)uVar4 + *(int *)(pcVar5 + (int)unaff_SI);
+    *unaff_DI = *unaff_DI + bVar7;
+    cVar12 = (char)iVar8;
+    pbVar1 = (byte *)(pcVar5 + (int)unaff_SI);
+    bVar13 = *pbVar1;
+    *pbVar1 = *pbVar1 + bVar7;
+    uVar9 = CONCAT11((char)((uint)iVar8 >> 8) + cVar12,cVar12) + *(int *)(pcVar5 + (int)unaff_DI) +
+            (uint)CARRY1(bVar13,bVar7);
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + (char)uVar9;
+  case (undefined1 *)0x36:
+    uVar3 = *(uint *)(pcVar5 + (int)unaff_SI);
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + '\x03';
+    bVar7 = (char)(uVar9 | uVar3) * '\x02' & pcVar5[(int)unaff_SI];
+    puVar10 = (undefined1 *)(CONCAT11((char)((uVar9 | uVar3) >> 8),bVar7) | 0x1000);
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + bVar7;
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + bVar7;
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + bVar7;
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + bVar7;
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + bVar7;
+    (pcVar5 + (int)unaff_SI)[0x1010] = (pcVar5 + (int)unaff_SI)[0x1010] + (char)((uint)pcVar5 >> 8);
+    if (CONCAT22(in_stack_00000000,unaff_BP) != 0) {
+      puVar10 = (undefined1 *)(*(code *)*(undefined2 *)&DAT_1010_0030)();
+    }
+    return puVar10;
+  case (undefined1 *)0x33:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x34:
+    goto switchD_1000_0dab_caseD_34;
+  case (undefined1 *)0x37:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x39:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x3a:
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  case (undefined1 *)0x3b:
+    pcVar5[(int)unaff_SI] = pcVar5[(int)unaff_SI] + '\n';
+    for (iStack_4 = 0; iStack_4 < *(int *)(param_1 + 0x5c); iStack_4 = iStack_4 + 1) {
+      if (*(long *)(iStack_4 * 0x1a + 0x92c) < *(long *)&DAT_1010_0016) {
+        FUN_1000_1068(param_1,param_2,iStack_4);
+      }
+    }
+    *(long *)&DAT_1010_0016 = *(long *)&DAT_1010_0016 + 100;
+    puVar10 = (undefined1 *)SETTIMER();
+    return puVar10;
+  case (undefined1 *)0x3c:
+    puVar10 = (undefined1 *)FUN_1000_14aa();
+  }
+  return puVar10;
+}
+
+
+
+/* ==== FUN_1000_0dc4 @ 1000:0dc4 ==== 
+ * signature: undefined __stdcall16far FUN_1000_0dc4(void)
+ * body: 1000:0dc4-1000:1012
+ */
+
+void __stdcall16far FUN_1000_0dc4(void)
+
+{
+  int iVar1;
+  uint uVar2;
+  char cVar3;
+  undefined2 uVar4;
+  undefined2 uVar5;
+  int iVar6;
+  int iVar7;
+  undefined2 uVar8;
+  undefined2 unaff_CS;
+  undefined4 uVar9;
+  undefined2 uVar10;
+  int local_8;
+  int local_6;
+  
+  local_8 = (int)*(undefined4 *)((int)DAT_1010_08d0 + 8);
+  local_6 = (int)((ulong)*(undefined4 *)((int)DAT_1010_08d0 + 8) >> 0x10);
+  uVar4 = *(undefined2 *)((int)DAT_1010_08d0 + 0xc);
+  if (local_8 == DAT_1010_08e0) {
+    KILLTIMER(unaff_CS,10);
+    DAT_1010_0880 = 1;
+    FUN_1000_1c7a(3);
+    SNDPLAYSOUND(0x1018,0,200);
+    FUN_1000_2d26();
+    iVar1 = DAT_1010_08e0;
+    uVar9 = CONCAT22(DAT_1010_08c8,DAT_1010_08c6);
+  }
+  else {
+    iVar1 = DAT_1010_08e0 + 1;
+    uVar2 = *(uint *)(DAT_1010_08e0 * 2 + local_6);
+    if (uVar2 == 0x16) {
+      DAT_1010_08e0 = iVar1;
+      KILLTIMER(unaff_CS,10);
+      FUN_1000_15ec();
+      uVar9 = CONCAT22(DAT_1010_08c8,DAT_1010_08c6);
+      iVar1 = DAT_1010_08e0;
+    }
+    else {
+      uVar9 = CONCAT22(DAT_1010_08c8,DAT_1010_08c6);
+      if (uVar2 < 0x17) {
+        cVar3 = (char)uVar2;
+        uVar5 = (undefined2)DAT_1010_08a0;
+        if (cVar3 == '\x02') {
+          DAT_1010_08e0 = DAT_1010_08e0 + 2;
+          SPRSETIMAGE(unaff_CS,*(undefined2 *)((int)DAT_1010_08d0 + 6),
+                      *(undefined2 *)((int)DAT_1010_08d0 + 4),
+                      *(undefined2 *)((int)DAT_1010_08d0 + 2),*(int *)(local_6 + iVar1 * 2) + -1,
+                      uVar5);
+          iVar7 = DAT_1010_08e0;
+          iVar1 = DAT_1010_08e0 + 1;
+          DAT_1010_08e0 = DAT_1010_08e0 + 2;
+          iVar6 = SPRGETX(0x1018,(int)DAT_1010_08a0);
+          iVar6 = iVar6 + *(int *)(local_6 + iVar7 * 2);
+          uVar5 = (undefined2)((ulong)DAT_1010_08a0 >> 0x10);
+          iVar7 = SPRGETY(0x1018,(int)DAT_1010_08a0);
+          SPRSETPOS(0x1018,iVar7 + *(int *)(local_6 + iVar1 * 2),uVar5,iVar6);
+          uVar5 = SPRGETX(0x1018,(int)DAT_1010_08a0);
+          uVar10 = (undefined2)((ulong)DAT_1010_08a0 >> 0x10);
+          uVar8 = SPRGETY(0x1018,(int)DAT_1010_08a0);
+          SPRSETPOS(0x1018,uVar8,uVar10,uVar5);
+          iVar1 = DAT_1010_08e0 * 2;
+          DAT_1010_08e0 = DAT_1010_08e0 + 1;
+          SETTIMER(0x1018,0,0,*(int *)(iVar1 + local_6) * 100,10);
+          SPRREDISPLAY(0x1018,(int)DAT_1010_089c);
+          uVar9 = CONCAT22(DAT_1010_08c8,DAT_1010_08c6);
+          iVar1 = DAT_1010_08e0;
+        }
+        else if (cVar3 == '\b') {
+          DAT_1010_08e0 = iVar1;
+          SPRSETIMAGE(unaff_CS,*(undefined2 *)((int)DAT_1010_08d0 + 6),
+                      *(undefined2 *)((int)DAT_1010_08d0 + 4),
+                      *(undefined2 *)((int)DAT_1010_08d0 + 2),0,uVar5);
+          iVar1 = DAT_1010_08e0 + 1;
+          iVar7 = DAT_1010_08e0 * 2;
+          DAT_1010_08e0 = DAT_1010_08e0 + 2;
+          SPRSETPOS(0x1018,*(undefined2 *)(local_6 + iVar1 * 2),*(undefined2 *)(local_6 + iVar7),
+                    (int)DAT_1010_08a0);
+          SPRSHOW(0x1018,1,(int)DAT_1010_08a4);
+          uVar4 = SPRGETX(0x1018,(int)DAT_1010_08a0);
+          uVar8 = (undefined2)((ulong)DAT_1010_08a0 >> 0x10);
+          uVar5 = SPRGETY(0x1018,(int)DAT_1010_08a0);
+          SPRSETPOS(0x1018,uVar5,uVar8,uVar4);
+          SPRREDISPLAY(0x1018,(int)DAT_1010_089c);
+          KILLTIMER(0x1018,10);
+          uVar9 = CONCAT22(DAT_1010_08c8,DAT_1010_08c6);
+          DAT_1010_0898 = 1;
+          iVar1 = DAT_1010_08e0;
+        }
+        else {
+          uVar9 = CONCAT22(DAT_1010_08c8,DAT_1010_08c6);
+          if (cVar3 == '\v') {
+            DAT_1010_08e0 = iVar1;
+            DAT_1010_08bc = SPRGETX(unaff_CS,uVar5);
+            DAT_1010_08be = SPRGETY(0x1018,(int)DAT_1010_08a0);
+            uVar9 = SPRGETIMAGE(0x1018,(int)DAT_1010_08a0);
+            DAT_1010_08c0 = DAT_1010_08e0;
+            iVar1 = DAT_1010_08e0;
+          }
+        }
+      }
+    }
+  }
+  DAT_1010_08e0 = iVar1;
+  DAT_1010_08c8 = (undefined2)((ulong)uVar9 >> 0x10);
+  DAT_1010_08c6 = (undefined2)uVar9;
+  return;
+}
+
+
+
+/* ==== FUN_1000_1014 @ 1000:1014 ==== 
+ * signature: undefined __stdcall16far FUN_1000_1014(undefined4 param_1)
+ * body: 1000:1014-1000:1067
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __stdcall16far FUN_1000_1014(undefined4 param_1)
+
+{
+  undefined2 uVar1;
+  undefined2 unaff_CS;
+  undefined2 local_4;
+  
+  local_4 = 0;
+  while( true ) {
+    uVar1 = (undefined2)((ulong)param_1 >> 0x10);
+    if (*(int *)((int)param_1 + 0x5c) <= local_4) break;
+    if (*(long *)(local_4 * 0x1a + 0x92c) < _DAT_1010_0016) {
+      FUN_1000_1068((int)param_1,uVar1,local_4);
+    }
+    local_4 = local_4 + 1;
+  }
+  _DAT_1010_0016 = _DAT_1010_0016 + 100;
+  SETTIMER(unaff_CS,0,0,100,0x14);
+  return;
+}
+
+
+
+/* ==== FUN_1000_1068 @ 1000:1068 ==== 
+ * signature: undefined __stdcall16far FUN_1000_1068(undefined2 param_1, undefined2 param_2, int param_3)
+ * body: 1000:1068-1000:11ed
+ */
+
+void __stdcall16far FUN_1000_1068(undefined2 param_1,undefined2 param_2,int param_3)
+
+{
+  int *piVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  char cVar4;
+  undefined2 uVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  int iVar9;
+  int iVar10;
+  int *piVar11;
+  undefined2 uVar12;
+  undefined2 unaff_CS;
+  undefined2 uVar13;
+  undefined2 uStack_20;
+  int local_12;
+  int local_10;
+  
+  if (*(long *)(param_3 * 0x1a + 0x930) != 0) {
+    iVar9 = param_3 * 0x1a;
+    uVar2 = *(undefined4 *)(iVar9 + 0x934);
+    uVar3 = *(undefined4 *)(iVar9 + 0x930);
+    iVar7 = (int)uVar3;
+    local_12 = (int)*(undefined4 *)(iVar7 + 8);
+    local_10 = (int)((ulong)*(undefined4 *)(iVar7 + 8) >> 0x10);
+    uVar5 = *(undefined2 *)(iVar7 + 0xc);
+    if (*(int *)(iVar9 + 0x928) == local_12) {
+      uVar5 = 0;
+      *(undefined4 *)(iVar9 + 0x930) = 0;
+    }
+    else {
+      piVar11 = (int *)(param_3 * 0x1a + 0x928);
+      iVar9 = *piVar11;
+      piVar1 = piVar11;
+      *piVar1 = *piVar1 + 1;
+      uVar8 = *(uint *)(iVar9 * 2 + local_10);
+      if (uVar8 != 0x15) {
+        if (0x15 < uVar8) {
+          return;
+        }
+        cVar4 = (char)uVar8;
+        if (cVar4 == '\x02') {
+          iVar10 = param_3 * 0x1a;
+          iVar9 = *(int *)(iVar10 + 0x928);
+          *(int *)(iVar10 + 0x928) = *(int *)(iVar10 + 0x928) + 1;
+          uVar13 = (undefined2)uVar2;
+          uStack_20 = (undefined2)((ulong)uVar2 >> 0x10);
+          uVar12 = (undefined2)((ulong)uVar3 >> 0x10);
+          SPRSETIMAGE(unaff_CS,*(undefined2 *)(iVar7 + 6),*(undefined2 *)(iVar7 + 4),
+                      *(undefined2 *)(iVar7 + 2),*(int *)(local_10 + iVar9 * 2) + -1,uVar13);
+          iVar7 = *(int *)(iVar10 + 0x928);
+          *(int *)(iVar10 + 0x928) = *(int *)(iVar10 + 0x928) + 1;
+          iVar9 = *(int *)(iVar10 + 0x928);
+          *(int *)(iVar10 + 0x928) = *(int *)(iVar10 + 0x928) + 1;
+          iVar6 = SPRGETX(0x1018,uVar13);
+          iVar6 = iVar6 + *(int *)(local_10 + iVar7 * 2);
+          iVar7 = SPRGETY(0x1018,uVar13);
+          SPRSETPOS(0x1018,iVar7 + *(int *)(local_10 + iVar9 * 2),uStack_20,iVar6);
+          uVar8 = *(int *)(*(int *)(iVar10 + 0x928) * 2 + local_10) * 100;
+          iVar7 = DAT_1010_0018 + (uint)CARRY2(uVar8,DAT_1010_0016);
+          *(int *)(iVar10 + 0x92c) = uVar8 + DAT_1010_0016;
+          *(int *)(iVar10 + 0x92e) = iVar7;
+          *(int *)(iVar10 + 0x928) = *(int *)(iVar10 + 0x928) + 1;
+          SPRREDISPLAY(0x1018,(int)DAT_1010_089c);
+          return;
+        }
+        if (cVar4 == '\x05') {
+          *(undefined2 *)(param_3 * 0x1a + 0x92a) = *(undefined2 *)(param_3 * 0x1a + 0x928);
+          return;
+        }
+        if (cVar4 != '\a') {
+          return;
+        }
+        piVar1 = (int *)(param_3 * 0x1a + 0x928);
+        *piVar1 = *piVar1 + 1;
+        SNDPLAYSOUND(unaff_CS,0,0x14);
+        return;
+      }
+      uVar5 = *(undefined2 *)(param_3 * 0x1a + 0x92a);
+    }
+    *(undefined2 *)(param_3 * 0x1a + 0x928) = uVar5;
+  }
+  return;
+}
+
+
+
+/* ==== FUN_1000_11ee @ 1000:11ee ==== 
+ * signature: undefined __stdcall16far FUN_1000_11ee(undefined2 param_1, undefined2 param_2, int param_3)
+ * body: 1000:11ee-1000:1341
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __stdcall16far FUN_1000_11ee(undefined2 param_1,undefined2 param_2,int param_3)
+
+{
+  int iVar1;
+  undefined2 uVar2;
+  uint uVar3;
+  int iVar4;
+  undefined2 unaff_CS;
+  undefined4 uVar5;
+  undefined2 local_8;
+  undefined2 local_6;
+  
+  local_8 = (int)*(undefined4 *)(DAT_1010_08dc + 8);
+  local_6 = (int)((ulong)*(undefined4 *)(DAT_1010_08dc + 8) >> 0x10);
+  uVar2 = *(undefined2 *)(DAT_1010_08dc + 0xc);
+  if (local_8 == DAT_1010_08ce) {
+    KILLTIMER(unaff_CS,param_3);
+    iVar1 = DAT_1010_08ce;
+  }
+  else {
+    iVar1 = DAT_1010_08ce + 1;
+    uVar3 = *(uint *)(DAT_1010_08ce * 2 + local_6);
+    if (uVar3 == 0xb) {
+      DAT_1010_08ce = iVar1;
+      if (param_3 == 0x1e) {
+        FUN_1000_1720();
+        iVar1 = DAT_1010_08ce;
+      }
+      else {
+        FUN_1000_1946();
+        iVar1 = DAT_1010_08ce;
+      }
+    }
+    else if (uVar3 < 0xc) {
+      if ((char)uVar3 == '\x02') {
+        DAT_1010_08ce = DAT_1010_08ce + 2;
+        SPRSETIMAGE(unaff_CS,*(undefined2 *)(DAT_1010_08dc + 6),*(undefined2 *)(DAT_1010_08dc + 4),
+                    *(undefined2 *)(DAT_1010_08dc + 2),*(int *)(local_6 + iVar1 * 2) + -1,
+                    (int)DAT_1010_08ac);
+        iVar1 = DAT_1010_08ce + 1;
+        DAT_1010_08ce = DAT_1010_08ce + 2;
+        SPRGETX();
+        uVar5 = DAT_1010_08ac;
+        iVar4 = SPRGETY(0x1018);
+        SPRSETPOS(0x1018,iVar4 + *(int *)(local_6 + iVar1 * 2),(int)((ulong)uVar5 >> 0x10));
+        iVar1 = DAT_1010_08ce * 2;
+        DAT_1010_08ce = DAT_1010_08ce + 1;
+        SETTIMER(0x1018,0,0,*(int *)(iVar1 + local_6) * 100,param_3);
+        SPRREDISPLAY(0x1018);
+        iVar1 = DAT_1010_08ce;
+      }
+      else if ((char)uVar3 == '\a') {
+        DAT_1010_08ce = DAT_1010_08ce + 2;
+        SNDPLAYSOUND();
+        iVar1 = DAT_1010_08ce;
+      }
+    }
+  }
+  DAT_1010_08ce = iVar1;
+  return;
+}
+
+
+
+/* ==== FUN_1000_1342 @ 1000:1342 ==== 
+ * signature: undefined __stdcall16far FUN_1000_1342(undefined2 param_1, undefined2 param_2, int param_3)
+ * body: 1000:1342-1000:14a9
+ */
+
+void __stdcall16far FUN_1000_1342(undefined2 param_1,undefined2 param_2,int param_3)
+
+{
+  int iVar1;
+  undefined2 uVar2;
+  int iVar3;
+  int iVar4;
+  undefined2 uVar5;
+  undefined2 uVar6;
+  undefined2 unaff_CS;
+  undefined4 uVar7;
+  undefined2 local_8;
+  undefined2 local_6;
+  
+  local_8 = (int)*(undefined4 *)((int)DAT_1010_08d4 + 8);
+  local_6 = (int)((ulong)*(undefined4 *)((int)DAT_1010_08d4 + 8) >> 0x10);
+  uVar2 = *(undefined2 *)((int)DAT_1010_08d4 + 0xc);
+  if (local_8 == DAT_1010_08ca) {
+    if (param_3 == 0x32) {
+      FUN_1000_17a8();
+    }
+    else {
+      FUN_1000_19ce();
+    }
+    KILLTIMER(unaff_CS,param_3);
+    iVar1 = DAT_1010_08ca;
+  }
+  else {
+    iVar1 = DAT_1010_08ca + 1;
+    iVar4 = *(int *)(DAT_1010_08ca * 2 + local_6);
+    if (iVar4 == 2) {
+      DAT_1010_08ca = DAT_1010_08ca + 2;
+      SPRSETIMAGE(unaff_CS,*(undefined2 *)((int)DAT_1010_08d4 + 6),
+                  *(undefined2 *)((int)DAT_1010_08d4 + 4),*(undefined2 *)((int)DAT_1010_08d4 + 2),
+                  *(int *)(local_6 + iVar1 * 2) + -1,(int)DAT_1010_08a0);
+      iVar4 = DAT_1010_08ca;
+      iVar1 = DAT_1010_08ca + 1;
+      DAT_1010_08ca = DAT_1010_08ca + 2;
+      iVar3 = SPRGETX(0x1018,(int)DAT_1010_08a0);
+      iVar3 = iVar3 + *(int *)(local_6 + iVar4 * 2);
+      uVar5 = (undefined2)((ulong)DAT_1010_08a0 >> 0x10);
+      iVar4 = SPRGETY(0x1018,(int)DAT_1010_08a0);
+      SPRSETPOS(0x1018,iVar4 + *(int *)(local_6 + iVar1 * 2),uVar5,iVar3);
+      uVar5 = SPRGETX();
+      uVar7 = DAT_1010_08a0;
+      uVar6 = SPRGETY(0x1018);
+      SPRSETPOS(0x1018,uVar6,(int)((ulong)uVar7 >> 0x10),uVar5);
+      iVar1 = DAT_1010_08ca * 2;
+      DAT_1010_08ca = DAT_1010_08ca + 1;
+      SETTIMER(0x1018,0,0,*(int *)(iVar1 + local_6) * 100,param_3);
+      SPRREDISPLAY(0x1018);
+      iVar1 = DAT_1010_08ca;
+    }
+    else if (iVar4 == 7) {
+      DAT_1010_08ca = DAT_1010_08ca + 2;
+      SNDPLAYSOUND(unaff_CS,0,0x14);
+      iVar1 = DAT_1010_08ca;
+    }
+  }
+  DAT_1010_08ca = iVar1;
+  return;
+}
+
+
+
+/* ==== FUN_1000_14aa @ 1000:14aa ==== 
+ * signature: undefined __stdcall16far FUN_1000_14aa(void)
+ * body: 1000:14aa-1000:15ea
+ */
+
+void __stdcall16far FUN_1000_14aa(void)
+
+{
+  int iVar1;
+  undefined2 uVar2;
+  uint uVar3;
+  int iVar4;
+  undefined2 unaff_CS;
+  undefined4 uVar5;
+  undefined2 local_8;
+  undefined2 local_6;
+  
+  local_8 = (int)*(undefined4 *)((int)DAT_1010_08d8 + 8);
+  local_6 = (int)((ulong)*(undefined4 *)((int)DAT_1010_08d8 + 8) >> 0x10);
+  uVar2 = *(undefined2 *)((int)DAT_1010_08d8 + 0xc);
+  if (local_8 == DAT_1010_08cc) {
+    KILLTIMER(unaff_CS,0x46);
+    iVar1 = DAT_1010_08cc;
+  }
+  else {
+    iVar1 = DAT_1010_08cc + 1;
+    uVar3 = *(uint *)(DAT_1010_08cc * 2 + local_6);
+    if (uVar3 == 0xb) {
+      DAT_1010_08cc = iVar1;
+      FUN_1000_18b0();
+      iVar1 = DAT_1010_08cc;
+    }
+    else if (uVar3 < 0xc) {
+      if ((char)uVar3 == '\x02') {
+        DAT_1010_08cc = DAT_1010_08cc + 2;
+        SPRSETIMAGE(unaff_CS,*(undefined2 *)((int)DAT_1010_08d8 + 6),
+                    *(undefined2 *)((int)DAT_1010_08d8 + 4),*(undefined2 *)((int)DAT_1010_08d8 + 2),
+                    *(int *)(local_6 + iVar1 * 2) + -1,(int)DAT_1010_08a8);
+        iVar1 = DAT_1010_08cc + 1;
+        DAT_1010_08cc = DAT_1010_08cc + 2;
+        SPRGETX();
+        uVar5 = DAT_1010_08a8;
+        iVar4 = SPRGETY(0x1018);
+        SPRSETPOS(0x1018,iVar4 + *(int *)(local_6 + iVar1 * 2),(int)((ulong)uVar5 >> 0x10));
+        iVar1 = DAT_1010_08cc * 2;
+        DAT_1010_08cc = DAT_1010_08cc + 1;
+        SETTIMER(0x1018,0,0,*(int *)(iVar1 + local_6) * 100,0x46);
+        SPRREDISPLAY(0x1018);
+        iVar1 = DAT_1010_08cc;
+      }
+      else if ((char)uVar3 == '\a') {
+        DAT_1010_08cc = DAT_1010_08cc + 2;
+        SNDPLAYSOUND();
+        iVar1 = DAT_1010_08cc;
+      }
+    }
+  }
+  DAT_1010_08cc = iVar1;
+  return;
+}
+
+
+
+/* ==== FUN_1000_15ec @ 1000:15ec ==== 
+ * signature: undefined __stdcall16far FUN_1000_15ec(void)
+ * body: 1000:15ec-1000:166d
+ */
+
+void __stdcall16far FUN_1000_15ec(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined2 unaff_CS;
+  undefined4 uVar3;
+  
+  DAT_1010_08b8 = SPRGETX(unaff_CS,(int)DAT_1010_08a0);
+  DAT_1010_08ba = SPRGETY(0x1018,(int)DAT_1010_08a0);
+  uVar3 = SPRGETIMAGE(0x1018,(int)DAT_1010_08a0);
+  DAT_1010_08c4 = (undefined2)((ulong)uVar3 >> 0x10);
+  DAT_1010_08c2 = (undefined2)uVar3;
+  if (*(long *)(DAT_1010_0014 * 0x1a + 0x938) != 0) {
+    iVar1 = SPRGETUSERDATA(0x1018,(int)*(undefined4 *)(DAT_1010_0014 * 0x1a + 0x938));
+    iVar2 = SPRGETUSERDATA(0x1018,(int)*(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934));
+    uVar3 = CONCAT22(DAT_1010_08c4,DAT_1010_08c2);
+    if (iVar2 == iVar1 + -0x15) {
+      FUN_1000_181a();
+      return;
+    }
+  }
+  DAT_1010_08c4 = (undefined2)((ulong)uVar3 >> 0x10);
+  DAT_1010_08c2 = (undefined2)uVar3;
+  FUN_1000_166e();
+  return;
+}
+
+
+
+/* ==== FUN_1000_166e @ 1000:166e ==== 
+ * signature: undefined __stdcall16far FUN_1000_166e(void)
+ * body: 1000:166e-1000:171e
+ */
+
+void __stdcall16far FUN_1000_166e(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined2 uVar4;
+  undefined2 uVar5;
+  
+  uVar5 = 0x1010;
+  iVar1 = *(int *)(DAT_1010_0014 * 0x1a + 0x922);
+  uVar4 = (undefined2)((ulong)*(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934) >> 0x10);
+  iVar2 = SPRGETUSERDATA();
+  uVar3 = CONCAT22(uVar4,*(undefined2 *)(iVar2 * 0x4e + 0x2c));
+  SNDPLAYSOUND(0x1018,0,10);
+  if ((*(int *)(iVar2 * 0x4e + 0x2e) == 0) &&
+     (*(int *)((iVar2 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x38) != 0)) {
+    uVar3 = ANIMGETANIMATION(0x1018,*(undefined2 *)
+                                     ((iVar2 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x38),uVar3,
+                             uVar5);
+    DAT_1010_08de = (undefined2)((ulong)uVar3 >> 0x10);
+    DAT_1010_08dc = (undefined2)uVar3;
+    DAT_1010_08ce = 0;
+    DAT_1010_08ac = *(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934);
+    SETTIMER(0x1018,0,0,100,0x1e);
+  }
+  else {
+    FUN_1000_1720();
+  }
+  return;
+}
+
+
+
+/* ==== FUN_1000_1720 @ 1000:1720 ==== 
+ * signature: undefined __stdcall16far FUN_1000_1720(void)
+ * body: 1000:1720-1000:17a6
+ */
+
+void __stdcall16far FUN_1000_1720(void)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined2 unaff_CS;
+  undefined2 uVar4;
+  undefined2 uVar5;
+  
+  uVar5 = 0x1010;
+  iVar1 = *(int *)(DAT_1010_0014 * 0x1a + 0x922);
+  uVar2 = *(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934);
+  uVar4 = (undefined2)((ulong)uVar2 >> 0x10);
+  iVar3 = SPRGETUSERDATA(unaff_CS,(int)uVar2);
+  if (*(int *)((iVar3 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x50) == 0) {
+    FUN_1000_17a8();
+    uVar2 = CONCAT22(DAT_1010_08d4._2_2_,(undefined2)DAT_1010_08d4);
+  }
+  else {
+    DAT_1010_08d4 =
+         ANIMGETANIMATION(0x1018,*(undefined2 *)
+                                  ((iVar3 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x50),uVar4,
+                          uVar5);
+    DAT_1010_08ca = 0;
+    SETTIMER(0x1018,0,0,100,0x32);
+    uVar2 = DAT_1010_08d4;
+  }
+  DAT_1010_08d4._2_2_ = (undefined2)((ulong)uVar2 >> 0x10);
+  DAT_1010_08d4._0_2_ = (undefined2)uVar2;
+  return;
+}
+
+
+
+/* ==== FUN_1000_17a8 @ 1000:17a8 ==== 
+ * signature: undefined __stdcall16far FUN_1000_17a8(void)
+ * body: 1000:17a8-1000:1819
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __stdcall16far FUN_1000_17a8(void)
+
+{
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined2 unaff_CS;
+  undefined2 uVar3;
+  
+  DAT_1010_08e0 = DAT_1010_08c0;
+  uVar2 = (undefined2)((ulong)DAT_1010_08d0 >> 0x10);
+  SPRSETIMAGE(unaff_CS,*(undefined2 *)((int)DAT_1010_08d0 + 6),
+              *(undefined2 *)((int)DAT_1010_08d0 + 4),(int)_DAT_1010_08c6,
+              (int)((ulong)_DAT_1010_08c6 >> 0x10),(int)DAT_1010_08a0);
+  SPRSETPOS(0x1018,DAT_1010_08be,DAT_1010_08bc,(int)DAT_1010_08a0);
+  uVar2 = SPRGETX(0x1018,(int)DAT_1010_08a0);
+  uVar3 = (undefined2)((ulong)DAT_1010_08a0 >> 0x10);
+  uVar1 = SPRGETY(0x1018,(int)DAT_1010_08a0);
+  SPRSETPOS(0x1018,uVar1,uVar3,uVar2);
+  SPRREDISPLAY(0x1018,(int)DAT_1010_089c);
+  DAT_1010_0898 = 1;
+  return;
+}
+
+
+
+/* ==== FUN_1000_181a @ 1000:181a ==== 
+ * signature: undefined __stdcall16far FUN_1000_181a(void)
+ * body: 1000:181a-1000:18ae
+ */
+
+void __stdcall16far FUN_1000_181a(void)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined2 unaff_CS;
+  undefined2 uVar4;
+  undefined2 uVar5;
+  
+  uVar5 = 0x1010;
+  iVar1 = *(int *)(DAT_1010_0014 * 0x1a + 0x922);
+  uVar2 = *(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934);
+  uVar4 = (undefined2)((ulong)uVar2 >> 0x10);
+  iVar3 = SPRGETUSERDATA(unaff_CS,(int)uVar2);
+  if (*(int *)((iVar3 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x68) == 0) {
+    FUN_1000_18b0();
+    uVar2 = CONCAT22(DAT_1010_08d8._2_2_,(undefined2)DAT_1010_08d8);
+  }
+  else {
+    DAT_1010_08d8 =
+         ANIMGETANIMATION(0x1018,*(undefined2 *)
+                                  ((iVar3 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x68),uVar4,
+                          uVar5);
+    DAT_1010_08cc = 0;
+    DAT_1010_08a8 = *(undefined4 *)(DAT_1010_0014 * 0x1a + 0x938);
+    SETTIMER(0x1018,0,0,100,0x46);
+    uVar2 = DAT_1010_08d8;
+  }
+  DAT_1010_08d8._2_2_ = (undefined2)((ulong)uVar2 >> 0x10);
+  DAT_1010_08d8._0_2_ = (undefined2)uVar2;
+  return;
+}
+
+
+
+/* ==== FUN_1000_18b0 @ 1000:18b0 ==== 
+ * signature: undefined __stdcall16far FUN_1000_18b0(void)
+ * body: 1000:18b0-1000:1944
+ */
+
+void __stdcall16far FUN_1000_18b0(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined2 unaff_CS;
+  undefined4 uVar3;
+  undefined2 uVar4;
+  undefined2 uVar5;
+  
+  uVar5 = 0x1010;
+  iVar1 = *(int *)(DAT_1010_0014 * 0x1a + 0x922);
+  uVar3 = *(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934);
+  uVar4 = (undefined2)((ulong)uVar3 >> 0x10);
+  iVar2 = SPRGETUSERDATA(unaff_CS,(int)uVar3);
+  if (*(int *)((iVar2 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x44) == 0) {
+    FUN_1000_1946();
+  }
+  else {
+    uVar3 = ANIMGETANIMATION(0x1018,*(undefined2 *)
+                                     ((iVar2 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x44),uVar4,
+                             uVar5);
+    DAT_1010_08de = (undefined2)((ulong)uVar3 >> 0x10);
+    DAT_1010_08dc = (undefined2)uVar3;
+    DAT_1010_08ce = 0;
+    DAT_1010_08ac = *(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934);
+    SETTIMER(0x1018,0,0,100,0x28);
+  }
+  return;
+}
+
+
+
+/* ==== FUN_1000_1946 @ 1000:1946 ==== 
+ * signature: undefined __stdcall16far FUN_1000_1946(void)
+ * body: 1000:1946-1000:19cc
+ */
+
+void __stdcall16far FUN_1000_1946(void)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined2 unaff_CS;
+  undefined2 uVar4;
+  undefined2 uVar5;
+  
+  uVar5 = 0x1010;
+  iVar1 = *(int *)(DAT_1010_0014 * 0x1a + 0x922);
+  uVar2 = *(undefined4 *)(DAT_1010_0014 * 0x1a + 0x934);
+  uVar4 = (undefined2)((ulong)uVar2 >> 0x10);
+  iVar3 = SPRGETUSERDATA(unaff_CS,(int)uVar2);
+  if (*(int *)((iVar3 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x5c) == 0) {
+    FUN_1000_19ce();
+    uVar2 = CONCAT22(DAT_1010_08d4._2_2_,(undefined2)DAT_1010_08d4);
+  }
+  else {
+    DAT_1010_08d4 =
+         ANIMGETANIMATION(0x1018,*(undefined2 *)
+                                  ((iVar3 * 0x27 + iVar1 + DAT_1010_089a * 2) * 2 + 0x5c),uVar4,
+                          uVar5);
+    DAT_1010_08ca = 0;
+    SETTIMER(0x1018,0,0,100,0x3c);
+    uVar2 = DAT_1010_08d4;
+  }
+  DAT_1010_08d4._2_2_ = (undefined2)((ulong)uVar2 >> 0x10);
+  DAT_1010_08d4._0_2_ = (undefined2)uVar2;
+  return;
+}
+
+
+
+/* ==== FUN_1000_19ce @ 1000:19ce ==== 
+ * signature: undefined __stdcall16far FUN_1000_19ce(void)
+ * body: 1000:19ce-1000:1a9b
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __stdcall16far FUN_1000_19ce(void)
+
+{
+  undefined2 uVar1;
+  int iVar2;
+  undefined2 uVar3;
+  undefined2 unaff_CS;
+  undefined2 uVar4;
+  
+  DAT_1010_0014 = DAT_1010_0014 + 1;
+  while (uVar3 = (undefined2)((ulong)DAT_1010_08d0 >> 0x10), iVar2 = (int)DAT_1010_08d0,
+        *(int *)((int)*(undefined4 *)(iVar2 + 10) + DAT_1010_08e0 * 2) != 0xb) {
+    DAT_1010_08b8 =
+         DAT_1010_08b8 + *(int *)((int)*(undefined4 *)(iVar2 + 10) + (DAT_1010_08e0 + 2) * 2);
+    DAT_1010_08ba =
+         DAT_1010_08ba + *(int *)((int)*(undefined4 *)(iVar2 + 10) + (DAT_1010_08e0 + 3) * 2);
+    DAT_1010_08e0 = DAT_1010_08e0 + 5;
+  }
+  SPRSETIMAGE(unaff_CS,*(undefined2 *)(iVar2 + 6),*(undefined2 *)(iVar2 + 4),(int)_DAT_1010_08c2,
+              (int)((ulong)_DAT_1010_08c2 >> 0x10),(int)DAT_1010_08a0);
+  SPRSETPOS(0x1018,DAT_1010_08ba,DAT_1010_08b8,(int)DAT_1010_08a0);
+  uVar3 = SPRGETX(0x1018,(int)DAT_1010_08a0);
+  uVar4 = (undefined2)((ulong)DAT_1010_08a0 >> 0x10);
+  uVar1 = SPRGETY(0x1018,(int)DAT_1010_08a0);
+  SPRSETPOS(0x1018,uVar1,uVar4,uVar3);
+  SPRREDISPLAY(0x1018,(int)DAT_1010_089c);
+  SETTIMER(0x1018,0,0,100,10);
+  return;
+}
+
+
+
 /* ==== FUN_1000_1a9c @ 1000:1a9c ==== 
  * signature: undefined __stdcall16far FUN_1000_1a9c(void)
  * body: 1000:1a9c-1000:1b28
@@ -1295,8 +2378,6 @@ void __stdcall16far FUN_1000_20c0(int param_1,undefined2 param_2,int param_3)
 void __stdcall16far FUN_1000_2162(int param_1,undefined2 param_2,int param_3)
 
 {
-  undefined4 uVar1;
-  
   if (param_3 == 0) {
     *(undefined2 *)(param_1 + 0x5c) = 6;
     *(undefined2 *)(param_1 + 0x68) = 0x413;
@@ -1309,9 +2390,7 @@ void __stdcall16far FUN_1000_2162(int param_1,undefined2 param_2,int param_3)
   FUN_1000_1b2a(CONCAT22(param_2,param_1),param_3);
   FUN_1000_1d6c(CONCAT22(param_2,param_1),param_3);
   DAT_1010_08e0 = 0;
-  uVar1 = ANIMGETANIMATION();
-  DAT_1010_08d2 = (undefined2)((ulong)uVar1 >> 0x10);
-  DAT_1010_08d0 = (undefined2)uVar1;
+  DAT_1010_08d0 = ANIMGETANIMATION();
   SETTIMER(0x1018,0,0,100,10);
   *(undefined2 *)(param_1 + 0x5a) = 0;
   return;
@@ -1507,7 +2586,7 @@ void __stdcall16far MAPSHOWMAP(int param_1,undefined2 param_2,undefined2 param_3
   undefined2 unaff_CS;
   undefined2 *puVar4;
   
-  iVar1 = FUN_1000_0000();
+  iVar1 = switchD_1000:0dab::caseD_10();
   iVar3 = 0;
   if (in_DX != 0 || iVar1 != 0) {
     unaff_CS = 0x1018;
@@ -1515,14 +2594,14 @@ void __stdcall16far MAPSHOWMAP(int param_1,undefined2 param_2,undefined2 param_3
     iVar3 = extraout_DX;
   }
   DAT_1010_089a = FUN_1000_2320(param_1);
-  puVar2 = (undefined2 *)FUN_1000_0000();
+  puVar2 = (undefined2 *)switchD_1000:0dab::caseD_10();
   iVar1 = 0;
   if (iVar3 != 0 || puVar2 != (undefined2 *)0x0) {
     unaff_CS = 0x1000;
     puVar4 = FUN_1000_24f0((undefined2 *)CONCAT22(iVar3,puVar2),param_3,param_2);
     iVar1 = (int)((ulong)puVar4 >> 0x10);
   }
-  puVar2 = (undefined2 *)FUN_1000_0000();
+  puVar2 = (undefined2 *)switchD_1000:0dab::caseD_10();
   if (iVar1 != 0 || puVar2 != (undefined2 *)0x0) {
     FUN_1000_01b0((undefined2 *)CONCAT22(iVar1,puVar2),param_3,param_2);
   }
@@ -1564,7 +2643,7 @@ void __cdecl16far FUN_1000_2464(void)
   *(undefined2 *)(undefined4 *)&DAT_1010_0010 = 0x68;
   *(undefined2 *)((int)(undefined4 *)&DAT_1010_0010 + 2) = 0;
   *(undefined4 *)&DAT_1010_0014 = 0x2d0110;
-  *(undefined4 *)0x18 = 0x1011c;
+  *(undefined4 *)&DAT_1010_0018 = 0x1011c;
   *(undefined4 *)0x1c = 0x2d0151;
   *(undefined2 *)0x20 = 0x15e;
   *(undefined2 *)0x22 = 0;
@@ -1834,7 +2913,8 @@ void __stdcall16far FUN_1000_297a(undefined4 param_1)
   undefined4 local_6;
   
   iVar2 = (*(int *)&DAT_1010_0014 - *(int *)&DAT_1010_0010) / 2;
-  local_6 = CONCAT22(iVar2,*(int *)0x16 - *(int *)((int)(undefined4 *)&DAT_1010_0010 + 2));
+  local_6 = CONCAT22(iVar2,*(int *)&DAT_1010_0016 - *(int *)((int)(undefined4 *)&DAT_1010_0010 + 2))
+  ;
   uVar3 = (undefined2)((ulong)param_1 >> 0x10);
   iVar2 = *(int *)((int)param_1 + 0x5c) * iVar2 + *(int *)&DAT_1010_0010;
   uVar1 = *(undefined2 *)((int)(undefined4 *)&DAT_1010_0010 + 2);
@@ -1858,8 +2938,8 @@ void __stdcall16far FUN_1000_29e2(undefined4 param_1)
   undefined4 local_12;
   undefined4 local_6;
   
-  local_6 = CONCAT22(*(int *)0x1c - *(int *)0x18,*(int *)0x1e - *(int *)0x1a);
-  local_12 = CONCAT22(*(undefined2 *)0x18,*(undefined2 *)0x1a);
+  local_6 = CONCAT22(*(int *)0x1c - *(int *)&DAT_1010_0018,*(int *)0x1e - *(int *)0x1a);
+  local_12 = CONCAT22(*(undefined2 *)&DAT_1010_0018,*(undefined2 *)0x1a);
   if (*(int *)((int)param_1 + 0x5a) == 1) {
     uVar1 = 0x5bc;
   }

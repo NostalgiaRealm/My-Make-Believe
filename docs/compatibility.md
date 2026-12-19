@@ -10,7 +10,9 @@ The browser plays original MIDI rendered through FluidSynth and FluidR3 GM, and 
 
 The German Isle executable and its sixteen linked DLLs also match English, Dutch and Spanish byte for byte. The shared engine reads its optional WinG setting from `MMBTI.INI`, so localized profiles seed that config key and keep their original installer INIs for edition-specific paths and identifiers. Player profiles and writable drives remain separate.
 
-The final English Castle build lifts all 1,498 selected functions. English Treasure Isle lifts 4,197 of 4,200 across its executable and 16 linked DLLs. Three candidates still have explicit traps in the Wasm output, for `MFC250 10:05de`, `MFC250 19:1292`, and `ANIM 1:0bac`. The targeted Chrome runs did not reach those stubs.
+The Cave shovel gesture enters the Treasure Map through the original callback at `TMAP 1:0d52`. The native instructions accept exact multiples of ten through sixty and dispatch through a seven-word table at `TMAP 1:0db0`. [The discovery patch](../tools/robot-quotient-tables.patch) uses the quotient as the table index. The original relocation at `TMAP 1:006e` already identifies the callback. Chrome replays reached the rendered map and continued with sound in English and Dutch.
+
+The English Castle build lifts all 1,498 selected functions. English Treasure Isle lifts 4,212 of 4,215 across its executable and 16 linked DLLs. Three candidates still have explicit traps in the Wasm output, for `MFC250 10:05de`, `MFC250 19:1292`, and `ANIM 1:0bac`. The targeted Chrome runs did not reach those stubs.
 
 ## Initial development probe before the fixes above
 

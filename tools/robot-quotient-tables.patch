@@ -1,0 +1,32 @@
+diff --git a/original-game-decompiled/scripts/disasm16.py b/original-game-decompiled/scripts/disasm16.py
+--- a/original-game-decompiled/scripts/disasm16.py
++++ b/original-game-decompiled/scripts/disasm16.py
+@@ -150,6 +150,28 @@
+     data = m.code[seg].data
+     # walk back up to 8 instructions within f's decoded instructions
+     prev = sorted(x for x in f.insns if x < site)[-8:]
++    # Some Microsoft C switches densely dispatch values spaced by a divisor.
++    # After the unsigned bound check, the zero remainder test admits only
++    # the exact multiples. BX is twice the quotient, not twice the input.
++    if len(prev) == 8 and all(a + f.insns[a][0] == b for a, b in zip(prev, prev[1:] + [site])):
++        check, above, load, divide, remainder, nonzero, double, exchange = [m.decode(seg, a) for a in prev]
++        if (
++            check.mnemonic == 'cmp' and check.op_str.startswith('ax, ')
++            and above.mnemonic == 'ja'
++            and load.mnemonic == 'mov' and load.op_str.startswith('bl, ')
++            and (divide.mnemonic, divide.op_str) == ('div', 'bl')
++            and (remainder.mnemonic, remainder.op_str) == ('or', 'ah, ah')
++            and nonzero.mnemonic == 'jne' and nonzero.op_str == above.op_str
++            and (double.mnemonic, double.op_str) == ('add', 'ax, ax')
++            and (exchange.mnemonic, exchange.op_str) == ('xchg', 'bx, ax')
++            and check.operands[1].type == X.X86_OP_IMM and load.operands[1].type == X.X86_OP_IMM
++        ):
++            limit = check.operands[1].imm & 0xFFFF
++            divisor = load.operands[1].imm & 0xFF
++            if divisor and limit // divisor < 256:
++                count = limit // divisor + 1
++                if T + count * 2 <= len(data):
++                    return list(struct.unpack_from('<%dH' % count, data, T))
+     n = None
+     doubled = False
+     for p in reversed(prev):

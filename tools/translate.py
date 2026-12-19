@@ -166,6 +166,11 @@ def main():
 
 
 def inspect_and_build(args, snapshot, patches):
+    discovery_patches = []
+    if args.build and not (args.stock or args.baseline):
+        discovery_patches.append(robot_snapshot.apply(
+            snapshot, ROOT / "tools" / "robot-quotient-tables.patch"
+        ))
     sys.path[:0] = [str(snapshot / "original-game-decompiled" / "scripts"),
                     str(snapshot / "tools" / "recomp")]
     global NE, sites, disasm, builder
@@ -194,6 +199,8 @@ def inspect_and_build(args, snapshot, patches):
                 raise ValueError("Edition is missing from this intake")
             info = build_probe(edition, runtimes[edition], args.out, args.stock)
             info["compiler_patches"] = patches
+            if discovery_patches:
+                info["discovery_patches"] = discovery_patches
             (args.out / edition / (edition + ".meta.json")).write_text(json.dumps(info, indent=0) + "\n")
         except (AssertionError, KeyError, NotImplementedError, ValueError, struct.error) as error:
             print(f"{edition}: recompiler stopped: {error}", file=sys.stderr)

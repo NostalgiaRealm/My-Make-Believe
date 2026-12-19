@@ -1,1 +1,2 @@
 address,category,comment
+1000:0083,Bad Instruction,Failed to disassemble at 1000:0083 due to conflicting instruction at 1000:0084 (flow from 1000:0081)

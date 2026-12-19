@@ -1,5 +1,6 @@
 start,end_inclusive,length,classification,first_bytes_hex
-1000:002a,1000:0083,90,undefined_bytes_ambiguous,0f0000000a0064080010010200001000
+1000:002a,1000:004f,38,undefined_bytes_ambiguous,0f0000000a0064080010010200001000
+1000:0083,1000:0083,1,padding,00
 1000:00a0,1000:00f7,88,undefined_bytes_ambiguous,b81010c80400001e8ed8ff760636ff1e
 1000:0113,1000:0113,1,padding,90
 1000:0137,1000:0137,1,padding,90
@@ -17,7 +18,15 @@ start,end_inclusive,length,classification,first_bytes_hex
 1000:0aed,1000:0aed,1,padding,90
 1000:0bd5,1000:0bd5,1,padding,90
 1000:0c55,1000:0c55,1,padding,90
-1000:0d52,1000:1a9b,3402,undefined_bytes_ambiguous,b81010558bec1e8ed88b460aeb3866ff
+1000:0db0,1000:0dbd,14,defined_data,600d6a0d740d740d810d810d8e0d
+1000:0dc3,1000:0dc3,1,padding,90
+1000:1013,1000:1013,1,padding,90
+1000:15eb,1000:15eb,1,padding,90
+1000:171f,1000:171f,1,padding,90
+1000:17a7,1000:17a7,1,padding,90
+1000:18af,1000:18af,1,padding,90
+1000:1945,1000:1945,1,padding,90
+1000:19cd,1000:19cd,1,padding,90
 1000:1b29,1000:1b29,1,padding,90
 1000:1c79,1000:1c79,1,padding,90
 1000:1cc3,1000:1cc3,1,padding,90
