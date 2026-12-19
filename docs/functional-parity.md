@@ -1,6 +1,6 @@
 # Functional parity status
 
-Full functional parity testing has not run. The English retail editions passed a short Chrome play, audio and save/reopen smoke test using the original translated Win16 programs. This check covers the initial rooms and one placement and save path per game. All ten available entries, including the two separately labeled Polish demos, also passed the short Chrome launch check. Screenshots are in `work/final-chrome-smoke/`.
+Extended functional parity testing is in progress with Rick's approval. See the [extended test guide](extended-parity.md) for the case inventory, progress command and current evidence. The English retail editions passed a short Chrome play, audio and save/reopen check using the original translated Win16 programs. All ten available entries, including the two separately labeled Polish demos, passed the short Chrome launch check.
 
 | Check | Castle | Treasure Isle |
 | --- | --- | --- |
@@ -14,4 +14,14 @@ Castle evidence from the final compiler build is under `work/castle-final-eviden
 
 The ordinary save flow uses the scene exit doors to return to the front room, the yellow pig flag to save, and the red flag to reopen. Select the same grid slot after restarting Chrome on the same origin. Each edition has a separate IndexedDB drive.
 
-The [compatibility report](compatibility.md) records the startup, cursor and address-size fixes. AVI and MIDI use browser-compatible renditions of original data, and palette output goes through the shared indexed-color host. Microphone capture, printing, the rest of the gameplay, localized save/reopen, device performance, website upgrades and desktop packages remain unverified. Extended feature-by-feature parity is opt-in.
+The [compatibility report](compatibility.md) records the startup, cursor and address-size fixes. AVI and MIDI use browser-compatible renditions of original data. Palette output goes through the shared indexed-color host.
+
+## Recent verification
+
+- Chrome played the original Castle recording dialog's WaveIn path with a synthetic browser microphone. Record and Stop accepted 125,440 input samples at 48 kHz and released the track. Win16 ABI tests checked resampling, headers, callbacks and failed capture. Print preview rendered and cancelled a test document, and Linux's native print dialog produced a one-page A4 PDF via Print to File. Those print fixtures exercise the platform bridge.
+- The Polish demo warning's Windows-1250 text now displays its original accents. The Castle warning also shows its complete message after the Win16 window text buffer and wrapping fixes. Treasure Isle's Pirate Banner pencil stroke applies to the ship banner after adding MoveToEx. Continued checks on the painting and Tangram activities are tracked in the extended report.
+- Android 16 Chrome 134.0.6998.135 ran both English games with touch. Portrait and landscape rotation and fullscreen preserved the Castle session, and a tap skipped Treasure Isle's actual video. The landscape fullscreen canvas now fits the 411 CSS-pixel viewport height. The prior 686-pixel height clipped the canvas. Evidence is under `work/android/`.
+- The Android diagnostic capped the emulator at two host cores and page JavaScript at 8× slowdown, with 130 ms request latency and 1,562,500 bytes/s shared throughput at the local origin. Castle reached the first live frame in 16.06 seconds cold and 3.02 seconds cached. At 800×360 CSS pixels and DPR 2, the stationary exterior produced 256 display callbacks in 5.01 seconds with a 16.67 ms 95th-percentile interval. Animated guest-frame performance still requires a separate measurement.
+- In an instrumented RC2 build, ten repeated open/close cycles of the Castle crest editor and the Treasure Isle tree-house puzzle kept guest global allocation bytes and handle counts stable. Castle had at least 60,324,800 bytes of linear tail space in the sampled route and Isle had 50,049,664 bytes, each within 64 MiB total Wasm memory. This sampled the native heap at message-loop polls and did not measure Chrome process memory. See `work/rc2-heap-report.json`.
+- The release manifests used 495,590,569 unique bytes of game content, Wasm, metadata and fonts for all ten editions. Treating those same files as separate independent editions would total 634,548,444 bytes. Shared files removed 138,957,875 bytes, or about 22 percent by uncompressed size.
+- The [hosting report](hosting.md) records persistent Chrome profiles, old-tab and returning-player updates, exact ranges, cache reuse, HTTP 429/503 recovery and restoring in-progress scene edits after Retry.

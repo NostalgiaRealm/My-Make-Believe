@@ -1,0 +1,55 @@
+diff --git a/source/host/gdiapi16.js b/source/host/gdiapi16.js
+index 9f89c12..932763b 100644
+--- a/source/host/gdiapi16.js
++++ b/source/host/gdiapi16.js
+@@ -72,7 +72,15 @@ export function installGdi(m, sys) {
+   }
+   sys.windowDC = windowDC;
+   function releaseDC(h) { const dc = DC(h); if (!dc || dc.own) return 1; releaseObjects(dc); gdi.objs.delete(h); return 1; }
+-  function releaseObjects(dc) { for (const k of ['pen', 'brush', 'font', 'bmp', 'pal']) { const o = gdi.get(dc[k]); if (o) { o.selected = Math.max(0, (o.selected || 0) - 1); if (o.deletePending && !o.selected) gdi.objs.delete(o.h); } } }
++  function releaseObject(handle) {
++    const object = gdi.get(handle);
++    if (!object) return;
++    object.selected = Math.max(0, (object.selected || 0) - 1);
++    if (object.deletePending && !object.selected) gdi.del(object.h);
++  }
++  function releaseObjects(dc) {
++    for (const key of ['pen', 'brush', 'font', 'bmp', 'pal']) releaseObject(dc[key]);
++  }
+   H['USER.GetDC'] = hwnd => {
+     if (!hwnd) { const dc = gdi.dc(gdi.newDC(gdi.screen, { hwnd: 0 })); return dc.h; }
+     const w = U.W(hwnd); if (!w) return 0;
+@@ -199,7 +207,14 @@ export function installGdi(m, sys) {
+   H['GDI.DeleteObject'] = h => gdi.del(h);
+   H['GDI.SelectObject'] = (hdc, ho) => {
+     const dc = DC(hdc), o = gdi.get(ho); if (!dc || !o) return 0;
+-    const swap = key => { const old = dc[key]; const oo = gdi.get(old); if (oo) oo.selected = Math.max(0, (oo.selected || 1) - 1); dc[key] = ho; o.selected = (o.selected || 0) + 1; return old; };
++    const swap = key => {
++      const old = dc[key];
++      if (old === ho) return old;
++      releaseObject(old);
++      dc[key] = ho;
++      o.selected = (o.selected || 0) + 1;
++      return old;
++    };
+     switch (o.type) {
+       case OBJ_PEN: return swap('pen');
+       case OBJ_BRUSH: return swap('brush');
+@@ -409,6 +424,17 @@ export function installGdi(m, sys) {
+     }
+     return copied;
+   };
++  H['GDI.SetPaletteEntries'] = (handle, first, count, entries) => {
++    const palette = gdi.get(handle);
++    if (palette?.type !== OBJ_PAL || palette.stock || !entries) return 0;
++    const copied = Math.max(0, Math.min(count, palette.entries.length - first));
++    for (let i = 0; i < copied; i++) {
++      const p = entries + i * 4;
++      palette.entries[first + i] = [m.rd8(p), m.rd8(p + 1), m.rd8(p + 2), m.rd8(p + 3)];
++    }
++    if (copied) palette.map = null;
++    return copied;
++  };
+   H['GDI.GetSystemPaletteUse'] = h => {
+     const dc = DC(h);
+     return dc && !dc.printer ? 1 : 0; // SYSPAL_STATIC

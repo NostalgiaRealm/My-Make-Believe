@@ -1,0 +1,42 @@
+diff --git a/source/host/user16.js b/source/host/user16.js
+--- a/source/host/user16.js
++++ b/source/host/user16.js
+@@ -173,6 +173,7 @@
+   let cwpBuf = 0;
+   function send(hwnd, msg, wp = 0, lp = 0) {
+     let w = W_(hwnd); if (!w || w.dead) return 0;
++    if (msg === WM.PAINT && !hasVisiblePaintArea(w)) return 0;
+     // WH_CALLWNDPROC (MFC 2.5 attaches its CWnd objects from this hook): CWPSTRUCT {lParam, wParam, message, hwnd}
+     if (U.hooks.length && U.hooks.some(h => h.type === 4 && !h.dead)) {
+       if (!cwpBuf) cwpBuf = (m.gsel(m.globalAlloc(0x42, 0x40)) << 16) >>> 0;
+@@ -457,13 +458,21 @@
+   U.setFocus = setFocus;
+ 
+   // ---------------- painting ----------------
++  // Keep the update region for exposure. Calling the window procedure while
++  // fully covered can still overwrite a memory bitmap shared with its popup.
++  function hasVisiblePaintArea(w) {
++    const visibleArea = visRgn(w);
++    if (!w.update || w.update.empty) return !visibleArea.empty;
++    const dirtyArea = w.update.offset(w.client.l, w.client.t);
++    return !visibleArea.intersect(dirtyArea).empty;
++  }
+   function nextPaint() {
+     // depth-first, parents before children, top-level windows from the top of the z-order
+     const visit = list => {
+       for (const w of list) {
+         if (!(w.style & WS.VISIBLE) || w.dead) continue;
+         if (w.ncPaint) { w.ncPaint = false; drawNC(w); }
+-        if (w.update && !w.update.empty) return w;
++        if (w.update && !w.update.empty && hasVisiblePaintArea(w)) return w;
+         const c = visit(w.children); if (c) return c;
+       }
+       return null;
+@@ -885,6 +894,7 @@
+     if (!q.hwnd) return 0;
+     const w = W_(q.hwnd); if (!w) return 0;
+     if (q.msg === WM.PAINT) {
++      if (!hasVisiblePaintArea(w)) return 0;
+       const r = callProc(w.proc, w.hwnd, WM.PAINT, 0, 0);
+       if (w.update && !w.update.empty && !w.dead) { // the procedure did not validate: Windows sends WM_PAINT again only once validated
+         if (!w.paintedOnce) { w.update = null; w.erase = false; }

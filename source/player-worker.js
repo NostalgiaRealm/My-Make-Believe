@@ -2,6 +2,7 @@ import { createSystem } from './runtime/host/system16.js';
 import { CTL, H, RingReader, SLOT, W } from './runtime/channel.js';
 import { installMultimedia } from './win16-multimedia.js';
 import { editionAnsi } from './ansi.js';
+import { installWinG } from './win16-wing.js';
 
 import { createNetwork, RangedFile, readMedia } from './network.js';
 
@@ -134,6 +135,7 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
     },
   } });
   const multimedia = installMultimedia(m, sys);
+  if (profile.useWinG) installWinG(m, sys);
   if (debug) {
     const segments = new Map(meta.segments.map(s => [s.sel, s]));
     m.onTrace = (sel, ip) => {

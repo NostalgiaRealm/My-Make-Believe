@@ -94,7 +94,7 @@ async function launchWine(name, env) {
               if (!page.isClosed()) throw error;
             }),
           ]);
-          const naturalExit = await Promise.race([exited.then(() => true), delay(10000, false)]);
+          const naturalExit = await Promise.race([exited.then(() => true), delay(10000, false, { ref: false })]);
           assert.equal(naturalExit, true, 'Windows process should exit when its window is closed');
           await browser.close().catch(() => {});
         },
@@ -132,7 +132,17 @@ async function launch(name) {
     report.starts.push({ name, ...details, elapsedMs: Date.now() - started, editions });
     await page.screenshot({ path: path.join(out, name + '-before-input.png') });
     if (process.env.MMB_DESKTOP_CAPTURE === '1') {
-      execFileSync('import', ['-window', 'root', path.join(out, name + '-desktop-before-input.png')]);
+      const screenshot = path.join(out, name + '-desktop-before-input.png');
+      for (let attempt = 0; ; attempt++) {
+        execFileSync('import', ['-window', 'root', screenshot]);
+        if (!wine) break;
+        // A render capture can lead the Wine compositor. Wait for the
+        // chooser's edition buttons on the actual desktop before sending input.
+        const colors = execFileSync('magick', [screenshot, '-sample', '320x240', '-format', '%c', 'histogram:info:-'], { encoding: 'utf8' });
+        if (colors.includes('#E6C483')) break;
+        if (attempt === 14) throw Error('Wine did not paint the visible edition chooser');
+        await delay(500);
+      }
     }
     assert.ok(details.packaged && details.visible, 'The packaged desktop window must start visibly');
     assert.equal(await page.evaluate(() => crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined'), true);
@@ -337,6 +347,7 @@ try {
     for (const edition of report.starts[0].editions) {
       if (testCases.some(game => game.edition === edition)) continue;
       await opened.page.locator('[data-edition="' + edition + '"]').click();
+      await opened.page.waitForFunction(() => document.querySelector('#status').dataset.state !== 'chooser');
       if (edition.endsWith('-demo')) {
         await opened.page.waitForFunction(() => Number(document.querySelector('#status').dataset.frame) >= 1);
         if (edition === 'isle-pl-demo') await clickList(opened.page, [[320, 320, 300]]);
@@ -352,7 +363,8 @@ try {
       }
       const result = await opened.page.waitForFunction(() => {
         const status = document.querySelector('#status');
-        return ['error', 'exited'].includes(status.dataset.state) || Number(status.dataset.frame) >= 3
+        return ['error', 'exited'].includes(status.dataset.state)
+          || (status.dataset.state === 'running' && Number(status.dataset.frame) >= 3)
           ? { state: status.dataset.state, frame: Number(status.dataset.frame), notice: status.textContent }
           : false;
       }, null, { timeout: 10000 }).then(result => result.jsonValue());

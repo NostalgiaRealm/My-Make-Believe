@@ -101,8 +101,8 @@ export function mediaProfile(intake, inventory, edition, meta) {
   if (setupScript && /["']ProductID["']/i.test(readFileSync(join(root, 'expanded', setupScript.path), 'latin1'))) {
     lines.push('', '[Tag]', 'ProductID= ' + info.pc_files[info.game_executable].bytes, 'ResourceID= ' + resource.size);
   }
-  // With no installed Windows WinG driver, use the originals' non-WinG GDI route.
-  lines.push('', '[config]', 'use_wing=NO', '');
+  const useWinG = definition.game === 'castle';
+  lines.push('', '[config]', 'use_wing=' + (useWinG ? 'YES' : 'NO'), '');
   const ini = { path: 'C:\\WINDOWS\\' + app + '.INI', text: ['[Dirs]', ...lines].join('\r\n') };
   const initialFiles = [ini];
   if (definition.game === 'isle' && codeForEdition(edition) !== edition) {
@@ -111,7 +111,7 @@ export function mediaProfile(intake, inventory, edition, meta) {
     initialFiles.push({ path: 'C:\\WINDOWS\\MMBTI.INI', text: '[config]\r\nuse_wing=NO\r\n' });
   }
   return {
-    ...definition, edition, workingDirectory, modulePaths, initialDirectories: [save],
+    ...definition, edition, useWinG, workingDirectory, modulePaths, initialDirectories: [save],
     initialFiles, localMedia,
   };
 }
