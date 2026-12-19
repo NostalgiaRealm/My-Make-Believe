@@ -6,7 +6,7 @@ The browser route is [games.nostalgiarealm.com/my-make-believe/](https://games.n
 
 The [original input manifest](../original-game-decompiled/original/used-files.json) identifies the extracted retail and demo files used for the port. The corresponding disc and installer provenance is in the [original data index](../original-game-decompiled/LLM_GUIDE.md). No CD mount or Windows installation is needed for the build.
 
-Build on Linux with Git, Python 3.12 or later, Capstone 5.0.7, Node.js 24, FFmpeg with libvpx/libvorbis, FluidSynth, the Fluid R3 GM bank, and Liberation Sans, Serif and Mono 2.1.5. Fedora stores the fonts in `/usr/share/fonts/liberation-*-fonts` and the bank at `/usr/share/soundfonts/FluidR3_GM.sf2`. The [Robot Spot compatibility source](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/tree/248c954eccef0ed405e0c583e096bb74d529a456) is pinned at `248c954eccef0ed405e0c583e096bb74d529a456`. The build applies the collection’s compatibility patches to a temporary export.
+Build on Linux with Git, Python 3.12 or later, Capstone 5.0.7, Node.js 24, FFmpeg with libvpx and libopus, FluidSynth, the Fluid R3 GM bank, and Liberation Sans, Serif and Mono 2.1.5. Fedora stores the fonts in `/usr/share/fonts/liberation-*-fonts` and the bank at `/usr/share/soundfonts/FluidR3_GM.sf2`. The [Robot Spot compatibility source](https://github.com/NostalgiaRealm/Zoeken-naar-Robot-Spot/tree/248c954eccef0ed405e0c583e096bb74d529a456) is pinned at `248c954eccef0ed405e0c583e096bb74d529a456`. The build applies the collection’s compatibility patches to a temporary export.
 
 ```sh
 git clone --filter=blob:none --no-checkout \
