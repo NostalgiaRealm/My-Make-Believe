@@ -398,5 +398,117 @@
     "match": [["front-room", [65, 51, 575, 431], 0.25], ["beach", [124, 110, 622, 452], 0.2], ["selected", [49, 60, 122, 285], 0.3]],
     "native": ["native-isle-tray"],
     "retail": true
+  },
+  {
+    "id": "secret-passage-scrolls",
+    "game": "castle",
+    "retail": true,
+    "title": "Four Secret Passage scrolls",
+    "manual": "Reveal the hidden scroll in the Courtyard, Great Hall, Woods and Bedroom. Use the actual drawn character and actions in order. Record normal unlock and any controlled entry as separate evidence."
+  },
+  {
+    "id": "obstacle-course",
+    "game": "castle",
+    "retail": true,
+    "title": "Hidden Obstacle Course",
+    "manual": "Compare randomized original boards. Assign valid and invalid actions, start the race, verify obstacle traversal, celebrate past the flag, and exercise both the start and finish tunnels. Record the obstacle families and voices actually covered."
+  },
+  {
+    "id": "woods-hidden-props",
+    "game": "castle",
+    "retail": true,
+    "title": "Woods elves, brook and hidden objects",
+    "manual": "Find the elves under the ferns, move a stone into the brook, and verify authored climb, hiding and branch behaviors against the original."
+  },
+  {
+    "id": "catapult-weight-branches",
+    "game": "castle",
+    "retail": true,
+    "title": "Catapult weights and occupied-chair dunk",
+    "manual": "Compare matching light, medium and heavy character and fruit combinations, a mismatched launch, and a bull’s-eye with a character already in the chair."
+  },
+  {
+    "id": "castle-room-props",
+    "game": "castle",
+    "retail": true,
+    "title": "Optional Castle room interactions",
+    "manual": "Compare the exterior drawbridge and moat, Great Hall throne and harp reset, dungeon key, cell and boat, and Bedroom art slots, frames and authored objects. List each action reached."
+  },
+  {
+    "id": "interaction-editor-special-actions",
+    "game": "castle",
+    "retail": true,
+    "title": "Castle Interactions Editor branches",
+    "manual": "Check the original special actions, random choice and built-in and recorded speech on real collisions in each edition."
+  },
+  {
+    "id": "pirate-telescope",
+    "game": "isle",
+    "retail": true,
+    "title": "Pirate Ship telescope",
+    "manual": "Open the telescope in the crow’s nest, observe the original animation and return to the same playable ship. Reopen it and exercise localized help where present."
+  },
+  {
+    "id": "message-bottles",
+    "game": "isle",
+    "retail": true,
+    "title": "Six hidden message bottles",
+    "manual": "Open the bottle in each scene, write distinct localized text, reopen each message and verify all six after a cold save restore."
+  },
+  {
+    "id": "cave-map-hard-rewards",
+    "game": "isle",
+    "retail": true,
+    "title": "Hard Cave map, dark clues and treasure rewards",
+    "manual": "Try an incorrect solution and repair it, use the night clues, complete a ten-obstacle hard board, return to the Cave and exercise the earned treasure. Compare alternate avatars and localized audio."
+  },
+  {
+    "id": "treehouse-shapes-and-rewards",
+    "game": "isle",
+    "retail": true,
+    "title": "Tree House picture, shape, size and reward variants",
+    "manual": "Exercise every difficulty and piece shape and both guide modes. Complete each distinct picture reward and use the reward after returning to the room. Keep configuration checks separate from completed pictures."
+  },
+  {
+    "id": "rain-forest-all-difficulties",
+    "game": "isle",
+    "retail": true,
+    "title": "Rain Forest maze difficulty levels",
+    "manual": "Complete the easy, medium and hard generated mazes, reject a wrong turn, confirm the exit and stopped timer, and leave and reenter the activity."
+  },
+  {
+    "id": "tangram-board-inventory",
+    "game": "isle",
+    "retail": true,
+    "title": "Lagoon Tangram board and hint variants",
+    "manual": "Exercise each authored board, the three hint modes, forward and reverse wraparound, original rotation and snap behavior, and the final award. Save board-level results."
+  },
+  {
+    "id": "beach-rhythm-arrangements",
+    "game": "isle",
+    "retail": true,
+    "title": "Beach Rhythm arrangements, tracks and tempo",
+    "manual": "Exercise original presets and accompaniment, both grids, all tempo positions, one-shot and repeat, each solo instrument and the combined playback."
+  },
+  {
+    "id": "pirate-cannon-sizes",
+    "game": "isle",
+    "retail": true,
+    "title": "Original Pirate Ship cannon size branches",
+    "manual": "Open the hatch, load and fire each authored size, compare smoke and audio, and return to playable ship controls."
+  },
+  {
+    "id": "interaction-editor-timing-and-special-actions",
+    "game": "isle",
+    "retail": true,
+    "title": "Treasure Isle Interactions Editor branches",
+    "manual": "Use real character collisions to compare before, simultaneous and after timing, special actions, random choice, and built-in and recorded speech."
+  },
+  {
+    "id": "isle-room-props",
+    "game": "isle",
+    "retail": true,
+    "title": "Optional Treasure Isle scene interactions",
+    "manual": "Compare authored free-play objects in every scene, including the Beach percussion, Tree House props, Cave bats and snake, Forest traps and Lagoon swimming and hidden objects. List each tested action."
   }
 ]

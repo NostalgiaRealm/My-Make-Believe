@@ -1,6 +1,6 @@
 # Functional parity status
 
-The requested extended test run is complete. See the [extended report](extended-parity.md) for the 196-case inventory and the [v1.0.1 follow-up](parity-follow-up.md) for the subsequent manual comparisons. See the [expanded activity audit](activity-coverage.md) for hidden and alternate paths outside that original matrix. Both English retail games passed Chrome play, audio and save/reopen checks using their original translated Win16 programs. All ten entries, including the two separately labeled Polish demos, passed Chrome launch checks on the final candidate.
+The 196-case baseline and v1.0.1 manual follow-up are complete. The [expanded activity audit](activity-coverage.md) records the later checks of hidden activities, authored boards, reward branches, edition differences and open comparisons. The [extended report](extended-parity.md) and [v1.0.1 follow-up](parity-follow-up.md) retain their original scope and outcomes. Both English retail games passed Chrome play, audio and save/reopen checks using their original translated Win16 programs. All ten entries, including the two separately labeled Polish demos, passed release startup and input checks in installed Chrome and Playwright Chromium, Firefox and WebKit.
 
 | Check | Castle | Treasure Isle |
 | --- | --- | --- |
