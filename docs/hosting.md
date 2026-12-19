@@ -42,6 +42,9 @@ The final Castle callback update replayed generation `6ca43ed85554cdf1ea9006d1da
 
 The release rehearsal upgraded the graphics candidate to `e73975b252adcefbb236754d34e66e6c7c31774bbf4219b55fb16c28824da8e8` at the same HTTPS origin. It verified 59 ranged transfers and the four controlled retry scenarios. The live old worker carried on after exactly one new 1 MiB block. The independent clean and returning profiles saved, reopened and continued playing. The release rehearsal report at `work/hosting-check-wave-completion/report.json` has SHA-256 `9e3689c228b32364fd0843c259bb38fb053c72c2aeb6ce192955a9b21abb6ce6`.
 
+
+The v1.0.1 rehearsal used the live v1.0.0 generation as its predecessor and checked 35 ranged transfers. The old open worker stayed active and fetched one new 1,048,576-byte block with HTTP 206. Returning and clean profiles wrote and restored original saves. The unchanged download client had already passed the v1.0.0 throttling tests. The local update report is `work/hosting-check-parity-followup-r2/report.json` with SHA-256 `62e42472b84fca9bd130b1bc8a6dffb3c732903724ac0879b5f00849a924f714`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:

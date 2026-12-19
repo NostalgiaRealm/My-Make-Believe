@@ -1,0 +1,58 @@
+# Manual parity follow-up for v1.0.1
+
+This pass revisits the 48 manual rows and the one blocked original-game comparison in the [v1.0.0 evidence](extended-parity.md). Each paired result uses the same edition on Chrome and the original PC program. The Windows 98 comparison uses a private, offline writable overlay and the unmodified English Treasure Isle installation from CD. Localized checks use private reference guests.
+
+The 49 rows include 41 paired passes and eight reviewed printing cases. The printing review found no original player-facing command in the tested routes. The broader 196-case inventory now has 51 paired passes, 137 browser verifications, and those eight printing reviews. The local case ledger is `work/parity/followup-release-adjudication.json`. The two browser generations differ only in the system-dialog implementation and runtime provenance. Their Wasm and media files match byte for byte.
+
+## English Treasure Isle on Windows 98
+
+The case blocked under Windows 3.1 passed on Windows 98. With the original case regions and a 30-point RGB threshold, Chrome differed from Windows 98 by 0.70% in the front room, 0.0065% on the beach, and 0.61% in the selected character tray. The case thresholds are 25%, 20%, and 30%, respectively.
+
+- Placing the dragon, assigning the airborne action, removing and replacing the dragon, toggling the traffic light, and leaving and reopening the scene passed in both. The paused playfield remained pixel-stable in both.
+- Beach Rhythm accepted a four-beat composition, played each pattern, and stopped. The native audio recording matched all ten original waveform events from Chrome in order. Normalized correlations ranged from approximately 0.91 to 0.97.
+- Lagoon Tangram accepted all seven pieces and played the original spoken completion cue. A deliberately displaced piece could be put back. The two initial and completed boards differed by 0.73% and 1.78%, respectively, in the sampled region.
+- The compact Cave Treasure Map used randomized obstacles in each environment. Six matching solutions let the dragon complete both paths and return to the Cave with his tracks. The returned scene differed by 1.87% in the sampled region. The original recording covers the run. Its individual reward cue was not isolated.
+
+The paired results and ordinary input replays are in local `work/parity/followup-isle-en/summary.json`.
+
+## Corrected system warning
+
+Castle’s Polish demo uses a system MessageBox. Its original Windows 3.1 rectangle occupied pixels `(120,149)–(522,332)`. The first browser release drew it at `(136,123)–(496,314)`, which wrapped an extra body line and placed the frame above the center. The corrected Chrome rectangle is `(120,153)–(520,328)`. The text includes the original Polish contact lines, the default OK button dismisses it, and the original game opens its front room and Castle exterior afterward. Modal frame metrics now determine the outer rectangle. The button width also accommodates the longest localized label. The Treasure Isle demo draws its own warning and retained the original rectangle.
+
+The display capture helper now uses distinct X11 display numbers for concurrent native runs. This prevents captures from a different instance being attributed to an edition. The sound recorder uses an absolute output path. The conflicting early captures from the follow-up were discarded before adjudication.
+
+## Printing
+
+No print command was found in the original player-facing artwork routes. Ctrl+P and Escape left the game canvas or editor unchanged in the original and the corresponding Chrome edition. Castle uses generic Win16 framework printing imports. Treasure Isle’s common MFC DLL has generic printer functions, and its executable provides no print menu or keyboard accelerator resource. Printing game artwork remains unverified because no player command appeared in these checks.
+
+The separate host preview rendered a known color sample and closed cleanly in all five launcher languages. Chrome produced one A4 PDF via the virtual-printer test. This checks the host interface independently of the original artwork routes.
+
+## Castle retail
+
+All 16 Castle rows were paired against the original Windows 3.1 game. Dutch, Spanish, and German each completed the Bedroom painting cycle, the catapult bull’s-eye, the full five-pair Dungeon game, and an independently generated Woods maze with a wrong turn and successful exit. The paint routes included pencil, fill, spray or eraser, Apply, and a fresh game launch. Each sampled wall frame differed by 0.00% before and after restoring its artwork. The 74,191-byte save kept its own hash through reopen.
+
+All four Castle retail editions placed Nicky, walked, paused, resumed, reopened the scene, edited the actor, animated a roller-skate interaction, and removed the action marker and actor with the in-game scissors. Actor removal brought the crop back within 0.51% of the original empty scene including the native cursor. Selected Chrome replays recorded zero errors. Local measurements and replay paths are in `work/parity/followup-castle/report.json` and `wall-redraw-after-save.json` in the same folder.
+
+## Polish demos
+
+Both warning flows and the playable boundaries were compared against the respective Polish originals. Castle shows its Polish front room and exterior. The interior doorway and editing controls restrict play at the original demo boundary. The original helped with all six `HLPTOPS*.WAV` clips in order. Chrome emitted the original bytes and normalized waveform correlation against Windows 3.1 ranged from 0.970 to 0.994.
+
+Treasure Isle shows its own Polish warning, the beach, and the playable Rhythm editor. The original question-mark control played 4.816 seconds of localized instruction. The browser PCM matched the 106,195 original bytes from `RESOURCE.DAT`. The two audio recordings correlated at 0.9654. The tested attempts to save and print in the two demos yielded no game save or print preview. The Polish exit confirmation behaved the same in both environments. NIE returned to the front room, and TAK closed the game. Local measurements are in `work/parity/followup-polish/`.
+
+## Localized Treasure Isle actors
+
+Dutch, Spanish, and German each passed the character-action sequence in Windows 98 and on the v1.0.1 candidate. The same sequence placed Nicky, removed him with scissors, placed him again, applied the airborne action, started it, stopped it, and used the original door and front-room flag to return. All six paused playfields stayed pixel-stable. Scene restoration changed approximately 0.9% to 1.2% of the sampled region, including authored movement after returning. Each measured removal changed approximately 38% of the actor crop.
+
+## Localized Treasure Isle activities
+
+The Dutch, Spanish, and German Windows 3.1 originals and corresponding translated editions each passed these five routes:
+
+| Activity | Scope |
+| --- | --- |
+| Beach Rhythm | Compose a pattern, play its original cues, and stop. |
+| Cave Treasure Map | Place all six matching tools on a randomly generated compact board, start Nicky, cross the obstacles, and return automatically to the Cave. The day and night controls continued responding after the original Help narration. |
+| Lagoon Tangram | Try an invalid placement, rotate the pieces, place all seven, and complete the original picture. The translated version played each localized spoken reward. |
+| Rain Forest Maze | Exercise a wrong movement and reach the blue exit on independently generated timed boards. |
+| Tree House Puzzle | Reject a wrong placement, correct it, place the 35 tiles, and return to the Tree House. The completed central crop differed by 1.75% to 2.06% at the 30-point RGB threshold. |
+
+The locale-specific evidence is in local `work/parity/followup-isle-localized/summary.json`. The clean v1.0.1 Cave replays are in `work/parity/followup-root/cave-clean-*/`.

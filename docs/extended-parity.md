@@ -1,5 +1,7 @@
 # Extended functional testing
 
+The [v1.0.1 follow-up](parity-follow-up.md) records the subsequent manual comparisons and Windows 98 result. The counts below describe the v1.0.0 baseline.
+
 The collection has 196 named cases across four retail languages per game and the two Polish demos. The automated runs cover 114 browser scenarios, eight paired original-route checks and 74 cases with documented manual criteria. The case-by-case status is in local `work/parity/PROGRESS.md`, with screenshots, action logs, measured audio samples and save-file hashes beneath `work/parity/runs/`. [Case matrix](../tools/parity/cases.json) · [Input routes](../tools/parity/routes.json)
 
 ## Release run results
