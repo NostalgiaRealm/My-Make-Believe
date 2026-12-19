@@ -97,6 +97,7 @@ def github_assets(tag, directory, assets, notes):
     for name, digest in assets.items():
         if not any(row["name"] == name and row.get("digest") == "sha256:" + digest for row in remote):
             raise ValueError(f"GitHub asset hash verification failed: {name}")
+    return release["databaseId"]
 
 
 def gitlab_assets(tag, directory, assets, notes):
@@ -150,16 +151,26 @@ def main():
     commit = verify_tag(a.tag)
     if a.action == "prepare":
         push_tags(a.tag, commit)
-    github_assets(a.tag, a.directory, assets, a.github_notes)
+    release_id = github_assets(a.tag, a.directory, assets, a.github_notes)
     gitlab_assets(a.tag, a.directory, assets, a.gitlab_notes)
     if a.action == "publish":
         if output("gh", "api", f"repos/{GH_REPO}", "--jq", ".private") == "true":
             run("gh", "repo", "edit", GH_REPO, "--visibility", "public", "--accept-visibility-change-consequences")
         project = json.loads(output("glab", "api", GL_PROJECT))
         if project["visibility"] != "public":
-            run("glab", "api", "-X", "PUT", GL_PROJECT, "-f", "visibility=public")
-        run("gh", "release", "edit", a.tag, "--repo", GH_REPO, "--draft=false", "--latest",
-            "--notes-file", str(a.github_notes))
+            updated = json.loads(output("glab", "api", "-X", "PUT", GL_PROJECT, "-f", "visibility=public"))
+            if updated["visibility"] != "public":
+                raise ValueError("GitLab did not make the project public")
+        # A draft can be briefly unavailable by tag after a visibility change.
+        # The stable release ID also keeps the verified assets on the same release.
+        published = json.loads(output(
+            "gh", "api", "-X", "PATCH", f"repos/{GH_REPO}/releases/{release_id}",
+            "-F", "draft=false", "-f", "make_latest=true", "-F", f"body=@{a.github_notes}",
+            "--jq", "{tag_name,draft,html_url}",
+        ))
+        if published["tag_name"] != a.tag or published["draft"]:
+            raise ValueError("GitHub did not publish the verified draft")
+        print(published["html_url"])
 
 
 if __name__ == "__main__":
