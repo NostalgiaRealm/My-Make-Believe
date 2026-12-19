@@ -12,6 +12,16 @@ For local development, provide the staged folder to `tools/serve-browser.py`. Us
 node tools/check-hosting.mjs work/browser-prior work/browser-candidate work/hosting-check
 ```
 
+Run the same focused Playwright check in Chromium, Firefox and WebKit on the candidate and again on the deployed version. Check installed Chrome and the Linux Firefox build directly when investigating a reported failure in those browsers. Use a fresh browser context per edition and record the engine version and build identity.
+
+```bash
+for engine in chromium firefox webkit; do
+  node tools/browser-smoke.mjs --browser "$engine" "$site_url" "work/browser-check-$engine"
+done
+```
+
+By default the smoke test opens both English games, verifies rendered frames, skips the Treasure Isle intro, tests an in-game menu interaction and returns to the chooser. Pass edition IDs after the evidence directory to check additional languages. Set `MMB_PLAYWRIGHT` to your Playwright `index.mjs` if it is installed outside the Robot Spot checkout. Install the matching Playwright browsers and their operating system dependencies on the test host.
+
 For the first release, stage a separate build with only the two English selections and test its transition to the complete candidate. The rehearsal uses persistent disposable Chrome profiles and real requests on a loopback HTTPS server. The target directory must be new. Use `--update-only` for a new build with an unchanged, already-tested download client. It holds the report, server response trace, browser profiles, screenshots and one combined staging site. Keep the temporary private key and browser profiles out of commits, public uploads and evidence bundles. The public file tree comes only from the staged browser build.
 
 ## HTTP service
@@ -44,6 +54,16 @@ The release rehearsal upgraded the graphics candidate to `e73975b252adcefbb23675
 
 
 The v1.0.1 rehearsal used the live v1.0.0 generation as its predecessor and checked 35 ranged transfers. The old open worker stayed active and fetched one new 1,048,576-byte block with HTTP 206. Returning and clean profiles wrote and restored original saves. The unchanged download client had already passed the v1.0.0 throttling tests. The local update report is `work/hosting-check-parity-followup-r2/report.json` with SHA-256 `62e42472b84fca9bd130b1bc8a6dffb3c732903724ac0879b5f00849a924f714`.
+
+## Firefox startup fix
+
+The browser update switches v1.0.1 generation `8d712187d93979eeff6ced05c907af75ab46fed516c128f3a47966e144dc42d3` to `efb52e25125cef7fe594f247f204288b62ae0112e60218b1fe156aa985c9667b`. Installed Linux Firefox 162.0 reproduced the old startup failure with `NS_ERROR_CORRUPTED_CONTENT` on both static raster JSON imports inside the dedicated worker. The staging tool now emits those tables as ordinary JavaScript modules. The parsed font data and edition manifest matched the previous build.
+
+On the public site, Playwright Chromium 145.0.7632.6, Firefox 146.0.1, WebKit 26.0, and installed Chrome 159.0.8154.112 each passed startup in all ten editions. The smoke test checks rendered frames and return to the chooser across all editions, a visible in-game interaction in each retail edition, and the intro skip in Treasure Isle. Installed Linux Firefox 162.0 also reached playable frames in both English and Dutch games.
+
+The same-origin HTTPS rehearsal passed clean, returning and open-tab checks, original save reopen, and 36 checked ranges. The old open worker went on to fetch a single 1,048,576-byte block with HTTP 206. The report is `work/hosting-check-firefox-hotfix/report.json` with SHA-256 `6522873afcd22c8c268fa851f8b94339dd9c3d126c21f6a3e2ddd598e8cda320`.
+
+Across the live switch, the old worker stayed playable and created a save. The returning, old-tab and clean profiles each reopened their saves in the new build. The open-tab session captured no new archive transfer, so a separate public request verified the retained archive with a 1,048,576-byte HTTP 206 response. The live report is `work/public-firefox-hotfix-update/report.json` with SHA-256 `48ded329b944f02c15de67acd1d09dfa822f20b9d464afeec6d2e39fd2283ae2`.
 
 ## Debian release
 

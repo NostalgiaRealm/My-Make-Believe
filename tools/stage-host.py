@@ -16,6 +16,22 @@ RUNTIME_FILES = (
 )
 
 
+def stage_raster_modules(host):
+    text_path = host / "text16.js"
+    text = text_path.read_text(encoding="utf-8")
+    # Firefox can reject JSON module imports inside a dedicated worker.
+    for binding, stem in (("RASTER", "raster-widths"), ("GLYPHS", "raster-glyphs")):
+        old_import = f"import {binding} from './{stem}.json' with {{ type: 'json' }};"
+        if text.count(old_import) != 1:
+            raise ValueError(f"Unexpected raster import in {text_path}: {binding}")
+        text = text.replace(old_import, f"import {binding} from './{stem}.js';")
+        raster_path = host / f"{stem}.json"
+        data = json.dumps(raster_path.read_text(encoding="utf-8"))
+        (host / f"{stem}.js").write_text(f"export default JSON.parse({data});\n", encoding="utf-8")
+        raster_path.unlink()
+    text_path.write_text(text, encoding="utf-8")
+
+
 def stage(robot, out, baseline=False, host_patch=None, operand_patch=None):
     if out.exists():
         raise FileExistsError(f"Choose a fresh runtime directory: {out}")
@@ -42,6 +58,7 @@ def stage(robot, out, baseline=False, host_patch=None, operand_patch=None):
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-paint-tools.patch"))
         source = base / "source"
         if not baseline:
+            stage_raster_modules(source / "host")
             subprocess.run([sys.executable, str(ROOT / "tools" / "extend-win16-api.py"),
                             str(source / "host" / "win16-api.json"), "--robot", str(robot)], check=True)
         (source / "package.json").write_text('{"type":"module"}\n')
