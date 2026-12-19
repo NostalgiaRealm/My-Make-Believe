@@ -1,6 +1,6 @@
 # Functional parity status
 
-Extended functional parity testing is in progress with Rick's approval. See the [extended test guide](extended-parity.md) for the case inventory, progress command and current evidence. The English retail editions passed a short Chrome play, audio and save/reopen check using the original translated Win16 programs. All ten available entries, including the two separately labeled Polish demos, passed the short Chrome launch check.
+The requested extended test run is complete. See the [extended report](extended-parity.md) for the 196-case inventory, verified comparisons and remaining coverage. Both English retail games passed Chrome play, audio and save/reopen checks using their original translated Win16 programs. All ten entries, including the two separately labeled Polish demos, passed Chrome launch checks on the final candidate.
 
 | Check | Castle | Treasure Isle |
 | --- | --- | --- |
