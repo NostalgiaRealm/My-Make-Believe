@@ -84,6 +84,14 @@ def assert_browser(case, trace, directory):
                 temp = scoped_files(capture[saved], ".MM_")
                 ok = len(files) == 1 and files[0]["bytes"] > 1024 and files == after and not temp
                 verify(ok, f"Original file persists across an independent Chrome restart: {files}")
+        elif kind == "dark":
+            name, box, cutoff, minimum, maximum = args
+            if exists([name]):
+                raster = region(directory / f"{name}.png", box)
+                levels = raster.convert("L").histogram()
+                black = sum(levels[:cutoff + 1]) / sum(levels)
+                verify(minimum <= black <= maximum,
+                       f"{name} darkness in {box}: {black:.1%} (expected {minimum:.1%}–{maximum:.1%})")
         elif kind == "screen":
             name, rgb, point, margin = args
             if exists([name]):
