@@ -1,0 +1,5 @@
+# These are byte-exact inputs from the original media, including text and INI files.
+/original-game-decompiled/original/** -text
+
+# Patch context lines intentionally contain a single leading space.
+*.patch whitespace=-blank-at-eol

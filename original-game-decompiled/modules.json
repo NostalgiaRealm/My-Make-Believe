@@ -1,0 +1,332 @@
+[
+  {
+    "id": "MMBC-db355fcf91bc",
+    "sha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+    "bytes": 4904576,
+    "input": "original/castle-en/expanded/MMBC.EXE",
+    "uses": [
+      "original/castle-en/expanded/MMBC.EXE"
+    ]
+  },
+  {
+    "id": "MMBC-af3297eb97ce",
+    "sha256": "af3297eb97ce615a2350a78136c055e573eb9a80486a241abd84038200fa9b1e",
+    "bytes": 6813696,
+    "input": "original/castle-nl/expanded/HDK.EXE",
+    "uses": [
+      "original/castle-nl/expanded/HDK.EXE"
+    ]
+  },
+  {
+    "id": "ANIM-006cbfac08ad",
+    "sha256": "006cbfac08ad4b5007b3ea5bf959190398f79077cb88ef4573153c7654b36af8",
+    "bytes": 6688,
+    "input": "original/isle-en/expanded/ANIM.DLL",
+    "uses": [
+      "original/isle-en/expanded/ANIM.DLL",
+      "original/isle-nl/expanded/ANIM.DLL",
+      "original/isle-es/expanded/ANIM.DLL",
+      "original/isle-de/expanded/ANIM.DLL"
+    ]
+  },
+  {
+    "id": "DRAWIN16-0ae894315456",
+    "sha256": "0ae894315456740a389d00995dd3b55a6ee3443f0078ec016646600f76aa67f2",
+    "bytes": 38816,
+    "input": "original/isle-en/expanded/DRAWIN16.DLL",
+    "uses": [
+      "original/isle-en/expanded/DRAWIN16.DLL",
+      "original/isle-nl/expanded/DRAWIN16.DLL",
+      "original/isle-es/expanded/DRAWIN16.DLL",
+      "original/isle-de/expanded/DRAWIN16.DLL"
+    ]
+  },
+  {
+    "id": "ERRORS-343eacd72261",
+    "sha256": "343eacd722611207021477d5ffe4c7ca989941062dc387c4bc4df7f93dcafc92",
+    "bytes": 38464,
+    "input": "original/isle-en/expanded/ERRORS.DLL",
+    "uses": [
+      "original/isle-en/expanded/ERRORS.DLL",
+      "original/isle-nl/expanded/ERRORS.DLL",
+      "original/isle-es/expanded/ERRORS.DLL",
+      "original/isle-de/expanded/ERRORS.DLL"
+    ]
+  },
+  {
+    "id": "HELP-8ca94969aa85",
+    "sha256": "8ca94969aa85bc25191f5c651aaceea449b868eaa833e507038bb6c94877a914",
+    "bytes": 13632,
+    "input": "original/isle-en/expanded/HELP.DLL",
+    "uses": [
+      "original/isle-en/expanded/HELP.DLL",
+      "original/isle-nl/expanded/HELP.DLL",
+      "original/isle-es/expanded/HELP.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/HELP.DLL",
+      "original/isle-de/expanded/HELP.DLL"
+    ]
+  },
+  {
+    "id": "ICON-f6820b49ce26",
+    "sha256": "f6820b49ce26f8a0a3fe8703604cee793cfd2a2fcdfb5b4be1b4eec55692d84b",
+    "bytes": 23808,
+    "input": "original/isle-en/expanded/ICON.DLL",
+    "uses": [
+      "original/isle-en/expanded/ICON.DLL",
+      "original/isle-nl/expanded/ICON.DLL",
+      "original/isle-es/expanded/ICON.DLL",
+      "original/isle-de/expanded/ICON.DLL"
+    ]
+  },
+  {
+    "id": "MAZE-c106ac3b070c",
+    "sha256": "c106ac3b070c48b5fa57186dcdd4c812bc767cb2f526d17dafabfc12f1645ffd",
+    "bytes": 23360,
+    "input": "original/isle-en/expanded/MAZE.DLL",
+    "uses": [
+      "original/isle-en/expanded/MAZE.DLL",
+      "original/isle-nl/expanded/MAZE.DLL",
+      "original/isle-es/expanded/MAZE.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/MAZE.DLL",
+      "original/isle-de/expanded/MAZE.DLL"
+    ]
+  },
+  {
+    "id": "MESSAGE-a1f4fe6c4866",
+    "sha256": "a1f4fe6c4866d70d5b9f5308f92d2ff4205e50031d84c92d6d515775280eda39",
+    "bytes": 6272,
+    "input": "original/isle-en/expanded/MESSAGE.DLL",
+    "uses": [
+      "original/isle-en/expanded/MESSAGE.DLL",
+      "original/isle-nl/expanded/MESSAGE.DLL",
+      "original/isle-es/expanded/MESSAGE.DLL",
+      "original/isle-de/expanded/MESSAGE.DLL"
+    ]
+  },
+  {
+    "id": "MMBTI-e141a4b60ca4",
+    "sha256": "e141a4b60ca43193309814728b6e635853573a9ad6d76387d5d6975d55ccf56d",
+    "bytes": 113888,
+    "input": "original/isle-en/expanded/MMBTI.EXE",
+    "uses": [
+      "original/isle-en/expanded/MMBTI.EXE",
+      "original/isle-nl/expanded/HDE.EXE",
+      "original/isle-es/expanded/MFIT.EXE",
+      "original/isle-de/expanded/MS.EXE"
+    ]
+  },
+  {
+    "id": "PUZZLE-5c07c6b8cfac",
+    "sha256": "5c07c6b8cfacf393e62da9d0447f5f21ff3825ce55154150a3c2b789b6ee41e8",
+    "bytes": 18976,
+    "input": "original/isle-en/expanded/PUZZLE.DLL",
+    "uses": [
+      "original/isle-en/expanded/PUZZLE.DLL",
+      "original/isle-nl/expanded/PUZZLE.DLL",
+      "original/isle-es/expanded/PUZZLE.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/PUZZLE.DLL",
+      "original/isle-de/expanded/PUZZLE.DLL"
+    ]
+  },
+  {
+    "id": "RECORD-de268d51dea8",
+    "sha256": "de268d51dea81245f9760d9ce878755b4fcd11af746b26de31113a098fea72db",
+    "bytes": 18688,
+    "input": "original/isle-en/expanded/RECORD.DLL",
+    "uses": [
+      "original/isle-en/expanded/RECORD.DLL",
+      "original/isle-nl/expanded/RECORD.DLL",
+      "original/isle-es/expanded/RECORD.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/RECORD.DLL",
+      "original/isle-de/expanded/RECORD.DLL"
+    ]
+  },
+  {
+    "id": "RYTHM-d9e50ea22115",
+    "sha256": "d9e50ea22115674fc91f56c7830ac2d36f018639be9035918e3a80b266efb8ef",
+    "bytes": 17664,
+    "input": "original/isle-en/expanded/RYTHM.DLL",
+    "uses": [
+      "original/isle-en/expanded/RYTHM.DLL",
+      "original/isle-nl/expanded/RYTHM.DLL",
+      "original/isle-es/expanded/RYTHM.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/RYTHM.DLL",
+      "original/isle-de/expanded/RYTHM.DLL"
+    ]
+  },
+  {
+    "id": "SOUND16-5f308fc5fdb9",
+    "sha256": "5f308fc5fdb912ccb6d295bfb49c64e26b7c6c94ba83a56d419dceb6923d32c2",
+    "bytes": 17632,
+    "input": "original/isle-en/expanded/SOUND16.DLL",
+    "uses": [
+      "original/isle-en/expanded/SOUND16.DLL",
+      "original/isle-nl/expanded/SOUND16.DLL",
+      "original/isle-es/expanded/SOUND16.DLL",
+      "original/isle-de/expanded/SOUND16.DLL"
+    ]
+  },
+  {
+    "id": "SPRITE16-de860f2405cf",
+    "sha256": "de860f2405cfc3330b6b7d2055991f4ce2f4e8ae5b4c6b40c8c6f964c0bd9e90",
+    "bytes": 10720,
+    "input": "original/isle-en/expanded/SPRITE16.DLL",
+    "uses": [
+      "original/isle-en/expanded/SPRITE16.DLL",
+      "original/isle-nl/expanded/SPRITE16.DLL",
+      "original/isle-es/expanded/SPRITE16.DLL",
+      "original/isle-de/expanded/SPRITE16.DLL"
+    ]
+  },
+  {
+    "id": "MFC250-0f4c80757ec0",
+    "sha256": "0f4c80757ec01e76f230c53e2ecc9522f96b38971cd54e3eabe8b281dac4e2bb",
+    "bytes": 322384,
+    "input": "original/isle-en/expanded/SYSTEM/MFC250.DLL",
+    "uses": [
+      "original/isle-en/expanded/SYSTEM/MFC250.DLL",
+      "original/isle-nl/expanded/SYSTEM/MFC250.DLL",
+      "original/isle-es/expanded/SYSTEM/MFC250.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/SYSTEM/MFC250.DLL",
+      "original/isle-de/expanded/SYSTEM/MFC250.DLL"
+    ]
+  },
+  {
+    "id": "TANGRAM-286ce11799c7",
+    "sha256": "286ce11799c78aebbd8f0ea75fd4e38c22f04bd212d0e4364294e9fa52df2275",
+    "bytes": 21056,
+    "input": "original/isle-en/expanded/TANGRAM.DLL",
+    "uses": [
+      "original/isle-en/expanded/TANGRAM.DLL",
+      "original/isle-nl/expanded/TANGRAM.DLL",
+      "original/isle-es/expanded/TANGRAM.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/TANGRAM.DLL",
+      "original/isle-de/expanded/TANGRAM.DLL"
+    ]
+  },
+  {
+    "id": "TELESCOP-66b66c7493c4",
+    "sha256": "66b66c7493c4c5e98eb9f4971ad3693140de77e88c95b3a7dd04c90a69ff760e",
+    "bytes": 5984,
+    "input": "original/isle-en/expanded/TELESCOP.DLL",
+    "uses": [
+      "original/isle-en/expanded/TELESCOP.DLL",
+      "original/isle-nl/expanded/TELESCOP.DLL",
+      "original/isle-es/expanded/TELESCOP.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/TELESCOP.DLL",
+      "original/isle-de/expanded/TELESCOP.DLL"
+    ]
+  },
+  {
+    "id": "TMAP-16f7f3c00e31",
+    "sha256": "16f7f3c00e31da0db6ff2e7bdcb23d5414f9c2cdedb4dc2744d05de6769929bd",
+    "bytes": 18176,
+    "input": "original/isle-en/expanded/TMAP.DLL",
+    "uses": [
+      "original/isle-en/expanded/TMAP.DLL",
+      "original/isle-nl/expanded/TMAP.DLL",
+      "original/isle-es/expanded/TMAP.DLL",
+      "original/isle-pl-demo/expanded/Wyspa/TMAP.DLL",
+      "original/isle-de/expanded/TMAP.DLL"
+    ]
+  },
+  {
+    "id": "ANIM-b131f174a706",
+    "sha256": "b131f174a706f7eb593687f7f6a50365fa1d4f5701ede0df602bab9e60474d59",
+    "bytes": 6656,
+    "input": "original/isle-pl-demo/expanded/Wyspa/ANIM.DLL",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/ANIM.DLL"
+    ]
+  },
+  {
+    "id": "DRAWIN16-29afd7ba3ef2",
+    "sha256": "29afd7ba3ef281254463e8c38e0a477288bdb54b69b307743600d8bfa0004f87",
+    "bytes": 38192,
+    "input": "original/isle-pl-demo/expanded/Wyspa/DRAWIN16.DLL",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/DRAWIN16.DLL"
+    ]
+  },
+  {
+    "id": "ERRORS-795ca01551f8",
+    "sha256": "795ca01551f8faf224b19abc1b0f60641ac1a2f0290a5ad973d084318506f0a7",
+    "bytes": 38464,
+    "input": "original/isle-pl-demo/expanded/Wyspa/ERRORS.DLL",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/ERRORS.DLL"
+    ]
+  },
+  {
+    "id": "ICON-edcbfaa1ac1d",
+    "sha256": "edcbfaa1ac1d39164b3f89a256952488291ec3d6e99cd8c4ad3f078645b5ee2a",
+    "bytes": 24384,
+    "input": "original/isle-pl-demo/expanded/Wyspa/ICON.DLL",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/ICON.DLL"
+    ]
+  },
+  {
+    "id": "MESSAGE-35d11a7f5884",
+    "sha256": "35d11a7f5884e569b6f4a3d9b007cecc0be8774d4c8cf7c58c87a0ee5238825e",
+    "bytes": 6592,
+    "input": "original/isle-pl-demo/expanded/Wyspa/MESSAGE.DLL",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/MESSAGE.DLL"
+    ]
+  },
+  {
+    "id": "MMBTI-a6c32a1d7bda",
+    "sha256": "a6c32a1d7bdab6bab67c8c76c59edc3c5932d4635e99de30c4b1daad87c44faa",
+    "bytes": 113952,
+    "input": "original/isle-pl-demo/expanded/Wyspa/SAWGGD.EXE",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/SAWGGD.EXE"
+    ]
+  },
+  {
+    "id": "SOUND16-36a0c51a515d",
+    "sha256": "36a0c51a515dbfa4afa6d2219cb8387650b8c22f0165fd78505de16bfccf806a",
+    "bytes": 17632,
+    "input": "original/isle-pl-demo/expanded/Wyspa/SOUND16.DLL",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/SOUND16.DLL"
+    ]
+  },
+  {
+    "id": "SPRITE16-c1b1a6037e73",
+    "sha256": "c1b1a6037e7391fe7ac83a2d5fec10d3865091a6b1ea4b710c74d05dbc90ad71",
+    "bytes": 10720,
+    "input": "original/isle-pl-demo/expanded/Wyspa/SPRITE16.DLL",
+    "uses": [
+      "original/isle-pl-demo/expanded/Wyspa/SPRITE16.DLL"
+    ]
+  },
+  {
+    "id": "MMBC-07eb5a655dc7",
+    "sha256": "07eb5a655dc7671da43e06ecf200d70cbe4a33d29103d0c0866bd614158ff3cb",
+    "bytes": 6766976,
+    "input": "original/castle-es/expanded/MCDF.EXE",
+    "uses": [
+      "original/castle-es/expanded/MCDF.EXE"
+    ]
+  },
+  {
+    "id": "MMBC-36ef6ba4e1d6",
+    "sha256": "36ef6ba4e1d604da0374c2fd6ce0e9c2da743352547f5dcc83de25982f0ad8ed",
+    "bytes": 5033728,
+    "input": "original/castle-de/expanded/MTB.EXE",
+    "uses": [
+      "original/castle-de/expanded/MTB.EXE"
+    ]
+  },
+  {
+    "id": "MMBC-f496a446651a",
+    "sha256": "f496a446651acf2f6dcef7fcc87ed924b1bc1d8fac38822ad84bc32248413c14",
+    "bytes": 7415808,
+    "input": "original/castle-pl-demo/expanded/Zamek/SATZD.EXE",
+    "uses": [
+      "original/castle-pl-demo/expanded/Zamek/SATZD.EXE"
+    ]
+  }
+]

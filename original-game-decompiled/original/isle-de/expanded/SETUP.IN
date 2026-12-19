@@ -1,0 +1,143 @@
+[Source Media Descriptions]
+	"1", "Meine Schatzinsel CD-ROM", "_mssetup.ex_", "."
+
+[Default File Settings]
+"STF_BACKUP"     = ""
+"STF_COPY"       = "YES"
+"STF_DECOMPRESS" = "YES"
+"STF_OVERWRITE"  = "ALWAYS"
+"STF_READONLY"   = "YES"
+"STF_ROOT"       = ""
+"STF_SETTIME"    = "YES"
+"STF_TIME"       = "0"
+"STF_VITAL"      = "YES"
+
+[ACM Drivers]
+	1, imaadpcm.acm,,,, 1994-09-02,,, OLDER, !READONLY,,,,,, 17936, SYSTEM,,, 2.4.0.1,
+	1, map_win.hlp,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 16548,,,,,
+	1, msacm.dll,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 49616, SYSTEM,,, 2.1.0.175,
+	1, msacm.drv,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 22816, SYSTEM,,, 2.1.0.175,
+	1, msadpcm.acm,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 15104, SYSTEM,,, 2.1.0.175,
+
+[AVICodecs]
+	1, iccvid.drv,,,, 1994-09-02,,, OLDER, !READONLY,,,,, SHARED, 65408,,,, 1.6.0.73,
+	1, ir21_r.dll,,,, 1993-11-19,,, OLDER, !READONLY,,,,, SHARED, 77664,,,, 2.17.0.3,
+	1, ir32.dll,,,, 1994-09-02,,, OLDER, !READONLY,,,,, SHARED, 151040,,,, 3.22.1.43,
+	1, msrle.drv,,,, 1993-11-19,,, OLDER, !READONLY,,,,, SHARED, 11776,,,, 1.10.0.176,
+	1, msvidc.drv,,,, 1993-11-19,,, OLDER, !READONLY,,,,, SHARED, 43520,,,, 1.10.0.176,
+
+[Files]
+	1, anim.dll,,,, 1996-08-26,,,, !READONLY,,,,,, 6688,,,,,
+	1, drawin16.dll,,,, 1996-09-19,,,, !READONLY,,,,,, 38816,,,,,
+	1, errors.dll,,,, 1996-09-19,,,, !READONLY,,,,,, 38464,,,,,
+	1, help.dll,,,, 1996-09-17,,,, !READONLY,,,,,, 13632,,,,,
+	1, icon.dll,,,, 1996-08-29,,,, !READONLY,,,,,, 23808,,,,,
+	1, intro.avi,,,, 1996-09-12, !DECOMPRESS,,, !READONLY,,,,,, 8597688,,,,,
+	1, maze.dll,,,, 1996-09-04,,,, !READONLY,,,,,, 23360,,,,,
+	1, message.dll,,,, 1996-08-26,,,, !READONLY,,,,,, 6272,,,,,
+	1, ms.exe,,,, 1996-09-19,,,, !READONLY,,,,,, 113888,,,,,
+	1, puzzle.dll,,,, 1996-08-20,,,, !READONLY,,,,,, 18976,,,,,
+	1, record.dll,,,, 1996-08-28,,,, !READONLY,,,,,, 18688,,,,,
+	1, rythm.dll,,,, 1996-09-16,,,, !READONLY,,,,,, 17664,,,,,
+	1, sound16.dll,,,, 1996-09-20,,,, !READONLY,,,,,, 17632,,,,,
+	1, sprite16.dll,,,, 1996-08-16,,,, !READONLY,,,,,, 10720,,,,,
+	1, tables.dat,,,, 1996-09-23,,,, !READONLY,,,,,, 705435,,,,,
+	1, tangram.dll,,,, 1996-08-29,,,, !READONLY,,,,,, 21056,,,,,
+	1, telescop.dll,,,, 1996-08-15,,,, !READONLY,,,,,, 5984,,,,,
+	1, tmap.dll,,,, 1996-08-22,,,, !READONLY,,,,,, 18176,,,,,
+
+[MIDIFiles]
+	1, beach.mid,,,, 1996-05-21, !DECOMPRESS,,, !READONLY,,,,,, 8607,,,,,
+	1, blue_all.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 3608,,,,,
+	1, cave.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 4930,,,,,
+	1, forest.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 9885,,,,,
+	1, house.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 4184,,,,,
+	1, intro.mid,,,, 1995-07-05, !DECOMPRESS,,, !READONLY,,,,,, 15902,,,,,
+	1, jazz_all.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 8110,,,,,
+	1, jig_all.mid,,,, 1996-05-13, !DECOMPRESS,,, !READONLY,,,,,, 2406,,,,,
+	1, lagoon.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 8317,,,,,
+	1, maze.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 2947,,,,,
+	1, mid_all.mid,,,, 1996-05-22, !DECOMPRESS,,, !READONLY,,,,,, 1305,,,,,
+	1, obst.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 5508,,,,,
+	1, pop_all.mid,,,, 1996-05-06, !DECOMPRESS,,, !READONLY,,,,,, 4073,,,,,
+	1, rap_all.mid,,,, 1996-05-13, !DECOMPRESS,,, !READONLY,,,,,, 1919,,,,,
+	1, reg_all.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 1001,,,,,
+	1, sam_all.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 2590,,,,,
+	1, ship.mid,,,, 1996-05-21, !DECOMPRESS,,, !READONLY,,,,,, 6047,,,,,
+	1, tang_all.mid,,,, 1996-08-07, !DECOMPRESS,,, !READONLY,,,,,, 1592,,,,,
+	1, walt_all.mid,,,, 1996-05-06, !DECOMPRESS,,, !READONLY,,,,,, 1525,,,,,
+
+[MPlayer]
+	1, mciole.dll,,,, 1994-03-03,,, OLDER, !READONLY,,,,, SHARED, 12288,,,, 1.10.0.178,
+	1, mplayer.exe,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 117536,,,, 3.15.0.176,
+	1, mplayer.hlp,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 48097,,,,, !VITAL
+	1, mplayer.reg,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 1116,,,,,
+
+[NT MSVideo]
+	1, msvideo.nt,,,, 1994-09-02,,, OLDER, !READONLY,, MSVIDEO.DLL,,, SHARED, 135120,,,, 1.10.0.191,
+
+[OLE2]
+	1, cleanup.reg,,,, 1993-11-19,,, OLDER, !READONLY,,,,,, 87,,,,,
+	1, compobj.dll,,,, 1994-03-03,,, OLDER, !READONLY,,,,, SHARED, 102400,,,, 2.1.100.14,
+	1, ole2.dll,,,, 1994-03-03,,, OLDER, !READONLY,,,,, SHARED, 313344,,,, 2.1.100.14,
+	1, ole2.reg,,,, 1994-03-03,,, OLDER, !READONLY,,,,,, 24606,,,,,
+	1, ole2conv.dll,,,, 1994-03-03,,, OLDER, !READONLY,,,,, SHARED, 57328,,,, 2.1.0.1,
+	1, ole2disp.dll,,,, 1994-09-02,,, OLDER, !READONLY,,,,, SHARED, 98336,,,, 2.1.100.34,
+	1, ole2nls.dll,,,, 1994-09-02,,, OLDER, !READONLY,,,,, SHARED, 147440,,,, 2.1.100.34,
+	1, ole2prox.dll,,,, 1994-03-03,,, OLDER, !READONLY,,,,, SHARED, 55808,,,, 2.1.100.14,
+	1, stdole.tlb,,,, 1994-09-02,,, OLDER, !READONLY,,,,, SHARED, 4322,,,,,
+	1, storage.dll,,,, 1994-03-03,,, OLDER, !READONLY,,,,,, 157184, SYSTEM,,, 2.1.100.15,
+	1, typelib.dll,,,, 1994-09-02,,, OLDER, !READONLY,,,,, SHARED, 153312,,,, 2.1.100.34,
+
+[RESFiles]
+	1, resource.dat,,,, 1996-09-23, !DECOMPRESS,,, !READONLY,,,,,, 51826739,,,,,
+
+[SetupFiles]
+	1, autoplay.exe,,,, 1996-09-13, !DECOMPRESS,,, !READONLY,,,,,, 5088,,,,,
+	1, autorun.inf,,,, 1996-04-11, !DECOMPRESS,,, !READONLY,,,,,, 30,,,,,
+	1, mscpydis.dll,,,, 1992-04-15,,,, !READONLY,,,,,, 11472,,,,,
+	1, mscpydis.inc,,,, 1992-04-15,,,, !READONLY,,,,,, 7410,,,,,
+
+[SystemFiles]
+	1, mfc250.dll,,,, 1995-04-26,,, OLDER, !READONLY,,,,,, 322384,,,, 2.5.3.0,
+
+[VFW Runtime]
+	1, acmcmprs.dll,,,, 1993-11-19,,, OLDER, !READONLY,,,,, SHARED, 12800,,,, 1.10.0.176,
+	1, avicap.dll,,,, 1994-09-02,,, OLDER, !READONLY,,,,, SHARED, 72704,,,, 1.10.0.181,
+	1, avifile.dll,,,, 1994-03-03,,, OLDER, !READONLY,,,,, SHARED, 96944,,,, 1.10.0.179,
+	1, ctl3d.dll,,,, 1993-11-19,,, OLDER, !READONLY,,,,, SHARED, 14208,,,, 1.0.5.0,
+	1, dispdib.dll,,,, 1993-11-19,,, OLDER, !READONLY,,,,, SHARED, 7168,,,, 3.50.0.176,
+	1, mciavi.drv,,,, 1994-03-03,,, OLDER, !READONLY,,,,, SHARED, 72192,,,, 1.10.0.181,
+	1, msvideo.dll,,,, 1995-03-17,,, OLDER, !READONLY,,,,, SHARED, 121936,,,, 1.10.0.200,
+
+[dva]
+	1, dva.386,,,, 1994-06-27,,, OLDER, !READONLY,,,,, SHARED, 1966,,,,,
+
+[remove]
+	1, dcisvga.drv,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+
+[setupfiles]
+	1, _mssetup.exe,,,, 1992-03-23,,,, !READONLY,,,,,, 9813,,,,,
+	1, _mstest.exe,,,, 1992-03-23,,,, !READONLY,,,,,, 89504,,,,,
+	1, mscomstf.dll,,,, 1996-09-09,,,, !READONLY,,,,,, 74624,,,,,
+	1, mscuistf.dll,,,, 1996-09-09,,,, !READONLY,,,,,, 25200,,,,,
+	1, msdetect.inc,,,, 1992-03-23,,,, !READONLY,,,,,, 22097,,,,,
+	1, msdetstf.dll,,,, 1992-03-23,,,, !READONLY,,,,,, 24544,,,,,
+	1, msinsstf.dll,,,, 1996-09-09,,,, !READONLY,,,,,, 65440,,,,,
+	1, msshlstf.dll,,,, 1996-09-09,,,, !READONLY,,,,,, 15040,,,,,
+	1, msuilstf.dll,,,, 1993-10-12,,,, !READONLY,,,,,, 6144,,,,,
+	1, profdisp.exe,,,, 1993-11-18, !DECOMPRESS,,, !READONLY,,,,,, 4352,,,,,
+	1, setup.exe,,,, 1992-03-23, !DECOMPRESS,,, !READONLY,,,,,, 24624,,,,,
+	1, setup.lst,,,, 1996-09-09, !DECOMPRESS,,, !READONLY,,,,,, 666,,,,,
+	1, setup.mst,,,, 1996-09-27,,,, !READONLY,,,,,, 14225,,,,,
+	1, setupapi.inc,,,, 1992-03-23,,,, !READONLY,,,,,, 55620,,,,,
+	1, setuphlp.dll,,,, 1994-09-21,,,, !READONLY,,,,,, 31932,,,,,
+
+[wing]
+	1, wing.dll,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 92208,,,, 1.0.0.37,
+	1, wingde.dll,,,, 1994-08-24,,, OLDER, !READONLY,,,,, SHARED, 188960,,,, 4.0.0.167,
+	1, wingdib.drv,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 6736,,,, 1.0.0.37,
+	1, wingpal.wnd,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 5024,,,, 1.0.0.37,
+
+[wing32]
+	1, wing32.dll,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 12800,,,,,

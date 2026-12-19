@@ -1,6 +1,8 @@
 # Original PC code and data index
 
-[Media inventory](media-inventory.json) records every PC volume file, its size and SHA-256, every expanded SZDD member and the exact local source archives. [Executable inventory](executables.json) records MZ, NE, PE and other executable headers, NE segments, resource types and import/export addresses for the game modules. These are static analysis records. Candidate functions and generated source maps live under `work/translation/<edition>/analysis/` and `work/translation/<edition>/<edition>.map.json`. Full pseudocode coverage is pending.
+[Media inventory](media-inventory.json) records every PC volume file, its size and SHA-256, every expanded SZDD member and the local source archives. The [build inputs](original/used-files.json) identify the exact files consumed by the port. [Executable inventory](executables.json) records MZ, NE, PE and other executable headers, NE segments, resource types and import/export addresses for the game modules.
+
+The [native module index](modules.json) groups the linked Win16 inputs by SHA-256. For an exported module, `modules/<id>/lift/` contains the translator's function and jump-table indexes. `decompiled/` contains the Ghidra address index, disassembly, analysis gaps and generated pseudocode, and `ghidra/` contains the corresponding analysis project. Generated pseudocode uses inferred symbols and types and includes an assembly fallback for functions the decompiler could not recover. `resources.csv` locates each extracted resource inside the original file. Generate these records with `tools/export-native-analysis.py` and verify their integrity with `tools/audit-research.py`.
 
 | Edition | Original volume | Launch input | Game code |
 | --- | --- | --- | --- |

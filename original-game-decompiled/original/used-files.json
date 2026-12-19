@@ -1,0 +1,2998 @@
+{
+  "castle-en/expanded/MMBC.EXE": {
+    "bytes": 4904576,
+    "sha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c"
+  },
+  "castle-en/expanded/BITMAPS.DA": {
+    "bytes": 13088,
+    "sha256": "32addf7021b1b7916bb74c6a999b50493434370ae7be48b1b09c331ff2737def"
+  },
+  "castle-en/expanded/FRAMES.DA": {
+    "bytes": 16488,
+    "sha256": "02f8fbe07b1fe4af91dba3c8a0689cdf74feb2563dd4dcbfc6b3a81ff874ac41"
+  },
+  "castle-en/expanded/SPLASH.DA": {
+    "bytes": 31324,
+    "sha256": "33f9cd1c15aa95bf3737e5e63f803f468b966528552dfa144bd6783397145efc"
+  },
+  "castle-en/pc/MIDI/BEDROOM.MID": {
+    "bytes": 8968,
+    "sha256": "ca1265a1031a1d41a93535befad602b2f3f9b9c28099a8e73c679b42c9834bbc"
+  },
+  "castle-en/pc/MIDI/COURSE.MID": {
+    "bytes": 6972,
+    "sha256": "9857c66e8a2a932bd8ac363f8908e56eac7e5f3df3e0a8c99d7b74462c0e274f"
+  },
+  "castle-en/pc/MIDI/CUTSPEAK.WAV": {
+    "bytes": 69792,
+    "sha256": "e47c72744fc329745fe5a0728cb22afc225d9f6107aa9b7e95afd94da2525f02"
+  },
+  "castle-en/pc/MIDI/DUNGEON.MID": {
+    "bytes": 5782,
+    "sha256": "9b05ced4aa5b76e62a1fe5b29372d5c8d96faa426a3c1a93ee11c0234a754c34"
+  },
+  "castle-en/pc/MIDI/HALL.MID": {
+    "bytes": 17745,
+    "sha256": "b06da5fe1e412a82b53e54154504fef05ade1a7cf5c4dcabfe0414799fcf0f2e"
+  },
+  "castle-en/pc/MIDI/HLPBEDS1.WAV": {
+    "bytes": 97406,
+    "sha256": "e45dade037e81be18d8f607b6d3fe4f62b452839544e1af03e959ffa8e7b8dfc"
+  },
+  "castle-en/pc/MIDI/HLPBEDS2.WAV": {
+    "bytes": 47570,
+    "sha256": "4521ed3eb6d442701c70e2cafffe33ca923ba76d360b479ea7f58bc7fb0790f1"
+  },
+  "castle-en/pc/MIDI/HLPBEDS3.WAV": {
+    "bytes": 53275,
+    "sha256": "864b6a4f9f2989b9a11a3727d8074357bf6283d9c5656e1905d67b011c532176"
+  },
+  "castle-en/pc/MIDI/HLPBEDS4.WAV": {
+    "bytes": 39359,
+    "sha256": "2b623fe78ba4f9940797bc1832fa44dbbba5b48060ed245bf33085041309e698"
+  },
+  "castle-en/pc/MIDI/HLPBEDS5.WAV": {
+    "bytes": 32734,
+    "sha256": "1bf9601a406b782be675af0a3fc264db0abbd3d8554a00b910e47eb04fb084de"
+  },
+  "castle-en/pc/MIDI/HLPCOUS1.WAV": {
+    "bytes": 46405,
+    "sha256": "f34e18c32ed0ea04bc8718bbfa700f4459f0e3009d5fb9ca484d0b0d56ea7100"
+  },
+  "castle-en/pc/MIDI/HLPCOUS2.WAV": {
+    "bytes": 58606,
+    "sha256": "76d40e897dd01e287a92a19f9c1b633e09cd1b81921af6c8334fdbb2ed482784"
+  },
+  "castle-en/pc/MIDI/HLPCOUS3.WAV": {
+    "bytes": 56681,
+    "sha256": "d3b7ff11e579e04ecf2d77728f650fe5ea1e1e1d758aa30e837bd74459806ce7"
+  },
+  "castle-en/pc/MIDI/HLPCOUS4.WAV": {
+    "bytes": 52004,
+    "sha256": "6403953d7ac334c54f3f27f2f3c3d5059697e34e477b57b6caaf8ef020af7404"
+  },
+  "castle-en/pc/MIDI/HLPCOUS5.WAV": {
+    "bytes": 71977,
+    "sha256": "3e46c1267edb2ec9be6d61ba857894139e6955fadbab3647f4109b1fc38444f3"
+  },
+  "castle-en/pc/MIDI/HLPCOUS6.WAV": {
+    "bytes": 50454,
+    "sha256": "b65e82a055259d9a1b0fca152744c02591d184de0f8a97e39c00190f6d646081"
+  },
+  "castle-en/pc/MIDI/HLPDUNS1.WAV": {
+    "bytes": 34499,
+    "sha256": "37bf6947f6480368b8c4fd79366829cedd92f97a35afefda0b08337b318d44e0"
+  },
+  "castle-en/pc/MIDI/HLPDUNS2.WAV": {
+    "bytes": 33751,
+    "sha256": "3e60bd792f3df8096775c95c4e5c5c3c190e7ad40868439e8b2e536857bdba91"
+  },
+  "castle-en/pc/MIDI/HLPDUNS3.WAV": {
+    "bytes": 37592,
+    "sha256": "062565f0d3a7e88b09bf92873daaf6faec1e62e5ed8f0b6f8482d3b5f9aad660"
+  },
+  "castle-en/pc/MIDI/HLPDUNS4.WAV": {
+    "bytes": 77438,
+    "sha256": "6dc4d473114571dc86f2f2b269e1f37984e38bd75850031b8f7d1ab7e0465dba"
+  },
+  "castle-en/pc/MIDI/HLPDUNS5.WAV": {
+    "bytes": 50244,
+    "sha256": "93d1a6ee2ffa1907f90b2b8fe0e1120300f6949e6d39dede1b5d2eda3c40144d"
+  },
+  "castle-en/pc/MIDI/HLPHALS1.WAV": {
+    "bytes": 63804,
+    "sha256": "32ba4b795d3e19bc8a1ba32ee2c5d23e13baf91d7a64ab2aff1da86ce001789f"
+  },
+  "castle-en/pc/MIDI/HLPHALS2.WAV": {
+    "bytes": 62307,
+    "sha256": "4d92247c8b49aa673dcaa5c3c21e7ad69838fddc5947694d60487dc74e551a65"
+  },
+  "castle-en/pc/MIDI/HLPHALS3.WAV": {
+    "bytes": 38368,
+    "sha256": "f01369336b8f434038aa1661a4c341e20c88eca1ead05452059a0502c584bf97"
+  },
+  "castle-en/pc/MIDI/HLPHALS4.WAV": {
+    "bytes": 74981,
+    "sha256": "57063656b66de08b2f1758791e8d3a93a839117e5aaddfe80843e08e28008637"
+  },
+  "castle-en/pc/MIDI/HLPINTS1.WAV": {
+    "bytes": 53606,
+    "sha256": "ecc08fc09e3eb8b9a929ec9530eddf7bbb3ddc84eb977b8f8dcadc55240d1bac"
+  },
+  "castle-en/pc/MIDI/HLPINTS2.WAV": {
+    "bytes": 75914,
+    "sha256": "f27bcc7948b4d72429ac9008fbd5c3219865aa99dcf06d85c5af09c53cd0f556"
+  },
+  "castle-en/pc/MIDI/HLPINTS3.WAV": {
+    "bytes": 75094,
+    "sha256": "35513ccb51843aa22c7d579f74ecde42d41fc9e89ce057070db3d96934324658"
+  },
+  "castle-en/pc/MIDI/HLPINTS4.WAV": {
+    "bytes": 77157,
+    "sha256": "bd8a45ed0c1e407cc757172ed7d3d6e2362948e28880d7a7ade71ff45ce5120f"
+  },
+  "castle-en/pc/MIDI/HLPINTS5.WAV": {
+    "bytes": 59258,
+    "sha256": "ac4132396f5ddd4a49ae512e7a87143bf986a1469744b239fd88d144fb7a9ce4"
+  },
+  "castle-en/pc/MIDI/HLPOBSS1.WAV": {
+    "bytes": 85909,
+    "sha256": "2cd1b5a22a8eb07566e1d5f68f9d7f249caf19a9e43dbe75b48bc02db6f3baad"
+  },
+  "castle-en/pc/MIDI/HLPOBSS2.WAV": {
+    "bytes": 27221,
+    "sha256": "1ede936abcae30df8614bc4ad5fec1fac47599bb1a931c1e37bd12e79eb136ff"
+  },
+  "castle-en/pc/MIDI/HLPOUTS1.WAV": {
+    "bytes": 95727,
+    "sha256": "761fd8ded04a60a8648cf45383aa8cea9131dc488e84470d9848df16fe993eb5"
+  },
+  "castle-en/pc/MIDI/HLPOUTS2.WAV": {
+    "bytes": 67441,
+    "sha256": "d01649f04557016e542dfbcc089ce4d119d0db7b2a41efb7c2315b017c4cffbe"
+  },
+  "castle-en/pc/MIDI/HLPOUTS3.WAV": {
+    "bytes": 51858,
+    "sha256": "55f4fa3d2a339a2b90f622dc403856f7558c7ab9c0ba248f18a47214d0f08449"
+  },
+  "castle-en/pc/MIDI/HLPOUTS4.WAV": {
+    "bytes": 56578,
+    "sha256": "17b247d68e7b50d89689e98ed24b2be2e2d2e1762f26285214dba9eaef5e7b47"
+  },
+  "castle-en/pc/MIDI/HLPOUTS5.WAV": {
+    "bytes": 94163,
+    "sha256": "0f6daa0a9e1df25da692f56a72c89a58a167a404f8e2d1da25d1d667a8932f5e"
+  },
+  "castle-en/pc/MIDI/HLPTOPS1.WAV": {
+    "bytes": 51819,
+    "sha256": "9109764ac744a0cb298e7c98549a6ebdb6b709e6fcf10d6e52ba99018f42132a"
+  },
+  "castle-en/pc/MIDI/HLPTOPS2.WAV": {
+    "bytes": 28466,
+    "sha256": "46e26dffec55a6cba69c387f4cbd0ea1948e11f8e530c60c63568fe006e6cee0"
+  },
+  "castle-en/pc/MIDI/HLPTOPS3.WAV": {
+    "bytes": 39458,
+    "sha256": "4d8f4c4daf990ee08df1deeedf8eaddabcc8288d5757cbec7a29b6ce56bd7bae"
+  },
+  "castle-en/pc/MIDI/HLPTOPS4.WAV": {
+    "bytes": 66790,
+    "sha256": "74e79ff81e5a67479c3b499fe19c5b71e2acddc77c1da374c9f28d2bae04e707"
+  },
+  "castle-en/pc/MIDI/HLPTOPS5.WAV": {
+    "bytes": 37417,
+    "sha256": "9c5d84d45d8b05492a93654909993282de71e0f27887d7bef4c644667a525b19"
+  },
+  "castle-en/pc/MIDI/HLPTOPS6.WAV": {
+    "bytes": 43660,
+    "sha256": "cd211baef799826f841815995af62e56170db8425f4ee5c9be23ba4795b881a9"
+  },
+  "castle-en/pc/MIDI/HLPWOOS1.WAV": {
+    "bytes": 59106,
+    "sha256": "d8de93c1213bedd54c449b579e1e8cdc4861374d889c49879da11a37cd5e6948"
+  },
+  "castle-en/pc/MIDI/HLPWOOS2.WAV": {
+    "bytes": 100694,
+    "sha256": "34969d11429e9a89a87a2b9d42b2ec518a355b012e660fafea514eee8d890f7f"
+  },
+  "castle-en/pc/MIDI/HLPWOOS3.WAV": {
+    "bytes": 91506,
+    "sha256": "89bf63bd47836b372b9d87aed0083c24b471ca883885be29fe5962269364d1a6"
+  },
+  "castle-en/pc/MIDI/MAZE.MID": {
+    "bytes": 7814,
+    "sha256": "27cd86ddb7217966d9c053b03c48dbc62638eedc0ada850f4f7376f4d042a776"
+  },
+  "castle-en/pc/MIDI/OUTSIDE.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "castle-en/pc/MIDI/WOODS.MID": {
+    "bytes": 4634,
+    "sha256": "709d176d95178c035c2501c945b7fc7e34c35aa78687d62c41d5c0d7319f456e"
+  },
+  "castle-en/pc/MIDI/YARD.MID": {
+    "bytes": 9266,
+    "sha256": "db0effae2d52902110108e70c5d90f126021506e0612f09a9a03c5c8db9feaf3"
+  },
+  "castle-en/pc/RESOURCE.DAT": {
+    "bytes": 11504896,
+    "sha256": "62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3"
+  },
+  "castle-en/pc/BITMAPS.DA_": {
+    "bytes": 6236,
+    "sha256": "1ec3e4c08518be2c8cb0be8dd6310a4d31f4060e3f38472e896cc55c3f9b87b5"
+  },
+  "castle-en/pc/FRAMES.DA_": {
+    "bytes": 8666,
+    "sha256": "536851c7029849271f1a339a2c9ec19ba65557749b7762d8ff650394ff6dd6e0"
+  },
+  "castle-en/pc/MMBC.EX_": {
+    "bytes": 3486018,
+    "sha256": "2315a4fca1678b04b2c41bf17b77058d9a861970d4d3d6bc425581586f3048cf"
+  },
+  "castle-en/expanded/SETUP.IN": {
+    "bytes": 8278,
+    "sha256": "db7b687e93dd5864136ce5d52033fc82a8f2478f5621f7a0c926ed6e8bf8abeb"
+  },
+  "castle-en/pc/SETUP.IN_": {
+    "bytes": 2094,
+    "sha256": "8706ce208bfd38598f6f7517ee16a8e0cca7d5173d42a8314bf2ead1db745022"
+  },
+  "castle-en/expanded/SETUP.MSG": {
+    "bytes": 10155,
+    "sha256": "31af07b7e3d6c38c63817cd634cd9c2193a37ea5cc84b106beef8bd98fe15d9d"
+  },
+  "castle-en/pc/SETUP.MS_": {
+    "bytes": 4002,
+    "sha256": "c6f98b8cf1c3fbba2da17799ce7cf83761c731a0fb9aba32b36195976e25a836"
+  },
+  "castle-en/pc/SPLASH.DA_": {
+    "bytes": 6285,
+    "sha256": "1a04ae7501497e121ae54e9a3b536635cbc80c64d2de741bd806516601758c55"
+  },
+  "castle-nl/expanded/HDK.EXE": {
+    "bytes": 6813696,
+    "sha256": "af3297eb97ce615a2350a78136c055e573eb9a80486a241abd84038200fa9b1e"
+  },
+  "castle-nl/expanded/BITMAPS.DA": {
+    "bytes": 13088,
+    "sha256": "2a17e679f645193624c5c015da541ff61fbe5ac30e426232db02f39a9ab58599"
+  },
+  "castle-nl/expanded/FRAMES.DA": {
+    "bytes": 16488,
+    "sha256": "02f8fbe07b1fe4af91dba3c8a0689cdf74feb2563dd4dcbfc6b3a81ff874ac41"
+  },
+  "castle-nl/expanded/SPLASH.DA": {
+    "bytes": 31324,
+    "sha256": "1cc34a04b8586094e36ab933cc7584c71d74205e0ed35a9f40eb5218ef8bc180"
+  },
+  "castle-nl/pc/MIDI/BEDROOM.MID": {
+    "bytes": 8968,
+    "sha256": "ca1265a1031a1d41a93535befad602b2f3f9b9c28099a8e73c679b42c9834bbc"
+  },
+  "castle-nl/pc/MIDI/COURSE.MID": {
+    "bytes": 6972,
+    "sha256": "9857c66e8a2a932bd8ac363f8908e56eac7e5f3df3e0a8c99d7b74462c0e274f"
+  },
+  "castle-nl/pc/MIDI/CUTSPEA2.WAV": {
+    "bytes": 69792,
+    "sha256": "e47c72744fc329745fe5a0728cb22afc225d9f6107aa9b7e95afd94da2525f02"
+  },
+  "castle-nl/pc/MIDI/CUTSPEAK.WAV": {
+    "bytes": 58478,
+    "sha256": "d783ca5e2a47677566177c9d96d78f2841be68d4334bd0a80c8e01e27fdfaa40"
+  },
+  "castle-nl/pc/MIDI/DUNGEON.MID": {
+    "bytes": 5782,
+    "sha256": "9b05ced4aa5b76e62a1fe5b29372d5c8d96faa426a3c1a93ee11c0234a754c34"
+  },
+  "castle-nl/pc/MIDI/HALL.MID": {
+    "bytes": 17745,
+    "sha256": "b06da5fe1e412a82b53e54154504fef05ade1a7cf5c4dcabfe0414799fcf0f2e"
+  },
+  "castle-nl/pc/MIDI/HLPBEDA1.WAV": {
+    "bytes": 97406,
+    "sha256": "e45dade037e81be18d8f607b6d3fe4f62b452839544e1af03e959ffa8e7b8dfc"
+  },
+  "castle-nl/pc/MIDI/HLPBEDA2.WAV": {
+    "bytes": 47570,
+    "sha256": "4521ed3eb6d442701c70e2cafffe33ca923ba76d360b479ea7f58bc7fb0790f1"
+  },
+  "castle-nl/pc/MIDI/HLPBEDA3.WAV": {
+    "bytes": 53275,
+    "sha256": "864b6a4f9f2989b9a11a3727d8074357bf6283d9c5656e1905d67b011c532176"
+  },
+  "castle-nl/pc/MIDI/HLPBEDA4.WAV": {
+    "bytes": 39359,
+    "sha256": "2b623fe78ba4f9940797bc1832fa44dbbba5b48060ed245bf33085041309e698"
+  },
+  "castle-nl/pc/MIDI/HLPBEDA5.WAV": {
+    "bytes": 32734,
+    "sha256": "1bf9601a406b782be675af0a3fc264db0abbd3d8554a00b910e47eb04fb084de"
+  },
+  "castle-nl/pc/MIDI/HLPBEDA6.WAV": {
+    "bytes": 10796,
+    "sha256": "0e17c3610cbde4d68193aa30cc2aa0d4f98ee36a1c1ebfd69b0e27cf83ecda59"
+  },
+  "castle-nl/pc/MIDI/HLPBEDS1.WAV": {
+    "bytes": 59330,
+    "sha256": "d81b2cf3e0ec3eb892be472cf7d87bc5d56e2f66d95c73bb787f5de5bb857323"
+  },
+  "castle-nl/pc/MIDI/HLPBEDS2.WAV": {
+    "bytes": 28722,
+    "sha256": "2b9bfb946bbb47bd3e2654284115eb5079ef6987601a08a644a9447b78c4f307"
+  },
+  "castle-nl/pc/MIDI/HLPBEDS3.WAV": {
+    "bytes": 26240,
+    "sha256": "97133d9f6fd024ab9d4a997e56a0c41cf73fb7c81a9c24ae62a7adf9aa7fbb3c"
+  },
+  "castle-nl/pc/MIDI/HLPBEDS4.WAV": {
+    "bytes": 18244,
+    "sha256": "9ba6adbceef9aadc9aa7627c7d7f40f356ed4c9d264498b32ae31c62ffc4ff8c"
+  },
+  "castle-nl/pc/MIDI/HLPBEDS5.WAV": {
+    "bytes": 19346,
+    "sha256": "3320822a0ddb227ca44c2eb01967867245302c938d7f0a5cf7de8902a6350e67"
+  },
+  "castle-nl/pc/MIDI/HLPCOUA1.WAV": {
+    "bytes": 46405,
+    "sha256": "f34e18c32ed0ea04bc8718bbfa700f4459f0e3009d5fb9ca484d0b0d56ea7100"
+  },
+  "castle-nl/pc/MIDI/HLPCOUA2.WAV": {
+    "bytes": 58606,
+    "sha256": "76d40e897dd01e287a92a19f9c1b633e09cd1b81921af6c8334fdbb2ed482784"
+  },
+  "castle-nl/pc/MIDI/HLPCOUA3.WAV": {
+    "bytes": 56681,
+    "sha256": "d3b7ff11e579e04ecf2d77728f650fe5ea1e1e1d758aa30e837bd74459806ce7"
+  },
+  "castle-nl/pc/MIDI/HLPCOUA4.WAV": {
+    "bytes": 52004,
+    "sha256": "6403953d7ac334c54f3f27f2f3c3d5059697e34e477b57b6caaf8ef020af7404"
+  },
+  "castle-nl/pc/MIDI/HLPCOUA5.WAV": {
+    "bytes": 71977,
+    "sha256": "3e46c1267edb2ec9be6d61ba857894139e6955fadbab3647f4109b1fc38444f3"
+  },
+  "castle-nl/pc/MIDI/HLPCOUA6.WAV": {
+    "bytes": 50454,
+    "sha256": "b65e82a055259d9a1b0fca152744c02591d184de0f8a97e39c00190f6d646081"
+  },
+  "castle-nl/pc/MIDI/HLPCOUS1.WAV": {
+    "bytes": 37748,
+    "sha256": "77efaca1d98c56164713dad5e6a84e8e8c8a98247730ed70485d9f854c065984"
+  },
+  "castle-nl/pc/MIDI/HLPCOUS2.WAV": {
+    "bytes": 34732,
+    "sha256": "e0a07e0f95ca31946d269b376d94727f90e2483567f192b42584ad499c56c1c1"
+  },
+  "castle-nl/pc/MIDI/HLPCOUS3.WAV": {
+    "bytes": 34222,
+    "sha256": "f00d357ea7d62dd595ada796228fe76684bc7c4244666da6f27f27da18913603"
+  },
+  "castle-nl/pc/MIDI/HLPCOUS4.WAV": {
+    "bytes": 54066,
+    "sha256": "74e5220a80a8384ab8a8009067145168e0c680140633e055260fe3436dbf250c"
+  },
+  "castle-nl/pc/MIDI/HLPCOUS5.WAV": {
+    "bytes": 34732,
+    "sha256": "5f8899132829f3a4dc74d8d06d3cae058e3fff9ebf4f30edf5979d51dadbf140"
+  },
+  "castle-nl/pc/MIDI/HLPCOUS6.WAV": {
+    "bytes": 44144,
+    "sha256": "39e573de1f6fbb46304e3f469e15ce87192449faf6ecb41ddb5767d571294cf3"
+  },
+  "castle-nl/pc/MIDI/HLPDUNA1.WAV": {
+    "bytes": 34499,
+    "sha256": "37bf6947f6480368b8c4fd79366829cedd92f97a35afefda0b08337b318d44e0"
+  },
+  "castle-nl/pc/MIDI/HLPDUNA2.WAV": {
+    "bytes": 33751,
+    "sha256": "3e60bd792f3df8096775c95c4e5c5c3c190e7ad40868439e8b2e536857bdba91"
+  },
+  "castle-nl/pc/MIDI/HLPDUNA3.WAV": {
+    "bytes": 37592,
+    "sha256": "062565f0d3a7e88b09bf92873daaf6faec1e62e5ed8f0b6f8482d3b5f9aad660"
+  },
+  "castle-nl/pc/MIDI/HLPDUNA4.WAV": {
+    "bytes": 77438,
+    "sha256": "6dc4d473114571dc86f2f2b269e1f37984e38bd75850031b8f7d1ab7e0465dba"
+  },
+  "castle-nl/pc/MIDI/HLPDUNA5.WAV": {
+    "bytes": 50244,
+    "sha256": "93d1a6ee2ffa1907f90b2b8fe0e1120300f6949e6d39dede1b5d2eda3c40144d"
+  },
+  "castle-nl/pc/MIDI/HLPDUNS1.WAV": {
+    "bytes": 21552,
+    "sha256": "acfb07a7e5f5c9dad724f017b4321e18eb7123b6389e6fed12cacbd62ba3e91f"
+  },
+  "castle-nl/pc/MIDI/HLPDUNS2.WAV": {
+    "bytes": 30100,
+    "sha256": "c62af98d7f8f2ba86135f4ec60ef204dd04e077e851ef38ca37ed41a43a4b363"
+  },
+  "castle-nl/pc/MIDI/HLPDUNS3.WAV": {
+    "bytes": 20450,
+    "sha256": "44a6ab7c828107785faf970c14e38a6b2c187caf12d15ba27a8b5a63cf1e4ab9"
+  },
+  "castle-nl/pc/MIDI/HLPDUNS4.WAV": {
+    "bytes": 46646,
+    "sha256": "a27d5f313e8f30b8a9c6e82bc4436c6b600ae435dbba19895cd1e48f2a9c4777"
+  },
+  "castle-nl/pc/MIDI/HLPDUNS5.WAV": {
+    "bytes": 25138,
+    "sha256": "9384cd1e9ab7a6d69a62c0c40815b94306335c868ae219d6bf0d8168734f7073"
+  },
+  "castle-nl/pc/MIDI/HLPHALA1.WAV": {
+    "bytes": 63804,
+    "sha256": "32ba4b795d3e19bc8a1ba32ee2c5d23e13baf91d7a64ab2aff1da86ce001789f"
+  },
+  "castle-nl/pc/MIDI/HLPHALA2.WAV": {
+    "bytes": 62307,
+    "sha256": "4d92247c8b49aa673dcaa5c3c21e7ad69838fddc5947694d60487dc74e551a65"
+  },
+  "castle-nl/pc/MIDI/HLPHALA3.WAV": {
+    "bytes": 38368,
+    "sha256": "f01369336b8f434038aa1661a4c341e20c88eca1ead05452059a0502c584bf97"
+  },
+  "castle-nl/pc/MIDI/HLPHALA4.WAV": {
+    "bytes": 74981,
+    "sha256": "57063656b66de08b2f1758791e8d3a93a839117e5aaddfe80843e08e28008637"
+  },
+  "castle-nl/pc/MIDI/HLPHALS1.WAV": {
+    "bytes": 35324,
+    "sha256": "3a308348a431755c914f9d767802b913da68fa0798bcc5efbd535792416ae248"
+  },
+  "castle-nl/pc/MIDI/HLPHALS2.WAV": {
+    "bytes": 31466,
+    "sha256": "9ae2ca1b35d751bd7feee47440350e78e1d5a88024e73c606a0014036f5b3352"
+  },
+  "castle-nl/pc/MIDI/HLPHALS3.WAV": {
+    "bytes": 28158,
+    "sha256": "759c107c63d0161490a19d7e30a096b007fd63a40ef981acce51464f4df84926"
+  },
+  "castle-nl/pc/MIDI/HLPHALS4.WAV": {
+    "bytes": 42490,
+    "sha256": "315196f58b50741f746a97947da8e6c54088539ced98875f0581aec291bcd56c"
+  },
+  "castle-nl/pc/MIDI/HLPINTA1.WAV": {
+    "bytes": 53606,
+    "sha256": "ecc08fc09e3eb8b9a929ec9530eddf7bbb3ddc84eb977b8f8dcadc55240d1bac"
+  },
+  "castle-nl/pc/MIDI/HLPINTA2.WAV": {
+    "bytes": 75914,
+    "sha256": "f27bcc7948b4d72429ac9008fbd5c3219865aa99dcf06d85c5af09c53cd0f556"
+  },
+  "castle-nl/pc/MIDI/HLPINTA3.WAV": {
+    "bytes": 75094,
+    "sha256": "35513ccb51843aa22c7d579f74ecde42d41fc9e89ce057070db3d96934324658"
+  },
+  "castle-nl/pc/MIDI/HLPINTA4.WAV": {
+    "bytes": 77157,
+    "sha256": "bd8a45ed0c1e407cc757172ed7d3d6e2362948e28880d7a7ade71ff45ce5120f"
+  },
+  "castle-nl/pc/MIDI/HLPINTA5.WAV": {
+    "bytes": 59258,
+    "sha256": "ac4132396f5ddd4a49ae512e7a87143bf986a1469744b239fd88d144fb7a9ce4"
+  },
+  "castle-nl/pc/MIDI/HLPINTS1.WAV": {
+    "bytes": 32016,
+    "sha256": "76f0869c384187f4760585411aedf9f2d6aa78b83285fbdb550e08ef3aadec70"
+  },
+  "castle-nl/pc/MIDI/HLPINTS2.WAV": {
+    "bytes": 36978,
+    "sha256": "5bd5378c2d6ce7851707fb4c870aacc0102d8de64ce9688d4576f49aa00f618f"
+  },
+  "castle-nl/pc/MIDI/HLPINTS3.WAV": {
+    "bytes": 31466,
+    "sha256": "3b1f6f3d3dbac65dc3fd8c6065982e541e0e960880b30f85ae60f145168d2e56"
+  },
+  "castle-nl/pc/MIDI/HLPINTS4.WAV": {
+    "bytes": 36426,
+    "sha256": "bed73c3af5cac33e9ee60a42d00ccba3cbe89e5fddca50cf3e970aea43f6ea5d"
+  },
+  "castle-nl/pc/MIDI/HLPINTS5.WAV": {
+    "bytes": 25402,
+    "sha256": "1b9fc95b793ade873163cb1f66a27f797121c8258b2e6e09b80bd9dd90aa4011"
+  },
+  "castle-nl/pc/MIDI/HLPOBSA1.WAV": {
+    "bytes": 85909,
+    "sha256": "2cd1b5a22a8eb07566e1d5f68f9d7f249caf19a9e43dbe75b48bc02db6f3baad"
+  },
+  "castle-nl/pc/MIDI/HLPOBSA2.WAV": {
+    "bytes": 27221,
+    "sha256": "1ede936abcae30df8614bc4ad5fec1fac47599bb1a931c1e37bd12e79eb136ff"
+  },
+  "castle-nl/pc/MIDI/HLPOBSS1.WAV": {
+    "bytes": 37612,
+    "sha256": "e1d70c818764d9d5101d177b2360a5b8c62fc7bff6da67380251b9b9f1d4f3de"
+  },
+  "castle-nl/pc/MIDI/HLPOBSS2.WAV": {
+    "bytes": 38632,
+    "sha256": "826a43692d40c7ae5e438b4c00b84db4fc5a6dfd315976b7dea2f613e626761a"
+  },
+  "castle-nl/pc/MIDI/HLPOUTA1.WAV": {
+    "bytes": 95727,
+    "sha256": "761fd8ded04a60a8648cf45383aa8cea9131dc488e84470d9848df16fe993eb5"
+  },
+  "castle-nl/pc/MIDI/HLPOUTA2.WAV": {
+    "bytes": 67441,
+    "sha256": "d01649f04557016e542dfbcc089ce4d119d0db7b2a41efb7c2315b017c4cffbe"
+  },
+  "castle-nl/pc/MIDI/HLPOUTA3.WAV": {
+    "bytes": 51858,
+    "sha256": "55f4fa3d2a339a2b90f622dc403856f7558c7ab9c0ba248f18a47214d0f08449"
+  },
+  "castle-nl/pc/MIDI/HLPOUTA4.WAV": {
+    "bytes": 56578,
+    "sha256": "17b247d68e7b50d89689e98ed24b2be2e2d2e1762f26285214dba9eaef5e7b47"
+  },
+  "castle-nl/pc/MIDI/HLPOUTA5.WAV": {
+    "bytes": 94163,
+    "sha256": "0f6daa0a9e1df25da692f56a72c89a58a167a404f8e2d1da25d1d667a8932f5e"
+  },
+  "castle-nl/pc/MIDI/HLPOUTS1.WAV": {
+    "bytes": 73670,
+    "sha256": "7a937473a8915de39b3463c0821327602956bc8d21b6bc734e22f9bac01feeb1"
+  },
+  "castle-nl/pc/MIDI/HLPOUTS2.WAV": {
+    "bytes": 36168,
+    "sha256": "54888ed83588333be70688eac81e36113ce21cb1c82320dd43c48924f7d71d30"
+  },
+  "castle-nl/pc/MIDI/HLPOUTS3.WAV": {
+    "bytes": 23482,
+    "sha256": "7b9dbd7a54a76cc82ce031d943a011104e03780e50d18accd5a5a42307ed92b7"
+  },
+  "castle-nl/pc/MIDI/HLPOUTS4.WAV": {
+    "bytes": 30652,
+    "sha256": "344e0b4bfc0bbc2eb81cc531d52cfabf11ed174c74eee93de5498e47f7b76b08"
+  },
+  "castle-nl/pc/MIDI/HLPOUTS5.WAV": {
+    "bytes": 43918,
+    "sha256": "ee96deeface4c24744ff7ca021541e73dabbf0fd41f1c9823d9860ce783427e8"
+  },
+  "castle-nl/pc/MIDI/HLPTOPA1.WAV": {
+    "bytes": 51819,
+    "sha256": "9109764ac744a0cb298e7c98549a6ebdb6b709e6fcf10d6e52ba99018f42132a"
+  },
+  "castle-nl/pc/MIDI/HLPTOPA2.WAV": {
+    "bytes": 28466,
+    "sha256": "46e26dffec55a6cba69c387f4cbd0ea1948e11f8e530c60c63568fe006e6cee0"
+  },
+  "castle-nl/pc/MIDI/HLPTOPA3.WAV": {
+    "bytes": 39458,
+    "sha256": "4d8f4c4daf990ee08df1deeedf8eaddabcc8288d5757cbec7a29b6ce56bd7bae"
+  },
+  "castle-nl/pc/MIDI/HLPTOPA4.WAV": {
+    "bytes": 66790,
+    "sha256": "74e79ff81e5a67479c3b499fe19c5b71e2acddc77c1da374c9f28d2bae04e707"
+  },
+  "castle-nl/pc/MIDI/HLPTOPA5.WAV": {
+    "bytes": 37417,
+    "sha256": "9c5d84d45d8b05492a93654909993282de71e0f27887d7bef4c644667a525b19"
+  },
+  "castle-nl/pc/MIDI/HLPTOPA6.WAV": {
+    "bytes": 43660,
+    "sha256": "cd211baef799826f841815995af62e56170db8425f4ee5c9be23ba4795b881a9"
+  },
+  "castle-nl/pc/MIDI/HLPTOPS1.WAV": {
+    "bytes": 32582,
+    "sha256": "06a0dcd8baaa871485647d938dda2c9e7ad6a48c8a6228382681c3b673893db7"
+  },
+  "castle-nl/pc/MIDI/HLPTOPS2.WAV": {
+    "bytes": 13004,
+    "sha256": "474a95c000d6be3ca715ded309484890df47a4e81b0e41937d4f9aed041c6b80"
+  },
+  "castle-nl/pc/MIDI/HLPTOPS3.WAV": {
+    "bytes": 21552,
+    "sha256": "fbf41b0a1c9de636c98c19a6ab1cdaa03ca2756976951ae4ed28d72f5e634126"
+  },
+  "castle-nl/pc/MIDI/HLPTOPS4.WAV": {
+    "bytes": 32582,
+    "sha256": "8d072bfe0a7ef9e0bd8bda5d541bccddec13644ca1548abae58954bcb32921b8"
+  },
+  "castle-nl/pc/MIDI/HLPTOPS5.WAV": {
+    "bytes": 17692,
+    "sha256": "cd44fa453a278fd94168225ddd3ad81986bdd1540d218434368109df149d2ac1"
+  },
+  "castle-nl/pc/MIDI/HLPTOPS6.WAV": {
+    "bytes": 25964,
+    "sha256": "45173308b9d310754f694170b8ebcb76ddf2ce979a60aeb2745afb7419f76d28"
+  },
+  "castle-nl/pc/MIDI/HLPWOOA1.WAV": {
+    "bytes": 59106,
+    "sha256": "d8de93c1213bedd54c449b579e1e8cdc4861374d889c49879da11a37cd5e6948"
+  },
+  "castle-nl/pc/MIDI/HLPWOOA2.WAV": {
+    "bytes": 100694,
+    "sha256": "34969d11429e9a89a87a2b9d42b2ec518a355b012e660fafea514eee8d890f7f"
+  },
+  "castle-nl/pc/MIDI/HLPWOOA3.WAV": {
+    "bytes": 91506,
+    "sha256": "89bf63bd47836b372b9d87aed0083c24b471ca883885be29fe5962269364d1a6"
+  },
+  "castle-nl/pc/MIDI/HLPWOOS1.WAV": {
+    "bytes": 30652,
+    "sha256": "08e596d945b8eb8827c950db3a659e9c79347de759820093b8748177fade8d91"
+  },
+  "castle-nl/pc/MIDI/HLPWOOS2.WAV": {
+    "bytes": 55746,
+    "sha256": "98842fd50f52b587801680cba7c9c8c4f6b76ba6381cd0a866523fe809cba997"
+  },
+  "castle-nl/pc/MIDI/HLPWOOS3.WAV": {
+    "bytes": 42510,
+    "sha256": "30bd11ae2a8c857679f40f29cabb35cc29bc0e930ff529fd7ee34342f355f3e7"
+  },
+  "castle-nl/pc/MIDI/MAZE.MID": {
+    "bytes": 7814,
+    "sha256": "27cd86ddb7217966d9c053b03c48dbc62638eedc0ada850f4f7376f4d042a776"
+  },
+  "castle-nl/pc/MIDI/OUTSIDE.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "castle-nl/pc/MIDI/WOODS.MID": {
+    "bytes": 4634,
+    "sha256": "709d176d95178c035c2501c945b7fc7e34c35aa78687d62c41d5c0d7319f456e"
+  },
+  "castle-nl/pc/MIDI/YARD.MID": {
+    "bytes": 9266,
+    "sha256": "db0effae2d52902110108e70c5d90f126021506e0612f09a9a03c5c8db9feaf3"
+  },
+  "castle-nl/pc/RESOURCE.DAT": {
+    "bytes": 12921120,
+    "sha256": "47e1944151e159e60dc711761a92ef1b6d537ab1de716ddfda4df452a4638447"
+  },
+  "castle-nl/pc/BITMAPS.DA_": {
+    "bytes": 6377,
+    "sha256": "1ac384a606c848daa70672088dd8361dee7b27440f2bf04b9af343534fb45e72"
+  },
+  "castle-nl/pc/FRAMES.DA_": {
+    "bytes": 8666,
+    "sha256": "536851c7029849271f1a339a2c9ec19ba65557749b7762d8ff650394ff6dd6e0"
+  },
+  "castle-nl/pc/HDK.EX_": {
+    "bytes": 4868903,
+    "sha256": "07392b75bdfa6222b81a4487e50133aec45154c55e814432b200d8f2b561975c"
+  },
+  "castle-nl/expanded/SETUP.IN": {
+    "bytes": 11700,
+    "sha256": "c624b7da5edfc904abc50bf72d7d975bb7780e9673378d1030d65161cb9fc4c5"
+  },
+  "castle-nl/pc/SETUP.IN_": {
+    "bytes": 2863,
+    "sha256": "4c0c190818d01a6d9dc5682a8db4e20f3a4e0d116ec27a87f4a1b7b6d162d567"
+  },
+  "castle-nl/expanded/SETUP.MSG": {
+    "bytes": 9643,
+    "sha256": "bc6b2c805e0c2fd74d5b6a13eb13bbbe29c824fc590b8aa714b6aec3e8883c94"
+  },
+  "castle-nl/pc/SETUP.MS_": {
+    "bytes": 3913,
+    "sha256": "5870e1431d56827a3f270fd1f0a5d16d30cce362772263d8d1c2bb09281a2290"
+  },
+  "castle-nl/pc/SPLASH.DA_": {
+    "bytes": 6285,
+    "sha256": "9323745aa24cb9a646b8d64f6b0c0c1e4ddc461fde1d67782a2a5573dad8ad73"
+  },
+  "isle-en/expanded/MMBTI.EXE": {
+    "bytes": 113888,
+    "sha256": "e141a4b60ca43193309814728b6e635853573a9ad6d76387d5d6975d55ccf56d"
+  },
+  "isle-en/expanded/PUZZLE.DLL": {
+    "bytes": 18976,
+    "sha256": "5c07c6b8cfacf393e62da9d0447f5f21ff3825ce55154150a3c2b789b6ee41e8"
+  },
+  "isle-en/expanded/RYTHM.DLL": {
+    "bytes": 17664,
+    "sha256": "d9e50ea22115674fc91f56c7830ac2d36f018639be9035918e3a80b266efb8ef"
+  },
+  "isle-en/expanded/MAZE.DLL": {
+    "bytes": 23360,
+    "sha256": "c106ac3b070c48b5fa57186dcdd4c812bc767cb2f526d17dafabfc12f1645ffd"
+  },
+  "isle-en/expanded/MESSAGE.DLL": {
+    "bytes": 6272,
+    "sha256": "a1f4fe6c4866d70d5b9f5308f92d2ff4205e50031d84c92d6d515775280eda39"
+  },
+  "isle-en/expanded/HELP.DLL": {
+    "bytes": 13632,
+    "sha256": "8ca94969aa85bc25191f5c651aaceea449b868eaa833e507038bb6c94877a914"
+  },
+  "isle-en/expanded/RECORD.DLL": {
+    "bytes": 18688,
+    "sha256": "de268d51dea81245f9760d9ce878755b4fcd11af746b26de31113a098fea72db"
+  },
+  "isle-en/expanded/TANGRAM.DLL": {
+    "bytes": 21056,
+    "sha256": "286ce11799c78aebbd8f0ea75fd4e38c22f04bd212d0e4364294e9fa52df2275"
+  },
+  "isle-en/expanded/ICON.DLL": {
+    "bytes": 23808,
+    "sha256": "f6820b49ce26f8a0a3fe8703604cee793cfd2a2fcdfb5b4be1b4eec55692d84b"
+  },
+  "isle-en/expanded/TELESCOP.DLL": {
+    "bytes": 5984,
+    "sha256": "66b66c7493c4c5e98eb9f4971ad3693140de77e88c95b3a7dd04c90a69ff760e"
+  },
+  "isle-en/expanded/TMAP.DLL": {
+    "bytes": 18176,
+    "sha256": "16f7f3c00e31da0db6ff2e7bdcb23d5414f9c2cdedb4dc2744d05de6769929bd"
+  },
+  "isle-en/expanded/ANIM.DLL": {
+    "bytes": 6688,
+    "sha256": "006cbfac08ad4b5007b3ea5bf959190398f79077cb88ef4573153c7654b36af8"
+  },
+  "isle-en/expanded/DRAWIN16.DLL": {
+    "bytes": 38816,
+    "sha256": "0ae894315456740a389d00995dd3b55a6ee3443f0078ec016646600f76aa67f2"
+  },
+  "isle-en/expanded/SOUND16.DLL": {
+    "bytes": 17632,
+    "sha256": "5f308fc5fdb912ccb6d295bfb49c64e26b7c6c94ba83a56d419dceb6923d32c2"
+  },
+  "isle-en/expanded/SPRITE16.DLL": {
+    "bytes": 10720,
+    "sha256": "de860f2405cfc3330b6b7d2055991f4ce2f4e8ae5b4c6b40c8c6f964c0bd9e90"
+  },
+  "isle-en/expanded/ERRORS.DLL": {
+    "bytes": 38464,
+    "sha256": "343eacd722611207021477d5ffe4c7ca989941062dc387c4bc4df7f93dcafc92"
+  },
+  "isle-en/expanded/SYSTEM/MFC250.DLL": {
+    "bytes": 322384,
+    "sha256": "0f4c80757ec01e76f230c53e2ecc9522f96b38971cd54e3eabe8b281dac4e2bb"
+  },
+  "isle-en/pc/INTRO.AVI": {
+    "bytes": 8352622,
+    "sha256": "031414adc489920fd9009545f64af1908054e895a9a953ff3053c79858008039"
+  },
+  "isle-en/expanded/TABLES.DA": {
+    "bytes": 705335,
+    "sha256": "9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444"
+  },
+  "isle-en/pc/MIDI/BEACH.MID": {
+    "bytes": 8607,
+    "sha256": "7bdfbd52beaf69ec1bd27bbdcaa66ade696bfb94f502c37b00cc70d5e8055b14"
+  },
+  "isle-en/pc/MIDI/BLUE_ALL.MID": {
+    "bytes": 3608,
+    "sha256": "50f1a884e42ad9526785fb667bfcb455532debbfa92fcab17817c2ede4e4859f"
+  },
+  "isle-en/pc/MIDI/CAVE.MID": {
+    "bytes": 4930,
+    "sha256": "ede91799ef5c5e012f1418637de642311f9689187fe26aa00d0ed4e0b01ef1d0"
+  },
+  "isle-en/pc/MIDI/FOREST.MID": {
+    "bytes": 9885,
+    "sha256": "6fff01b1cd45d3c478a863d7072afbe26e223a30e2a7ef61852787bcebaf25d8"
+  },
+  "isle-en/pc/MIDI/HOUSE.MID": {
+    "bytes": 4184,
+    "sha256": "8a7dccf490691d04835fef347037ae0682234b7b8b8fd429cf0cca1f4a2f2ecc"
+  },
+  "isle-en/pc/MIDI/INTRO.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "isle-en/pc/MIDI/JAZZ_ALL.MID": {
+    "bytes": 8110,
+    "sha256": "73ab861bfb06065cd4c305163c3f09568c4af257b910c1122a1897650ee500e1"
+  },
+  "isle-en/pc/MIDI/JIG_ALL.MID": {
+    "bytes": 2406,
+    "sha256": "232c7004724a2c098272b29d5fcdbf4ff4ffc2efd3e6e7722d455344221b4795"
+  },
+  "isle-en/pc/MIDI/LAGOON.MID": {
+    "bytes": 8317,
+    "sha256": "1cdeb5f544f61f7b0bfebca4cf0c92be3b21e703804eb78e4c5cc6f2e5a88aba"
+  },
+  "isle-en/pc/MIDI/MAZE.MID": {
+    "bytes": 2947,
+    "sha256": "5e2f731840ec5332e8daeaf6bc09639ee37650efce54d2e2a00b67cb16323820"
+  },
+  "isle-en/pc/MIDI/MID_ALL.MID": {
+    "bytes": 1305,
+    "sha256": "29767667621a6a0d22c567fbc73ac6a3a8482aa4f64677d850839c14aa92164c"
+  },
+  "isle-en/pc/MIDI/OBST.MID": {
+    "bytes": 5508,
+    "sha256": "86c4218e6929be314518dd5ab35ec6c8f066d0b217d75496b3f9b23fc15ac519"
+  },
+  "isle-en/pc/MIDI/POP_ALL.MID": {
+    "bytes": 4073,
+    "sha256": "4995bbada2d3ffcfbfaf7c3e36349beb85ae34a9774357ffc2bcf98f55501f05"
+  },
+  "isle-en/pc/MIDI/RAP_ALL.MID": {
+    "bytes": 1919,
+    "sha256": "6c241f8c93d84b2b3592765bc7d7ad3b8a1491d1cccac7fac4ed6a719b9504f0"
+  },
+  "isle-en/pc/MIDI/REG_ALL.MID": {
+    "bytes": 1001,
+    "sha256": "ca8eddbc4e1c3fe5cb9c2e211306f244e3427ad86ce82bb555c7c32235cb6fb5"
+  },
+  "isle-en/pc/MIDI/SAM_ALL.MID": {
+    "bytes": 2590,
+    "sha256": "f206b52c4c537422505e9b1a9a17a5b39f9bc4a4191a2f9d90a52f906ba31fb2"
+  },
+  "isle-en/pc/MIDI/SHIP.MID": {
+    "bytes": 6047,
+    "sha256": "ffaf44476b0af6b4b027631e37302137016f5b10b75e48ca691042a0afa65fd5"
+  },
+  "isle-en/pc/MIDI/TANG_ALL.MID": {
+    "bytes": 1592,
+    "sha256": "e96efc619fb6b08a3a875c1adf72f65ba7f07d018b5944933cac82f3f906d310"
+  },
+  "isle-en/pc/MIDI/WALT_ALL.MID": {
+    "bytes": 1525,
+    "sha256": "07b61c2237aef98b83760d45fe55959d2c6cc86036149243a46ff146f6064eee"
+  },
+  "isle-en/pc/RESOURCE.DAT": {
+    "bytes": 51816633,
+    "sha256": "d4f8b7d42ff98eb0fb8e262bc94352a552e7077bea614816dd78325e1329f531"
+  },
+  "isle-en/pc/ANIM.DL_": {
+    "bytes": 4830,
+    "sha256": "b20d5467cb1fba24c73674a7220297ccf216b7942ab41eaee9dcc61c24959769"
+  },
+  "isle-en/pc/DRAWIN16.DL_": {
+    "bytes": 19832,
+    "sha256": "ac5fbcc7ac57401fb060d7f839c7e4ee18fe5dca3bd5344ce861fbfd0ff94503"
+  },
+  "isle-en/pc/ERRORS.DL_": {
+    "bytes": 8424,
+    "sha256": "cc390079fdf5267d85a5770773ba43c0099e43062bce0e457881cb3bf2f7a7eb"
+  },
+  "isle-en/pc/HELP.DL_": {
+    "bytes": 4600,
+    "sha256": "f908911e9ccee88dcace2c2565e156c6e447c0517a705222bff6bc76e9d787e8"
+  },
+  "isle-en/pc/ICON.DL_": {
+    "bytes": 12839,
+    "sha256": "4f447cce811c2f7207b0976cf40dfe0d0ed93ff5413eae933c5a8e01b240990d"
+  },
+  "isle-en/pc/MAZE.DL_": {
+    "bytes": 9133,
+    "sha256": "d80f2e882ad1ba13663337d3e8a05b6a88967216c5ea8849d6cd04c455a2f73c"
+  },
+  "isle-en/pc/MESSAGE.DL_": {
+    "bytes": 4242,
+    "sha256": "3da35fd3023e37c446d761e4b8d72e043e603f100282ac6ff089078630c3e663"
+  },
+  "isle-en/pc/MMBTI.EX_": {
+    "bytes": 62194,
+    "sha256": "f51224710ec9a6cf3445e1794b35cc664d7ec953bc4550625b568aec97fa86ce"
+  },
+  "isle-en/pc/PUZZLE.DL_": {
+    "bytes": 12508,
+    "sha256": "4b2f1797ce85c28a01ab915898b34025e10cbe216b1f654cd763e1a2abd56220"
+  },
+  "isle-en/pc/RECORD.DL_": {
+    "bytes": 10546,
+    "sha256": "3f17d847bafa5a3a13b264f5a98b9672b5d2fd3a578f93592f4b35741fe7defe"
+  },
+  "isle-en/pc/RYTHM.DL_": {
+    "bytes": 10022,
+    "sha256": "054efc37162d91129a28227134be10daab049d7603eb00d1d3eaa2720c8d64dc"
+  },
+  "isle-en/expanded/SETUP.IN": {
+    "bytes": 7780,
+    "sha256": "2c212532b5b961b24d4f61f202b525704d1e70374f17ecda485d1ad72028a0d2"
+  },
+  "isle-en/pc/SETUP.IN_": {
+    "bytes": 2427,
+    "sha256": "1236991b68f41ee6bd300dd2c62bdf4b75aa93f24cbb8865d52d4ef5ee5fffba"
+  },
+  "isle-en/expanded/SETUP.MSG": {
+    "bytes": 14165,
+    "sha256": "4aea6774d7a307da1353f81b7205bf4830a5ce1db6c1496650bb6fec92dd5f58"
+  },
+  "isle-en/pc/SETUP.MS_": {
+    "bytes": 5461,
+    "sha256": "794416fdbd3b91b41913b22944ec19f64dbb2fece2170f49eb870f058fed4207"
+  },
+  "isle-en/pc/SOUND16.DL_": {
+    "bytes": 9925,
+    "sha256": "d9f511b0c75c275f410c000189bf366f5d0d8a8b676f248ae0bd9802e2a33acf"
+  },
+  "isle-en/pc/SPRITE16.DL_": {
+    "bytes": 6029,
+    "sha256": "899c046031e11f1357f1e47faa0a30a209241ff8b46e2ab7a8f4378d4ebe3fac"
+  },
+  "isle-en/pc/SYSTEM/MFC250.DL_": {
+    "bytes": 189177,
+    "sha256": "df210160a12cf46b60b23d7d2697f299044bd629d41733d3ec3e5c54f4103bb1"
+  },
+  "isle-en/pc/TABLES.DA_": {
+    "bytes": 222176,
+    "sha256": "5bc5bae1e444a3cbb149cfa2c41f913ad28e135753622361b6f858ecb8889c38"
+  },
+  "isle-en/pc/TANGRAM.DL_": {
+    "bytes": 9907,
+    "sha256": "fb9c2285b2f0cbfca0ed82f99a2e0599d46b0875f317d5a7b25ebbe74a84611a"
+  },
+  "isle-en/pc/TELESCOP.DL_": {
+    "bytes": 4017,
+    "sha256": "889b2b4d6058be5376d52d9225aa47652f690768e9aab9f72cc3a8e0284f2767"
+  },
+  "isle-en/pc/TMAP.DL_": {
+    "bytes": 10988,
+    "sha256": "970085141a5923bdfac754e7d3b199592ced92657f8baf155e61fadd36452e49"
+  },
+  "isle-nl/expanded/HDE.EXE": {
+    "bytes": 113888,
+    "sha256": "e141a4b60ca43193309814728b6e635853573a9ad6d76387d5d6975d55ccf56d"
+  },
+  "isle-nl/expanded/PUZZLE.DLL": {
+    "bytes": 18976,
+    "sha256": "5c07c6b8cfacf393e62da9d0447f5f21ff3825ce55154150a3c2b789b6ee41e8"
+  },
+  "isle-nl/expanded/RYTHM.DLL": {
+    "bytes": 17664,
+    "sha256": "d9e50ea22115674fc91f56c7830ac2d36f018639be9035918e3a80b266efb8ef"
+  },
+  "isle-nl/expanded/MAZE.DLL": {
+    "bytes": 23360,
+    "sha256": "c106ac3b070c48b5fa57186dcdd4c812bc767cb2f526d17dafabfc12f1645ffd"
+  },
+  "isle-nl/expanded/MESSAGE.DLL": {
+    "bytes": 6272,
+    "sha256": "a1f4fe6c4866d70d5b9f5308f92d2ff4205e50031d84c92d6d515775280eda39"
+  },
+  "isle-nl/expanded/HELP.DLL": {
+    "bytes": 13632,
+    "sha256": "8ca94969aa85bc25191f5c651aaceea449b868eaa833e507038bb6c94877a914"
+  },
+  "isle-nl/expanded/RECORD.DLL": {
+    "bytes": 18688,
+    "sha256": "de268d51dea81245f9760d9ce878755b4fcd11af746b26de31113a098fea72db"
+  },
+  "isle-nl/expanded/TANGRAM.DLL": {
+    "bytes": 21056,
+    "sha256": "286ce11799c78aebbd8f0ea75fd4e38c22f04bd212d0e4364294e9fa52df2275"
+  },
+  "isle-nl/expanded/ICON.DLL": {
+    "bytes": 23808,
+    "sha256": "f6820b49ce26f8a0a3fe8703604cee793cfd2a2fcdfb5b4be1b4eec55692d84b"
+  },
+  "isle-nl/expanded/TELESCOP.DLL": {
+    "bytes": 5984,
+    "sha256": "66b66c7493c4c5e98eb9f4971ad3693140de77e88c95b3a7dd04c90a69ff760e"
+  },
+  "isle-nl/expanded/TMAP.DLL": {
+    "bytes": 18176,
+    "sha256": "16f7f3c00e31da0db6ff2e7bdcb23d5414f9c2cdedb4dc2744d05de6769929bd"
+  },
+  "isle-nl/expanded/ANIM.DLL": {
+    "bytes": 6688,
+    "sha256": "006cbfac08ad4b5007b3ea5bf959190398f79077cb88ef4573153c7654b36af8"
+  },
+  "isle-nl/expanded/DRAWIN16.DLL": {
+    "bytes": 38816,
+    "sha256": "0ae894315456740a389d00995dd3b55a6ee3443f0078ec016646600f76aa67f2"
+  },
+  "isle-nl/expanded/SOUND16.DLL": {
+    "bytes": 17632,
+    "sha256": "5f308fc5fdb912ccb6d295bfb49c64e26b7c6c94ba83a56d419dceb6923d32c2"
+  },
+  "isle-nl/expanded/SPRITE16.DLL": {
+    "bytes": 10720,
+    "sha256": "de860f2405cfc3330b6b7d2055991f4ce2f4e8ae5b4c6b40c8c6f964c0bd9e90"
+  },
+  "isle-nl/expanded/ERRORS.DLL": {
+    "bytes": 38464,
+    "sha256": "343eacd722611207021477d5ffe4c7ca989941062dc387c4bc4df7f93dcafc92"
+  },
+  "isle-nl/expanded/SYSTEM/MFC250.DLL": {
+    "bytes": 322384,
+    "sha256": "0f4c80757ec01e76f230c53e2ecc9522f96b38971cd54e3eabe8b281dac4e2bb"
+  },
+  "isle-nl/pc/INTRO.AVI": {
+    "bytes": 8976686,
+    "sha256": "804cb59d2b8c9b7e5f14477325f5f3a7739ee04855df22ffba6d6d3a6e4b1d7a"
+  },
+  "isle-nl/expanded/TABLES.DA": {
+    "bytes": 698818,
+    "sha256": "aa9fa1ed05f5427b06a3930cd7238e22da01f6740103c000d2960e7e331a13ed"
+  },
+  "isle-nl/pc/MIDI/BEACH.MID": {
+    "bytes": 8607,
+    "sha256": "fa63f06abf11be480adfe3b7a8fb79bb7330232d6d1da5024c0cb63daaf6f979"
+  },
+  "isle-nl/pc/MIDI/BLUE_ALL.MID": {
+    "bytes": 3608,
+    "sha256": "50f1a884e42ad9526785fb667bfcb455532debbfa92fcab17817c2ede4e4859f"
+  },
+  "isle-nl/pc/MIDI/CAVE.MID": {
+    "bytes": 4930,
+    "sha256": "ede91799ef5c5e012f1418637de642311f9689187fe26aa00d0ed4e0b01ef1d0"
+  },
+  "isle-nl/pc/MIDI/FOREST.MID": {
+    "bytes": 9885,
+    "sha256": "6fff01b1cd45d3c478a863d7072afbe26e223a30e2a7ef61852787bcebaf25d8"
+  },
+  "isle-nl/pc/MIDI/HOUSE.MID": {
+    "bytes": 4184,
+    "sha256": "8a7dccf490691d04835fef347037ae0682234b7b8b8fd429cf0cca1f4a2f2ecc"
+  },
+  "isle-nl/pc/MIDI/INTRO.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "isle-nl/pc/MIDI/JAZZ_ALL.MID": {
+    "bytes": 8110,
+    "sha256": "73ab861bfb06065cd4c305163c3f09568c4af257b910c1122a1897650ee500e1"
+  },
+  "isle-nl/pc/MIDI/JIG_ALL.MID": {
+    "bytes": 2406,
+    "sha256": "232c7004724a2c098272b29d5fcdbf4ff4ffc2efd3e6e7722d455344221b4795"
+  },
+  "isle-nl/pc/MIDI/LAGOON.MID": {
+    "bytes": 8317,
+    "sha256": "1cdeb5f544f61f7b0bfebca4cf0c92be3b21e703804eb78e4c5cc6f2e5a88aba"
+  },
+  "isle-nl/pc/MIDI/MAZE.MID": {
+    "bytes": 2947,
+    "sha256": "5e2f731840ec5332e8daeaf6bc09639ee37650efce54d2e2a00b67cb16323820"
+  },
+  "isle-nl/pc/MIDI/MID_ALL.MID": {
+    "bytes": 1305,
+    "sha256": "29767667621a6a0d22c567fbc73ac6a3a8482aa4f64677d850839c14aa92164c"
+  },
+  "isle-nl/pc/MIDI/OBST.MID": {
+    "bytes": 5508,
+    "sha256": "86c4218e6929be314518dd5ab35ec6c8f066d0b217d75496b3f9b23fc15ac519"
+  },
+  "isle-nl/pc/MIDI/POP_ALL.MID": {
+    "bytes": 4073,
+    "sha256": "4995bbada2d3ffcfbfaf7c3e36349beb85ae34a9774357ffc2bcf98f55501f05"
+  },
+  "isle-nl/pc/MIDI/RAP_ALL.MID": {
+    "bytes": 1919,
+    "sha256": "6c241f8c93d84b2b3592765bc7d7ad3b8a1491d1cccac7fac4ed6a719b9504f0"
+  },
+  "isle-nl/pc/MIDI/REG_ALL.MID": {
+    "bytes": 1001,
+    "sha256": "ca8eddbc4e1c3fe5cb9c2e211306f244e3427ad86ce82bb555c7c32235cb6fb5"
+  },
+  "isle-nl/pc/MIDI/SAM_ALL.MID": {
+    "bytes": 2590,
+    "sha256": "f206b52c4c537422505e9b1a9a17a5b39f9bc4a4191a2f9d90a52f906ba31fb2"
+  },
+  "isle-nl/pc/MIDI/SHIP.MID": {
+    "bytes": 6047,
+    "sha256": "ffaf44476b0af6b4b027631e37302137016f5b10b75e48ca691042a0afa65fd5"
+  },
+  "isle-nl/pc/MIDI/TANG_ALL.MID": {
+    "bytes": 1592,
+    "sha256": "e96efc619fb6b08a3a875c1adf72f65ba7f07d018b5944933cac82f3f906d310"
+  },
+  "isle-nl/pc/MIDI/WALT_ALL.MID": {
+    "bytes": 1525,
+    "sha256": "07b61c2237aef98b83760d45fe55959d2c6cc86036149243a46ff146f6064eee"
+  },
+  "isle-nl/pc/RESOURCE.DAT": {
+    "bytes": 53537160,
+    "sha256": "89feb113d5e6ae17d5eb2dbd25e844891c499db573af319a0d80b26743b8ce9a"
+  },
+  "isle-nl/pc/ANIM.DL_": {
+    "bytes": 4830,
+    "sha256": "b20d5467cb1fba24c73674a7220297ccf216b7942ab41eaee9dcc61c24959769"
+  },
+  "isle-nl/pc/DRAWIN16.DL_": {
+    "bytes": 19832,
+    "sha256": "ac5fbcc7ac57401fb060d7f839c7e4ee18fe5dca3bd5344ce861fbfd0ff94503"
+  },
+  "isle-nl/pc/ERRORS.DL_": {
+    "bytes": 8424,
+    "sha256": "cc390079fdf5267d85a5770773ba43c0099e43062bce0e457881cb3bf2f7a7eb"
+  },
+  "isle-nl/pc/HDE.EX_": {
+    "bytes": 62194,
+    "sha256": "f51224710ec9a6cf3445e1794b35cc664d7ec953bc4550625b568aec97fa86ce"
+  },
+  "isle-nl/pc/HELP.DL_": {
+    "bytes": 4600,
+    "sha256": "f908911e9ccee88dcace2c2565e156c6e447c0517a705222bff6bc76e9d787e8"
+  },
+  "isle-nl/pc/ICON.DL_": {
+    "bytes": 12839,
+    "sha256": "4f447cce811c2f7207b0976cf40dfe0d0ed93ff5413eae933c5a8e01b240990d"
+  },
+  "isle-nl/pc/MAZE.DL_": {
+    "bytes": 9133,
+    "sha256": "d80f2e882ad1ba13663337d3e8a05b6a88967216c5ea8849d6cd04c455a2f73c"
+  },
+  "isle-nl/pc/MESSAGE.DL_": {
+    "bytes": 4242,
+    "sha256": "3da35fd3023e37c446d761e4b8d72e043e603f100282ac6ff089078630c3e663"
+  },
+  "isle-nl/pc/PUZZLE.DL_": {
+    "bytes": 12508,
+    "sha256": "4b2f1797ce85c28a01ab915898b34025e10cbe216b1f654cd763e1a2abd56220"
+  },
+  "isle-nl/pc/RECORD.DL_": {
+    "bytes": 10546,
+    "sha256": "3f17d847bafa5a3a13b264f5a98b9672b5d2fd3a578f93592f4b35741fe7defe"
+  },
+  "isle-nl/pc/RYTHM.DL_": {
+    "bytes": 10022,
+    "sha256": "054efc37162d91129a28227134be10daab049d7603eb00d1d3eaa2720c8d64dc"
+  },
+  "isle-nl/expanded/SETUP.IN": {
+    "bytes": 7768,
+    "sha256": "c01d7ca755379f513e8c82d02cc14e87f84c282e01c432dfc6a77a85e77da760"
+  },
+  "isle-nl/pc/SETUP.IN_": {
+    "bytes": 2453,
+    "sha256": "5cb5d5b3f87b2e047fbbf756c5e82c0ee81f6d920b83c17f7c9307437c551a3b"
+  },
+  "isle-nl/expanded/SETUP.MSG": {
+    "bytes": 14182,
+    "sha256": "42d5c74b48f4fb8c6e5c6a10ff32359580c5bf2bed1d094927b826c9feeb34c8"
+  },
+  "isle-nl/pc/SETUP.MS_": {
+    "bytes": 5467,
+    "sha256": "cae45dedf0dc5a89e7ea391525423d544dafb128e664fdcfdc1a24fddabc6ae4"
+  },
+  "isle-nl/pc/SOUND16.DL_": {
+    "bytes": 9925,
+    "sha256": "d9f511b0c75c275f410c000189bf366f5d0d8a8b676f248ae0bd9802e2a33acf"
+  },
+  "isle-nl/pc/SPRITE16.DL_": {
+    "bytes": 6029,
+    "sha256": "899c046031e11f1357f1e47faa0a30a209241ff8b46e2ab7a8f4378d4ebe3fac"
+  },
+  "isle-nl/pc/SYSTEM/MFC250.DL_": {
+    "bytes": 189177,
+    "sha256": "df210160a12cf46b60b23d7d2697f299044bd629d41733d3ec3e5c54f4103bb1"
+  },
+  "isle-nl/pc/TABLES.DA_": {
+    "bytes": 231989,
+    "sha256": "cf15cd92dd8fc63066ca280f652e4603c64d7c3abfe4833fef01a673c8585598"
+  },
+  "isle-nl/pc/TANGRAM.DL_": {
+    "bytes": 9907,
+    "sha256": "fb9c2285b2f0cbfca0ed82f99a2e0599d46b0875f317d5a7b25ebbe74a84611a"
+  },
+  "isle-nl/pc/TELESCOP.DL_": {
+    "bytes": 4017,
+    "sha256": "889b2b4d6058be5376d52d9225aa47652f690768e9aab9f72cc3a8e0284f2767"
+  },
+  "isle-nl/pc/TMAP.DL_": {
+    "bytes": 10988,
+    "sha256": "970085141a5923bdfac754e7d3b199592ced92657f8baf155e61fadd36452e49"
+  },
+  "isle-es/expanded/MFIT.EXE": {
+    "bytes": 113888,
+    "sha256": "e141a4b60ca43193309814728b6e635853573a9ad6d76387d5d6975d55ccf56d"
+  },
+  "isle-es/expanded/PUZZLE.DLL": {
+    "bytes": 18976,
+    "sha256": "5c07c6b8cfacf393e62da9d0447f5f21ff3825ce55154150a3c2b789b6ee41e8"
+  },
+  "isle-es/expanded/RYTHM.DLL": {
+    "bytes": 17664,
+    "sha256": "d9e50ea22115674fc91f56c7830ac2d36f018639be9035918e3a80b266efb8ef"
+  },
+  "isle-es/expanded/MAZE.DLL": {
+    "bytes": 23360,
+    "sha256": "c106ac3b070c48b5fa57186dcdd4c812bc767cb2f526d17dafabfc12f1645ffd"
+  },
+  "isle-es/expanded/MESSAGE.DLL": {
+    "bytes": 6272,
+    "sha256": "a1f4fe6c4866d70d5b9f5308f92d2ff4205e50031d84c92d6d515775280eda39"
+  },
+  "isle-es/expanded/HELP.DLL": {
+    "bytes": 13632,
+    "sha256": "8ca94969aa85bc25191f5c651aaceea449b868eaa833e507038bb6c94877a914"
+  },
+  "isle-es/expanded/RECORD.DLL": {
+    "bytes": 18688,
+    "sha256": "de268d51dea81245f9760d9ce878755b4fcd11af746b26de31113a098fea72db"
+  },
+  "isle-es/expanded/TANGRAM.DLL": {
+    "bytes": 21056,
+    "sha256": "286ce11799c78aebbd8f0ea75fd4e38c22f04bd212d0e4364294e9fa52df2275"
+  },
+  "isle-es/expanded/ICON.DLL": {
+    "bytes": 23808,
+    "sha256": "f6820b49ce26f8a0a3fe8703604cee793cfd2a2fcdfb5b4be1b4eec55692d84b"
+  },
+  "isle-es/expanded/TELESCOP.DLL": {
+    "bytes": 5984,
+    "sha256": "66b66c7493c4c5e98eb9f4971ad3693140de77e88c95b3a7dd04c90a69ff760e"
+  },
+  "isle-es/expanded/TMAP.DLL": {
+    "bytes": 18176,
+    "sha256": "16f7f3c00e31da0db6ff2e7bdcb23d5414f9c2cdedb4dc2744d05de6769929bd"
+  },
+  "isle-es/expanded/ANIM.DLL": {
+    "bytes": 6688,
+    "sha256": "006cbfac08ad4b5007b3ea5bf959190398f79077cb88ef4573153c7654b36af8"
+  },
+  "isle-es/expanded/DRAWIN16.DLL": {
+    "bytes": 38816,
+    "sha256": "0ae894315456740a389d00995dd3b55a6ee3443f0078ec016646600f76aa67f2"
+  },
+  "isle-es/expanded/SOUND16.DLL": {
+    "bytes": 17632,
+    "sha256": "5f308fc5fdb912ccb6d295bfb49c64e26b7c6c94ba83a56d419dceb6923d32c2"
+  },
+  "isle-es/expanded/SPRITE16.DLL": {
+    "bytes": 10720,
+    "sha256": "de860f2405cfc3330b6b7d2055991f4ce2f4e8ae5b4c6b40c8c6f964c0bd9e90"
+  },
+  "isle-es/expanded/ERRORS.DLL": {
+    "bytes": 38464,
+    "sha256": "343eacd722611207021477d5ffe4c7ca989941062dc387c4bc4df7f93dcafc92"
+  },
+  "isle-es/expanded/SYSTEM/MFC250.DLL": {
+    "bytes": 322384,
+    "sha256": "0f4c80757ec01e76f230c53e2ecc9522f96b38971cd54e3eabe8b281dac4e2bb"
+  },
+  "isle-es/pc/INTRO.AVI": {
+    "bytes": 8699030,
+    "sha256": "b97e67860e1a1fbcf0a9bbfe5da1cbc06975acba345c885e84a28d7e9b3a2c11"
+  },
+  "isle-es/expanded/TABLES.DA": {
+    "bytes": 564883,
+    "sha256": "01c0d9cb7e95740531973a1b2d663f0ef3c9d45ba1891075407708a3b3ff8770"
+  },
+  "isle-es/pc/MIDI/BEACH.MID": {
+    "bytes": 8607,
+    "sha256": "fa63f06abf11be480adfe3b7a8fb79bb7330232d6d1da5024c0cb63daaf6f979"
+  },
+  "isle-es/pc/MIDI/BLUE_ALL.MID": {
+    "bytes": 3608,
+    "sha256": "50f1a884e42ad9526785fb667bfcb455532debbfa92fcab17817c2ede4e4859f"
+  },
+  "isle-es/pc/MIDI/CAVE.MID": {
+    "bytes": 4930,
+    "sha256": "ede91799ef5c5e012f1418637de642311f9689187fe26aa00d0ed4e0b01ef1d0"
+  },
+  "isle-es/pc/MIDI/FOREST.MID": {
+    "bytes": 9885,
+    "sha256": "6fff01b1cd45d3c478a863d7072afbe26e223a30e2a7ef61852787bcebaf25d8"
+  },
+  "isle-es/pc/MIDI/HOUSE.MID": {
+    "bytes": 4184,
+    "sha256": "8a7dccf490691d04835fef347037ae0682234b7b8b8fd429cf0cca1f4a2f2ecc"
+  },
+  "isle-es/pc/MIDI/INTRO.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "isle-es/pc/MIDI/JAZZ_ALL.MID": {
+    "bytes": 8110,
+    "sha256": "73ab861bfb06065cd4c305163c3f09568c4af257b910c1122a1897650ee500e1"
+  },
+  "isle-es/pc/MIDI/JIG_ALL.MID": {
+    "bytes": 2406,
+    "sha256": "232c7004724a2c098272b29d5fcdbf4ff4ffc2efd3e6e7722d455344221b4795"
+  },
+  "isle-es/pc/MIDI/LAGOON.MID": {
+    "bytes": 8317,
+    "sha256": "1cdeb5f544f61f7b0bfebca4cf0c92be3b21e703804eb78e4c5cc6f2e5a88aba"
+  },
+  "isle-es/pc/MIDI/MAZE.MID": {
+    "bytes": 2947,
+    "sha256": "5e2f731840ec5332e8daeaf6bc09639ee37650efce54d2e2a00b67cb16323820"
+  },
+  "isle-es/pc/MIDI/MID_ALL.MID": {
+    "bytes": 1305,
+    "sha256": "29767667621a6a0d22c567fbc73ac6a3a8482aa4f64677d850839c14aa92164c"
+  },
+  "isle-es/pc/MIDI/OBST.MID": {
+    "bytes": 5508,
+    "sha256": "86c4218e6929be314518dd5ab35ec6c8f066d0b217d75496b3f9b23fc15ac519"
+  },
+  "isle-es/pc/MIDI/POP_ALL.MID": {
+    "bytes": 4073,
+    "sha256": "4995bbada2d3ffcfbfaf7c3e36349beb85ae34a9774357ffc2bcf98f55501f05"
+  },
+  "isle-es/pc/MIDI/RAP_ALL.MID": {
+    "bytes": 1919,
+    "sha256": "6c241f8c93d84b2b3592765bc7d7ad3b8a1491d1cccac7fac4ed6a719b9504f0"
+  },
+  "isle-es/pc/MIDI/REG_ALL.MID": {
+    "bytes": 1001,
+    "sha256": "ca8eddbc4e1c3fe5cb9c2e211306f244e3427ad86ce82bb555c7c32235cb6fb5"
+  },
+  "isle-es/pc/MIDI/SAM_ALL.MID": {
+    "bytes": 2590,
+    "sha256": "f206b52c4c537422505e9b1a9a17a5b39f9bc4a4191a2f9d90a52f906ba31fb2"
+  },
+  "isle-es/pc/MIDI/SHIP.MID": {
+    "bytes": 6047,
+    "sha256": "ffaf44476b0af6b4b027631e37302137016f5b10b75e48ca691042a0afa65fd5"
+  },
+  "isle-es/pc/MIDI/TANG_ALL.MID": {
+    "bytes": 1592,
+    "sha256": "e96efc619fb6b08a3a875c1adf72f65ba7f07d018b5944933cac82f3f906d310"
+  },
+  "isle-es/pc/MIDI/WALT_ALL.MID": {
+    "bytes": 1525,
+    "sha256": "07b61c2237aef98b83760d45fe55959d2c6cc86036149243a46ff146f6064eee"
+  },
+  "isle-es/pc/RESOURCE.DAT": {
+    "bytes": 49656333,
+    "sha256": "e08fce150d1afc1aedf1257dbad3592db40636066277fe2d5bf84f47d29a6ee1"
+  },
+  "isle-es/pc/ANIM.DL_": {
+    "bytes": 4830,
+    "sha256": "b20d5467cb1fba24c73674a7220297ccf216b7942ab41eaee9dcc61c24959769"
+  },
+  "isle-es/pc/DRAWIN16.DL_": {
+    "bytes": 19832,
+    "sha256": "ac5fbcc7ac57401fb060d7f839c7e4ee18fe5dca3bd5344ce861fbfd0ff94503"
+  },
+  "isle-es/pc/ERRORS.DL_": {
+    "bytes": 8424,
+    "sha256": "cc390079fdf5267d85a5770773ba43c0099e43062bce0e457881cb3bf2f7a7eb"
+  },
+  "isle-es/pc/HELP.DL_": {
+    "bytes": 4600,
+    "sha256": "f908911e9ccee88dcace2c2565e156c6e447c0517a705222bff6bc76e9d787e8"
+  },
+  "isle-es/pc/ICON.DL_": {
+    "bytes": 12839,
+    "sha256": "4f447cce811c2f7207b0976cf40dfe0d0ed93ff5413eae933c5a8e01b240990d"
+  },
+  "isle-es/pc/MAZE.DL_": {
+    "bytes": 9133,
+    "sha256": "d80f2e882ad1ba13663337d3e8a05b6a88967216c5ea8849d6cd04c455a2f73c"
+  },
+  "isle-es/pc/MESSAGE.DL_": {
+    "bytes": 4242,
+    "sha256": "3da35fd3023e37c446d761e4b8d72e043e603f100282ac6ff089078630c3e663"
+  },
+  "isle-es/pc/MFIT.EX_": {
+    "bytes": 62194,
+    "sha256": "f51224710ec9a6cf3445e1794b35cc664d7ec953bc4550625b568aec97fa86ce"
+  },
+  "isle-es/pc/PUZZLE.DL_": {
+    "bytes": 12508,
+    "sha256": "4b2f1797ce85c28a01ab915898b34025e10cbe216b1f654cd763e1a2abd56220"
+  },
+  "isle-es/pc/RECORD.DL_": {
+    "bytes": 10546,
+    "sha256": "3f17d847bafa5a3a13b264f5a98b9672b5d2fd3a578f93592f4b35741fe7defe"
+  },
+  "isle-es/pc/RYTHM.DL_": {
+    "bytes": 10022,
+    "sha256": "054efc37162d91129a28227134be10daab049d7603eb00d1d3eaa2720c8d64dc"
+  },
+  "isle-es/expanded/SETUP.IN": {
+    "bytes": 7782,
+    "sha256": "58f6796f82f201b676c141fb6f77d4b2298de1019929060380529fa839b201ff"
+  },
+  "isle-es/pc/SETUP.IN_": {
+    "bytes": 2446,
+    "sha256": "1cff8df54ec8b0dec25c12956a72964c61ac848c66548ec48efe7f57bd682d68"
+  },
+  "isle-es/expanded/SETUP.MSG": {
+    "bytes": 14205,
+    "sha256": "54646a918550070db2c64077a4970ee38a230cddc351371c64a3473047322a68"
+  },
+  "isle-es/pc/SETUP.MS_": {
+    "bytes": 5515,
+    "sha256": "c6354180eaab0901e355fdb880bcad866fdc9a82de39c5ee1c4fea9138e23ec9"
+  },
+  "isle-es/pc/SOUND16.DL_": {
+    "bytes": 9925,
+    "sha256": "d9f511b0c75c275f410c000189bf366f5d0d8a8b676f248ae0bd9802e2a33acf"
+  },
+  "isle-es/pc/SPRITE16.DL_": {
+    "bytes": 6029,
+    "sha256": "899c046031e11f1357f1e47faa0a30a209241ff8b46e2ab7a8f4378d4ebe3fac"
+  },
+  "isle-es/pc/SYSTEM/MFC250.DL_": {
+    "bytes": 189177,
+    "sha256": "df210160a12cf46b60b23d7d2697f299044bd629d41733d3ec3e5c54f4103bb1"
+  },
+  "isle-es/pc/TABLES.DA_": {
+    "bytes": 188008,
+    "sha256": "9198876009dd0fe6eaa63178f9474fa14e1ef0a87ae449b9f7d567f4bb0821c3"
+  },
+  "isle-es/pc/TANGRAM.DL_": {
+    "bytes": 9907,
+    "sha256": "fb9c2285b2f0cbfca0ed82f99a2e0599d46b0875f317d5a7b25ebbe74a84611a"
+  },
+  "isle-es/pc/TELESCOP.DL_": {
+    "bytes": 4017,
+    "sha256": "889b2b4d6058be5376d52d9225aa47652f690768e9aab9f72cc3a8e0284f2767"
+  },
+  "isle-es/pc/TMAP.DL_": {
+    "bytes": 10988,
+    "sha256": "970085141a5923bdfac754e7d3b199592ced92657f8baf155e61fadd36452e49"
+  },
+  "isle-pl-demo/expanded/Wyspa/SAWGGD.EXE": {
+    "bytes": 113952,
+    "sha256": "a6c32a1d7bdab6bab67c8c76c59edc3c5932d4635e99de30c4b1daad87c44faa"
+  },
+  "isle-pl-demo/expanded/Wyspa/PUZZLE.DLL": {
+    "bytes": 18976,
+    "sha256": "5c07c6b8cfacf393e62da9d0447f5f21ff3825ce55154150a3c2b789b6ee41e8"
+  },
+  "isle-pl-demo/expanded/Wyspa/RYTHM.DLL": {
+    "bytes": 17664,
+    "sha256": "d9e50ea22115674fc91f56c7830ac2d36f018639be9035918e3a80b266efb8ef"
+  },
+  "isle-pl-demo/expanded/Wyspa/MAZE.DLL": {
+    "bytes": 23360,
+    "sha256": "c106ac3b070c48b5fa57186dcdd4c812bc767cb2f526d17dafabfc12f1645ffd"
+  },
+  "isle-pl-demo/expanded/Wyspa/MESSAGE.DLL": {
+    "bytes": 6592,
+    "sha256": "35d11a7f5884e569b6f4a3d9b007cecc0be8774d4c8cf7c58c87a0ee5238825e"
+  },
+  "isle-pl-demo/expanded/Wyspa/HELP.DLL": {
+    "bytes": 13632,
+    "sha256": "8ca94969aa85bc25191f5c651aaceea449b868eaa833e507038bb6c94877a914"
+  },
+  "isle-pl-demo/expanded/Wyspa/RECORD.DLL": {
+    "bytes": 18688,
+    "sha256": "de268d51dea81245f9760d9ce878755b4fcd11af746b26de31113a098fea72db"
+  },
+  "isle-pl-demo/expanded/Wyspa/TANGRAM.DLL": {
+    "bytes": 21056,
+    "sha256": "286ce11799c78aebbd8f0ea75fd4e38c22f04bd212d0e4364294e9fa52df2275"
+  },
+  "isle-pl-demo/expanded/Wyspa/ICON.DLL": {
+    "bytes": 24384,
+    "sha256": "edcbfaa1ac1d39164b3f89a256952488291ec3d6e99cd8c4ad3f078645b5ee2a"
+  },
+  "isle-pl-demo/expanded/Wyspa/TELESCOP.DLL": {
+    "bytes": 5984,
+    "sha256": "66b66c7493c4c5e98eb9f4971ad3693140de77e88c95b3a7dd04c90a69ff760e"
+  },
+  "isle-pl-demo/expanded/Wyspa/TMAP.DLL": {
+    "bytes": 18176,
+    "sha256": "16f7f3c00e31da0db6ff2e7bdcb23d5414f9c2cdedb4dc2744d05de6769929bd"
+  },
+  "isle-pl-demo/expanded/Wyspa/ANIM.DLL": {
+    "bytes": 6656,
+    "sha256": "b131f174a706f7eb593687f7f6a50365fa1d4f5701ede0df602bab9e60474d59"
+  },
+  "isle-pl-demo/expanded/Wyspa/DRAWIN16.DLL": {
+    "bytes": 38192,
+    "sha256": "29afd7ba3ef281254463e8c38e0a477288bdb54b69b307743600d8bfa0004f87"
+  },
+  "isle-pl-demo/expanded/Wyspa/SOUND16.DLL": {
+    "bytes": 17632,
+    "sha256": "36a0c51a515dbfa4afa6d2219cb8387650b8c22f0165fd78505de16bfccf806a"
+  },
+  "isle-pl-demo/expanded/Wyspa/SPRITE16.DLL": {
+    "bytes": 10720,
+    "sha256": "c1b1a6037e7391fe7ac83a2d5fec10d3865091a6b1ea4b710c74d05dbc90ad71"
+  },
+  "isle-pl-demo/expanded/Wyspa/ERRORS.DLL": {
+    "bytes": 38464,
+    "sha256": "795ca01551f8faf224b19abc1b0f60641ac1a2f0290a5ad973d084318506f0a7"
+  },
+  "isle-pl-demo/expanded/Wyspa/SYSTEM/MFC250.DLL": {
+    "bytes": 322384,
+    "sha256": "0f4c80757ec01e76f230c53e2ecc9522f96b38971cd54e3eabe8b281dac4e2bb"
+  },
+  "isle-pl-demo/pc/Wyspa/INTRO.AVI": {
+    "bytes": 9245126,
+    "sha256": "875c92a1537e48299f792e3e84ea206e13965c62ab473b7f3db23276495f6995"
+  },
+  "isle-pl-demo/expanded/Wyspa/TABLES.DA": {
+    "bytes": 350156,
+    "sha256": "4908585564623f5cf46f63479ffdd4b50bf90a924dc4dd5efc1f691d215d14fb"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/BEACH.MID": {
+    "bytes": 8607,
+    "sha256": "fa63f06abf11be480adfe3b7a8fb79bb7330232d6d1da5024c0cb63daaf6f979"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/BLUE_ALL.MID": {
+    "bytes": 3608,
+    "sha256": "50f1a884e42ad9526785fb667bfcb455532debbfa92fcab17817c2ede4e4859f"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/CAVE.MID": {
+    "bytes": 4930,
+    "sha256": "ede91799ef5c5e012f1418637de642311f9689187fe26aa00d0ed4e0b01ef1d0"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/FOREST.MID": {
+    "bytes": 9885,
+    "sha256": "6fff01b1cd45d3c478a863d7072afbe26e223a30e2a7ef61852787bcebaf25d8"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/HOUSE.MID": {
+    "bytes": 4184,
+    "sha256": "8a7dccf490691d04835fef347037ae0682234b7b8b8fd429cf0cca1f4a2f2ecc"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/INTRO.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/JAZZ_ALL.MID": {
+    "bytes": 8110,
+    "sha256": "73ab861bfb06065cd4c305163c3f09568c4af257b910c1122a1897650ee500e1"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/JIG_ALL.MID": {
+    "bytes": 2406,
+    "sha256": "232c7004724a2c098272b29d5fcdbf4ff4ffc2efd3e6e7722d455344221b4795"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/LAGOON.MID": {
+    "bytes": 8317,
+    "sha256": "1cdeb5f544f61f7b0bfebca4cf0c92be3b21e703804eb78e4c5cc6f2e5a88aba"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/MAZE.MID": {
+    "bytes": 2947,
+    "sha256": "5e2f731840ec5332e8daeaf6bc09639ee37650efce54d2e2a00b67cb16323820"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/MID_ALL.MID": {
+    "bytes": 1305,
+    "sha256": "29767667621a6a0d22c567fbc73ac6a3a8482aa4f64677d850839c14aa92164c"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/OBST.MID": {
+    "bytes": 5508,
+    "sha256": "86c4218e6929be314518dd5ab35ec6c8f066d0b217d75496b3f9b23fc15ac519"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/POP_ALL.MID": {
+    "bytes": 4073,
+    "sha256": "4995bbada2d3ffcfbfaf7c3e36349beb85ae34a9774357ffc2bcf98f55501f05"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/RAP_ALL.MID": {
+    "bytes": 1919,
+    "sha256": "6c241f8c93d84b2b3592765bc7d7ad3b8a1491d1cccac7fac4ed6a719b9504f0"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/REG_ALL.MID": {
+    "bytes": 1001,
+    "sha256": "ca8eddbc4e1c3fe5cb9c2e211306f244e3427ad86ce82bb555c7c32235cb6fb5"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/SAM_ALL.MID": {
+    "bytes": 2590,
+    "sha256": "f206b52c4c537422505e9b1a9a17a5b39f9bc4a4191a2f9d90a52f906ba31fb2"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/SHIP.MID": {
+    "bytes": 6047,
+    "sha256": "ffaf44476b0af6b4b027631e37302137016f5b10b75e48ca691042a0afa65fd5"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/TANG_ALL.MID": {
+    "bytes": 1592,
+    "sha256": "e96efc619fb6b08a3a875c1adf72f65ba7f07d018b5944933cac82f3f906d310"
+  },
+  "isle-pl-demo/pc/Wyspa/MIDI/WALT_ALL.MID": {
+    "bytes": 1525,
+    "sha256": "07b61c2237aef98b83760d45fe55959d2c6cc86036149243a46ff146f6064eee"
+  },
+  "isle-pl-demo/pc/Wyspa/RESOURCE.DAT": {
+    "bytes": 14550096,
+    "sha256": "3fa9d7a102da8519b769f26f5c34b85c6351b5854ee6a7126227f846235240d6"
+  },
+  "isle-pl-demo/pc/Wyspa/ANIM.DL_": {
+    "bytes": 4812,
+    "sha256": "49da1e20abe2e51695e43a9c95faaf46d926d83fac055c721a45b1449227f1a8"
+  },
+  "isle-pl-demo/pc/Wyspa/DRAWIN16.DL_": {
+    "bytes": 19319,
+    "sha256": "12e1b30df7d76f9a9285f643ba14d0b887d63a92d654406c584348c8e21d6853"
+  },
+  "isle-pl-demo/pc/Wyspa/ERRORS.DL_": {
+    "bytes": 8425,
+    "sha256": "29595592dcbf91c3693042cea3e89ac0b97ad59e4ad96c87a7bf2a648e1be6fb"
+  },
+  "isle-pl-demo/pc/Wyspa/HELP.DL_": {
+    "bytes": 4600,
+    "sha256": "f908911e9ccee88dcace2c2565e156c6e447c0517a705222bff6bc76e9d787e8"
+  },
+  "isle-pl-demo/pc/Wyspa/ICON.DL_": {
+    "bytes": 12953,
+    "sha256": "45ae47821f0c1289694f657301144f78cc628fbbf70dab8f8a71fe803bb5b978"
+  },
+  "isle-pl-demo/pc/Wyspa/MAZE.DL_": {
+    "bytes": 9133,
+    "sha256": "d80f2e882ad1ba13663337d3e8a05b6a88967216c5ea8849d6cd04c455a2f73c"
+  },
+  "isle-pl-demo/pc/Wyspa/MESSAGE.DL_": {
+    "bytes": 4332,
+    "sha256": "8e066545edbf3f649c4286f0461686e073a5c1d31df9ab644f8afb392843f33c"
+  },
+  "isle-pl-demo/pc/Wyspa/PUZZLE.DL_": {
+    "bytes": 12508,
+    "sha256": "4b2f1797ce85c28a01ab915898b34025e10cbe216b1f654cd763e1a2abd56220"
+  },
+  "isle-pl-demo/pc/Wyspa/RECORD.DL_": {
+    "bytes": 10546,
+    "sha256": "3f17d847bafa5a3a13b264f5a98b9672b5d2fd3a578f93592f4b35741fe7defe"
+  },
+  "isle-pl-demo/pc/Wyspa/RYTHM.DL_": {
+    "bytes": 10022,
+    "sha256": "054efc37162d91129a28227134be10daab049d7603eb00d1d3eaa2720c8d64dc"
+  },
+  "isle-pl-demo/pc/Wyspa/SAWGGD.EX_": {
+    "bytes": 62187,
+    "sha256": "6bd69fd3f472ed74bd59f540a018152fc96b56b79686ea15f514f7bf8aacff30"
+  },
+  "isle-pl-demo/expanded/Wyspa/SETUP.IN": {
+    "bytes": 7783,
+    "sha256": "266a4202a63e138c8047efb5187671f0d002cf89f93ce4865f99273f3b7d7204"
+  },
+  "isle-pl-demo/pc/Wyspa/SETUP.IN_": {
+    "bytes": 2443,
+    "sha256": "39349951bbf081f64bdfcf91852cc07ead40e842f8f4bf8a0110d47968ce72ef"
+  },
+  "isle-pl-demo/expanded/Wyspa/SETUP.MSG": {
+    "bytes": 14428,
+    "sha256": "36db7fc9159ee9da987dc409587478099eb18acbaedcb99c8818f6f91e15c431"
+  },
+  "isle-pl-demo/pc/Wyspa/SETUP.MS_": {
+    "bytes": 5618,
+    "sha256": "2fc321a382487a7a547c0def92e9428689781b09e0d4959ea749e40394c19709"
+  },
+  "isle-pl-demo/pc/Wyspa/SOUND16.DL_": {
+    "bytes": 9912,
+    "sha256": "05340ded6c136950a99452f89819146de195d38506707c3f38475b2eca332710"
+  },
+  "isle-pl-demo/pc/Wyspa/SPRITE16.DL_": {
+    "bytes": 6029,
+    "sha256": "e50149f8fd6e8104330cc0c6c7042ef75aab906dd8df6237c8ff68c290d04ccc"
+  },
+  "isle-pl-demo/pc/Wyspa/SYSTEM/MFC250.DL_": {
+    "bytes": 189177,
+    "sha256": "df210160a12cf46b60b23d7d2697f299044bd629d41733d3ec3e5c54f4103bb1"
+  },
+  "isle-pl-demo/pc/Wyspa/TABLES.DA_": {
+    "bytes": 104164,
+    "sha256": "e068091995ac1582661c999e01cb805832545a6dc46da7678fb17241f4ebbbcc"
+  },
+  "isle-pl-demo/pc/Wyspa/TANGRAM.DL_": {
+    "bytes": 9907,
+    "sha256": "fb9c2285b2f0cbfca0ed82f99a2e0599d46b0875f317d5a7b25ebbe74a84611a"
+  },
+  "isle-pl-demo/pc/Wyspa/TELESCOP.DL_": {
+    "bytes": 4017,
+    "sha256": "889b2b4d6058be5376d52d9225aa47652f690768e9aab9f72cc3a8e0284f2767"
+  },
+  "isle-pl-demo/pc/Wyspa/TMAP.DL_": {
+    "bytes": 10988,
+    "sha256": "970085141a5923bdfac754e7d3b199592ced92657f8baf155e61fadd36452e49"
+  },
+  "castle-es/expanded/MCDF.EXE": {
+    "bytes": 6766976,
+    "sha256": "07eb5a655dc7671da43e06ecf200d70cbe4a33d29103d0c0866bd614158ff3cb"
+  },
+  "castle-es/expanded/BITMAPS.DA": {
+    "bytes": 13088,
+    "sha256": "f57433616ecffc96dc3e4be3a84924d30eea1afa557585d4dc374a5830364d39"
+  },
+  "castle-es/expanded/FRAMES.DA": {
+    "bytes": 16488,
+    "sha256": "02f8fbe07b1fe4af91dba3c8a0689cdf74feb2563dd4dcbfc6b3a81ff874ac41"
+  },
+  "castle-es/expanded/SPLASH.DA": {
+    "bytes": 31324,
+    "sha256": "1cc34a04b8586094e36ab933cc7584c71d74205e0ed35a9f40eb5218ef8bc180"
+  },
+  "castle-es/pc/MIDI/BEDROOM.MID": {
+    "bytes": 8968,
+    "sha256": "ca1265a1031a1d41a93535befad602b2f3f9b9c28099a8e73c679b42c9834bbc"
+  },
+  "castle-es/pc/MIDI/COURSE.MID": {
+    "bytes": 6972,
+    "sha256": "9857c66e8a2a932bd8ac363f8908e56eac7e5f3df3e0a8c99d7b74462c0e274f"
+  },
+  "castle-es/pc/MIDI/CUTSPEA2.WAV": {
+    "bytes": 69792,
+    "sha256": "e47c72744fc329745fe5a0728cb22afc225d9f6107aa9b7e95afd94da2525f02"
+  },
+  "castle-es/pc/MIDI/CUTSPEAK.WAV": {
+    "bytes": 100652,
+    "sha256": "d8fd2e3952053ef14a355244613ae862591f679d2071a02692ecc2d905184035"
+  },
+  "castle-es/pc/MIDI/DUNGEON.MID": {
+    "bytes": 5782,
+    "sha256": "9b05ced4aa5b76e62a1fe5b29372d5c8d96faa426a3c1a93ee11c0234a754c34"
+  },
+  "castle-es/pc/MIDI/HALL.MID": {
+    "bytes": 17745,
+    "sha256": "b06da5fe1e412a82b53e54154504fef05ade1a7cf5c4dcabfe0414799fcf0f2e"
+  },
+  "castle-es/pc/MIDI/HLPBEDA1.WAV": {
+    "bytes": 97406,
+    "sha256": "e45dade037e81be18d8f607b6d3fe4f62b452839544e1af03e959ffa8e7b8dfc"
+  },
+  "castle-es/pc/MIDI/HLPBEDA2.WAV": {
+    "bytes": 47570,
+    "sha256": "4521ed3eb6d442701c70e2cafffe33ca923ba76d360b479ea7f58bc7fb0790f1"
+  },
+  "castle-es/pc/MIDI/HLPBEDA3.WAV": {
+    "bytes": 53275,
+    "sha256": "864b6a4f9f2989b9a11a3727d8074357bf6283d9c5656e1905d67b011c532176"
+  },
+  "castle-es/pc/MIDI/HLPBEDA4.WAV": {
+    "bytes": 39359,
+    "sha256": "2b623fe78ba4f9940797bc1832fa44dbbba5b48060ed245bf33085041309e698"
+  },
+  "castle-es/pc/MIDI/HLPBEDA5.WAV": {
+    "bytes": 32734,
+    "sha256": "1bf9601a406b782be675af0a3fc264db0abbd3d8554a00b910e47eb04fb084de"
+  },
+  "castle-es/pc/MIDI/HLPBEDA6.WAV": {
+    "bytes": 10796,
+    "sha256": "0e17c3610cbde4d68193aa30cc2aa0d4f98ee36a1c1ebfd69b0e27cf83ecda59"
+  },
+  "castle-es/pc/MIDI/HLPBEDS1.WAV": {
+    "bytes": 138082,
+    "sha256": "600d972ef4d4894b30b29c6046a425be20e631a8d8d38c0ac7b1b5194b5f9c8a"
+  },
+  "castle-es/pc/MIDI/HLPBEDS2.WAV": {
+    "bytes": 56556,
+    "sha256": "d539898ab0fe686089594e945a24328f38ad56c59f398be7f808628f7cb9fdf1"
+  },
+  "castle-es/pc/MIDI/HLPBEDS3.WAV": {
+    "bytes": 32950,
+    "sha256": "0f3db6ca2cb3fb7dceaa567130c08049f876a066ec7abea066257c2a1e769781"
+  },
+  "castle-es/pc/MIDI/HLPBEDS4.WAV": {
+    "bytes": 49132,
+    "sha256": "a752fdeaeb1a90bf0a8ff620b4009c1199afdff259934237b656e40e5d47abcd"
+  },
+  "castle-es/pc/MIDI/HLPBEDS5.WAV": {
+    "bytes": 56876,
+    "sha256": "b496c24eb5177d1e90ad580a10c4aec595813dccc1f3abe98dd6fa119b69c38e"
+  },
+  "castle-es/pc/MIDI/HLPBEDS6.WAV": {
+    "bytes": 10796,
+    "sha256": "0e17c3610cbde4d68193aa30cc2aa0d4f98ee36a1c1ebfd69b0e27cf83ecda59"
+  },
+  "castle-es/pc/MIDI/HLPCOUA1.WAV": {
+    "bytes": 46405,
+    "sha256": "f34e18c32ed0ea04bc8718bbfa700f4459f0e3009d5fb9ca484d0b0d56ea7100"
+  },
+  "castle-es/pc/MIDI/HLPCOUA2.WAV": {
+    "bytes": 58606,
+    "sha256": "76d40e897dd01e287a92a19f9c1b633e09cd1b81921af6c8334fdbb2ed482784"
+  },
+  "castle-es/pc/MIDI/HLPCOUA3.WAV": {
+    "bytes": 56681,
+    "sha256": "d3b7ff11e579e04ecf2d77728f650fe5ea1e1e1d758aa30e837bd74459806ce7"
+  },
+  "castle-es/pc/MIDI/HLPCOUA4.WAV": {
+    "bytes": 52004,
+    "sha256": "6403953d7ac334c54f3f27f2f3c3d5059697e34e477b57b6caaf8ef020af7404"
+  },
+  "castle-es/pc/MIDI/HLPCOUA5.WAV": {
+    "bytes": 71977,
+    "sha256": "3e46c1267edb2ec9be6d61ba857894139e6955fadbab3647f4109b1fc38444f3"
+  },
+  "castle-es/pc/MIDI/HLPCOUA6.WAV": {
+    "bytes": 50454,
+    "sha256": "b65e82a055259d9a1b0fca152744c02591d184de0f8a97e39c00190f6d646081"
+  },
+  "castle-es/pc/MIDI/HLPCOUS1.WAV": {
+    "bytes": 42796,
+    "sha256": "f6a7ac33e4a9c0182659024288c533a3b3ecc581675703f68fcca7b3e896b1e9"
+  },
+  "castle-es/pc/MIDI/HLPCOUS2.WAV": {
+    "bytes": 68652,
+    "sha256": "24b9e25e3b65ec43cc250cb249567f4d53c9e080226dcdcb6caa892296766610"
+  },
+  "castle-es/pc/MIDI/HLPCOUS3.WAV": {
+    "bytes": 64108,
+    "sha256": "115e592a47128e9e2f35f42d1b85dfc56ae0d583401eb39f4f89bfb7ab1351f5"
+  },
+  "castle-es/pc/MIDI/HLPCOUS4.WAV": {
+    "bytes": 63468,
+    "sha256": "18c532f4e655da28a43d2a9cf36928c69e463b48ae07617d6a0aceb7405b7f74"
+  },
+  "castle-es/pc/MIDI/HLPCOUS5.WAV": {
+    "bytes": 76204,
+    "sha256": "b48ddd35b30a4b029d8dee264aa2c81101c7d27e04c84db2cffd9576ff5283b4"
+  },
+  "castle-es/pc/MIDI/HLPCOUS6.WAV": {
+    "bytes": 64236,
+    "sha256": "3ffe65c8d1490d65c9cc9e0968c806035f9a0f0d727c4f7b95306a7a0a32c8f9"
+  },
+  "castle-es/pc/MIDI/HLPDUNA1.WAV": {
+    "bytes": 34499,
+    "sha256": "37bf6947f6480368b8c4fd79366829cedd92f97a35afefda0b08337b318d44e0"
+  },
+  "castle-es/pc/MIDI/HLPDUNA2.WAV": {
+    "bytes": 33751,
+    "sha256": "3e60bd792f3df8096775c95c4e5c5c3c190e7ad40868439e8b2e536857bdba91"
+  },
+  "castle-es/pc/MIDI/HLPDUNA3.WAV": {
+    "bytes": 37592,
+    "sha256": "062565f0d3a7e88b09bf92873daaf6faec1e62e5ed8f0b6f8482d3b5f9aad660"
+  },
+  "castle-es/pc/MIDI/HLPDUNA4.WAV": {
+    "bytes": 77438,
+    "sha256": "6dc4d473114571dc86f2f2b269e1f37984e38bd75850031b8f7d1ab7e0465dba"
+  },
+  "castle-es/pc/MIDI/HLPDUNA5.WAV": {
+    "bytes": 50244,
+    "sha256": "93d1a6ee2ffa1907f90b2b8fe0e1120300f6949e6d39dede1b5d2eda3c40144d"
+  },
+  "castle-es/pc/MIDI/HLPDUNS1.WAV": {
+    "bytes": 61100,
+    "sha256": "3bcaee63289ee9b4f9744fcc684e855165779245be05b00993a1d291f779c278"
+  },
+  "castle-es/pc/MIDI/HLPDUNS2.WAV": {
+    "bytes": 60012,
+    "sha256": "2ade7667cc4ffd20c5c1c4a567afea536242550735b7e9664fe02f166a92a087"
+  },
+  "castle-es/pc/MIDI/HLPDUNS3.WAV": {
+    "bytes": 48556,
+    "sha256": "8916c971cb01cb82a9e12a498e98b6baff1d5679aed9be5d7cdf9b8429342209"
+  },
+  "castle-es/pc/MIDI/HLPDUNS4.WAV": {
+    "bytes": 83948,
+    "sha256": "88c571572ed3426cf5d5c7f37621e71336fa2e308233d797f2366fedb6985e6a"
+  },
+  "castle-es/pc/MIDI/HLPDUNS5.WAV": {
+    "bytes": 52780,
+    "sha256": "eb8c7b2a88ad04a5010f056970742631925308251bc14131b7f5a61c944d360f"
+  },
+  "castle-es/pc/MIDI/HLPHALA1.WAV": {
+    "bytes": 63804,
+    "sha256": "32ba4b795d3e19bc8a1ba32ee2c5d23e13baf91d7a64ab2aff1da86ce001789f"
+  },
+  "castle-es/pc/MIDI/HLPHALA2.WAV": {
+    "bytes": 62307,
+    "sha256": "4d92247c8b49aa673dcaa5c3c21e7ad69838fddc5947694d60487dc74e551a65"
+  },
+  "castle-es/pc/MIDI/HLPHALA3.WAV": {
+    "bytes": 38368,
+    "sha256": "f01369336b8f434038aa1661a4c341e20c88eca1ead05452059a0502c584bf97"
+  },
+  "castle-es/pc/MIDI/HLPHALA4.WAV": {
+    "bytes": 74981,
+    "sha256": "57063656b66de08b2f1758791e8d3a93a839117e5aaddfe80843e08e28008637"
+  },
+  "castle-es/pc/MIDI/HLPHALS1.WAV": {
+    "bytes": 92588,
+    "sha256": "3b9690866533c5dc68857bbfbb8153ad63459ab9d18b754f144471cc09bed7d3"
+  },
+  "castle-es/pc/MIDI/HLPHALS2.WAV": {
+    "bytes": 100588,
+    "sha256": "3edbc1613bae9b96ad3addab02a6b711971f812b93c23f526b0838e8b9906a65"
+  },
+  "castle-es/pc/MIDI/HLPHALS3.WAV": {
+    "bytes": 61420,
+    "sha256": "cf7c85b07d845198541f7861d832c82f483fad0fe9be0f59ae5d1b80894610a9"
+  },
+  "castle-es/pc/MIDI/HLPHALS4.WAV": {
+    "bytes": 108972,
+    "sha256": "18107bf40566f185144cb786d037474fbb045a1ad88564d3f9be6caedc2861ae"
+  },
+  "castle-es/pc/MIDI/HLPINTA1.WAV": {
+    "bytes": 53606,
+    "sha256": "ecc08fc09e3eb8b9a929ec9530eddf7bbb3ddc84eb977b8f8dcadc55240d1bac"
+  },
+  "castle-es/pc/MIDI/HLPINTA2.WAV": {
+    "bytes": 75914,
+    "sha256": "f27bcc7948b4d72429ac9008fbd5c3219865aa99dcf06d85c5af09c53cd0f556"
+  },
+  "castle-es/pc/MIDI/HLPINTA3.WAV": {
+    "bytes": 75094,
+    "sha256": "35513ccb51843aa22c7d579f74ecde42d41fc9e89ce057070db3d96934324658"
+  },
+  "castle-es/pc/MIDI/HLPINTA4.WAV": {
+    "bytes": 77157,
+    "sha256": "bd8a45ed0c1e407cc757172ed7d3d6e2362948e28880d7a7ade71ff45ce5120f"
+  },
+  "castle-es/pc/MIDI/HLPINTA5.WAV": {
+    "bytes": 59258,
+    "sha256": "ac4132396f5ddd4a49ae512e7a87143bf986a1469744b239fd88d144fb7a9ce4"
+  },
+  "castle-es/pc/MIDI/HLPINTS1.WAV": {
+    "bytes": 79596,
+    "sha256": "33937baef451873075568e884f1c5173ece9f3ca86009fffc831a1bcb705ff36"
+  },
+  "castle-es/pc/MIDI/HLPINTS2.WAV": {
+    "bytes": 100844,
+    "sha256": "39fbc9c337a06cca43916f8e64a8166e4286244509068caeab9bc2353ae82c49"
+  },
+  "castle-es/pc/MIDI/HLPINTS3.WAV": {
+    "bytes": 89324,
+    "sha256": "aa9d23cb3a8bf928e09d78d4588a3d01517e9b5db075667e733531dab7469d9f"
+  },
+  "castle-es/pc/MIDI/HLPINTS4.WAV": {
+    "bytes": 97708,
+    "sha256": "38d16cef41f9680d3eb5fccdf4e8296959337b758a16647b21680c102c4ef47a"
+  },
+  "castle-es/pc/MIDI/HLPINTS5.WAV": {
+    "bytes": 82860,
+    "sha256": "0057fcb301736fecbb27439a07b607fe5b809603068450d15f75473b6e2caf37"
+  },
+  "castle-es/pc/MIDI/HLPOBSA1.WAV": {
+    "bytes": 85909,
+    "sha256": "2cd1b5a22a8eb07566e1d5f68f9d7f249caf19a9e43dbe75b48bc02db6f3baad"
+  },
+  "castle-es/pc/MIDI/HLPOBSA2.WAV": {
+    "bytes": 27221,
+    "sha256": "1ede936abcae30df8614bc4ad5fec1fac47599bb1a931c1e37bd12e79eb136ff"
+  },
+  "castle-es/pc/MIDI/HLPOBSS1.WAV": {
+    "bytes": 105260,
+    "sha256": "bb18e3e78f0bde4dc7e1afde57aba9c83bd583c343eb4d257c3d83a7d6af7c2b"
+  },
+  "castle-es/pc/MIDI/HLPOBSS2.WAV": {
+    "bytes": 34924,
+    "sha256": "aacdd55bacaeacd6031539839d996ae779941a97356d9440f2f7539fa443f60a"
+  },
+  "castle-es/pc/MIDI/HLPOUTA1.WAV": {
+    "bytes": 95727,
+    "sha256": "761fd8ded04a60a8648cf45383aa8cea9131dc488e84470d9848df16fe993eb5"
+  },
+  "castle-es/pc/MIDI/HLPOUTA2.WAV": {
+    "bytes": 67441,
+    "sha256": "d01649f04557016e542dfbcc089ce4d119d0db7b2a41efb7c2315b017c4cffbe"
+  },
+  "castle-es/pc/MIDI/HLPOUTA3.WAV": {
+    "bytes": 51858,
+    "sha256": "55f4fa3d2a339a2b90f622dc403856f7558c7ab9c0ba248f18a47214d0f08449"
+  },
+  "castle-es/pc/MIDI/HLPOUTA4.WAV": {
+    "bytes": 56578,
+    "sha256": "17b247d68e7b50d89689e98ed24b2be2e2d2e1762f26285214dba9eaef5e7b47"
+  },
+  "castle-es/pc/MIDI/HLPOUTA5.WAV": {
+    "bytes": 94163,
+    "sha256": "0f6daa0a9e1df25da692f56a72c89a58a167a404f8e2d1da25d1d667a8932f5e"
+  },
+  "castle-es/pc/MIDI/HLPOUTS1.WAV": {
+    "bytes": 151596,
+    "sha256": "7ef29031b397942c3764533977932ea145d635a61122fcb1c7e3793ad9400d49"
+  },
+  "castle-es/pc/MIDI/HLPOUTS2.WAV": {
+    "bytes": 97580,
+    "sha256": "b582455e27a706380cdba1417b8fe8d4e9b668778fc02b0fc2fabc41b94e1c32"
+  },
+  "castle-es/pc/MIDI/HLPOUTS3.WAV": {
+    "bytes": 58796,
+    "sha256": "18430f268f9dd4741f947af67382b5b7cd39def1403c632f0b5a3c114ee3b0e9"
+  },
+  "castle-es/pc/MIDI/HLPOUTS4.WAV": {
+    "bytes": 68908,
+    "sha256": "23f715deb70d819d3ebf67a3d4e980f3b3205e0e3f7a168f6d5f601e98c5c5b4"
+  },
+  "castle-es/pc/MIDI/HLPOUTS5.WAV": {
+    "bytes": 88684,
+    "sha256": "2ada7075f7873b330241e9fde06bc4bdb8eaf2b1c6c56d995cd99b13bb8bade9"
+  },
+  "castle-es/pc/MIDI/HLPTOPA1.WAV": {
+    "bytes": 51819,
+    "sha256": "9109764ac744a0cb298e7c98549a6ebdb6b709e6fcf10d6e52ba99018f42132a"
+  },
+  "castle-es/pc/MIDI/HLPTOPA2.WAV": {
+    "bytes": 28466,
+    "sha256": "46e26dffec55a6cba69c387f4cbd0ea1948e11f8e530c60c63568fe006e6cee0"
+  },
+  "castle-es/pc/MIDI/HLPTOPA3.WAV": {
+    "bytes": 39458,
+    "sha256": "4d8f4c4daf990ee08df1deeedf8eaddabcc8288d5757cbec7a29b6ce56bd7bae"
+  },
+  "castle-es/pc/MIDI/HLPTOPA4.WAV": {
+    "bytes": 66790,
+    "sha256": "74e79ff81e5a67479c3b499fe19c5b71e2acddc77c1da374c9f28d2bae04e707"
+  },
+  "castle-es/pc/MIDI/HLPTOPA5.WAV": {
+    "bytes": 37417,
+    "sha256": "9c5d84d45d8b05492a93654909993282de71e0f27887d7bef4c644667a525b19"
+  },
+  "castle-es/pc/MIDI/HLPTOPA6.WAV": {
+    "bytes": 43660,
+    "sha256": "cd211baef799826f841815995af62e56170db8425f4ee5c9be23ba4795b881a9"
+  },
+  "castle-es/pc/MIDI/HLPTOPS1.WAV": {
+    "bytes": 73900,
+    "sha256": "8b71b71b3aa443fc6767a9066a5361b6f4c83932829ff2825aae31b7d419e8bc"
+  },
+  "castle-es/pc/MIDI/HLPTOPS2.WAV": {
+    "bytes": 43180,
+    "sha256": "4aa1190a83cb5dbd9ceda143c6beafa1c5b97dc4cf2b0b15f5d77363500afc68"
+  },
+  "castle-es/pc/MIDI/HLPTOPS3.WAV": {
+    "bytes": 50668,
+    "sha256": "79faefa65fa08538fb6c18212ee999b4b81c30ce7ee49146741d1a31083c4b03"
+  },
+  "castle-es/pc/MIDI/HLPTOPS4.WAV": {
+    "bytes": 80044,
+    "sha256": "d92d15fdbcac4c1538322ac8123133b384645e94a0aa7e7d22039845e8234523"
+  },
+  "castle-es/pc/MIDI/HLPTOPS5.WAV": {
+    "bytes": 61804,
+    "sha256": "0f0ec70264ae6d093ec1d5de7035cf49e1b785a47a97a6709b57cb66ba636ea3"
+  },
+  "castle-es/pc/MIDI/HLPTOPS6.WAV": {
+    "bytes": 36844,
+    "sha256": "c9d7cd8a6d62cc9c42a419bafe0651c98eb33c7721cad59f83889b199283d7ed"
+  },
+  "castle-es/pc/MIDI/HLPWOOA1.WAV": {
+    "bytes": 59106,
+    "sha256": "d8de93c1213bedd54c449b579e1e8cdc4861374d889c49879da11a37cd5e6948"
+  },
+  "castle-es/pc/MIDI/HLPWOOA2.WAV": {
+    "bytes": 100694,
+    "sha256": "34969d11429e9a89a87a2b9d42b2ec518a355b012e660fafea514eee8d890f7f"
+  },
+  "castle-es/pc/MIDI/HLPWOOA3.WAV": {
+    "bytes": 91506,
+    "sha256": "89bf63bd47836b372b9d87aed0083c24b471ca883885be29fe5962269364d1a6"
+  },
+  "castle-es/pc/MIDI/HLPWOOS1.WAV": {
+    "bytes": 94252,
+    "sha256": "346df42c2f7e463eb9aabdc3f642420fa74c5ec45de08b37b17e353891818531"
+  },
+  "castle-es/pc/MIDI/HLPWOOS2.WAV": {
+    "bytes": 153388,
+    "sha256": "1532b83fba1184d71a8e259e004000e26ae9d9f45bf23d333bccf5323f9c8b60"
+  },
+  "castle-es/pc/MIDI/HLPWOOS3.WAV": {
+    "bytes": 103148,
+    "sha256": "9a4d2d30e2d8e50ed4e2b26c6e3babc55cee9f2b5198a8601d2f28980291ff10"
+  },
+  "castle-es/pc/MIDI/MAZE.MID": {
+    "bytes": 7814,
+    "sha256": "27cd86ddb7217966d9c053b03c48dbc62638eedc0ada850f4f7376f4d042a776"
+  },
+  "castle-es/pc/MIDI/OUTSIDE.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "castle-es/pc/MIDI/WOODS.MID": {
+    "bytes": 4634,
+    "sha256": "709d176d95178c035c2501c945b7fc7e34c35aa78687d62c41d5c0d7319f456e"
+  },
+  "castle-es/pc/MIDI/YARD.MID": {
+    "bytes": 9266,
+    "sha256": "db0effae2d52902110108e70c5d90f126021506e0612f09a9a03c5c8db9feaf3"
+  },
+  "castle-es/pc/RESOURCE.DAT": {
+    "bytes": 12936476,
+    "sha256": "2038626c645bea9f01ae1ea0aca9fcf505d03b8147bf3f362f2d99d6f032a566"
+  },
+  "castle-es/pc/BITMAPS.DA_": {
+    "bytes": 6390,
+    "sha256": "573cf15f0cd4d63396bd32e724906c27032e446596bd2fafde95a7d4f4527ad8"
+  },
+  "castle-es/pc/FRAMES.DA_": {
+    "bytes": 8666,
+    "sha256": "536851c7029849271f1a339a2c9ec19ba65557749b7762d8ff650394ff6dd6e0"
+  },
+  "castle-es/pc/MCDF.EX_": {
+    "bytes": 5046804,
+    "sha256": "1fb37dfea4f1cc52a1168f1fee7ca2e9812e7352ea6af01e646e60800b96bae2"
+  },
+  "castle-es/expanded/SETUP.IN": {
+    "bytes": 11794,
+    "sha256": "c1174ba32662f2ea213e3e639d9047ad0e6fec3ffb5cb41e3d2e91f695af13af"
+  },
+  "castle-es/pc/SETUP.IN_": {
+    "bytes": 2884,
+    "sha256": "f16a05ed1b0e996ede5507f402d49436ae514dc587a63ebe178da60b1e12ba72"
+  },
+  "castle-es/expanded/SETUP.MSG": {
+    "bytes": 9722,
+    "sha256": "2f388e3533f48d2e2ae2effbc93008db563365a60436394d26d64760b5bb27f1"
+  },
+  "castle-es/pc/SETUP.MS_": {
+    "bytes": 3935,
+    "sha256": "b85114c428e7845198c1cf10116124194a18e2fcf3e0714916c72ac38e5cb232"
+  },
+  "castle-es/pc/SPLASH.DA_": {
+    "bytes": 6285,
+    "sha256": "9323745aa24cb9a646b8d64f6b0c0c1e4ddc461fde1d67782a2a5573dad8ad73"
+  },
+  "castle-de/expanded/MTB.EXE": {
+    "bytes": 5033728,
+    "sha256": "36ef6ba4e1d604da0374c2fd6ce0e9c2da743352547f5dcc83de25982f0ad8ed"
+  },
+  "castle-de/expanded/BITMAPS.DA": {
+    "bytes": 13052,
+    "sha256": "9a8cbbbc972b4f977e9ab5b32090bd9116182c91b8f48ee1b9195bf40f4fe679"
+  },
+  "castle-de/expanded/FRAMES.DA": {
+    "bytes": 16488,
+    "sha256": "02f8fbe07b1fe4af91dba3c8a0689cdf74feb2563dd4dcbfc6b3a81ff874ac41"
+  },
+  "castle-de/expanded/SPLASH.DA": {
+    "bytes": 31324,
+    "sha256": "be537c89d6b8e06355e8b41998b4ad3cbf1987bb0a22be8f4f381ce48a86e87a"
+  },
+  "castle-de/pc/MIDI/BEDROOM.MID": {
+    "bytes": 8968,
+    "sha256": "ca1265a1031a1d41a93535befad602b2f3f9b9c28099a8e73c679b42c9834bbc"
+  },
+  "castle-de/pc/MIDI/COURSE.MID": {
+    "bytes": 6972,
+    "sha256": "9857c66e8a2a932bd8ac363f8908e56eac7e5f3df3e0a8c99d7b74462c0e274f"
+  },
+  "castle-de/pc/MIDI/CUTSPEAK.WAV": {
+    "bytes": 98348,
+    "sha256": "42fc61959bb446c26cc78cf5b275df20b4938c1a6f4eb1f6a72109740aba4131"
+  },
+  "castle-de/pc/MIDI/DUNGEON.MID": {
+    "bytes": 5782,
+    "sha256": "9b05ced4aa5b76e62a1fe5b29372d5c8d96faa426a3c1a93ee11c0234a754c34"
+  },
+  "castle-de/pc/MIDI/HALL.MID": {
+    "bytes": 17745,
+    "sha256": "b06da5fe1e412a82b53e54154504fef05ade1a7cf5c4dcabfe0414799fcf0f2e"
+  },
+  "castle-de/pc/MIDI/HLPBEDS1.WAV": {
+    "bytes": 108932,
+    "sha256": "ce351d049646d8ee0a5dae20ad5ee7120918bbad0286a83358b51d8c8119f258"
+  },
+  "castle-de/pc/MIDI/HLPBEDS2.WAV": {
+    "bytes": 54316,
+    "sha256": "c009471cea6513b2ca1fea3ebbf3241bbf07f9990feea4fe4b6f97d80a30d4b3"
+  },
+  "castle-de/pc/MIDI/HLPBEDS3.WAV": {
+    "bytes": 52268,
+    "sha256": "cc3e6a5558cfd061b037966259162b6d4e961067a213220c65760cc393d80b26"
+  },
+  "castle-de/pc/MIDI/HLPBEDS4.WAV": {
+    "bytes": 44076,
+    "sha256": "0d5ef50a8e72ce2b4d1bc813ab8c4115b466f88c2fbbbac90591537245970a0d"
+  },
+  "castle-de/pc/MIDI/HLPBEDS5.WAV": {
+    "bytes": 38956,
+    "sha256": "cdc7c6e9214066814fb9323bb1f65c35fbd875e98828b2a832be95d439d435ec"
+  },
+  "castle-de/pc/MIDI/HLPCOUS1.WAV": {
+    "bytes": 73772,
+    "sha256": "06369d3c71f10a30fe64518cc62a3604d8b0d78fe34a588906a41b82989b8f63"
+  },
+  "castle-de/pc/MIDI/HLPCOUS2.WAV": {
+    "bytes": 59436,
+    "sha256": "93821d8e280cfc67961ae737221570a32b86471593c70a118db39913121b2add"
+  },
+  "castle-de/pc/MIDI/HLPCOUS3.WAV": {
+    "bytes": 60460,
+    "sha256": "cd5c042c2982568474afdf1a51278d7efad92b19d3b61b15abc84571240184ba"
+  },
+  "castle-de/pc/MIDI/HLPCOUS4.WAV": {
+    "bytes": 55340,
+    "sha256": "894cbbc87bf3151248984a6d8ab4215e2977dc3aebaa877250e9a087f53831d0"
+  },
+  "castle-de/pc/MIDI/HLPCOUS5.WAV": {
+    "bytes": 128044,
+    "sha256": "8f7ba13900ac95da4032b8b8dc9041793f3ea4726caa16f76ccc77396ae9a6aa"
+  },
+  "castle-de/pc/MIDI/HLPCOUS6.WAV": {
+    "bytes": 127020,
+    "sha256": "e65570ce3a7a4bb29c24c565364d9508c0e97d0bd7a717a1b4c62c7778fcffb6"
+  },
+  "castle-de/pc/MIDI/HLPDUNS1.WAV": {
+    "bytes": 40492,
+    "sha256": "f18153411fcd0ed8e50cc42a4226f93a5cb61606dc769dca562ec50ceecc75e9"
+  },
+  "castle-de/pc/MIDI/HLPDUNS2.WAV": {
+    "bytes": 37868,
+    "sha256": "2e2c198e157be66b1c4f216cb30f16701a330543ae112178316e8f12e5abddc0"
+  },
+  "castle-de/pc/MIDI/HLPDUNS3.WAV": {
+    "bytes": 26540,
+    "sha256": "7f51b6178d718b36807f83efec25ef39057d673a36362bc351380fab6468d909"
+  },
+  "castle-de/pc/MIDI/HLPDUNS4.WAV": {
+    "bytes": 78509,
+    "sha256": "30107cee0a9707658190c651e0b222f42c3cfd640fe7289f4bb24e330a0d7168"
+  },
+  "castle-de/pc/MIDI/HLPDUNS5.WAV": {
+    "bytes": 44076,
+    "sha256": "221232dd66357c500afcea6258e011d07bd915e9956b23c79d33371fe99f4479"
+  },
+  "castle-de/pc/MIDI/HLPHALS1.WAV": {
+    "bytes": 69676,
+    "sha256": "c2fec4bd95124c57b2e2b3708bc7bc9a164bb0f89b153af912164e526ad7bec3"
+  },
+  "castle-de/pc/MIDI/HLPHALS2.WAV": {
+    "bytes": 79916,
+    "sha256": "0b481a74ea9e6b16460e200c7c94c5d8530e68809c4c594d0e4fa3b8aa2353d3"
+  },
+  "castle-de/pc/MIDI/HLPHALS3.WAV": {
+    "bytes": 49196,
+    "sha256": "6a3d015850b031881d16da152489617be216a0bd325df00e063fd134d67d2e45"
+  },
+  "castle-de/pc/MIDI/HLPHALS4.WAV": {
+    "bytes": 77868,
+    "sha256": "f7297f87cbcf8e4fb9aa50ceaf0b53f19b657689a7c83d8b7d970adf5320395f"
+  },
+  "castle-de/pc/MIDI/HLPINTS1.WAV": {
+    "bytes": 73772,
+    "sha256": "ce995236c22d624aa0f9b4a2176b7f89776ebddf0d0625af687aa92ff2eda695"
+  },
+  "castle-de/pc/MIDI/HLPINTS2.WAV": {
+    "bytes": 69676,
+    "sha256": "6b94f0d67c9c0e88a3f28ba359d0ff2356c58e18ea31b00bf9c3b6db4fbe4ae4"
+  },
+  "castle-de/pc/MIDI/HLPINTS3.WAV": {
+    "bytes": 89132,
+    "sha256": "70dd767fcdab9f678f0272bc5d7a2ac5ba20c841d5bd38c7a46fcef1638ac403"
+  },
+  "castle-de/pc/MIDI/HLPINTS4.WAV": {
+    "bytes": 86060,
+    "sha256": "99aedce7041c0db02779fef4b718b2e57b520ca01bc9197a96c5f7270506435f"
+  },
+  "castle-de/pc/MIDI/HLPINTS5.WAV": {
+    "bytes": 53292,
+    "sha256": "4a5d6ab73615024bac67db0db0351d627ea263519e664574393206515fcbce68"
+  },
+  "castle-de/pc/MIDI/HLPOBSS1.WAV": {
+    "bytes": 64556,
+    "sha256": "06475bf6c7f5d59f891df75c2b0f4aaba20454e66c0acfbce01892b3a96e7897"
+  },
+  "castle-de/pc/MIDI/HLPOBSS2.WAV": {
+    "bytes": 67628,
+    "sha256": "4df9284e1e7b157c70301bc3d7fa0abf4d98fbf53d9f1141bfff88b99f7b4efc"
+  },
+  "castle-de/pc/MIDI/HLPOUTS1.WAV": {
+    "bytes": 190508,
+    "sha256": "353c70a981cddd3ff738c3db5c5def2bb32a6cea5b1e0fd524ceb946d90699d3"
+  },
+  "castle-de/pc/MIDI/HLPOUTS2.WAV": {
+    "bytes": 62508,
+    "sha256": "ae87ab0683b379fd890c114f55d14b5545ebfab83f5f18dbc814b636a3523375"
+  },
+  "castle-de/pc/MIDI/HLPOUTS3.WAV": {
+    "bytes": 46124,
+    "sha256": "fb236f19f1bc949557679d1b509400f8714822cb4599b4503a557619aeab5596"
+  },
+  "castle-de/pc/MIDI/HLPOUTS4.WAV": {
+    "bytes": 56364,
+    "sha256": "1a9845c837e22cebc4e6c8fd433517665e58a93b8a2f20a9ab73895cf7097ff6"
+  },
+  "castle-de/pc/MIDI/HLPOUTS5.WAV": {
+    "bytes": 80940,
+    "sha256": "325603937cb16f409c0f44e70a5f6ec81643c28705ec4bdcc8ac4a82ed465513"
+  },
+  "castle-de/pc/MIDI/HLPTOPS1.WAV": {
+    "bytes": 61996,
+    "sha256": "515352cb3487672b3ff32bcee1288c85a9ff84838a454c47823b9c6d6f844fb0"
+  },
+  "castle-de/pc/MIDI/HLPTOPS2.WAV": {
+    "bytes": 25644,
+    "sha256": "8fe78bb63119faf92b0ea72c5198325f475184fc815da60fa696dd3dd669f5a5"
+  },
+  "castle-de/pc/MIDI/HLPTOPS3.WAV": {
+    "bytes": 41228,
+    "sha256": "53a7d77cf480cdb1834e189894800edd05df82ce52f2ede30c783558552f387b"
+  },
+  "castle-de/pc/MIDI/HLPTOPS4.WAV": {
+    "bytes": 67372,
+    "sha256": "060aba43889fac45cb34995bcdbefba2fd0e6a76b444a5b6f0f6ed7a82c2f5c1"
+  },
+  "castle-de/pc/MIDI/HLPTOPS5.WAV": {
+    "bytes": 34860,
+    "sha256": "4c329748a451ae85b898373d71d7663eca634382c1716752ba49188075d00d71"
+  },
+  "castle-de/pc/MIDI/HLPTOPS6.WAV": {
+    "bytes": 27948,
+    "sha256": "4704d8d7c6ef51847c0b9072df3091176d7d29680d7a0aee8823ea9334c413ba"
+  },
+  "castle-de/pc/MIDI/HLPWOOS1.WAV": {
+    "bytes": 64754,
+    "sha256": "d22eb9e586adfdea175239782e4c7ce13110d25788389e9e5cece672341547b1"
+  },
+  "castle-de/pc/MIDI/HLPWOOS2.WAV": {
+    "bytes": 122069,
+    "sha256": "96d77534604dfe64364acfae3de8a5d971e170ca87f6d0f897e0ac422f39828d"
+  },
+  "castle-de/pc/MIDI/HLPWOOS3.WAV": {
+    "bytes": 87084,
+    "sha256": "52afb82a53ac857303abcbd594c1a38079133ab510a34e379730b2fb3aebbef9"
+  },
+  "castle-de/pc/MIDI/MAZE.MID": {
+    "bytes": 7814,
+    "sha256": "27cd86ddb7217966d9c053b03c48dbc62638eedc0ada850f4f7376f4d042a776"
+  },
+  "castle-de/pc/MIDI/OUTSIDE.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "castle-de/pc/MIDI/WOODS.MID": {
+    "bytes": 4634,
+    "sha256": "709d176d95178c035c2501c945b7fc7e34c35aa78687d62c41d5c0d7319f456e"
+  },
+  "castle-de/pc/MIDI/YARD.MID": {
+    "bytes": 9266,
+    "sha256": "db0effae2d52902110108e70c5d90f126021506e0612f09a9a03c5c8db9feaf3"
+  },
+  "castle-de/pc/RESOURCE.DAT": {
+    "bytes": 11507142,
+    "sha256": "eb51fbe7d2b261dc3b8742e99e73c6cdf57390baa21c1e048f999258d73e953d"
+  },
+  "castle-de/pc/BITMAPS.DA_": {
+    "bytes": 6213,
+    "sha256": "3bdeaa55d7dd88ea69d8f2f813618803606e31c9942b13094386c76df8003280"
+  },
+  "castle-de/pc/FRAMES.DA_": {
+    "bytes": 8666,
+    "sha256": "536851c7029849271f1a339a2c9ec19ba65557749b7762d8ff650394ff6dd6e0"
+  },
+  "castle-de/pc/MTB.EX_": {
+    "bytes": 3777696,
+    "sha256": "99fe4c4ba2e4020d1d8cf23c46c18a91b376166167b7415f4422268b6e1af28e"
+  },
+  "castle-de/expanded/SETUP.IN": {
+    "bytes": 8274,
+    "sha256": "7d5a1248cad8ed28dc8f8f28463e6693d17007be8a149737ff706590baa29878"
+  },
+  "castle-de/pc/SETUP.IN_": {
+    "bytes": 2053,
+    "sha256": "82fc7c5e105dde1447c9ebc48fa4ffcfff364452d14ea100d849eae5362bb733"
+  },
+  "castle-de/expanded/SETUP.MSG": {
+    "bytes": 10179,
+    "sha256": "bb2356007f58658caddf2ebb9ddd2678517e54902129ed852d868cd6f274f2ca"
+  },
+  "castle-de/pc/SETUP.MS_": {
+    "bytes": 4042,
+    "sha256": "570cf5c0977b8cd01e827d31059372820fbcaf3e40a7612d69847a2eaeb6a84d"
+  },
+  "castle-de/pc/SPLASH.DA_": {
+    "bytes": 6284,
+    "sha256": "6b1d6160ddc237e1c8fba93b86b08b0d0f05a0d1af8b2644387677225b8f4fa9"
+  },
+  "isle-de/expanded/MS.EXE": {
+    "bytes": 113888,
+    "sha256": "e141a4b60ca43193309814728b6e635853573a9ad6d76387d5d6975d55ccf56d"
+  },
+  "isle-de/expanded/PUZZLE.DLL": {
+    "bytes": 18976,
+    "sha256": "5c07c6b8cfacf393e62da9d0447f5f21ff3825ce55154150a3c2b789b6ee41e8"
+  },
+  "isle-de/expanded/RYTHM.DLL": {
+    "bytes": 17664,
+    "sha256": "d9e50ea22115674fc91f56c7830ac2d36f018639be9035918e3a80b266efb8ef"
+  },
+  "isle-de/expanded/MAZE.DLL": {
+    "bytes": 23360,
+    "sha256": "c106ac3b070c48b5fa57186dcdd4c812bc767cb2f526d17dafabfc12f1645ffd"
+  },
+  "isle-de/expanded/MESSAGE.DLL": {
+    "bytes": 6272,
+    "sha256": "a1f4fe6c4866d70d5b9f5308f92d2ff4205e50031d84c92d6d515775280eda39"
+  },
+  "isle-de/expanded/HELP.DLL": {
+    "bytes": 13632,
+    "sha256": "8ca94969aa85bc25191f5c651aaceea449b868eaa833e507038bb6c94877a914"
+  },
+  "isle-de/expanded/RECORD.DLL": {
+    "bytes": 18688,
+    "sha256": "de268d51dea81245f9760d9ce878755b4fcd11af746b26de31113a098fea72db"
+  },
+  "isle-de/expanded/TANGRAM.DLL": {
+    "bytes": 21056,
+    "sha256": "286ce11799c78aebbd8f0ea75fd4e38c22f04bd212d0e4364294e9fa52df2275"
+  },
+  "isle-de/expanded/ICON.DLL": {
+    "bytes": 23808,
+    "sha256": "f6820b49ce26f8a0a3fe8703604cee793cfd2a2fcdfb5b4be1b4eec55692d84b"
+  },
+  "isle-de/expanded/TELESCOP.DLL": {
+    "bytes": 5984,
+    "sha256": "66b66c7493c4c5e98eb9f4971ad3693140de77e88c95b3a7dd04c90a69ff760e"
+  },
+  "isle-de/expanded/TMAP.DLL": {
+    "bytes": 18176,
+    "sha256": "16f7f3c00e31da0db6ff2e7bdcb23d5414f9c2cdedb4dc2744d05de6769929bd"
+  },
+  "isle-de/expanded/ANIM.DLL": {
+    "bytes": 6688,
+    "sha256": "006cbfac08ad4b5007b3ea5bf959190398f79077cb88ef4573153c7654b36af8"
+  },
+  "isle-de/expanded/DRAWIN16.DLL": {
+    "bytes": 38816,
+    "sha256": "0ae894315456740a389d00995dd3b55a6ee3443f0078ec016646600f76aa67f2"
+  },
+  "isle-de/expanded/SOUND16.DLL": {
+    "bytes": 17632,
+    "sha256": "5f308fc5fdb912ccb6d295bfb49c64e26b7c6c94ba83a56d419dceb6923d32c2"
+  },
+  "isle-de/expanded/SPRITE16.DLL": {
+    "bytes": 10720,
+    "sha256": "de860f2405cfc3330b6b7d2055991f4ce2f4e8ae5b4c6b40c8c6f964c0bd9e90"
+  },
+  "isle-de/expanded/ERRORS.DLL": {
+    "bytes": 38464,
+    "sha256": "343eacd722611207021477d5ffe4c7ca989941062dc387c4bc4df7f93dcafc92"
+  },
+  "isle-de/expanded/SYSTEM/MFC250.DLL": {
+    "bytes": 322384,
+    "sha256": "0f4c80757ec01e76f230c53e2ecc9522f96b38971cd54e3eabe8b281dac4e2bb"
+  },
+  "isle-de/pc/INTRO.AVI": {
+    "bytes": 8597688,
+    "sha256": "a80d3a74b8851a5228ae544283d54d9b2a19582db2e6ba981727ab32bf96ccd4"
+  },
+  "isle-de/expanded/TABLES.DA": {
+    "bytes": 705435,
+    "sha256": "cee0147520461384e978ccb16f0868a72a0c82615e99db2eba9e93875b15ee1c"
+  },
+  "isle-de/pc/MIDI/BEACH.MID": {
+    "bytes": 8607,
+    "sha256": "fa63f06abf11be480adfe3b7a8fb79bb7330232d6d1da5024c0cb63daaf6f979"
+  },
+  "isle-de/pc/MIDI/BLUE_ALL.MID": {
+    "bytes": 3608,
+    "sha256": "50f1a884e42ad9526785fb667bfcb455532debbfa92fcab17817c2ede4e4859f"
+  },
+  "isle-de/pc/MIDI/CAVE.MID": {
+    "bytes": 4930,
+    "sha256": "ede91799ef5c5e012f1418637de642311f9689187fe26aa00d0ed4e0b01ef1d0"
+  },
+  "isle-de/pc/MIDI/FOREST.MID": {
+    "bytes": 9885,
+    "sha256": "6fff01b1cd45d3c478a863d7072afbe26e223a30e2a7ef61852787bcebaf25d8"
+  },
+  "isle-de/pc/MIDI/HOUSE.MID": {
+    "bytes": 4184,
+    "sha256": "8a7dccf490691d04835fef347037ae0682234b7b8b8fd429cf0cca1f4a2f2ecc"
+  },
+  "isle-de/pc/MIDI/INTRO.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "isle-de/pc/MIDI/JAZZ_ALL.MID": {
+    "bytes": 8110,
+    "sha256": "73ab861bfb06065cd4c305163c3f09568c4af257b910c1122a1897650ee500e1"
+  },
+  "isle-de/pc/MIDI/JIG_ALL.MID": {
+    "bytes": 2406,
+    "sha256": "232c7004724a2c098272b29d5fcdbf4ff4ffc2efd3e6e7722d455344221b4795"
+  },
+  "isle-de/pc/MIDI/LAGOON.MID": {
+    "bytes": 8317,
+    "sha256": "1cdeb5f544f61f7b0bfebca4cf0c92be3b21e703804eb78e4c5cc6f2e5a88aba"
+  },
+  "isle-de/pc/MIDI/MAZE.MID": {
+    "bytes": 2947,
+    "sha256": "5e2f731840ec5332e8daeaf6bc09639ee37650efce54d2e2a00b67cb16323820"
+  },
+  "isle-de/pc/MIDI/MID_ALL.MID": {
+    "bytes": 1305,
+    "sha256": "29767667621a6a0d22c567fbc73ac6a3a8482aa4f64677d850839c14aa92164c"
+  },
+  "isle-de/pc/MIDI/OBST.MID": {
+    "bytes": 5508,
+    "sha256": "86c4218e6929be314518dd5ab35ec6c8f066d0b217d75496b3f9b23fc15ac519"
+  },
+  "isle-de/pc/MIDI/POP_ALL.MID": {
+    "bytes": 4073,
+    "sha256": "4995bbada2d3ffcfbfaf7c3e36349beb85ae34a9774357ffc2bcf98f55501f05"
+  },
+  "isle-de/pc/MIDI/RAP_ALL.MID": {
+    "bytes": 1919,
+    "sha256": "6c241f8c93d84b2b3592765bc7d7ad3b8a1491d1cccac7fac4ed6a719b9504f0"
+  },
+  "isle-de/pc/MIDI/REG_ALL.MID": {
+    "bytes": 1001,
+    "sha256": "ca8eddbc4e1c3fe5cb9c2e211306f244e3427ad86ce82bb555c7c32235cb6fb5"
+  },
+  "isle-de/pc/MIDI/SAM_ALL.MID": {
+    "bytes": 2590,
+    "sha256": "f206b52c4c537422505e9b1a9a17a5b39f9bc4a4191a2f9d90a52f906ba31fb2"
+  },
+  "isle-de/pc/MIDI/SHIP.MID": {
+    "bytes": 6047,
+    "sha256": "ffaf44476b0af6b4b027631e37302137016f5b10b75e48ca691042a0afa65fd5"
+  },
+  "isle-de/pc/MIDI/TANG_ALL.MID": {
+    "bytes": 1592,
+    "sha256": "e96efc619fb6b08a3a875c1adf72f65ba7f07d018b5944933cac82f3f906d310"
+  },
+  "isle-de/pc/MIDI/WALT_ALL.MID": {
+    "bytes": 1525,
+    "sha256": "07b61c2237aef98b83760d45fe55959d2c6cc86036149243a46ff146f6064eee"
+  },
+  "isle-de/pc/RESOURCE.DAT": {
+    "bytes": 51826739,
+    "sha256": "4d2bfdb0db6ee9d6a7aa2d1988aae6325c8d485b2af495dce11c280cfac46d44"
+  },
+  "isle-de/pc/ANIM.DL_": {
+    "bytes": 4830,
+    "sha256": "b20d5467cb1fba24c73674a7220297ccf216b7942ab41eaee9dcc61c24959769"
+  },
+  "isle-de/pc/DRAWIN16.DL_": {
+    "bytes": 19832,
+    "sha256": "ac5fbcc7ac57401fb060d7f839c7e4ee18fe5dca3bd5344ce861fbfd0ff94503"
+  },
+  "isle-de/pc/ERRORS.DL_": {
+    "bytes": 8424,
+    "sha256": "cc390079fdf5267d85a5770773ba43c0099e43062bce0e457881cb3bf2f7a7eb"
+  },
+  "isle-de/pc/HELP.DL_": {
+    "bytes": 4600,
+    "sha256": "f908911e9ccee88dcace2c2565e156c6e447c0517a705222bff6bc76e9d787e8"
+  },
+  "isle-de/pc/ICON.DL_": {
+    "bytes": 12839,
+    "sha256": "4f447cce811c2f7207b0976cf40dfe0d0ed93ff5413eae933c5a8e01b240990d"
+  },
+  "isle-de/pc/MAZE.DL_": {
+    "bytes": 9133,
+    "sha256": "d80f2e882ad1ba13663337d3e8a05b6a88967216c5ea8849d6cd04c455a2f73c"
+  },
+  "isle-de/pc/MESSAGE.DL_": {
+    "bytes": 4242,
+    "sha256": "3da35fd3023e37c446d761e4b8d72e043e603f100282ac6ff089078630c3e663"
+  },
+  "isle-de/pc/MS.EX_": {
+    "bytes": 62194,
+    "sha256": "f51224710ec9a6cf3445e1794b35cc664d7ec953bc4550625b568aec97fa86ce"
+  },
+  "isle-de/pc/PUZZLE.DL_": {
+    "bytes": 12508,
+    "sha256": "4b2f1797ce85c28a01ab915898b34025e10cbe216b1f654cd763e1a2abd56220"
+  },
+  "isle-de/pc/RECORD.DL_": {
+    "bytes": 10546,
+    "sha256": "3f17d847bafa5a3a13b264f5a98b9672b5d2fd3a578f93592f4b35741fe7defe"
+  },
+  "isle-de/pc/RYTHM.DL_": {
+    "bytes": 10022,
+    "sha256": "054efc37162d91129a28227134be10daab049d7603eb00d1d3eaa2720c8d64dc"
+  },
+  "isle-de/expanded/SETUP.IN": {
+    "bytes": 7765,
+    "sha256": "6b3cbf8d7395a61b9ae8d9afc8dc5e95ec65168e4ec321509d541febc9533dae"
+  },
+  "isle-de/pc/SETUP.IN_": {
+    "bytes": 2464,
+    "sha256": "b5f0d0d6a05e9c50088e998f37acc08fae134985be6217af5785ca72f3cb8bf0"
+  },
+  "isle-de/expanded/SETUP.MSG": {
+    "bytes": 14225,
+    "sha256": "cfcd0752876834bea4c0517be06cea92b84b8dfe6ebba8978ce43ed671bbfe0e"
+  },
+  "isle-de/pc/SETUP.MS_": {
+    "bytes": 5521,
+    "sha256": "a28e9cb91b0be38ad23aba815743f22c8bf0f83440635b5e0c50bbd068502782"
+  },
+  "isle-de/pc/SOUND16.DL_": {
+    "bytes": 9925,
+    "sha256": "d9f511b0c75c275f410c000189bf366f5d0d8a8b676f248ae0bd9802e2a33acf"
+  },
+  "isle-de/pc/SPRITE16.DL_": {
+    "bytes": 6029,
+    "sha256": "899c046031e11f1357f1e47faa0a30a209241ff8b46e2ab7a8f4378d4ebe3fac"
+  },
+  "isle-de/pc/SYSTEM/MFC250.DL_": {
+    "bytes": 189177,
+    "sha256": "df210160a12cf46b60b23d7d2697f299044bd629d41733d3ec3e5c54f4103bb1"
+  },
+  "isle-de/pc/TABLES.DA_": {
+    "bytes": 223583,
+    "sha256": "e15c9c5d1bee1ad000f4578a3aa56812ff7c263b07d0fceca214aa2a01d38869"
+  },
+  "isle-de/pc/TANGRAM.DL_": {
+    "bytes": 9907,
+    "sha256": "fb9c2285b2f0cbfca0ed82f99a2e0599d46b0875f317d5a7b25ebbe74a84611a"
+  },
+  "isle-de/pc/TELESCOP.DL_": {
+    "bytes": 4017,
+    "sha256": "889b2b4d6058be5376d52d9225aa47652f690768e9aab9f72cc3a8e0284f2767"
+  },
+  "isle-de/pc/TMAP.DL_": {
+    "bytes": 10988,
+    "sha256": "970085141a5923bdfac754e7d3b199592ced92657f8baf155e61fadd36452e49"
+  },
+  "castle-pl-demo/expanded/Zamek/SATZD.EXE": {
+    "bytes": 7415808,
+    "sha256": "f496a446651acf2f6dcef7fcc87ed924b1bc1d8fac38822ad84bc32248413c14"
+  },
+  "castle-pl-demo/expanded/Zamek/BITMAPS.DA": {
+    "bytes": 13736,
+    "sha256": "b4f0f0cbd409b2ac92fd0545150eae7059b07507a224ee81732ae0e18d61cd7c"
+  },
+  "castle-pl-demo/expanded/Zamek/FRAMES.DA": {
+    "bytes": 16488,
+    "sha256": "02f8fbe07b1fe4af91dba3c8a0689cdf74feb2563dd4dcbfc6b3a81ff874ac41"
+  },
+  "castle-pl-demo/expanded/Zamek/SPLASH.DA": {
+    "bytes": 31324,
+    "sha256": "f958efd7ef8a76d310090d19d829cdb72be0ea7cb6822d5211a5f04364ed1fa4"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/BEDROOM.MID": {
+    "bytes": 8968,
+    "sha256": "ca1265a1031a1d41a93535befad602b2f3f9b9c28099a8e73c679b42c9834bbc"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/COURSE.MID": {
+    "bytes": 6972,
+    "sha256": "9857c66e8a2a932bd8ac363f8908e56eac7e5f3df3e0a8c99d7b74462c0e274f"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/CUTSPEAK.WAV": {
+    "bytes": 76724,
+    "sha256": "c2ef93c6cb4e6568d095d5aba0af043ccb6971c23c18ca8a5f61785ae5ae8971"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/DUNGEON.MID": {
+    "bytes": 5782,
+    "sha256": "9b05ced4aa5b76e62a1fe5b29372d5c8d96faa426a3c1a93ee11c0234a754c34"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HALL.MID": {
+    "bytes": 17745,
+    "sha256": "b06da5fe1e412a82b53e54154504fef05ade1a7cf5c4dcabfe0414799fcf0f2e"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDA1.WAV": {
+    "bytes": 97406,
+    "sha256": "e45dade037e81be18d8f607b6d3fe4f62b452839544e1af03e959ffa8e7b8dfc"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDA2.WAV": {
+    "bytes": 47570,
+    "sha256": "4521ed3eb6d442701c70e2cafffe33ca923ba76d360b479ea7f58bc7fb0790f1"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDA3.WAV": {
+    "bytes": 53275,
+    "sha256": "864b6a4f9f2989b9a11a3727d8074357bf6283d9c5656e1905d67b011c532176"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDA4.WAV": {
+    "bytes": 39359,
+    "sha256": "2b623fe78ba4f9940797bc1832fa44dbbba5b48060ed245bf33085041309e698"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDA5.WAV": {
+    "bytes": 32734,
+    "sha256": "1bf9601a406b782be675af0a3fc264db0abbd3d8554a00b910e47eb04fb084de"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDA6.WAV": {
+    "bytes": 10796,
+    "sha256": "0e17c3610cbde4d68193aa30cc2aa0d4f98ee36a1c1ebfd69b0e27cf83ecda59"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDS1.WAV": {
+    "bytes": 111740,
+    "sha256": "1fe17108d23775748d933426f553e4ac949be9912afecb59eb9755d640fd9a36"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDS2.WAV": {
+    "bytes": 53704,
+    "sha256": "19dd2535cf4bef0143eca3f89f52a3a22e52e72fe18706504b5d5df9965041ea"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDS3.WAV": {
+    "bytes": 54938,
+    "sha256": "aef378192d165174ddbb257a106694a67771eb168094368ed9a2437ed412aec8"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDS4.WAV": {
+    "bytes": 44708,
+    "sha256": "19643bcbfa660af7cf9b0b662c630ccdf96201609c93d7e3cb7b26ac515315e8"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPBEDS5.WAV": {
+    "bytes": 37298,
+    "sha256": "128020d0131a3858963fc4b5aff7253bee75407b36f3d3fb0d3bab25cd779af7"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUA1.WAV": {
+    "bytes": 46405,
+    "sha256": "f34e18c32ed0ea04bc8718bbfa700f4459f0e3009d5fb9ca484d0b0d56ea7100"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUA2.WAV": {
+    "bytes": 58606,
+    "sha256": "76d40e897dd01e287a92a19f9c1b633e09cd1b81921af6c8334fdbb2ed482784"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUA3.WAV": {
+    "bytes": 56681,
+    "sha256": "d3b7ff11e579e04ecf2d77728f650fe5ea1e1e1d758aa30e837bd74459806ce7"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUA4.WAV": {
+    "bytes": 52004,
+    "sha256": "6403953d7ac334c54f3f27f2f3c3d5059697e34e477b57b6caaf8ef020af7404"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUA5.WAV": {
+    "bytes": 71977,
+    "sha256": "3e46c1267edb2ec9be6d61ba857894139e6955fadbab3647f4109b1fc38444f3"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUA6.WAV": {
+    "bytes": 50454,
+    "sha256": "b65e82a055259d9a1b0fca152744c02591d184de0f8a97e39c00190f6d646081"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUS1.WAV": {
+    "bytes": 47618,
+    "sha256": "6af2942df77d79270ed422a01c30fa2208793fa785291c63371cdcf8addcd3c2"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUS2.WAV": {
+    "bytes": 44002,
+    "sha256": "9fd23ffacc9e5a233068964c6ce2faa4275779298052c476b9130d2ca3d8e16b"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUS3.WAV": {
+    "bytes": 63582,
+    "sha256": "cabdade35a1f5ae92c0d20af9f985605b25b23e5d8362c1158e7c0c258945a0e"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUS4.WAV": {
+    "bytes": 69492,
+    "sha256": "e41729970e012e786921ee43bc5e002f3b6555108115fcf87646edd9a8587142"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUS5.WAV": {
+    "bytes": 78752,
+    "sha256": "000cabc1d774b0757e08cd5f2ca686a668a0ff8ddc0d3ad157db212517cf72f5"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPCOUS6.WAV": {
+    "bytes": 60848,
+    "sha256": "c64618ca0940741f6a7e60b102de20be32cc3542c6c3cd5e3992020dddfae8f7"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNA1.WAV": {
+    "bytes": 34499,
+    "sha256": "37bf6947f6480368b8c4fd79366829cedd92f97a35afefda0b08337b318d44e0"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNA2.WAV": {
+    "bytes": 33751,
+    "sha256": "3e60bd792f3df8096775c95c4e5c5c3c190e7ad40868439e8b2e536857bdba91"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNA3.WAV": {
+    "bytes": 37592,
+    "sha256": "062565f0d3a7e88b09bf92873daaf6faec1e62e5ed8f0b6f8482d3b5f9aad660"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNA4.WAV": {
+    "bytes": 77438,
+    "sha256": "6dc4d473114571dc86f2f2b269e1f37984e38bd75850031b8f7d1ab7e0465dba"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNA5.WAV": {
+    "bytes": 50244,
+    "sha256": "93d1a6ee2ffa1907f90b2b8fe0e1120300f6949e6d39dede1b5d2eda3c40144d"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNS1.WAV": {
+    "bytes": 44354,
+    "sha256": "c2c132b2bb988c6ddaef311fd732b928bf64cacf77f062559989660b990eaa9e"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNS2.WAV": {
+    "bytes": 40298,
+    "sha256": "7770a1ae834680d9a0677a6c701ac25ca68807291bdd6666d3476043a68d57ca"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNS3.WAV": {
+    "bytes": 45414,
+    "sha256": "7698db485e07fcbbb4eeb65e6993ac5abeac410c26024d9a5802f3b8042af635"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNS4.WAV": {
+    "bytes": 59260,
+    "sha256": "303c401235d2f2f19d452f03b33cac1fba0a85360e8491dc1f24763337602cb7"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPDUNS5.WAV": {
+    "bytes": 40650,
+    "sha256": "268db8aaed494305f09f3157833516bf847f5ebb3e5aae03ed437d392f7be3da"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALA1.WAV": {
+    "bytes": 63804,
+    "sha256": "32ba4b795d3e19bc8a1ba32ee2c5d23e13baf91d7a64ab2aff1da86ce001789f"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALA2.WAV": {
+    "bytes": 62307,
+    "sha256": "4d92247c8b49aa673dcaa5c3c21e7ad69838fddc5947694d60487dc74e551a65"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALA3.WAV": {
+    "bytes": 38368,
+    "sha256": "f01369336b8f434038aa1661a4c341e20c88eca1ead05452059a0502c584bf97"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALA4.WAV": {
+    "bytes": 74981,
+    "sha256": "57063656b66de08b2f1758791e8d3a93a839117e5aaddfe80843e08e28008637"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALS1.WAV": {
+    "bytes": 72050,
+    "sha256": "b4a55a181ec57754025695ef5492045bc60deed146c22b98716145941100bbc3"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALS2.WAV": {
+    "bytes": 75136,
+    "sha256": "3eb631f93e505ae9eed37ca61840ef06f6023571540fc878e3ae8449b26c594d"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALS3.WAV": {
+    "bytes": 69932,
+    "sha256": "3bcdf6e63d05a9aa3587407c203f4127f9c680f92cb1e79ab459a7b030b2932c"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPHALS4.WAV": {
+    "bytes": 99038,
+    "sha256": "72cf2eedc3eeec7ecd02889bef2406ddad24a8ee72e747e60186c33f6b3a90b2"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTA1.WAV": {
+    "bytes": 53606,
+    "sha256": "ecc08fc09e3eb8b9a929ec9530eddf7bbb3ddc84eb977b8f8dcadc55240d1bac"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTA2.WAV": {
+    "bytes": 75914,
+    "sha256": "f27bcc7948b4d72429ac9008fbd5c3219865aa99dcf06d85c5af09c53cd0f556"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTA3.WAV": {
+    "bytes": 75094,
+    "sha256": "35513ccb51843aa22c7d579f74ecde42d41fc9e89ce057070db3d96934324658"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTA4.WAV": {
+    "bytes": 77157,
+    "sha256": "bd8a45ed0c1e407cc757172ed7d3d6e2362948e28880d7a7ade71ff45ce5120f"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTA5.WAV": {
+    "bytes": 59258,
+    "sha256": "ac4132396f5ddd4a49ae512e7a87143bf986a1469744b239fd88d144fb7a9ce4"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTS1.WAV": {
+    "bytes": 57408,
+    "sha256": "9cad6c93ba045994afc635e4031c3139c25093679228da1e4664b4c099763fbf"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTS2.WAV": {
+    "bytes": 87308,
+    "sha256": "5c2b828294745d6e3f9a0909d3f99e4ab9e30e166347b4919b06d3646ae07afd"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTS3.WAV": {
+    "bytes": 86734,
+    "sha256": "04309bc964cea75f4860baaf02adf87e7006332ef2ddee3aff12dd220d9f85b9"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTS4.WAV": {
+    "bytes": 91806,
+    "sha256": "fab52c2d03ce2c738d3b20d092ad6c5ee8f2b90335db7693dd474a1bebd9cce4"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPINTS5.WAV": {
+    "bytes": 62700,
+    "sha256": "2e61f4d49af33d35b2201236de936cc59d3f77213de5b0ed327e86d217dea7dd"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOBSA1.WAV": {
+    "bytes": 85909,
+    "sha256": "2cd1b5a22a8eb07566e1d5f68f9d7f249caf19a9e43dbe75b48bc02db6f3baad"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOBSA2.WAV": {
+    "bytes": 27221,
+    "sha256": "1ede936abcae30df8614bc4ad5fec1fac47599bb1a931c1e37bd12e79eb136ff"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOBSS1.WAV": {
+    "bytes": 77254,
+    "sha256": "75ec2bcfad0b07609917d80fb37c25c938eec581ed250bd375fb6fd7724a04b0"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOBSS2.WAV": {
+    "bytes": 33594,
+    "sha256": "6e0f03d8ca533346dc4c4970523031f074a2a89cf2facc722730d1b2e1a6a6a9"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTA1.WAV": {
+    "bytes": 95727,
+    "sha256": "761fd8ded04a60a8648cf45383aa8cea9131dc488e84470d9848df16fe993eb5"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTA2.WAV": {
+    "bytes": 67441,
+    "sha256": "d01649f04557016e542dfbcc089ce4d119d0db7b2a41efb7c2315b017c4cffbe"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTA3.WAV": {
+    "bytes": 51858,
+    "sha256": "55f4fa3d2a339a2b90f622dc403856f7558c7ab9c0ba248f18a47214d0f08449"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTA4.WAV": {
+    "bytes": 56578,
+    "sha256": "17b247d68e7b50d89689e98ed24b2be2e2d2e1762f26285214dba9eaef5e7b47"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTA5.WAV": {
+    "bytes": 94163,
+    "sha256": "0f6daa0a9e1df25da692f56a72c89a58a167a404f8e2d1da25d1d667a8932f5e"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTS1.WAV": {
+    "bytes": 122986,
+    "sha256": "954d47427968d2b86294269c1308ab2e44217c27320c2422799e7e978422b490"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTS2.WAV": {
+    "bytes": 75048,
+    "sha256": "ab4ef21fcb0ca404d969ebfd5e5826439321830f4780a6548448e2704354a97a"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTS3.WAV": {
+    "bytes": 52910,
+    "sha256": "7a4d356278690283ee604d7f36910f0e5420d5d8c46347a08687031325f6efbb"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTS4.WAV": {
+    "bytes": 45766,
+    "sha256": "f64f71ad0146592b4d64ff2cdc2eb8b02935cb64bad89b38c74bf8d9d8cfa052"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPOUTS5.WAV": {
+    "bytes": 87132,
+    "sha256": "f5e3eb89b887c3d10ada9ffc80da061fc440e3c9e631715606933f1b75be0e08"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPA1.WAV": {
+    "bytes": 51819,
+    "sha256": "9109764ac744a0cb298e7c98549a6ebdb6b709e6fcf10d6e52ba99018f42132a"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPA2.WAV": {
+    "bytes": 28466,
+    "sha256": "46e26dffec55a6cba69c387f4cbd0ea1948e11f8e530c60c63568fe006e6cee0"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPA3.WAV": {
+    "bytes": 39458,
+    "sha256": "4d8f4c4daf990ee08df1deeedf8eaddabcc8288d5757cbec7a29b6ce56bd7bae"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPA4.WAV": {
+    "bytes": 66790,
+    "sha256": "74e79ff81e5a67479c3b499fe19c5b71e2acddc77c1da374c9f28d2bae04e707"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPA5.WAV": {
+    "bytes": 37417,
+    "sha256": "9c5d84d45d8b05492a93654909993282de71e0f27887d7bef4c644667a525b19"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPA6.WAV": {
+    "bytes": 43660,
+    "sha256": "cd211baef799826f841815995af62e56170db8425f4ee5c9be23ba4795b881a9"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPS1.WAV": {
+    "bytes": 70374,
+    "sha256": "a8b6cd27488099b5f615907e6af9629801d222b2c98a2cee3fed56e5fd93c022"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPS2.WAV": {
+    "bytes": 29626,
+    "sha256": "5218c7a3d8bbf75f832b143adaab3ed8461f442005cfb205349a4b8708e262db"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPS3.WAV": {
+    "bytes": 30330,
+    "sha256": "61358dcb4acf12f01765c1f35c8e41cbb195313864e203c0f66109e2e6b363e0"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPS4.WAV": {
+    "bytes": 68786,
+    "sha256": "ea7ba6eb5014cc2ca738d331c5192bdad6879bbfac0b83e4e87cf68e817e544e"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPS5.WAV": {
+    "bytes": 44972,
+    "sha256": "0313a5a0c31368d42a3c7e42297e72e62ab3608a881e2a9071bea228368c4fbf"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPTOPS6.WAV": {
+    "bytes": 35094,
+    "sha256": "a7086daa8cf35d0205e58f7806f81715b170dd7eafa38a9e08091abd554630c3"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPWOOA1.WAV": {
+    "bytes": 59106,
+    "sha256": "d8de93c1213bedd54c449b579e1e8cdc4861374d889c49879da11a37cd5e6948"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPWOOA2.WAV": {
+    "bytes": 100694,
+    "sha256": "34969d11429e9a89a87a2b9d42b2ec518a355b012e660fafea514eee8d890f7f"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPWOOA3.WAV": {
+    "bytes": 91506,
+    "sha256": "89bf63bd47836b372b9d87aed0083c24b471ca883885be29fe5962269364d1a6"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPWOOS1.WAV": {
+    "bytes": 68256,
+    "sha256": "0459dd8cf6bf53dddf12d41c733e2acc7d0f7dbf738044b2f8f620ac802cccc5"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPWOOS2.WAV": {
+    "bytes": 125120,
+    "sha256": "053c476a546dc26ce853d5bf8dd28c360a0e32087ace95dcac714f5ac91d2074"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/HLPWOOS3.WAV": {
+    "bytes": 96392,
+    "sha256": "4cf12a591c67e3f33e46a19f64b6d32934587b13a1eda083ec5c048d470b2a12"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/MAZE.MID": {
+    "bytes": 7814,
+    "sha256": "27cd86ddb7217966d9c053b03c48dbc62638eedc0ada850f4f7376f4d042a776"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/OUTSIDE.MID": {
+    "bytes": 15902,
+    "sha256": "cdb3b389470b4d24d8bea752b278b2435c50f070e356e7816be41347119abf81"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/WOODS.MID": {
+    "bytes": 4634,
+    "sha256": "709d176d95178c035c2501c945b7fc7e34c35aa78687d62c41d5c0d7319f456e"
+  },
+  "castle-pl-demo/pc/Zamek/MIDI/YARD.MID": {
+    "bytes": 9266,
+    "sha256": "db0effae2d52902110108e70c5d90f126021506e0612f09a9a03c5c8db9feaf3"
+  },
+  "castle-pl-demo/pc/Zamek/RESOURCE.DAT": {
+    "bytes": 13036628,
+    "sha256": "eecc888ef154a1e2020e70a2c1967530875543c8028e5df5522dccf70a024091"
+  },
+  "castle-pl-demo/pc/Zamek/BITMAPS.DA_": {
+    "bytes": 6676,
+    "sha256": "292ddda2e5dd36f4e7293d30d17506d102ea4e6244d9168c1f616da78dac0652"
+  },
+  "castle-pl-demo/pc/Zamek/FRAMES.DA_": {
+    "bytes": 8666,
+    "sha256": "536851c7029849271f1a339a2c9ec19ba65557749b7762d8ff650394ff6dd6e0"
+  },
+  "castle-pl-demo/pc/Zamek/SATZD.EX_": {
+    "bytes": 5298472,
+    "sha256": "78ababf5719a99aa750f46bd4b5f4a8937f98da2ed70d54d7e6f210cb1d20dbd"
+  },
+  "castle-pl-demo/expanded/Zamek/SETUP.IN": {
+    "bytes": 11641,
+    "sha256": "1a49536fe83ec5d2fe6c2073a652dcb627136145783ba481ef7a2dd65eef7322"
+  },
+  "castle-pl-demo/pc/Zamek/SETUP.IN_": {
+    "bytes": 2899,
+    "sha256": "20dcc3a421086216bbb643c79a03f47b57de859eeb347a589703d566475ca404"
+  },
+  "castle-pl-demo/expanded/Zamek/SETUP.MSG": {
+    "bytes": 9778,
+    "sha256": "1af73c08e4645ef11c2da4c77b0a48fb106648b34a8f70585475b872c7c75404"
+  },
+  "castle-pl-demo/pc/Zamek/SETUP.MS_": {
+    "bytes": 3985,
+    "sha256": "88ba2b36b55979ec4519ed19ed2ebbe91e61e6ba05a2eea35e377fda992fa716"
+  },
+  "castle-pl-demo/pc/Zamek/SPLASH.DA_": {
+    "bytes": 6285,
+    "sha256": "701025874f93f6e20463b54efd02e4f2b02563b992ace988aaa0703ade0979e7"
+  }
+}

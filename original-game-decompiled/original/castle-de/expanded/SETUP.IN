@@ -1,0 +1,151 @@
+[Source Media Descriptions]
+	"1", "Meine Traumburg CD-ROM", "_mssetup.ex_", "."
+
+[Default File Settings]
+"STF_BACKUP"     = ""
+"STF_COPY"       = "YES"
+"STF_DECOMPRESS" = "YES"
+"STF_OVERWRITE"  = "ALWAYS"
+"STF_READONLY"   = "YES"
+"STF_ROOT"       = ""
+"STF_SETTIME"    = "YES"
+"STF_TIME"       = "0"
+"STF_VITAL"      = "YES"
+
+[BMPFiles]
+	1, resource.dat,,,, 1995-10-31, !DECOMPRESS,,, !READONLY,,,,,, 11507142,,,,,
+
+[Files]
+	1, bitmaps.dat,,,, 1995-10-31,,,, !READONLY,,,,,, 13052,,,,,
+	1, frames.dat,,,, 1995-10-31,,,, !READONLY,,,,,, 16488,,,,,
+	1, mtb.exe,,,, 1995-10-31,,,, !READONLY,,,,,, 5033728,,,,,
+	1, splash.dat,,,, 1995-10-31,,,, !READONLY,,,,,, 31324,,,,,
+
+[MIDIFiles]
+	1, bedroom.mid,,,, 1995-06-29, !DECOMPRESS,,, !READONLY,,,,,, 8968,,,,,
+	1, course.mid,,,, 1995-06-29, !DECOMPRESS,,, !READONLY,,,,,, 6972,,,,,
+	1, cutspeak.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 98348,,,,,
+	1, dungeon.mid,,,, 1995-06-29, !DECOMPRESS,,, !READONLY,,,,,, 5782,,,,,
+	1, hall.mid,,,, 1995-06-29, !DECOMPRESS,,, !READONLY,,,,,, 17745,,,,,
+	1, hlpbeds1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 108932,,,,,
+	1, hlpbeds2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 54316,,,,,
+	1, hlpbeds3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 52268,,,,,
+	1, hlpbeds4.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 44076,,,,,
+	1, hlpbeds5.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 38956,,,,,
+	1, hlpcous1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 73772,,,,,
+	1, hlpcous2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 59436,,,,,
+	1, hlpcous3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 60460,,,,,
+	1, hlpcous4.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 55340,,,,,
+	1, hlpcous5.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 128044,,,,,
+	1, hlpcous6.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 127020,,,,,
+	1, hlpduns1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 40492,,,,,
+	1, hlpduns2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 37868,,,,,
+	1, hlpduns3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 26540,,,,,
+	1, hlpduns4.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 78509,,,,,
+	1, hlpduns5.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 44076,,,,,
+	1, hlphals1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 69676,,,,,
+	1, hlphals2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 79916,,,,,
+	1, hlphals3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 49196,,,,,
+	1, hlphals4.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 77868,,,,,
+	1, hlpints1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 73772,,,,,
+	1, hlpints2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 69676,,,,,
+	1, hlpints3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 89132,,,,,
+	1, hlpints4.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 86060,,,,,
+	1, hlpints5.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 53292,,,,,
+	1, hlpobss1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 64556,,,,,
+	1, hlpobss2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 67628,,,,,
+	1, hlpouts1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 190508,,,,,
+	1, hlpouts2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 62508,,,,,
+	1, hlpouts3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 46124,,,,,
+	1, hlpouts4.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 56364,,,,,
+	1, hlpouts5.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 80940,,,,,
+	1, hlptops1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 61996,,,,,
+	1, hlptops2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 25644,,,,,
+	1, hlptops3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 41228,,,,,
+	1, hlptops4.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 67372,,,,,
+	1, hlptops5.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 34860,,,,,
+	1, hlptops6.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 27948,,,,,
+	1, hlpwoos1.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 64754,,,,,
+	1, hlpwoos2.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 122069,,,,,
+	1, hlpwoos3.wav,,,, 1995-10-30, !DECOMPRESS,,, !READONLY,,,,,, 87084,,,,,
+	1, maze.mid,,,, 1995-06-29, !DECOMPRESS,,, !READONLY,,,,,, 7814,,,,,
+	1, outside.mid,,,, 1995-07-05, !DECOMPRESS,,, !READONLY,,,,,, 15902,,,,,
+	1, woods.mid,,,, 1995-06-29, !DECOMPRESS,,, !READONLY,,,,,, 4634,,,,,
+	1, yard.mid,,,, 1995-06-29, !DECOMPRESS,,, !READONLY,,,,,, 9266,,,,,
+
+[RemBMPFiles]
+	1, resource.dat,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+
+[RemMIDIFiles]
+	1, bedroom.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, course.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, cutspeak.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, dungeon.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hall.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpbeds1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpbeds2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpbeds3.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpbeds4.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpbeds5.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpcous1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpcous2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpcous3.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpcous4.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpcous5.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpcous6.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpduns1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpduns2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpduns3.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpduns4.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpduns5.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlphals1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlphals2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlphals3.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlphals4.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpints1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpints2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpints3.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpints4.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpints5.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpobss1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpobss2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpouts1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpouts2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpouts3.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpouts4.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpouts5.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpwoos1.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpwoos2.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, hlpwoos3.wav,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, maze.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, outside.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, woods.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+	1, yard.mid,,, !COPY,,,,,, REMOVE,,,,, 0,,,,,
+
+[dva]
+	1, dva.386,,,, 1994-06-27,,, OLDER, !READONLY,,,,, SHARED, 1966,,,,,
+
+[setupfiles]
+	1, _mssetup.exe,,,, 1992-03-23,,,, !READONLY,,,,,, 9813,,,,,
+	1, _mstest.exe,,,, 1992-03-23,,,, !READONLY,,,,,, 89504,,,,,
+	1, mscomstf.dll,,,, 1995-10-30,,,, !READONLY,,,,,, 74640,,,,,
+	1, mscuistf.dll,,,, 1995-10-31,,,, !READONLY,,,,,, 25424,,,,,
+	1, msdetect.inc,,,, 1992-03-23,,,, !READONLY,,,,,, 22097,,,,,
+	1, msdetstf.dll,,,, 1992-03-23,,,, !READONLY,,,,,, 24544,,,,,
+	1, msinsstf.dll,,,, 1995-10-19,,,, !READONLY,,,,,, 65440,,,,,
+	1, msshlstf.dll,,,, 1995-10-30,,,, !READONLY,,,,,, 15056,,,,,
+	1, msuilstf.dll,,,, 1993-10-12,,,, !READONLY,,,,,, 6144,,,,,
+	1, setup.exe,,,, 1992-03-23, !DECOMPRESS,,, !READONLY,,,,,, 24624,,,,,
+	1, setup.lst,,,, 1995-10-19, !DECOMPRESS,,, !READONLY,,,,,, 605,,,,,
+	1, setup.mst,,,, 1995-10-23,,,, !READONLY,,,,,, 10179,,,,,
+	1, setupapi.inc,,,, 1992-03-23,,,, !READONLY,,,,,, 55620,,,,,
+	1, setuphlp.dll,,,, 1994-09-21,,,, !READONLY,,,,,, 31932,,,,,
+
+[wing]
+	1, wing.dll,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 92208,,,, 1.0.0.37,
+	1, wingde.dll,,,, 1994-08-24,,, OLDER, !READONLY,,,,, SHARED, 188960,,,, 4.0.0.167,
+	1, wingdib.drv,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 6736,,,, 1.0.0.37,
+	1, wingpal.wnd,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 5024,,,, 1.0.0.37,
+
+[wing32]
+	1, wing32.dll,,,, 1994-09-21,,, OLDER, !READONLY,,,,, SHARED, 12800,,,,,
