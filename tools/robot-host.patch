@@ -1,0 +1,444 @@
+diff --git a/source/host/gdi16.js b/source/host/gdi16.js
+index 22abb98..6858177 100644
+--- a/source/host/gdi16.js
++++ b/source/host/gdi16.js
+@@ -152,6 +152,14 @@ export class Gdi {
+     }
+     return best;
+   }
++  nearestPaletteIndex(palette, r, g, b) {
++    let best = 0, distance = Infinity;
++    for (const [i, entry] of palette.entries.entries()) {
++      const current = (entry[0] - r) ** 2 + (entry[1] - g) ** 2 + (entry[2] - b) ** 2;
++      if (current < distance) { best = i; distance = current; if (!current) break; }
++    }
++    return best;
++  }
+   /** COLORREF -> device colour of a DC (palette index, or 0/1 on a monochrome surface) */
+   devColor(dc, cr) {
+     cr >>>= 0;
+@@ -167,11 +175,7 @@ export class Gdi {
+     const pal = this.get(dc.pal) || this.get(this.defPal);
+     if (kind === 1) { const i = cr & 0xffff; return pal.map ? pal.map[i % pal.map.length] : i & 0xff; }
+     const r = cr & 0xff, g = (cr >> 8) & 0xff, b = (cr >> 16) & 0xff;
+-    if (kind === 2 && pal.map) {
+-      let best = 0, bd = 1e9;
+-      pal.entries.forEach((e, i) => { const d = (e[0] - r) ** 2 + (e[1] - g) ** 2 + (e[2] - b) ** 2; if (d < bd) { bd = d; best = i; } });
+-      return pal.map[best];
+-    }
++    if (kind === 2 && pal.map) return pal.map[this.nearestPaletteIndex(pal, r, g, b)];
+     return this.nearestSys(r, g, b, 0, 256, true);
+   }
+   rgbOfIndex(i) { return this.sysPal[i * 3] | (this.sysPal[i * 3 + 1] << 8) | (this.sysPal[i * 3 + 2] << 16); }
+@@ -420,9 +424,7 @@ export class Gdi {
+       // a printer is an RGB device in Windows (no palette to realize): use every colour the 8-bit page can hold
+       if (dc.printer) return this.nearestSys(c[0], c[1], c[2]);
+       if (pal.h === this.defPal || !pal.map) return this.nearestSys(c[0], c[1], c[2], 0, 256, true);
+-      let best = 0, bd = 1e9;
+-      pal.entries.forEach((e, i) => { const d = (e[0] - c[0]) ** 2 + (e[1] - c[1]) ** 2 + (e[2] - c[2]) ** 2; if (d < bd) { bd = d; best = i; } });
+-      return pal.map[best];
++      return pal.map[this.nearestPaletteIndex(pal, c[0], c[1], c[2])];
+     });
+   }
+   /** DIB -> device-dependent surface for a DC */
+diff --git a/source/host/gdiapi16.js b/source/host/gdiapi16.js
+index 74d4011..aba4155 100644
+--- a/source/host/gdiapi16.js
++++ b/source/host/gdiapi16.js
+@@ -145,7 +145,7 @@ export function installGdi(m, sys) {
+     }
+     return gdi.add({ type: OBJ_BITMAP, surf });
+   };
+-  H['GDI.CreateCompatibleBitmap'] = (hdc, w, h) => {
++  H['GDI.CreateDiscardableBitmap'] = H['GDI.CreateCompatibleBitmap'] = (hdc, w, h) => {
+     const dc = DC(hdc); const mono = dc && dc.surf.bpp === 1;
+     return gdi.add({ type: OBJ_BITMAP, surf: new Surface(Math.max(1, s16(w)), Math.max(1, s16(h)), mono ? 1 : 8) });
+   };
+@@ -351,6 +351,35 @@ export function installGdi(m, sys) {
+   };
+ 
+   // ---------------- palettes (USER exports in Windows 3.1) ----------------
++  H['GDI.GetNearestPaletteIndex'] = (handle, color) => {
++    const palette = gdi.get(handle);
++    if (palette?.type !== OBJ_PAL || !palette.entries.length) return 0xffff;
++    return gdi.nearestPaletteIndex(palette, color & 0xff, (color >>> 8) & 0xff, (color >>> 16) & 0xff);
++  };
++  H['GDI.GetPaletteEntries'] = (handle, first, count, entries) => {
++    const palette = gdi.get(handle);
++    if (palette?.type !== OBJ_PAL) return 0;
++    if (!entries) return palette.entries.length;
++    const copied = Math.max(0, Math.min(count, palette.entries.length - first));
++    for (let i = 0; i < copied; i++) {
++      const [r, g, b, flags] = palette.entries[first + i];
++      m.wr32((entries + i * 4) >>> 0, r | g << 8 | b << 16 | flags << 24);
++    }
++    return copied;
++  };
++  H['GDI.GetSystemPaletteUse'] = h => {
++    const dc = DC(h);
++    return dc && !dc.printer ? 1 : 0; // SYSPAL_STATIC
++  };
++  H['GDI.GetSystemPaletteEntries'] = (h, first, count, entries) => {
++    const dc = DC(h);
++    if (!dc || dc.printer) return 0;
++    const size = gdi.sysPal.length / 3;
++    if (!entries) return size;
++    const copied = Math.max(0, Math.min(count, size - first));
++    for (let i = 0; i < copied; i++) m.wr32((entries + i * 4) >>> 0, gdi.rgbOfIndex(first + i));
++    return copied;
++  };
+   H['USER.SelectPalette'] = (h, hp, bg) => { const dc = DC(h); if (!dc) return 0; const o = dc.pal; dc.pal = hp; dc.palBg = !!bg; return o; };
+   H['USER.RealizePalette'] = h => {
+     const dc = DC(h); if (!dc) return 0;
+@@ -387,6 +416,85 @@ export function installGdi(m, sys) {
+     else surf = new Surface(Math.max(1, w), Math.max(1, h), mono ? 1 : 8);
+     return gdi.add({ type: OBJ_BITMAP, surf });
+   };
++  H['GDI.GetDIBits'] = (hdc, bitmap, first, count, bits, info, usage) => {
++    const dc = DC(hdc), obj = gdi.get(bitmap);
++    if (!dc || obj?.type !== OBJ_BITMAP || !info || usage > 1) return 0;
++    const hsz = m.rd32(info);
++    if (hsz !== 12 && hsz < 40) return 0;
++    const core = hsz === 12;
++    const surf = obj.surf;
++    const requested = m.rd16(info + (core ? 10 : 14));
++    const bpp = requested || surf.bpp;
++    if (bpp !== surf.bpp) return 0;
++    const topDown = !core && (m.rd32(info + 8) | 0) < 0;
++    const stride = ((surf.w * bpp + 31) >> 5) << 2;
++    if (core) {
++      m.wr16(info + 4, surf.w);
++      m.wr16(info + 6, surf.h);
++      m.wr16(info + 8, 1);
++      m.wr16(info + 10, bpp);
++    } else {
++      m.wr32(info + 4, surf.w);
++      m.wr32(info + 8, topDown ? -surf.h : surf.h);
++      m.wr16(info + 12, 1);
++      m.wr16(info + 14, bpp);
++      m.wr32(info + 16, 0); // BI_RGB
++      m.wr32(info + 20, stride * surf.h);
++    }
++    // A caller asking only for the bitmap's natural format need not allocate a color table.
++    if (!bits && !requested) return 1;
++    const colors = 1 << bpp;
++    const entrySize = usage === 1 ? 2 : core ? 3 : 4;
++    const palette = gdi.get(dc.pal) || gdi.get(gdi.defPal);
++    for (let i = 0; i < colors; i++) {
++      const color = bpp === 1 ? (i ? 0xffffff : 0) : gdi.rgbOfIndex(i);
++      const entry = info + hsz + i * entrySize;
++      const r = color & 0xff, g = (color >>> 8) & 0xff, b = (color >>> 16) & 0xff;
++      if (usage === 1) m.wr16(entry, gdi.nearestPaletteIndex(palette, r, g, b));
++      else {
++        m.wr8(entry, b); m.wr8(entry + 1, g); m.wr8(entry + 2, r);
++        if (!core) m.wr8(entry + 3, 0);
++      }
++    }
++    if (!bits) return 1;
++    const lines = Math.max(0, Math.min(count, surf.h - first));
++    const row = new Uint8Array(stride);
++    for (let i = 0; i < lines; i++) {
++      const y = topDown ? first + i : surf.h - 1 - first - i;
++      const data = surf.bits.subarray(y * surf.w, (y + 1) * surf.w);
++      if (bpp === 8) row.set(data);
++      else {
++        row.fill(0);
++        for (let x = 0; x < data.length; x++) row[x >> 3] |= (data[x] & 1) << (7 - (x & 7));
++      }
++      m.putBytes((bits + i * stride) >>> 0, row);
++    }
++    return lines;
++  };
++  H['GDI.SetDIBits'] = (hdc, bitmap, first, count, bits, info, usage) => {
++    const dc = DC(hdc), obj = gdi.get(bitmap);
++    if (!dc || obj?.type !== OBJ_BITMAP || !bits || !info || !count || usage > 1) return 0;
++    const dst = obj.surf;
++    const dib = readDIB(info, 0, usage, false);
++    const lines = Math.min(count, dib.h - first, dst.h - first);
++    if (dib.w <= 0 || lines <= 0 || ![1, 4, 8, 24].includes(dib.bpp)) return 0;
++    if (dib.comp && (!(dib.comp === 1 && dib.bpp === 8 || dib.comp === 2 && dib.bpp === 4)
++        || first !== 0 || lines !== dib.h)) return 0;
++    if (dib.comp) {
++      dib.bits = readDIB(info, bits, usage).bits;
++    } else {
++      const stride = ((dib.w * dib.bpp + 31) >> 5) << 2;
++      dib.bits = m.bytes(bits, lines * stride);
++    }
++    const converted = gdi.dibToSurface(dc, { ...dib, h: lines }, dst.bpp);
++    const top = dib.topDown ? first : dst.h - first - lines;
++    const width = Math.min(converted.w, dst.w);
++    for (let row = 0; row < lines; row++) {
++      const offset = row * converted.w;
++      dst.bits.set(converted.bits.subarray(offset, offset + width), (top + row) * dst.w);
++    }
++    return lines;
++  };
+   H['GDI.StretchDIBits'] = (hdc, xd, yd, wd, hd, xs, ys, ws, hs, lpbits, lpbmi, usage, rop) => {
+     const dc = DC(hdc); if (!dc) return 0;
+     const dib = readDIB(lpbmi, lpbits, usage);
+diff --git a/source/host/kernel16.js b/source/host/kernel16.js
+index 92bfcc4..c4fd5ca 100644
+--- a/source/host/kernel16.js
++++ b/source/host/kernel16.js
+@@ -1,7 +1,7 @@
+ // KERNEL (and the DOS services it passes through): task start, memory, modules, resources, profile files,
+ // files and strings. Behaviour follows the Windows 3.1 SDK documentation; where the game depends on a detail,
+ // the Wine reference run (validation/reference-wine) is the evidence used.
+-import { AX, CX, DX, BX, SP, BP, SI, DI, ES, CS, SS, DS } from './cpu.js';
++import { AX, CX, DX, BX, SP, BP, SI, DI, ES, CS, SS, DS, REGS } from './cpu.js';
+ import { GameExit, hex4, CP1252, toCP1252 } from './machine16.js';
+ import { dosNow } from './vfs16.js';
+ 
+@@ -11,7 +11,8 @@ const RT = { 1: 'CURSOR', 2: 'BITMAP', 3: 'ICON', 4: 'MENU', 5: 'DIALOG', 6: 'ST
+ export function installKernel(m, sys) {
+   const H = m.handlers;
+   const vfs = sys.vfs;
+-  m.dos = { files: new Map(), nextHandle: 5, dta: 0, cwd: 'D:\\', drive: 'D', vectors: new Map(), find: null };
++  const cwd = vfs.norm(sys.io.workingDirectory ?? 'D:\\');
++  m.dos = { files: new Map(), nextHandle: 5, dta: 0, cwd, drive: cwd[0], vectors: new Map(), find: null };
+ 
+   // ---------------- task start ----------------
+   m.startTask = function (cmdline = '') {
+@@ -27,14 +28,15 @@ export function installKernel(m, sys) {
+     m.putBytes(((psp << 16) | 0x81) >>> 0, Uint8Array.from(cmdline + '\0\r', c => c.charCodeAt(0)));
+     m.task = { psp, env, dgroup: exe.dgroup, hInstance: exe.dgroup - 1, hTask: m.globalAlloc(0x40, 0x200), cmdline, module: exe };
+     for (const mod of m.modules) { mod.hInstance = mod.dgroup ? mod.dgroup - 1 : moduleDb(mod); mod.hModule = moduleDb(mod); }
+-    // implicitly linked DLLs first (WANIM), as Windows does while loading the task
+-    for (const mod of m.modules.slice(1)) if (exe.modrefs.includes(mod.name)) initDll(mod);
+-    // the task: registers as the loader leaves them for the startup code (which calls InitTask)
+-    const dgSeg = exe.segs.find(s => s.seg === exe.autodata);
+-    const sp0 = exe.ss_sp[1] || ((dgSeg.minalloc + exe.stack) & 0xfffe);
++    // The executable calls InitTask on its own stack. InitTask then invokes
++    // the implicitly linked DLL entry points on that same task stack.
++    const [stackSegment, initialSp] = exe.ss_sp;
++    const stack = exe.segs.find(s => s.seg === (stackSegment || exe.autodata));
++    if (!stack) throw new Error('No initial stack segment in ' + exe.file);
++    const sp0 = initialSp || ((stack.minalloc + exe.stack) & 0xfffe);
+     m.task.sp0 = sp0;
+     const cs = exe.segs.find(s => s.seg === exe.cs_ip[0]).sel;
+-    m.setSreg(SS, exe.dgroup); m.setSreg(DS, exe.dgroup); m.setSreg(ES, psp);
++    m.setSreg(SS, stack.sel); m.setSreg(DS, exe.dgroup); m.setSreg(ES, psp);
+     m.setReg(SP, sp0); m.setReg(BP, 0); m.setReg(AX, 0); m.setReg(BX, exe.stack); m.setReg(CX, exe.heap);
+     m.setReg(DX, 0); m.setReg(SI, 0); m.setReg(DI, m.task.hInstance);
+     m.u8[0x144] = 0;
+@@ -46,19 +48,36 @@ export function installKernel(m, sys) {
+     if (!mod.db) { mod.db = m.globalAlloc(0x40, 0x40); m.putBytes(mod.db << 16, Uint8Array.from('NE', c => c.charCodeAt(0))); }
+     return mod.db;
+   }
++  function initDependencies(mod) {
++    for (const name of mod.modrefs) {
++      const dll = m.modulesByName.get(name.toUpperCase());
++      if (dll && !dll.exe) initDll(dll);
++    }
++  }
+   function initDll(mod) {
+     if (mod.loaded) { mod.usage++; return mod.hInstance; }
+-    mod.loaded = true; mod.usage = 1;
+-    const [seg, ip] = mod.cs_ip;
+-    if (!seg) return mod.hInstance;
+-    const cs = mod.segs.find(s => s.seg === seg).sel;
+-    // LibEntry: DI = hInstance, DS = DGROUP, CX = heap size, ES:SI = command line
+-    const save = m.u8.slice(0x100, 0x150);
++    if (mod.initializing) return mod.hInstance; // cyclic imports can resolve an instance already being loaded
++    mod.initializing = true;
+     try {
+-      m.setReg(DI, mod.hInstance); m.setReg(CX, mod.heap); m.setReg(SI, 0); m.setSreg(ES, 0);
+-      m.callFar(cs, ip, [], { ds: mod.dgroup, ax: mod.dgroup });
+-    } finally { const ax = m.reg(AX); m.u8.set(save, 0x100); m.setReg(AX, ax); }
+-    return mod.hInstance;
++      initDependencies(mod);
++      const [seg, ip] = mod.cs_ip;
++      if (seg) {
++        const cs = mod.segs.find(s => s.seg === seg).sel;
++        const save = m.u8.slice(REGS, REGS + 0x50);
++        try {
++          // LibEntry: DI = instance, DS = DGROUP, CX = heap size, ES:SI = command line.
++          m.setReg(DI, mod.hInstance); m.setReg(CX, mod.heap); m.setReg(SI, 0); m.setSreg(ES, 0);
++          m.callFar(cs, ip, [], { ds: mod.dgroup, ax: mod.dgroup });
++        } finally {
++          m.u8.set(save, REGS);
++        }
++      }
++      mod.loaded = true;
++      mod.usage = 1;
++      return mod.hInstance;
++    } finally {
++      mod.initializing = false;
++    }
+   }
+   m.initDll = initDll;
+   m.moduleOf = function (h) {
+@@ -73,6 +92,10 @@ export function installKernel(m, sys) {
+     // INSTANCEDATA at DS:0
+     m.wr16((ds << 16) | 0x0a, top + 150); m.wr16((ds << 16) | 0x0c, m.task.sp0); m.wr16((ds << 16) | 0x0e, m.task.sp0);
+     m.localInit(ds, m.task.sp0, 0xfff0);
++    if (!m.task.dllsInitialized) {
++      initDependencies(m.task.module);
++      m.task.dllsInitialized = true;
++    }
+     m.setReg(AX, 1); m.setReg(BX, 0x81);   // ES:BX = command line text (PSP:0081, after the length byte)
+     m.setReg(CX, top + 150); m.setReg(DX, sys.nCmdShow ?? 1);
+     m.setReg(SI, 0); m.setReg(DI, m.task.hInstance); m.setSreg(ES, m.task.psp);
+@@ -84,6 +107,7 @@ export function installKernel(m, sys) {
+   H['KERNEL.SetErrorMode'] = mode => { const o = m.errorMode || 0; m.errorMode = mode; return o; };
+   H['KERNEL.GetDOSEnvironment'] = () => (m.task.env << 16) >>> 0;
+   H['KERNEL.IsDBCSLeadByte'] = () => 0;
++  H['KERNEL.OutputDebugString'] = fp => { const message = m.str(fp); if (message) m.log(message); };
+   H['KERNEL.FatalAppExit'] = (a, msg) => { throw new Error('FatalAppExit: ' + m.str(msg)); };
+   H['KERNEL.FatalExit'] = code => { throw new Error('FatalExit ' + code); };
+   H['KERNEL.Catch'] = function () { m.kCatch(); };
+@@ -139,15 +163,22 @@ export function installKernel(m, sys) {
+     if (/\.EXE$/i.test(s) || !mod) return sys.winExec(s, '', 1, m) ;
+     return 2;
+   };
++  H['KERNEL.LoadLibrary'] = name => {
++    const file = m.str(name);
++    if (!file) return 2;  // ERROR_FILE_NOT_FOUND
++    const mod = findModuleByName(file);
++    return mod && !mod.exe ? initDll(mod) : 2;
++  };
+   H['KERNEL.FreeModule'] = h => { const mod = m.moduleOf(h); if (mod && mod.usage) mod.usage--; return 1; };
++  H['KERNEL.FreeLibrary'] = h => { H['KERNEL.FreeModule'](h); };
+   H['KERNEL.GetModuleUsage'] = h => { const mod = m.moduleOf(h); return mod ? mod.usage : 0; };
+   H['KERNEL.GetModuleHandle'] = name => {
+     if ((name >>> 16) === 0) { const mod = m.moduleOf(name & 0xffff); return mod ? mod.hModule : 0; }
+-    const mod = findModuleByName(m.str(name)); return mod && mod.loaded ? mod.hModule : 0;
++    const mod = findModuleByName(m.str(name)); return mod && (mod.loaded || mod.initializing) ? mod.hModule : 0;
+   };
+   H['KERNEL.GetModuleFileName'] = (h, buf, n) => {
+     const mod = m.moduleOf(h) || m.modules[0];
+-    return m.putStr(buf, 'D:\\' + mod.file, n);
++    return m.putStr(buf, mod.path, n);
+   };
+   H['KERNEL.GetProcAddress'] = (h, name) => {
+     const mod = m.moduleOf(h); if (!mod) return 0;
+@@ -180,8 +211,8 @@ export function installKernel(m, sys) {
+   };
+   m.resourceBytes = function (hres) {
+     const e = m.resTable[hres]; if (!e) return null;
+-    const file = vfs.read('D:\\' + e.mod.file);
+-    return file.subarray(e.res[2], e.res[2] + e.res[3]);
++    const file = vfs.read(e.mod.path);
++    return file?.subarray(e.res[2], e.res[2] + e.res[3]) ?? null;
+   };
+   /** resource bytes by module handle + name + type (for USER/GDI loaders) */
+   m.loadResourceData = function (h, name, type) {
+@@ -201,6 +232,10 @@ export function installKernel(m, sys) {
+     m.resTable[hres].global = g;
+     return g;
+   };
++  H['KERNEL.SizeofResource'] = (h, hres) => {
++    const resource = m.resTable[hres];
++    return resource?.mod === m.moduleOf(h) ? resource.res[3] : 0;
++  };
+   H['KERNEL.LockResource'] = h => { const s = m.gsel(h); return s ? (s << 16) >>> 0 : 0; };
+   H['KERNEL.FreeResource'] = h => { m.globalFree(h); return 0; };
+ 
+@@ -250,6 +285,7 @@ export function installKernel(m, sys) {
+     const mm = /^\s*(-?\d+)/.exec(kv[1]); return mm ? (+mm[1]) & 0xffff : 0;
+   }
+   function writeString(file, app, key, val) {
++    if (!app) return !key && !val ? 1 : 0;
+     const secs = iniRead(file);
+     let sec = secs.find(s => ieq(s.name, app));
+     if (!sec) { if (key === null) return 1; sec = { name: app, keys: [] }; secs.push(sec); }
+@@ -263,6 +299,7 @@ export function installKernel(m, sys) {
+   H['KERNEL.GetProfileString'] = (app, key, def, buf, size) => getString('WIN.INI', m.str(app), m.str(key), m.str(def) ?? '', buf, size);
+   H['KERNEL.GetPrivateProfileInt'] = (app, key, def, file) => getInt(m.str(file), m.str(app), m.str(key), def);
+   H['KERNEL.GetProfileInt'] = (app, key, def) => getInt('WIN.INI', m.str(app), m.str(key), def);
++  H['KERNEL.WriteProfileString'] = (app, key, val) => writeString('WIN.INI', m.str(app), m.str(key), m.str(val));
+   H['KERNEL.WritePrivateProfileString'] = (app, key, val, file) => writeString(m.str(file), m.str(app), m.str(key), m.str(val));
+ 
+   // ---------------- strings ----------------
+diff --git a/source/host/system16.js b/source/host/system16.js
+index 047facd..440b852 100644
+--- a/source/host/system16.js
++++ b/source/host/system16.js
+@@ -20,7 +20,8 @@ import { installCommdlg } from './commdlg16.js';
+  *   present(gdi, caret, cursor): show the screen, canvas(w, h): OffscreenCanvas-like or null,
+  *   audio: {available, play(bytes, loop), stop(), tones(list), stopTones()}, beep(type),
+  *   printOut(doc), winExec(cmdline, show), winHelp(file, cmd, data), log(...)
+- *   vfs: {index, fetchFile, files, onChange}
++ *   modulePaths: object keyed by NE module name, workingDirectory: initial DOS directory,
++ *   vfs: {index, fetchFile, files, onChange, initialDirectories}
+  * }
+  */
+ export async function createSystem({ meta, api, module, io, nCmdShow = 1 }) {
+@@ -40,7 +41,9 @@ export async function createSystem({ meta, api, module, io, nCmdShow = 1 }) {
+   sys.winExec = (cmd, args, show) => { const r = io.winExec ? io.winExec(cmd, show) : 2; return r; };
+   sys.winHelp = (f, c, d) => io.winHelp?.(f, c, d);
+   sys.sleep = ms => { const end = io.clock() + ms; sys.present(); for (;;) { const left = end - io.clock(); if (left <= 0) break; io.wait(left); pump(); } };
+-  for (const mod of m.modules) mod.path = 'D:\\' + mod.file;
++  for (const mod of m.modules) {
++    mod.path = sys.vfs.norm(io.modulePaths?.[mod.name] ?? ('D:\\' + mod.file));
++  }
+ 
+   // ---------------- input and presentation ----------------
+   let lastPresent = -1e9, emptyPeeks = 0;
+diff --git a/source/host/user16.js b/source/host/user16.js
+index e15d431..c5b802c 100644
+--- a/source/host/user16.js
++++ b/source/host/user16.js
+@@ -713,7 +713,7 @@ export function installUser(m, sys) {
+   H['USER.GetSysColor'] = i => SYSCOLORS[i] ?? 0;
+   H['USER.GetDesktopWindow'] = () => desktop.hwnd;
+   H['USER.MessageBeep'] = () => { sys.beep?.(); return 0; };
+-  H['USER.GetCurrentTime'] = () => now();
++  H['USER.GetCurrentTime'] = H['USER.GetTickCount'] = now;
+   H['USER.GetDoubleClickTime'] = () => 500;
+   H['USER.RegisterWindowMessage'] = s => { const n = m.str(s).toUpperCase(); if (!U.regMsgs) U.regMsgs = new Map(); if (!U.regMsgs.has(n)) U.regMsgs.set(n, 0xc100 + U.regMsgs.size); return U.regMsgs.get(n); };
+   H['USER.GlobalAddAtom'] = s => { const n = m.str(s); for (const [a, v] of U.atoms) if (v.toUpperCase() === n.toUpperCase()) return a; const a = U.nextAtom++; U.atoms.set(a, n); return a; };
+@@ -956,11 +956,28 @@ export function installUser(m, sys) {
+ 
+   H['USER.GetKeyState'] = vk => { const k = U.keys[vk & 0xff]; return ((k & 0x80) ? 0xff80 : 0) | (k & 1); };
+   H['USER.GetCursorPos'] = p => { m.wr16(p, U.mouse.x); m.wr16(p + 2, U.mouse.y); };
++  H['USER.SetCursorPos'] = (x, y) => {
++    x = s16(x); y = s16(y);
++    if (x !== U.mouse.x || y !== U.mouse.y) U.input({ type: 'move', x, y, time: now() });
++  };
+   H['USER.SetCursor'] = hc => { const o = U.cursor; U.cursor = hc; sys.setCursor?.(hc); return o; };
+ 
+   // rectangles
+   H['USER.SetRect'] = (p, l, t, r, b) => wrRect(p, { l: s16(l), t: s16(t), r: s16(r), b: s16(b) });
+   H['USER.SetRectEmpty'] = p => wrRect(p, { l: 0, t: 0, r: 0, b: 0 });
++  H['USER.IsRectEmpty'] = p => R.empty(rdRect(p)) ? 1 : 0;
++  H['USER.UnionRect'] = (d, a, b) => {
++    const rect = R.union(rdRect(a), rdRect(b));
++    if (R.empty(rect)) { H['USER.SetRectEmpty'](d); return 0; }
++    wrRect(d, rect);
++    return 1;
++  };
++  H['USER.IntersectRect'] = (d, a, b) => {
++    const rect = R.isect(rdRect(a), rdRect(b));
++    if (R.empty(rect)) { H['USER.SetRectEmpty'](d); return 0; }
++    wrRect(d, rect);
++    return 1;
++  };
+   H['USER.CopyRect'] = (d, s) => { wrRect(d, rdRect(s)); return 1; };
+   H['USER.InflateRect'] = (p, dx, dy) => { const r = rdRect(p); wrRect(p, { l: r.l - s16(dx), t: r.t - s16(dy), r: r.r + s16(dx), b: r.b + s16(dy) }); };
+   H['USER.OffsetRect'] = (p, dx, dy) => { wrRect(p, R.off(rdRect(p), s16(dx), s16(dy))); };
+diff --git a/source/host/vfs16.js b/source/host/vfs16.js
+index c7b2e01..e98113d 100644
+--- a/source/host/vfs16.js
++++ b/source/host/vfs16.js
+@@ -8,13 +8,19 @@ export class Vfs {
+    * fetchFile(path): synchronous fetch of a read-only file's bytes (Uint8Array)
+    * files: Map of writable files: path -> {data: Uint8Array, time}
+    * onChange(path, entry|null): called after every change of a writable file
++   * initialDirectories: list installed directories that can start empty
+    */
+-  constructor({ index, fetchFile, files = new Map(), onChange = () => {} }) {
++  constructor({ index, fetchFile, files = new Map(), onChange = () => {}, initialDirectories = [] }) {
+     this.index = new Map(Object.entries(index).map(([k, v]) => [k.toUpperCase(), v]));
+     this.fetchFile = fetchFile; this.files = files; this.onChange = onChange;
+     this.cache = new Map();
+     this.dirs = new Set(['C:\\', 'D:\\', 'C:\\WINDOWS', 'C:\\WINDOWS\\SYSTEM', 'C:\\MBWINCD']);
+     for (const k of [...this.index.keys(), ...this.files.keys()]) this.addParents(k);
++    for (const directory of initialDirectories) {
++      const p = this.norm(directory);
++      this.dirs.add(p);
++      this.addParents(p);
++    }
+     this.readOnlyDrives = new Set(['D']);
+   }
+   addParents(p) {

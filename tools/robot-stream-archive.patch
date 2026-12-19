@@ -1,0 +1,50 @@
+diff --git a/source/host/vfs16.js b/source/host/vfs16.js
+--- a/source/host/vfs16.js
++++ b/source/host/vfs16.js
+@@ -6,13 +6,16 @@
+   /**
+    * index: { 'D:\\MB4.EXE': {size, time}, ... } for the read-only volume (time = DOS date<<16 | DOS time)
+    * fetchFile(path): synchronous fetch of a read-only file's bytes (Uint8Array)
++   * supportsRange(path): optional capability check for read-only files
++   * fetchRange(path, position, length): synchronous read of that interval
+    * files: Map of writable files: path -> {data: Uint8Array, time}
+    * onChange(path, entry|null): called after every change of a writable file
+    * initialDirectories: list installed directories that can start empty
+    */
+-  constructor({ index, fetchFile, files = new Map(), onChange = () => {}, initialDirectories = [] }) {
++  constructor({ index, fetchFile, supportsRange, fetchRange, files = new Map(), onChange = () => {}, initialDirectories = [] }) {
+     this.index = new Map(Object.entries(index).map(([k, v]) => [k.toUpperCase(), v]));
+     this.fetchFile = fetchFile; this.files = files; this.onChange = onChange;
++    this.supportsRange = supportsRange; this.fetchRange = fetchRange;
+     this.cache = new Map();
+     this.dirs = new Set(['C:\\', 'D:\\', 'C:\\WINDOWS', 'C:\\WINDOWS\\SYSTEM', 'C:\\MBWINCD']);
+     for (const k of [...this.index.keys(), ...this.files.keys()]) this.addParents(k);
+diff --git a/source/host/kernel16.js b/source/host/kernel16.js
+--- a/source/host/kernel16.js
++++ b/source/host/kernel16.js
+@@ -316,9 +316,10 @@
+     if (!st && !create) return -2;
+     if (create && !vfs.writable(p)) return -5;
+     if ((mode & 3) && !vfs.writable(p)) return -5;
+-    const data = create ? new Uint8Array(0) : vfs.read(p);
++    const ranged = !create && !(mode & 3) && st.ro && vfs.supportsRange?.(p);
++    const data = create ? new Uint8Array(0) : ranged ? null : vfs.read(p);
+     const h = m.dos.nextHandle++;
+-    m.dos.files.set(h, { path: p, data, len: data.length, pos: 0, mode: create ? 2 : mode & 3, dirty: create, time: st ? st.time : dosNow() });
++    m.dos.files.set(h, { path: p, data, len: ranged ? st.size : data.length, pos: 0, mode: create ? 2 : mode & 3, dirty: create, time: st ? st.time : dosNow() });
+     return h;
+   }
+   function closeFile(h) {
+@@ -328,7 +329,11 @@
+   }
+   function readFile(h, n) {
+     const f = m.dos.files.get(h); if (!f) return null;
+-    const c = Math.max(0, Math.min(n, f.len - f.pos)); const d = f.data.subarray(f.pos, f.pos + c); f.pos += c; return d;
++    const c = Math.max(0, Math.min(n, f.len - f.pos));
++    if (!c) return new Uint8Array(0);
++    const d = f.data ? f.data.subarray(f.pos, f.pos + c) : vfs.fetchRange(f.path, f.pos, c);
++    f.pos += c;
++    return d;
+   }
+   function writeFile(h, bytes) {
+     const f = m.dos.files.get(h); if (!f) return -6;

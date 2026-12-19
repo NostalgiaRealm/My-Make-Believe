@@ -1,0 +1,197 @@
+diff --git a/source/host/controls16.js b/source/host/controls16.js
+index b06ffaa..3d8bf35 100644
+--- a/source/host/controls16.js
++++ b/source/host/controls16.js
+@@ -677,7 +677,7 @@ export function installControls(m, sys) {
+         if (ch === 0x0d) { if (ml(w)) edReplace(w, '\r\n'); return 0; }
+         if (ch === 9) { if (ml(w)) edReplace(w, '\t'); return 0; }
+         if (ch < 0x20) return 0;
+-        edReplace(w, sys.cp1252(ch)); return 0;
++        edReplace(w, sys.decodeAnsi(ch)); return 0;
+       }
+       case WM.VSCROLL: {
+         if (!ml(w)) return 0;
+@@ -703,7 +703,7 @@ export function installControls(m, sys) {
+       case 0x414: {                                                                            // EM_GETLINE
+         const L = ml(w) ? edLines(w, edFont(w))[wp] : { start: 0, end: c.text.length }; if (!L) return 0;
+         const max = m.rd16(lp); const s = c.text.slice(L.start, L.end).slice(0, max);
+-        for (let k = 0; k < s.length; k++) m.wr8(lp + k, sys.toCP1252(s.charCodeAt(k))); return s.length;
++        for (let k = 0; k < s.length; k++) m.wr8(lp + k, sys.encodeAnsi(s.charCodeAt(k))); return s.length;
+       }
+       case 0x415: c.limit = wp ? wp : 30000; return 0;                                         // EM_LIMITTEXT
+       case 0x416: return c.undo ? 1 : 0;                                                       // EM_CANUNDO
+@@ -846,7 +846,7 @@ export function installControls(m, sys) {
+         return 0;
+       }
+       case WM.CHAR: {
+-        const ch = sys.cp1252(wp & 0xff).toUpperCase();
++        const ch = sys.decodeAnsi(wp & 0xff).toUpperCase();
+         if (lbOwner(w) && !(w.style & LBS.HASSTRINGS)) { const r = s16(send(w.parent.hwnd, WM.CHARTOITEM, wp, mkLong(hwnd, c.caret))); if (r >= 0) lbSetSel(w, r, true); return 0; }
+         for (let k = 1; k <= n; k++) { const i = (Math.max(0, c.sel) + k) % n; if (c.items[i].text.toUpperCase().startsWith(ch)) { lbSetSel(w, i, true); break; } }
+         return 0;
+@@ -1053,7 +1053,7 @@ export function installControls(m, sys) {
+     let p = 0;
+     const u8 = () => d[p++], u16 = () => { const v = d[p] | (d[p + 1] << 8); p += 2; return v; }, i16 = () => s16(u16());
+     const u32 = () => { const v = (d[p] | (d[p + 1] << 8) | (d[p + 2] << 16) | (d[p + 3] << 24)) >>> 0; p += 4; return v; };
+-    const sz = () => { let s = ''; while (p < d.length && d[p]) s += sys.cp1252(d[p++]); p++; return s; };
++    const sz = () => { let s = ''; while (p < d.length && d[p]) s += sys.decodeAnsi(d[p++]); p++; return s; };
+     const nameOrId = () => { if (d[p] === 0xff) { p++; return u16(); } return sz(); };
+     const t = { style: u32() }; const n = u8();
+     t.x = i16(); t.y = i16(); t.cx = i16(); t.cy = i16();
+@@ -1246,7 +1246,7 @@ export function installControls(m, sys) {
+   }
+   function childOf(dlg, w) { while (w && w.parent !== dlg) w = w.parent; return w; }
+   function mnemonic(dlg, ch, from) {
+-    const C = sys.cp1252(ch).toUpperCase();
++    const C = sys.decodeAnsi(ch).toUpperCase();
+     const list = creationOrder(dlg);
+     const start = Math.max(0, list.indexOf(childOf(dlg, from)));
+     for (let k = 1; k <= list.length; k++) {
+diff --git a/source/host/kernel16.js b/source/host/kernel16.js
+index 0c7c5b9..5c53144 100644
+--- a/source/host/kernel16.js
++++ b/source/host/kernel16.js
+@@ -245,7 +245,7 @@ export function installKernel(m, sys) {
+     const d = vfs.read(iniPath(file)); const out = [];
+     if (!d) return out;
+     let cur = null;
+-    for (const line of decode(d).split(/\r?\n/)) {
++    for (const line of (m.ansi?.decode(d) ?? decode(d)).split(/\r?\n/)) {
+       const t = line.trim();
+       if (t.startsWith('[')) { cur = { name: t.slice(1, t.indexOf(']') < 0 ? undefined : t.indexOf(']')), keys: [] }; out.push(cur); }
+       else if (cur && t && !t.startsWith(';')) {
+@@ -259,7 +259,7 @@ export function installKernel(m, sys) {
+   function iniWrite(file, secs) {
+     let s = '';
+     for (const sec of secs) { s += '[' + sec.name + ']\r\n'; for (const [k, v] of sec.keys) s += v === null ? k + '\r\n' : k + '=' + v + '\r\n'; s += '\r\n'; }
+-    vfs.write(iniPath(file), encode(s));
++    vfs.write(iniPath(file), m.ansi?.encode(s) ?? encode(s));
+   }
+   const ieq = (a, b) => a.toUpperCase() === b.toUpperCase();
+   function getString(file, app, key, def, buf, size) {
+@@ -273,7 +273,8 @@ export function installKernel(m, sys) {
+     }
+     if (!app || !key) {   // double-NUL list
+       const n = Math.min(res.length, size - 1);
+-      m.putBytes(buf, encode(res.slice(0, n) + '\0'));
++      const s = res.slice(0, n) + '\0';
++      m.putBytes(buf, m.ansi?.encode(s) ?? encode(s));
+       return Math.max(0, n - 1);
+     }
+     return m.putStr(buf, res, size);
+@@ -468,7 +469,7 @@ export function installKernel(m, sys) {
+   // ---------------- KEYBOARD code page conversions (OEM 437/850 <-> ANSI) ----------------
+   H['KEYBOARD.AnsiToOem'] = (s, d) => {
+     const a = m.lin(s), out = [];
+-    for (let i = 0; m.u8[a + i]; i++) { const b = m.u8[a + i]; out.push(b < 0x80 ? b : (OEM_MAP.get(CP1252[b]) ?? 0x3f)); }
++    for (let i = 0; m.u8[a + i]; i++) { const b = m.u8[a + i]; out.push(b < 0x80 ? b : (OEM_MAP.get(m.ansi?.decodeByte(b) ?? CP1252[b]) ?? 0x3f)); }
+     out.push(0); m.putBytes(d, Uint8Array.from(out)); return 0xffff;
+   };
+   H['KEYBOARD.OemToAnsi'] = (s, d) => { const a = m.lin(s); let r = ''; for (let i = 0; m.u8[a + i]; i++) r += ANSI_FROM_OEM(m.u8[a + i]); m.putStr(d, r); return -1 & 0xffff; };
+diff --git a/source/host/machine16.js b/source/host/machine16.js
+index 829c73b..598eea0 100644
+--- a/source/host/machine16.js
++++ b/source/host/machine16.js
+@@ -92,18 +92,18 @@ export class Machine16 {
+   wr8(fp, v) { this.u8[this.lin(fp)] = v; }
+   wr16(fp, v) { const a = this.lin(fp); this.u8[a] = v; this.u8[a + 1] = v >> 8; }
+   wr32(fp, v) { this.wr16(fp, v & 0xffff); this.wr16(fp + 2, v >>> 16); }
+-  /** NUL-terminated ANSI string at a far pointer (Windows-1252) */
++  /** NUL-terminated ANSI string at a far pointer */
+   str(fp, max = 0x10000) {
+     if (!fp) return null;
+     let a = this.lin(fp), s = '';
+-    for (let i = 0; i < max; i++) { const c = this.u8[a + i]; if (!c) break; s += CP1252[c]; }
++    for (let i = 0; i < max; i++) { const c = this.u8[a + i]; if (!c) break; s += this.ansi?.decodeByte(c) ?? CP1252[c]; }
+     return s;
+   }
+   /** write a string with terminating NUL, at most max bytes including NUL; returns characters written */
+   putStr(fp, s, max = 0x10000) {
+     if (!fp || max <= 0) return 0;
+     const a = this.lin(fp); const n = Math.min(s.length, max - 1);
+-    for (let i = 0; i < n; i++) this.u8[a + i] = toCP1252(s.charCodeAt(i));
++    for (let i = 0; i < n; i++) this.u8[a + i] = this.ansi?.encodeChar(s[i]) ?? toCP1252(s.charCodeAt(i));
+     this.u8[a + n] = 0;
+     return n;
+   }
+diff --git a/source/host/menus16.js b/source/host/menus16.js
+index ef7f92e..360fbb6 100644
+--- a/source/host/menus16.js
++++ b/source/host/menus16.js
+@@ -26,7 +26,7 @@ export function installMenus(m, sys) {
+         const flags = d[p] | (d[p + 1] << 8); p += 2;
+         let id = 0;
+         if (!(flags & MF.POPUP)) { id = d[p] | (d[p + 1] << 8); p += 2; }
+-        let t = ''; while (d[p]) t += sys.cp1252(d[p++]); p++;
++        let t = ''; while (d[p]) t += sys.decodeAnsi(d[p++]); p++;
+         const it = { id, text: t, flags: flags & ~MF.END & ~(t || (flags & MF.POPUP) ? 0 : 0), sub: 0, bmpChecked: 0, bmpUnchecked: 0 };
+         if (!t && !(flags & MF.POPUP) && !id) it.flags |= MF.SEPARATOR;
+         if (flags & MF.POPUP) it.sub = level(true);
+diff --git a/source/host/system16.js b/source/host/system16.js
+index 258b4d9..e7e1278 100644
+--- a/source/host/system16.js
++++ b/source/host/system16.js
+@@ -27,14 +27,15 @@ import { installCommdlg } from './commdlg16.js';
+  */
+ export async function createSystem({ meta, api, module, io, nCmdShow = 1 }) {
+   const m = new Machine16({ meta, api, module, log: io.log || (() => {}) });
++  m.ansi = io.ansi;
+   await m.instantiate();
+   const sys = { io, nCmdShow };
+   sys.vfs = new Vfs(io.vfs);
+   sys.gdi = new Gdi();
+-  sys.text = new TextEngine(io.canvas || null);
++  sys.text = new TextEngine(io.canvas || null, !io.ansi);
+   sys.clock = () => io.clock();
+-  sys.cp1252 = b => CP1252[b & 0xff];
+-  sys.toCP1252 = c => toCP1252(c);
++  sys.decodeAnsi = b => io.ansi?.decodeByte(b & 0xff) ?? CP1252[b & 0xff];
++  sys.encodeAnsi = c => io.ansi?.encodeChar(String.fromCharCode(c)) ?? toCP1252(c);
+   sys.textExtent = (f, s) => sys.text.extent(f, s);
+   sys.beep = t => io.beep?.(t);
+   sys.audio = io.audio;
+diff --git a/source/host/text16.js b/source/host/text16.js
+index dc2c6b4..f95b9cd 100644
+--- a/source/host/text16.js
++++ b/source/host/text16.js
+@@ -36,7 +36,8 @@ const FACES = {
+ 
+ export class TextEngine {
+   /** canvasFactory(w, h) -> OffscreenCanvas-like or null (Node: metrics only, glyphs drawn as boxes) */
+-  constructor(canvasFactory) {
++  constructor(canvasFactory, useWesternRaster = true) {
++    this.useWesternRaster = useWesternRaster;
+     this.mk = canvasFactory; this.cache = new Map();
+     this.cv = canvasFactory ? canvasFactory(256, 64) : null;
+     this.ctx = this.cv ? this.cv.getContext('2d', { willReadFrequently: true }) : null;
+@@ -56,7 +57,7 @@ export class TextEngine {
+     else { cell = d.cell || 16; em = cell - 3; }
+     const bold = (lf.weight || 400) >= 600 || (d.bold && !lf.weight);
+     const rface = face === 'HELV' ? 'MS SANS SERIF' : face;
+-    const rs = d.raster ? rasterSize(rface, cell, h < 0 ? -h : 0) : null;
++    const rs = this.useWesternRaster && d.raster ? rasterSize(rface, cell, h < 0 ? -h : 0) : null;
+     if (rs) { cell = rs.cell; em = cell - rs.internal; }
+     // a bold request on a regular raster face (SSERIFE.FON has no bold sizes) is emboldened like GDI does: the regular
+     // glyph overstruck one pixel to the right, each advance one pixel wider
+diff --git a/source/page/keys.js b/source/page/keys.js
+index d790a94..4b07fcd 100644
+--- a/source/page/keys.js
++++ b/source/page/keys.js
+@@ -27,7 +27,7 @@ export function ansi(ch) {
+ }
+ 
+ /** KeyboardEvent -> {vk, scan, ch} or null for keys the programs never see */
+-export function translateKey(e) {
++export function translateKey(e, encodeChar = ansi) {
+   let vk = CODE_VK[e.code];
+   if (!vk) {
+     if (/^Key[A-Z]$/.test(e.code)) vk = e.code.charCodeAt(3);
+@@ -38,7 +38,7 @@ export function translateKey(e) {
+   }
+   if (!vk) return null;
+   let ch = 0;
+-  if (e.key && [...e.key].length === 1 && !e.ctrlKey) ch = ansi(e.key);
++  if (e.key && [...e.key].length === 1 && (!e.ctrlKey || e.getModifierState?.('AltGraph'))) ch = encodeChar(e.key) || 0;
+   else if (e.ctrlKey && !e.altKey && vk >= 0x41 && vk <= 0x5a) ch = vk - 0x40;
+   else if (vk === 8 || vk === 9 || vk === 13 || vk === 27) ch = vk;
+   return { vk, scan: CODE_SCAN[e.code] || 0, ch };

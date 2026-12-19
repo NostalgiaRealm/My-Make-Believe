@@ -1,0 +1,10 @@
+# Mi Castillo de Fantasía
+
+Anaya Interactiva PC release. The ISO 9660 volume is `MCDF` and the game executable is `MCDF.EX_`. Acquired 2026-12-19 from the [AbandonSocios disc link](https://www.abandonsocios.org/index.php?topic=14831.0) via the [normal MediaFire download](https://www.mediafire.com/file/dv1fmdb7n3vvi91/MCDF.rar).
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| MCDF.rar | 11416600 | 1b9b833697179cf510db605a1cd00471bf6c3a8a941bb19d0fab68bf4a73bfa5 |
+| MCDF.iso | 24750080 | ae08b12dc634555207ea93ad247471e168c1d4802297919528ae1daec1f18257 |
+
+The ISO is the single extracted RAR member. Both originals are local inputs. To regenerate the ISO from the preserved RAR, run `python tools/extract-mcdf.py sources/castle-es/MCDF.rar work/MCDF.iso` from the project root. The project stages the ISO read-only and records both hashes.

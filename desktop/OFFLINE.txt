@@ -1,0 +1,16 @@
+My Make Believe | Castle and Treasure Isle
+
+Unpack the complete archive to a local folder before opening the app. No CD,
+browser download or connection is needed to play.
+
+Windows: open My Make Believe.exe.
+Linux: launch my-make-believe from the unpacked folder.
+macOS: open My Make Believe.app. Choose the Apple silicon or Intel download
+for your Mac. Ad-hoc-signed builds are not notarized by Apple.
+
+Choose a game and language in the launcher. Save and reopen scenes from inside
+the game. The desktop app keeps these saves in its local profile, independently
+of browser saves and of the archive.
+
+The Electron and Chromium notices are included next to the executable
+or in the app bundle's Resources folder.

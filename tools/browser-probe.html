@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Win16 translation boot check</title>
+<pre id="result">Starting</pre>
+<script type="module">
+import { createSystem } from './host/system16.js';
+const output = document.querySelector('#result');
+const api = await fetch('./host/win16-api.json').then(response => response.json());
+const supported = ['castle-en', 'isle-en', 'castle-nl', 'castle-es'];
+const requested = new URLSearchParams(location.search).getAll('edition');
+if (requested.some(edition => !supported.includes(edition))) throw new Error('Unknown probe edition');
+const results = [];
+for (const edition of requested.length ? requested : supported.slice(0, 2)) {
+  const base = './translation/' + edition + '/' + edition;
+  const meta = await fetch(base + '.meta.json').then(response => response.json());
+  const module = await WebAssembly.compileStreaming(fetch(base + '.wasm'));
+  let blocks = 0;
+  let frames = 0;
+  const { m } = await createSystem({ meta, api, module, io: {
+    clock: () => performance.now(), wait: () => { throw new Error('Reached wait for input'); },
+    pollInput: () => [], present: () => { frames++; }, canvas: null, audio: { available: false },
+    vfs: { index: {}, fetchFile: () => { throw new Error('No disc payload mounted for this startup check'); } },
+  } });
+  m.onTrace = () => { if (++blocks >= 250_000) throw new Error('Block limit'); };
+  let stop = 'returned';
+  try { m.startTask(); } catch (error) { stop = error.message; }
+  results.push({ edition, wasmSha256: meta.wasm_sha256, blocks, frames, stop });
+}
+output.textContent = JSON.stringify(results, null, 2);
+</script>

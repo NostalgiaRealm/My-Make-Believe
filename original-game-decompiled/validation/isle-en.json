@@ -1,0 +1,622 @@
+{
+  "program": "isle-en",
+  "wasm_sha256": "8e005cd147216bbffe35026b6ac236c1260dd12585179ab4d15aeea17b797bb3",
+  "functions": 3224,
+  "lifted": 3205,
+  "instructions": 129052,
+  "failed": [
+    [
+      "MFC250 19:1292",
+      "undecodable at 19:1301"
+    ],
+    [
+      "PUZZLE 1:1842",
+      "call to undiscovered function PUZZLE 1:02fe"
+    ],
+    [
+      "PUZZLE 1:18be",
+      "call to undiscovered function PUZZLE 1:00fa"
+    ],
+    [
+      "RYTHM 1:2bf4",
+      "call to undiscovered function RYTHM 1:0416"
+    ],
+    [
+      "RYTHM 1:2ca8",
+      "call to undiscovered function RYTHM 1:010e"
+    ],
+    [
+      "MESSAGE 1:0a82",
+      "call to undiscovered function MESSAGE 1:00e6"
+    ],
+    [
+      "RECORD 1:16ee",
+      "call to undiscovered function RECORD 1:14d6"
+    ],
+    [
+      "RECORD 1:176e",
+      "call to undiscovered function RECORD 1:1122"
+    ],
+    [
+      "RECORD 1:17aa",
+      "call to undiscovered function RECORD 1:1122"
+    ],
+    [
+      "RECORD 1:1896",
+      "call to undiscovered function RECORD 1:00f0"
+    ],
+    [
+      "RECORD 1:3070",
+      "call to undiscovered function RECORD 1:18ec"
+    ],
+    [
+      "TANGRAM 1:02ea",
+      "call to undiscovered function TANGRAM 1:00aa"
+    ],
+    [
+      "TANGRAM 1:065c",
+      "call to undiscovered function TANGRAM 1:06cc"
+    ],
+    [
+      "TANGRAM 1:2548",
+      "call to undiscovered function TANGRAM 1:1ba2"
+    ],
+    [
+      "TELESCOP 1:0982",
+      "call to undiscovered function TELESCOP 1:01d4"
+    ],
+    [
+      "TMAP 1:23a2",
+      "call to undiscovered function TMAP 1:01b0"
+    ],
+    [
+      "TMAP 1:2d90",
+      "call to undiscovered function TMAP 1:2464"
+    ],
+    [
+      "ANIM 1:0bac",
+      "int3  at 1:0bb7"
+    ],
+    [
+      "MFC250 18:7b64",
+      "call to undiscovered function MFC250 18:7b94"
+    ]
+  ],
+  "wasm_bytes": 12540284,
+  "modules": 17,
+  "thunks": 386,
+  "boot": {
+    "edition": "isle-en",
+    "wasmSha256": "8e005cd147216bbffe35026b6ac236c1260dd12585179ab4d15aeea17b797bb3",
+    "status": "stopped",
+    "reason": "trap 587 at SS:SP 0000:ffe6 ret 0147:1c80",
+    "guestLocation": "SS:SP 0000:0000 ret 0000:0000",
+    "translationFailure": {
+      "address": "PUZZLE 1:18be",
+      "problem": "call to undiscovered function PUZZLE 1:00fa"
+    },
+    "nativeBlocks": 19,
+    "nativeTail": [
+      [
+        "PUZZLE",
+        1,
+        "1bc4"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c70"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c82"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c70"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c74"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c7e"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1b60"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c70"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c82"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c70"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c74"
+      ],
+      [
+        "PUZZLE",
+        1,
+        "1c7e"
+      ]
+    ],
+    "apiCalls": {
+      "KERNEL.23": 1,
+      "KERNEL.3": 1,
+      "KERNEL.102": 1,
+      "WIN87EM.1": 1
+    },
+    "apiTail": [
+      "KERNEL.LockSegment",
+      "KERNEL.GetVersion"
+    ],
+    "unimplementedImports": [
+      {
+        "import": "COMMDLG.11",
+        "name": "COMMDLG.11"
+      },
+      {
+        "import": "COMMDLG.12",
+        "name": "COMMDLG.12"
+      },
+      {
+        "import": "COMMDLG.5",
+        "name": "COMMDLG.5"
+      },
+      {
+        "import": "GDI.10",
+        "name": "GDI.10"
+      },
+      {
+        "import": "GDI.101",
+        "name": "GDI.101"
+      },
+      {
+        "import": "GDI.125",
+        "name": "GDI.125"
+      },
+      {
+        "import": "GDI.126",
+        "name": "GDI.126"
+      },
+      {
+        "import": "GDI.127",
+        "name": "GDI.127"
+      },
+      {
+        "import": "GDI.134",
+        "name": "GDI.134"
+      },
+      {
+        "import": "GDI.15",
+        "name": "GDI.15"
+      },
+      {
+        "import": "GDI.150",
+        "name": "GDI.150"
+      },
+      {
+        "import": "GDI.151",
+        "name": "GDI.151"
+      },
+      {
+        "import": "GDI.156",
+        "name": "GDI.156"
+      },
+      {
+        "import": "GDI.160",
+        "name": "GDI.160"
+      },
+      {
+        "import": "GDI.161",
+        "name": "GDI.161"
+      },
+      {
+        "import": "GDI.21",
+        "name": "GDI.21"
+      },
+      {
+        "import": "GDI.31",
+        "name": "GDI.31"
+      },
+      {
+        "import": "GDI.32",
+        "name": "GDI.32"
+      },
+      {
+        "import": "GDI.349",
+        "name": "GDI.349"
+      },
+      {
+        "import": "GDI.363",
+        "name": "GDI.363"
+      },
+      {
+        "import": "GDI.364",
+        "name": "GDI.364"
+      },
+      {
+        "import": "GDI.370",
+        "name": "GDI.370"
+      },
+      {
+        "import": "GDI.372",
+        "name": "GDI.372"
+      },
+      {
+        "import": "GDI.374",
+        "name": "GDI.374"
+      },
+      {
+        "import": "GDI.375",
+        "name": "GDI.375"
+      },
+      {
+        "import": "GDI.382",
+        "name": "GDI.382"
+      },
+      {
+        "import": "GDI.440",
+        "name": "GDI.440"
+      },
+      {
+        "import": "GDI.441",
+        "name": "GDI.441"
+      },
+      {
+        "import": "GDI.47",
+        "name": "GDI.47"
+      },
+      {
+        "import": "GDI.483",
+        "name": "GDI.483"
+      },
+      {
+        "import": "GDI.54",
+        "name": "GDI.54"
+      },
+      {
+        "import": "GDI.58",
+        "name": "GDI.58"
+      },
+      {
+        "import": "GDI.60",
+        "name": "GDI.60"
+      },
+      {
+        "import": "GDI.63",
+        "name": "GDI.63"
+      },
+      {
+        "import": "GDI.70",
+        "name": "GDI.70"
+      },
+      {
+        "import": "GDI.72",
+        "name": "GDI.72"
+      },
+      {
+        "import": "GDI.74",
+        "name": "GDI.74"
+      },
+      {
+        "import": "GDI.8",
+        "name": "GDI.8"
+      },
+      {
+        "import": "GDI.81",
+        "name": "GDI.81"
+      },
+      {
+        "import": "KERNEL.115",
+        "name": "KERNEL.115"
+      },
+      {
+        "import": "KERNEL.132",
+        "name": "KERNEL.132"
+      },
+      {
+        "import": "KERNEL.191",
+        "name": "KERNEL.191"
+      },
+      {
+        "import": "KERNEL.192",
+        "name": "KERNEL.192"
+      },
+      {
+        "import": "KERNEL.21",
+        "name": "KERNEL.21"
+      },
+      {
+        "import": "KERNEL.337",
+        "name": "KERNEL.337"
+      },
+      {
+        "import": "KERNEL.353",
+        "name": "KERNEL.353"
+      },
+      {
+        "import": "KERNEL.59",
+        "name": "KERNEL.59"
+      },
+      {
+        "import": "KERNEL.69",
+        "name": "KERNEL.69"
+      },
+      {
+        "import": "KERNEL.70",
+        "name": "KERNEL.70"
+      },
+      {
+        "import": "KERNEL.92",
+        "name": "KERNEL.92"
+      },
+      {
+        "import": "KERNEL.95",
+        "name": "KERNEL.95"
+      },
+      {
+        "import": "KERNEL.96",
+        "name": "KERNEL.96"
+      },
+      {
+        "import": "KERNEL.97",
+        "name": "KERNEL.97"
+      },
+      {
+        "import": "MMSYSTEM.1210",
+        "name": "MMSYSTEM.1210"
+      },
+      {
+        "import": "MMSYSTEM.1211",
+        "name": "MMSYSTEM.1211"
+      },
+      {
+        "import": "MMSYSTEM.1212",
+        "name": "MMSYSTEM.1212"
+      },
+      {
+        "import": "MMSYSTEM.1223",
+        "name": "MMSYSTEM.1223"
+      },
+      {
+        "import": "MMSYSTEM.1224",
+        "name": "MMSYSTEM.1224"
+      },
+      {
+        "import": "MMSYSTEM.204",
+        "name": "MMSYSTEM.204"
+      },
+      {
+        "import": "MMSYSTEM.205",
+        "name": "MMSYSTEM.205"
+      },
+      {
+        "import": "MMSYSTEM.208",
+        "name": "MMSYSTEM.208"
+      },
+      {
+        "import": "MMSYSTEM.403",
+        "name": "MMSYSTEM.403"
+      },
+      {
+        "import": "MMSYSTEM.404",
+        "name": "MMSYSTEM.404"
+      },
+      {
+        "import": "MMSYSTEM.405",
+        "name": "MMSYSTEM.405"
+      },
+      {
+        "import": "MMSYSTEM.406",
+        "name": "MMSYSTEM.406"
+      },
+      {
+        "import": "MMSYSTEM.407",
+        "name": "MMSYSTEM.407"
+      },
+      {
+        "import": "MMSYSTEM.408",
+        "name": "MMSYSTEM.408"
+      },
+      {
+        "import": "MMSYSTEM.411",
+        "name": "MMSYSTEM.411"
+      },
+      {
+        "import": "MMSYSTEM.504",
+        "name": "MMSYSTEM.504"
+      },
+      {
+        "import": "MMSYSTEM.505",
+        "name": "MMSYSTEM.505"
+      },
+      {
+        "import": "MMSYSTEM.506",
+        "name": "MMSYSTEM.506"
+      },
+      {
+        "import": "MMSYSTEM.507",
+        "name": "MMSYSTEM.507"
+      },
+      {
+        "import": "MMSYSTEM.508",
+        "name": "MMSYSTEM.508"
+      },
+      {
+        "import": "MMSYSTEM.509",
+        "name": "MMSYSTEM.509"
+      },
+      {
+        "import": "MMSYSTEM.511",
+        "name": "MMSYSTEM.511"
+      },
+      {
+        "import": "MMSYSTEM.702",
+        "name": "MMSYSTEM.702"
+      },
+      {
+        "import": "TOOLHELP.51",
+        "name": "TOOLHELP.51"
+      },
+      {
+        "import": "TOOLHELP.52",
+        "name": "TOOLHELP.52"
+      },
+      {
+        "import": "TOOLHELP.54",
+        "name": "TOOLHELP.54"
+      },
+      {
+        "import": "USER.103",
+        "name": "USER.103"
+      },
+      {
+        "import": "USER.123",
+        "name": "USER.123"
+      },
+      {
+        "import": "USER.13",
+        "name": "USER.13"
+      },
+      {
+        "import": "USER.156",
+        "name": "USER.156"
+      },
+      {
+        "import": "USER.160",
+        "name": "USER.160"
+      },
+      {
+        "import": "USER.193",
+        "name": "USER.193"
+      },
+      {
+        "import": "USER.219",
+        "name": "USER.219"
+      },
+      {
+        "import": "USER.239",
+        "name": "USER.239"
+      },
+      {
+        "import": "USER.24",
+        "name": "USER.24"
+      },
+      {
+        "import": "USER.25",
+        "name": "USER.25"
+      },
+      {
+        "import": "USER.250",
+        "name": "USER.250"
+      },
+      {
+        "import": "USER.26",
+        "name": "USER.26"
+      },
+      {
+        "import": "USER.407",
+        "name": "USER.407"
+      },
+      {
+        "import": "USER.41",
+        "name": "USER.41"
+      },
+      {
+        "import": "USER.412",
+        "name": "USER.412"
+      },
+      {
+        "import": "USER.416",
+        "name": "USER.416"
+      },
+      {
+        "import": "USER.432",
+        "name": "USER.432"
+      },
+      {
+        "import": "USER.438",
+        "name": "USER.438"
+      },
+      {
+        "import": "USER.445",
+        "name": "USER.445"
+      },
+      {
+        "import": "USER.447",
+        "name": "USER.447"
+      },
+      {
+        "import": "USER.451",
+        "name": "USER.451"
+      },
+      {
+        "import": "USER.454",
+        "name": "USER.454"
+      },
+      {
+        "import": "USER.457",
+        "name": "USER.457"
+      },
+      {
+        "import": "USER.466",
+        "name": "USER.466"
+      },
+      {
+        "import": "USER.47",
+        "name": "USER.47"
+      },
+      {
+        "import": "USER.473",
+        "name": "USER.473"
+      },
+      {
+        "import": "USER.70",
+        "name": "USER.70"
+      },
+      {
+        "import": "USER.75",
+        "name": "USER.75"
+      },
+      {
+        "import": "USER.79",
+        "name": "USER.79"
+      },
+      {
+        "import": "USER.80",
+        "name": "USER.80"
+      },
+      {
+        "import": "USER.98",
+        "name": "USER.98"
+      }
+    ],
+    "frames": 0,
+    "audioRequests": 0,
+    "windows": [
+      [
+        "#32769",
+        ""
+      ]
+    ]
+  }
+}

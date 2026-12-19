@@ -1,0 +1,1059 @@
+diff --git a/original-game-decompiled/scripts/disasm16.py b/original-game-decompiled/scripts/disasm16.py
+index 16bf08e..fb039e2 100644
+--- a/original-game-decompiled/scripts/disasm16.py
++++ b/original-game-decompiled/scripts/disasm16.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Recursive-descent function discovery for one Win16 NE module (16-bit x86, 286 instruction set).
++"""Recursive-descent function discovery for one Win16 NE module (16-bit x86, 386 operand-size overrides).
+ 
+ Writes the module's analysis map, consumed by the Ghidra re-run (entries) and by the recompiler:
+   analysis/<module>/functions16.json   every function: seg, entry offset, blocks, evidence, flags
+@@ -41,11 +41,14 @@ class Module:
+         if k in self.insn_cache: return self.insn_cache[k]
+         s = self.code[seg]
+         if off >= s.length: self.insn_cache[k] = None; return None
++        # The NE loader zero-initializes the allocated tail beyond the file image.
++        # An instruction may finish there, but do not discover code starting there.
++        size = min(15, max(s.length, s.minalloc) - off)
++        loaded_bytes = s.data[off:off+size].ljust(size, b'\0')
+         try:
+-            i = next(MD.disasm(s.data[off:off+16], off, 1))
++            i = next(MD.disasm(loaded_bytes, off, 1))
+         except StopIteration:
+             i = None
+-        if i is not None and off + i.size > s.length: i = None
+         self.insn_cache[k] = i
+         return i
+ 
+@@ -89,8 +92,11 @@ def explore(m, f, known_entries, noreturn_funcs, jt_out):
+                 f.bad = 'invalid instruction at %04x' % a; return False
+             seen.add(a); f.insns[a] = (i.size, i.mnemonic, i.op_str)
+             mn = i.mnemonic; nxt = a + i.size
+-            if i.insn_name() in BAD or any(p in (0x64, 0x65, 0x66, 0x67, 0xf0) for p in i.prefix):
++            if i.insn_name() in BAD or i.prefix[1] in (0x64, 0x65) or i.prefix[0] == 0xf0:
+                 f.bad = 'not application code (%s) at %04x' % (i.mnemonic, a); return False
++            if i.prefix[2] == 0x66 and any(i.group(group) for group in
++                                          (C.CS_GRP_CALL, C.CS_GRP_JUMP, C.CS_GRP_RET, C.CS_GRP_IRET)):
++                f.bad = 'unsupported 32-bit control transfer at %04x' % a; return False
+             if mn in ('ret', 'retf', 'iret'):
+                 f.returns += 1; break
+             if mn == 'hlt': break
+@@ -208,26 +214,29 @@ def run(path, outdir):
+             pass
+         if site >= 2:
+             cands[(tgt[0], struct.unpack_from('<H', d, site-2)[0])].add(('data' if seg not in m.code else 'codedata') + '_farptr:%d:%04x' % (seg, site-2))
+-    covered = defaultdict(dict)  # seg -> off -> func entry
++    entries = defaultdict(set)
+ 
+     def add_func(key, ev):
+         if key in funcs: funcs[key].evidence.add(ev); return funcs[key]
+         f = Func(key[0], key[1], ev); funcs[key] = f
++        entries[key[0]].add(key[1])
+         return f
+ 
+     def known(seg):
+-        return {o for (s, o) in funcs if s == seg}
++        return entries[seg]
+ 
+     def closure(pending):
+-        changed = True
++        added = []
+         while pending:
+             key, ev = pending.pop()
+             if key in funcs and funcs[key].insns: funcs[key].evidence.add(ev); continue
++            added.append(key)
+             f = add_func(key, ev)
+-            ok = explore(m, f, known(key[0]) | {key[1]}, noreturn, jt)
++            explore(m, f, known(key[0]), noreturn, jt)
+             for t in f.calls: pending.append(((key[0], t), 'call:%04x:%04x' % key))
+             for t in f.farcalls: pending.append((t, 'callf:%04x:%04x' % key))
+             for t in f.tailjumps: pending.append(((key[0], t), 'tailjmp:%04x:%04x' % key))
++        return added
+ 
+     pending = [(k, sorted(v)[0]) for k, v in roots.items()]
+     for k, v in roots.items():
+@@ -247,12 +256,17 @@ def run(path, outdir):
+                 ev = f.evidence; funcs[k] = Func(k[0], k[1], 'x'); funcs[k].evidence = ev
+                 explore(m, funcs[k], known(k[0]) | {k[1]}, noreturn, [])
+ 
++    def record_coverage(cov, keys):
++        for s, o in keys:
++            for a, (sz, _, _) in funcs[(s, o)].insns.items():
++                for b in range(a, a + sz):
++                    cov[s][b] = (s, o)
++
+     def cover():
+         cov = defaultdict(dict)
+-        for (s, o), f in funcs.items():
+-            for a, (sz, _, _) in f.insns.items():
+-                for b in range(a, a + sz): cov[s][b] = (s, o)
++        record_coverage(cov, funcs)
+         return cov
++
+     # validate far pointer candidates
+     cov = cover(); rejected = {}
+     for key, ev in sorted(cands.items()):
+@@ -276,9 +290,9 @@ def run(path, outdir):
+         stub = f.returns and sum(v[0] for v in f.insns.values()) <= 8 and len(f.insns) <= 3
+         if not stub and not is_prologue(b) and prev not in (0x00, 0xc3, 0xcb, 0x90, 0xcc) and not (o >= 3 and m.code[s].data[o-3] in (0xc2, 0xca)):
+             rejected[key] = ('no_prologue_or_boundary', ev); continue
+-        closure([(key, sorted(ev)[0])])
++        added = closure([(key, sorted(ev)[0])])
+         funcs[key].evidence |= ev
+-        cov = cover()
++        record_coverage(cov, added)
+     # gap scan: prologues after a return/padding
+     for it in range(10):
+         cov = cover(); added = 0
+@@ -340,7 +354,7 @@ def run(path, outdir):
+                 else: cls = 'other_data_or_unreached_code'
+                 w.write('%d,%04x,%04x,%d,%s,%s\n' % (s, p, q, q - p, cls, blk[:16].hex()))
+                 p = q
+-    codebytes = sum(seg.length for seg in m.code.values()); cb = sum(len(v) for v in cov.values())
++    codebytes = sum(seg.length for seg in m.code.values()); cb = sum(sum(offset < m.code[seg].length for offset in covered) for seg, covered in cov.items())
+     bad = sum(1 for f in funcs.values() if f.bad)
+     print('%s: %d functions (%d bad), %d/%d code bytes covered (%.1f%%), %d jump tables, %d indirect, %d rejected candidates, %d noreturn' % (
+         os.path.basename(path), len(funcs), bad, cb, codebytes, 100.0 * cb / max(1, codebytes), len(jt), sum(len(f.indirect) for f in funcs.values()), len(rejected), len(noreturn)))
+diff --git a/source/host/cpu.js b/source/host/cpu.js
+index 3ebe2bc..53443c7 100644
+--- a/source/host/cpu.js
++++ b/source/host/cpu.js
+@@ -7,6 +7,7 @@ export const AX = 0, CX = 1, DX = 2, BX = 3, SP = 4, BP = 5, SI = 6, DI = 7;
+ export const ES = 0, CS = 1, SS = 2, DS = 3;
+ 
+ const K_ADD8 = 1, K_ADD16 = 2, K_SUB8 = 3, K_SUB16 = 4, K_LOG8 = 5, K_LOG16 = 6, K_MAT = 7, K_SBB8 = 8, K_SBB16 = 9, K_ADC8 = 10, K_ADC16 = 11;
++const K_ADD32 = 12, K_SUB32 = 13, K_LOG32 = 14, K_SBB32 = 15, K_ADC32 = 16;
+ const PARITY = new Uint8Array(256);
+ for (let i = 0; i < 256; i++) { let b = i, p = 1; while (b) { p ^= b & 1; b >>= 1; } PARITY[i] = p; }
+ 
+@@ -21,8 +22,10 @@ export class Cpu {
+     this.f64 = new Float64Array(b); this.dv = new DataView(b);
+   }
+   // registers
+-  reg(r) { return this.u32[(REGS >> 2) + r] & 0xffff; }
+-  setReg(r, v) { this.u32[(REGS >> 2) + r] = v & 0xffff; }
++  reg32(r) { return this.u32[(REGS >> 2) + r]; }
++  setReg32(r, v) { this.u32[(REGS >> 2) + r] = v; }
++  reg(r) { return this.reg32(r) & 0xffff; }
++  setReg(r, v) { this.setReg32(r, (this.reg32(r) & 0xffff0000) | (v & 0xffff)); }
+   sreg(s) { return this.u32[(REG_SEG >> 2) + s] & 0xffff; }
+   setSreg(s, v) { v &= 0xffff; this.u32[(REG_SEG >> 2) + s] = v; this.u32[(REG_SEGBASE >> 2) + s] = this.base(v); }
+   get flags() { return this.u32[REG_FLAGS >> 2]; }
+@@ -48,24 +51,24 @@ export class Cpu {
+   // ---- lazy flags ----
+   zsopa(k, a, b, r) {
+     if (k === K_MAT) return r & 0x8d4;
+-    const w = (k === K_ADD8 || k === K_SUB8 || k === K_LOG8 || k === K_SBB8 || k === K_ADC8) ? 8 : 16;
+-    const mask = w === 8 ? 0xff : 0xffff, msb = w === 8 ? 0x80 : 0x8000;
++    const w = (k === K_ADD8 || k === K_SUB8 || k === K_LOG8 || k === K_SBB8 || k === K_ADC8) ? 8 : k >= K_ADD32 ? 32 : 16;
++    const mask = (0xffffffff >>> (32 - w)), msb = 1 << (w - 1);
+     let f = 0;
+     if ((r & mask) === 0) f |= 0x40;
+     if (r & msb) f |= 0x80;
+     if (PARITY[r & 0xff]) f |= 0x04;
+-    if (k === K_LOG8 || k === K_LOG16) return f;
++    if (k === K_LOG8 || k === K_LOG16 || k === K_LOG32) return f;
+     if ((a ^ b ^ r) & 0x10) f |= 0x10;
+     let o;
+-    if (k === K_ADD8 || k === K_ADD16 || k === K_ADC8 || k === K_ADC16) o = (a ^ r) & (b ^ r) & msb;
++    if (k === K_ADD8 || k === K_ADD16 || k === K_ADC8 || k === K_ADC16 || k === K_ADD32 || k === K_ADC32) o = (a ^ r) & (b ^ r) & msb;
+     else o = (a ^ b) & (a ^ r) & msb;
+     if (o) f |= 0x800;
+     return f;
+   }
+   zsp(r, bits) {
+     let f = 0;
+-    if ((r & (bits === 8 ? 0xff : 0xffff)) === 0) f |= 0x40;
+-    if (r & (bits === 8 ? 0x80 : 0x8000)) f |= 0x80;
++    if ((r & (0xffffffff >>> (32 - bits))) === 0) f |= 0x40;
++    if (r & (1 << (bits - 1))) f |= 0x80;
+     if (PARITY[r & 0xff]) f |= 0x04;
+     return f;
+   }
+diff --git a/tools/recomp/build.py b/tools/recomp/build.py
+index cf29aee..0c9b248 100644
+--- a/tools/recomp/build.py
++++ b/tools/recomp/build.py
+@@ -189,7 +189,7 @@ def build(name, outdir, trace_blocks=False):
+         if code is None:
+             cc = W.Code(); cc.i32(0x100 + funcs.index(key)); cc.call(ctx.helpers['trap']); cc.op(W.UNREACHABLE); code = cc.b
+         nm = '%s_%d_%04x' % key
+-        idx = mod.add_func(t_void, [(L.F0, W.I32), (L.NF, W.F64), (1, W.I32)], code, nm)
++        idx = mod.add_func(t_void, L.LIFTED_LOCALS, code, nm)
+         assert idx == ctx.fidx[key], (idx, ctx.fidx[key])
+         srcmap.append(dict(i=idx, f=nm, m=key[0], s=key[1], o=key[2], n=len(fl.ins) if fl else 0,
+                            r=[[min(b), max(b) + fl.ins[max(b)].size] for b in fl.blocks] if fl else []))
+diff --git a/tools/recomp/lift16.py b/tools/recomp/lift16.py
+index 521da4f..935580b 100644
+--- a/tools/recomp/lift16.py
++++ b/tools/recomp/lift16.py
+@@ -32,9 +32,15 @@ NT = 12
+ F0 = T0 + NT                    # f64 temps
+ NF = 4
+ TOK = F0 + NF                   # i32: frame token of a function with KERNEL.Catch sites
+-NLOCALS_I32 = F0 - 0
++WIDE_VALUE, WIDE_DIVISOR, WIDE_RESULT = range(TOK + 1, TOK + 4)
++LIFTED_LOCALS = [(F0, W.I32), (NF, W.F64), (1, W.I32), (3, W.I64)]
+ 
+ R16 = {X.X86_REG_AX: AX, X.X86_REG_CX: CX, X.X86_REG_DX: DX, X.X86_REG_BX: BX, X.X86_REG_SP: SP, X.X86_REG_BP: BP, X.X86_REG_SI: SI, X.X86_REG_DI: DI}
++R32 = {X.X86_REG_EAX: AX, X.X86_REG_ECX: CX, X.X86_REG_EDX: DX, X.X86_REG_EBX: BX,
++       X.X86_REG_ESP: SP, X.X86_REG_EBP: BP, X.X86_REG_ESI: SI, X.X86_REG_EDI: DI}
++MASK = {1: 0xff, 2: 0xffff, 4: 0xffffffff}
++LOAD = {1: W.I32_LOAD8_U, 2: W.I32_LOAD16_U, 4: W.I32_LOAD}
++STORE = {1: W.I32_STORE8, 2: W.I32_STORE16, 4: W.I32_STORE}
+ R8 = {X.X86_REG_AL: (AX, 0), X.X86_REG_CL: (CX, 0), X.X86_REG_DL: (DX, 0), X.X86_REG_BL: (BX, 0),
+       X.X86_REG_AH: (AX, 8), X.X86_REG_CH: (CX, 8), X.X86_REG_DH: (DX, 8), X.X86_REG_BH: (BX, 8)}
+ SREG = {X.X86_REG_ES: ES, X.X86_REG_CS: CS, X.X86_REG_SS: SS, X.X86_REG_DS: DS}
+@@ -49,6 +55,26 @@ ZSOPA = FZ | FS | FO | FP | FA_
+ K_ADD8, K_ADD16, K_SUB8, K_SUB16, K_LOG8, K_LOG16, K_MAT = 1, 2, 3, 4, 5, 6, 7
+ K_SBB8, K_SBB16, K_ADC8, K_ADC16 = 8, 9, 10, 11
+ 
++K_ADD32, K_SUB32, K_LOG32, K_SBB32, K_ADC32 = 12, 13, 14, 15, 16
++ADD_KIND = {1: K_ADD8, 2: K_ADD16, 4: K_ADD32}
++SUB_KIND = {1: K_SUB8, 2: K_SUB16, 4: K_SUB32}
++LOG_KIND = {1: K_LOG8, 2: K_LOG16, 4: K_LOG32}
++ADC_KIND = {1: K_ADC8, 2: K_ADC16, 4: K_ADC32}
++SBB_KIND = {1: K_SBB8, 2: K_SBB16, 4: K_SBB32}
++DWORD_FLAGS = {K_ADD32, K_SUB32, K_LOG32, K_SBB32, K_ADC32}
++
++# A size override on far control transfers changes the far-pointer and stack ABI, so these
++# forms remain unsupported. The operand list here is limited to handlers with width support.
++DWORD_OPS = {
++    'mov', 'movzx', 'movsx', 'xchg', 'lea', 'push', 'pop', 'pusha', 'popa',
++    'add', 'adc', 'sub', 'sbb', 'cmp', 'inc', 'dec', 'neg', 'and', 'or', 'xor', 'test', 'not',
++    'shl', 'sal', 'shr', 'sar', 'rol', 'ror', 'rcl', 'rcr', 'mul', 'imul', 'div', 'idiv',
++    'movsd', 'stosd', 'lodsd', 'scasd', 'cmpsd', 'cbw', 'cwd', 'nop',
++}
++ADDRESS_STRING_OPS = {kind + suffix for kind in ('movs', 'stos', 'lods', 'scas', 'cmps')
++                      for suffix in ('b', 'w', 'd')}
++ADDRESS_MEMORY_OPS = DWORD_OPS | {'les', 'lds', 'lss', 'lar'}
++
+ class Unsupported(Exception):
+     pass
+ 
+@@ -59,7 +85,7 @@ COND_USES = {'z': FZ, 'nz': FZ, 'c': FC, 'nc': FC, 'be': FC | FZ, 'a': FC | FZ,
+              's': FS, 'ns': FS, 'o': FO, 'no': FO, 'p': FP, 'np': FP}
+ 
+ 
+-ALIAS = {'cdq': 'cwd', 'cwde': 'cbw', 'pushaw': 'pusha', 'popaw': 'popa', 'pushfw': 'pushf', 'popfw': 'popf', 'xlat': 'xlatb', 'retfw': 'retf', 'lcallw': 'lcall', 'ljmpw': 'ljmp'}
++ALIAS = {'cdq': 'cwd', 'cwde': 'cbw', 'pushaw': 'pusha', 'popaw': 'popa', 'pushal': 'pusha', 'popal': 'popa', 'pushfw': 'pushf', 'popfw': 'popf', 'xlat': 'xlatb', 'retfw': 'retf', 'lcallw': 'lcall', 'ljmpw': 'ljmp'}
+ 
+ 
+ class Insn:
+@@ -75,22 +101,20 @@ def flag_effect(ins):
+     """(uses, defs, kind) of one instruction. kind: lazy kind it produces for ZSOP, or None."""
+     n = ins.name; i = ins.i
+     sz = i.operands[0].size if i.operands else 2
+-    b8 = sz == 1
+-    if n in ('add', 'inc'): return (0, ALLF if n == 'add' else ZSOPA, K_ADD8 if b8 else K_ADD16)
+-    if n in ('sub', 'cmp', 'neg', 'dec'): return (0, ALLF if n != 'dec' else ZSOPA, K_SUB8 if b8 else K_SUB16)
+-    if n == 'adc': return (FC, ALLF, K_ADC8 if b8 else K_ADC16)
+-    if n == 'sbb': return (FC, ALLF, K_SBB8 if b8 else K_SBB16)
+-    if n in ('and', 'or', 'xor', 'test'): return (0, ALLF, K_LOG8 if b8 else K_LOG16)
++    if n in ('add', 'inc'): return (0, ALLF if n == 'add' else ZSOPA, ADD_KIND[sz])
++    if n in ('sub', 'cmp', 'neg', 'dec'): return (0, ALLF if n != 'dec' else ZSOPA, SUB_KIND[sz])
++    if n == 'adc': return (FC, ALLF, ADC_KIND[sz])
++    if n == 'sbb': return (FC, ALLF, SBB_KIND[sz])
++    if n in ('and', 'or', 'xor', 'test'): return (0, ALLF, LOG_KIND[sz])
+     if n in ('shl', 'sal', 'shr', 'sar'): return (ALLF if not isimm(i, 1) else 0, ALLF, K_MAT)   # count 0 keeps flags
+-    if n in ('rol', 'ror'): return ((FC | FO) if not isimm(i, 1) else 0, FC | FO, None)
+-    if n in ('rcl', 'rcr'): return (FC | (FO if not isimm(i, 1) else 0), FC | FO, None)
++    if n in ('rol', 'ror', 'rcl', 'rcr'): return (ALLF, ALLF, K_MAT)
+     if n in ('mul', 'imul'): return (0, ALLF, K_MAT)
+     if n in ('div', 'idiv'): return (0, 0, None)
+     if n in ('clc', 'stc'): return (0, FC, None)
+     if n == 'cmc': return (FC, FC, None)
+     if n in ('pushf', 'lahf'): return (ALLF, 0, None)
+     if n in ('popf', 'sahf'): return (0, ALLF, K_MAT)
+-    if n in ('scasb', 'scasw', 'cmpsb', 'cmpsw'): return (0, ALLF, K_SUB8 if n[-1] == 'b' else K_SUB16)
++    if n in ('scasb', 'scasw', 'scasd', 'cmpsb', 'cmpsw', 'cmpsd'): return (ALLF if ins.prefix[0] else 0, ALLF, K_MAT)
+     if n in ('loope', 'loopne'): return (FZ, 0, None)
+     if n.startswith('j') and n in COND_JCC: return (COND_USES[COND_JCC[n][0]], 0, None)
+     if n in ('daa', 'das', 'aaa', 'aas'): return (FC | FA_, ALLF, K_MAT)
+@@ -129,6 +153,15 @@ class FuncLifter:
+                     raise Unsupported('undecodable at %d:%04x' % (self.seg, a))
+                 ins = Insn(a, i); self.ins[a] = ins
+                 n = ins.name; nxt = a + i.size
++                if ins.prefix[1] in (0x64, 0x65):
++                    raise Unsupported('FS/GS segment override at %d:%04x' % (self.seg, a))
++                if ins.prefix[3] == 0x67 and n not in ADDRESS_STRING_OPS:
++                    if n not in ADDRESS_MEMORY_OPS or not any(op.type == X.X86_OP_MEM for op in i.operands):
++                        raise Unsupported('32-bit address in %s at %d:%04x' % (n, self.seg, a))
++                if ins.prefix[0] == 0xf0:
++                    raise Unsupported('LOCK prefix at %d:%04x' % (self.seg, a))
++                if ins.prefix[2] == 0x66 and n not in DWORD_OPS:
++                    raise Unsupported('32-bit %s at %d:%04x' % (n, self.seg, a))
+                 if n in ('ret', 'retf', 'iret', 'hlt'):
+                     ins.term = n; break
+                 if n in COND_JCC or n in ('jcxz', 'loop', 'loope', 'loopne'):
+@@ -315,95 +348,131 @@ class FuncLifter:
+         c.get(FK); c.get(FA); c.get(FB); c.get(FR); c.call(self.ctx.helper('zsopa'))
+         c.get(LC); c.op(W.I32_OR); c.i32(0x7002); c.op(W.I32_OR)
+ 
++    def get_word(self, index):
++        self.c.get(index)
++        self.c.i32(0xffff)
++        self.c.op(W.I32_AND)
++
++    def set_part(self, index, size, shift=0):
++        """Store the value atop the Wasm stack, preserving untouched register bits."""
++        c = self.c
++        if size != 4:
++            mask = MASK[size]
++            c.i32(mask); c.op(W.I32_AND)
++            if shift:
++                c.i32(shift); c.op(W.I32_SHL)
++            c.get(index); c.i32(~(mask << shift)); c.op(W.I32_AND); c.op(W.I32_OR)
++        c.set(index)
++
+     # --- memory operands
+     def seg_of(self, op):
+-        i = self.cur_i
+         if op.mem.segment:
+-            if op.mem.segment not in SREG: raise Unsupported('segment register fs/gs at %d:%04x' % (self.seg, self.cur_ins.a))
++            if op.mem.segment not in SREG:
++                raise Unsupported('segment register FS/GS at %d:%04x' % (self.seg, self.cur_ins.a))
+             return SREG[op.mem.segment]
+-        if op.mem.base == X.X86_REG_BP: return SS
++        if op.mem.base in (X.X86_REG_BP, X.X86_REG_EBP, X.X86_REG_ESP):
++            return SS
+         return DS
+ 
+     def ea(self, op):
+-        """Push the 16-bit effective address (masked)."""
+-        c = self.c; parts = 0
++        """Push the effective offset in the instruction's address width."""
++        c = self.c
++        wide = self.cur_ins.prefix[3] == 0x67
++        registers = R32 if wide else R16
++        parts = 0
+         if op.mem.base:
+-            c.get(R16[op.mem.base]); parts += 1
++            c.get(registers[op.mem.base]); parts += 1
+         if op.mem.index:
+-            c.get(R16[op.mem.index]); parts += 1
++            c.get(registers[op.mem.index]); parts += 1
++            if wide and op.mem.scale != 1:
++                c.i32(op.mem.scale); c.op(W.I32_MUL)
+             if parts == 2: c.op(W.I32_ADD)
+-        d = op.mem.disp & 0xFFFF
++        displacement = op.mem.disp & (0xffffffff if wide else 0xffff)
+         if parts == 0:
+-            c.i32(d); return
+-        if d:
+-            c.i32(d); c.op(W.I32_ADD)
+-        c.i32(0xFFFF); c.op(W.I32_AND)
++            c.i32(displacement)
++            return
++        if displacement:
++            c.i32(displacement); c.op(W.I32_ADD)
++        if not wide:
++            c.i32(0xffff); c.op(W.I32_AND)
+ 
+     def addr(self, op, plus=0):
+-        """Push linear address of a memory operand (+plus bytes, wrapping within the segment)."""
++        """Push selector base plus offset, using the instruction's address width."""
+         c = self.c
+         c.get(SBASE[self.seg_of(op)])
++        self.ea(op)
+         if plus:
+-            self.ea(op); c.i32(plus); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND)
+-        else:
+-            self.ea(op)
++            c.i32(plus); c.op(W.I32_ADD)
++            if self.cur_ins.prefix[3] != 0x67:
++                c.i32(0xffff); c.op(W.I32_AND)
+         c.op(W.I32_ADD)
+ 
+     def read(self, op, size=None):
+         c = self.c; size = size or op.size
+         if op.type == X.X86_OP_REG:
+             r = op.reg
+-            if r in R16: c.get(R16[r])
++            if r in R32: c.get(R32[r])
++            elif r in R16: self.get_word(R16[r])
+             elif r in R8:
+-                k, sh = R8[r]; c.get(k)
+-                if sh: c.i32(8); c.op(W.I32_SHR_U)
+-                else: c.i32(0xFF); c.op(W.I32_AND)
+-                if sh: pass
++                k, shift = R8[r]; c.get(k)
++                if shift: c.i32(shift); c.op(W.I32_SHR_U)
++                c.i32(0xff); c.op(W.I32_AND)
+             elif r in SREG: c.get(SREG[r])
+             else: raise Unsupported('reg %d' % r)
+         elif op.type == X.X86_OP_IMM:
+-            c.i32(op.imm & (0xFF if size == 1 else 0xFFFF))
+-        else:
++            c.i32(op.imm & MASK[size])
++        elif op.type == X.X86_OP_MEM:
+             self.addr(op)
+-            c.mem(W.I32_LOAD8_U if size == 1 else W.I32_LOAD16_U)
++            c.mem(LOAD[size])
++        else:
++            raise Unsupported('invalid read operand')
+ 
+     def write(self, op, valfn, size=None):
+         """valfn() pushes the value (already masked or not; masked here for registers)."""
+         c = self.c; size = size or op.size
+         if op.type == X.X86_OP_REG:
+             r = op.reg
+-            if r in R16:
+-                valfn(); c.i32(0xFFFF); c.op(W.I32_AND); c.set(R16[r])
++            if r in R32:
++                valfn(); self.set_part(R32[r], 4)
++            elif r in R16:
++                valfn(); self.set_part(R16[r], 2)
+             elif r in R8:
+-                k, sh = R8[r]
+-                c.get(k); c.i32(0x00FF if sh else 0xFF00); c.op(W.I32_AND)
+-                valfn(); c.i32(0xFF); c.op(W.I32_AND)
+-                if sh: c.i32(8); c.op(W.I32_SHL)
+-                c.op(W.I32_OR); c.set(k)
++                k, shift = R8[r]
++                valfn(); self.set_part(k, 1, shift)
+             elif r in SREG:
+                 s = SREG[r]
+-                valfn(); c.i32(0xFFFF); c.op(W.I32_AND); c.tee(s)
++                valfn(); c.i32(0xffff); c.op(W.I32_AND); c.tee(s)
+                 self.selbase(); c.set(SBASE[s])
+             else: raise Unsupported('write reg')
+-        else:
++        elif op.type == X.X86_OP_MEM:
+             self.addr(op); valfn()
+-            c.mem(W.I32_STORE8 if size == 1 else W.I32_STORE16)
++            c.mem(STORE[size])
++        else:
++            raise Unsupported('invalid write operand')
+ 
+     def selbase(self):
+         """selector on stack -> its linear base."""
+         c = self.c
+         c.i32(0xFFF8); c.op(W.I32_AND); c.i32(1); c.op(W.I32_SHR_U); c.mem(W.I32_LOAD, SELTAB)
+ 
+-    def push(self, valfn):
++    def check_stack_width(self, size):
++        if size == 4:
++            c = self.c
++            self.get_word(SP); c.i32(0xfffc); c.op(W.I32_GT_U); c.if_()
++            c.i32(0x11); c.call(self.ctx.helper('trap')); c.op(W.UNREACHABLE); c.end()
++
++    def push(self, valfn, size=2):
+         c = self.c
+-        c.get(SP); c.i32(2); c.op(W.I32_SUB); c.i32(0xFFFF); c.op(W.I32_AND); c.set(SP)
+-        c.get(SSB); c.get(SP); c.op(W.I32_ADD); valfn(); c.mem(W.I32_STORE16)
++        self.get_word(SP); c.i32(size); c.op(W.I32_SUB); self.set_part(SP, 2)
++        self.check_stack_width(size)
++        c.get(SSB); self.get_word(SP); c.op(W.I32_ADD); valfn(); c.mem(STORE[size])
+ 
+-    def pop(self):
+-        """push popped value on wasm stack"""
++    def pop(self, size=2):
++        """Push the popped value on the Wasm stack and advance 16-bit SP."""
+         c = self.c
+-        c.get(SSB); c.get(SP); c.op(W.I32_ADD); c.mem(W.I32_LOAD16_U)
+-        c.get(SP); c.i32(2); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND); c.set(SP)
++        self.check_stack_width(size)
++        c.get(SSB); self.get_word(SP); c.op(W.I32_ADD); c.mem(LOAD[size])
++        self.get_word(SP); c.i32(size); c.op(W.I32_ADD); self.set_part(SP, 2)
+ 
+     # --- flags
+     def set_lazy(self, ins, kind, a_fn, b_fn, r_local):
+@@ -421,7 +490,7 @@ class FuncLifter:
+         if which == 'c':
+             c.get(LC); return
+         ks = ins.kind_in
+-        if len(ks) == 1:
++        if len(ks) == 1 and not ks & DWORD_FLAGS:
+             k = next(iter(ks))
+             bits = 8 if k in (K_ADD8, K_SUB8, K_LOG8, K_SBB8, K_ADC8) else 16
+             msb = 0x80 if bits == 8 else 0x8000
+@@ -489,7 +558,7 @@ class FuncLifter:
+ 
+     def do_return(self, pop_bytes):
+         c = self.c
+-        c.get(SP); c.i32(pop_bytes); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND); c.set(SP)
++        self.get_word(SP); c.i32(pop_bytes); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(SP, 2)
+         if self.returns_flags: self.store_flags(c)
+         self.store_regs(c); c.op(W.RETURN)
+ 
+@@ -514,11 +583,22 @@ class FuncLifter:
+     def i_mov(self, ins, i, o):
+         self.write(o[0], lambda: self.read(o[1], o[0].size))
+ 
++    def i_movzx(self, ins, i, o):
++        self.write(o[0], lambda: self.read(o[1]))
++
++    def i_movsx(self, ins, i, o):
++        def signed_source():
++            self.read(o[1])
++            self.c.op(W.I32_EXTEND8_S if o[1].size == 1 else W.I32_EXTEND16_S)
++        self.write(o[0], signed_source)
++
+     def i_xchg(self, ins, i, o):
+         c = self.c; t = self.t()
+-        self.read(o[0]); c.set(t)
+-        self.write(o[0], lambda: self.read(o[1], o[0].size))
+-        self.write(o[1], lambda: c.get(t), o[0].size)
++        # Exchange memory first, before a register used in its address can change.
++        left, right = o if o[1].type != X.X86_OP_MEM else (o[1], o[0])
++        self.read(left); c.set(t)
++        self.write(left, lambda: self.read(right, left.size))
++        self.write(right, lambda: c.get(t), left.size)
+ 
+     def i_lea(self, ins, i, o):
+         self.write(o[0], lambda: self.ea(o[1]))
+@@ -535,36 +615,35 @@ class FuncLifter:
+     def i_lss(self, ins, i, o): self._lxs(i, o, SS)
+ 
+     def i_push(self, ins, i, o):
+-        c = self.c; op = o[0]
+-        if op.type == X.X86_OP_REG and op.reg == X.X86_REG_SP:
+-            t = self.t(); c.get(SP); c.set(t); self.push(lambda: c.get(t)); return
+-        if op.type == X.X86_OP_IMM:
+-            self.push(lambda: c.i32(op.imm & 0xFFFF)); return
+-        t = self.t(); self.read(op, 2); c.set(t); self.push(lambda: c.get(t))
++        c = self.c; t = self.t()
++        size = 4 if ins.prefix[2] == 0x66 else 2
++        self.read(o[0], size); c.set(t)
++        self.push(lambda: c.get(t), size)
+ 
+     def i_pop(self, ins, i, o):
+         c = self.c; t = self.t()
+-        self.pop(); c.set(t)
+-        op = o[0]
+-        if op.type == X.X86_OP_REG and op.reg == X.X86_REG_SP:
+-            c.get(t); c.set(SP); return
+-        self.write(op, lambda: c.get(t), 2)
++        size = 4 if ins.prefix[2] == 0x66 else 2
++        self.pop(size); c.set(t)
++        self.write(o[0], lambda: c.get(t), size)
+ 
+     def i_pusha(self, ins, i, o):
+-        c = self.c; t = self.t(); c.get(SP); c.set(t)
++        c = self.c; t = self.t()
++        size = 4 if ins.prefix[2] == 0x66 else 2
++        c.get(SP); c.set(t)
+         for r in (AX, CX, DX, BX):
+-            self.push(lambda r=r: c.get(r))
+-        self.push(lambda: c.get(t))
++            self.push(lambda r=r: c.get(r), size)
++        self.push(lambda: c.get(t), size)
+         for r in (BP, SI, DI):
+-            self.push(lambda r=r: c.get(r))
++            self.push(lambda r=r: c.get(r), size)
+ 
+     def i_popa(self, ins, i, o):
+         c = self.c
++        size = 4 if ins.prefix[2] == 0x66 else 2
+         for r in (DI, SI, BP):
+-            self.pop(); c.set(r)
+-        self.pop(); c.op(W.DROP)
++            self.pop(size); self.set_part(r, size)
++        self.pop(size); c.op(W.DROP)
+         for r in (BX, DX, CX, AX):
+-            self.pop(); c.set(r)
++            self.pop(size); self.set_part(r, size)
+ 
+     def i_pushf(self, ins, i, o):
+         c = self.c; t = self.t()
+@@ -578,29 +657,34 @@ class FuncLifter:
+ 
+     def i_lahf(self, ins, i, o):
+         c = self.c
+-        c.get(AX); c.i32(0xFF); c.op(W.I32_AND); self.flags_word(); c.i32(0xFF); c.op(W.I32_AND); c.i32(8); c.op(W.I32_SHL); c.op(W.I32_OR); c.set(AX)
++        self.get_word(AX); c.i32(0xFF); c.op(W.I32_AND); self.flags_word(); c.i32(0xFF); c.op(W.I32_AND); c.i32(8); c.op(W.I32_SHL); c.op(W.I32_OR); self.set_part(AX, 2)
+ 
+     def i_sahf(self, ins, i, o):
+         c = self.c
+-        c.get(AX); c.i32(8); c.op(W.I32_SHR_U); c.tee(FR); c.i32(1); c.op(W.I32_AND); c.set(LC); c.i32(K_MAT); c.set(FK)
++        self.get_word(AX); c.i32(8); c.op(W.I32_SHR_U); c.tee(FR); c.i32(1); c.op(W.I32_AND); c.set(LC); c.i32(K_MAT); c.set(FK)
+ 
+     def i_cbw(self, ins, i, o):
+-        c = self.c; c.get(AX); c.op(W.I32_EXTEND8_S); c.i32(0xFFFF); c.op(W.I32_AND); c.set(AX)
++        c = self.c
++        self.get_word(AX)
++        if ins.prefix[2] == 0x66: c.op(W.I32_EXTEND16_S); c.set(AX)
++        else: c.op(W.I32_EXTEND8_S); self.set_part(AX, 2)
+ 
+     def i_cwd(self, ins, i, o):
+-        c = self.c; c.get(AX); c.op(W.I32_EXTEND16_S); c.i32(16); c.op(W.I32_SHR_S); c.i32(0xFFFF); c.op(W.I32_AND); c.set(DX)
++        c = self.c
++        if ins.prefix[2] == 0x66: c.get(AX); c.i32(31); c.op(W.I32_SHR_S); c.set(DX)
++        else: self.get_word(AX); c.op(W.I32_EXTEND16_S); c.i32(16); c.op(W.I32_SHR_S); self.set_part(DX, 2)
+ 
+     def i_xlatb(self, ins, i, o):
+         c = self.c; s = DS
+         if ins.prefix[1]: s = {0x26: ES, 0x2e: CS, 0x36: SS, 0x3e: DS}[ins.prefix[1]]
+-        c.get(AX); c.i32(0xFF00); c.op(W.I32_AND)
+-        c.get(SBASE[s]); c.get(BX); c.get(AX); c.i32(0xFF); c.op(W.I32_AND); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND); c.op(W.I32_ADD)
+-        c.mem(W.I32_LOAD8_U); c.op(W.I32_OR); c.set(AX)
++        self.get_word(AX); c.i32(0xFF00); c.op(W.I32_AND)
++        c.get(SBASE[s]); self.get_word(BX); self.get_word(AX); c.i32(0xFF); c.op(W.I32_AND); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND); c.op(W.I32_ADD)
++        c.mem(W.I32_LOAD8_U); c.op(W.I32_OR); self.set_part(AX, 2)
+ 
+     # arithmetic
+-    def _arith(self, ins, o, op, kind_base, carry=None):
++    def _arith(self, ins, o, op, kinds, carry=None):
+         """op: W opcode on (a, b) as i32. carry: 'adc'|'sbb' adds/subtracts CF."""
+-        c = self.c; sz = o[0].size; mask = 0xFF if sz == 1 else 0xFFFF
++        c = self.c; sz = o[0].size; mask = MASK[sz]
+         ta, tb, tr = self.t(), self.t(), self.t()
+         self.read(o[0]); c.set(ta)
+         if len(o) > 1:
+@@ -613,45 +697,52 @@ class FuncLifter:
+         if carry: c.get(LC); c.op(W.I32_ADD if carry == 'adc' else W.I32_SUB)
+         c.set(tr)
+         if ins.live_out & FC and ins.defs & FC:
+-            if op == W.I32_ADD:
+-                c.get(tr); c.i32(8 if sz == 1 else 16); c.op(W.I32_SHR_U); c.i32(1); c.op(W.I32_AND); c.set(LC)
+-            elif op == W.I32_SUB:
+-                c.get(tr); c.i32(31); c.op(W.I32_SHR_U); c.set(LC)      # borrow: result negative as i32
+-        k = kind_base + (0 if sz == 1 else 1)
+-        if ins.name in ('inc', 'dec'): k = (K_ADD8 if ins.name == 'inc' else K_SUB8) + (0 if sz == 1 else 1)
+-        if carry == 'adc': k = K_ADC8 if sz == 1 else K_ADC16
+-        if carry == 'sbb': k = K_SBB8 if sz == 1 else K_SBB16
++            if sz == 4:
++                # Compare the wrapped result with the original operand. When
++                # carrying in, equality at the wrap boundary also carries.
++                if op == W.I32_ADD: c.get(tr); c.get(ta); c.op(W.I32_LT_U)
++                else: c.get(ta); c.get(tb); c.op(W.I32_LT_U)
++                if carry:
++                    c.get(tr if op == W.I32_ADD else ta)
++                    c.get(ta if op == W.I32_ADD else tb)
++                    c.op(W.I32_EQ); c.get(LC); c.op(W.I32_AND); c.op(W.I32_OR)
++                c.set(LC)
++            elif op == W.I32_ADD:
++                c.get(tr); c.i32(sz * 8); c.op(W.I32_SHR_U); c.i32(1); c.op(W.I32_AND); c.set(LC)
++            else:
++                c.get(tr); c.i32(31); c.op(W.I32_SHR_U); c.set(LC)
++        k = kinds[sz]
+         self.set_lazy(ins, k, lambda: c.get(ta), lambda: c.get(tb), tr)
+         if ins.name not in ('cmp',):
+             self.write(o[0], lambda: (c.get(tr), c.i32(mask), c.op(W.I32_AND)))
+ 
+-    def i_add(self, ins, i, o): self._arith(ins, o, W.I32_ADD, K_ADD8)
+-    def i_adc(self, ins, i, o): self._arith(ins, o, W.I32_ADD, K_ADD8, 'adc')
+-    def i_sub(self, ins, i, o): self._arith(ins, o, W.I32_SUB, K_SUB8)
+-    def i_sbb(self, ins, i, o): self._arith(ins, o, W.I32_SUB, K_SUB8, 'sbb')
+-    def i_cmp(self, ins, i, o): self._arith(ins, o, W.I32_SUB, K_SUB8)
+-    def i_inc(self, ins, i, o): self._arith(ins, o, W.I32_ADD, K_ADD8)
+-    def i_dec(self, ins, i, o): self._arith(ins, o, W.I32_SUB, K_SUB8)
++    def i_add(self, ins, i, o): self._arith(ins, o, W.I32_ADD, ADD_KIND)
++    def i_adc(self, ins, i, o): self._arith(ins, o, W.I32_ADD, ADC_KIND, 'adc')
++    def i_sub(self, ins, i, o): self._arith(ins, o, W.I32_SUB, SUB_KIND)
++    def i_sbb(self, ins, i, o): self._arith(ins, o, W.I32_SUB, SBB_KIND, 'sbb')
++    def i_cmp(self, ins, i, o): self._arith(ins, o, W.I32_SUB, SUB_KIND)
++    def i_inc(self, ins, i, o): self._arith(ins, o, W.I32_ADD, ADD_KIND)
++    def i_dec(self, ins, i, o): self._arith(ins, o, W.I32_SUB, SUB_KIND)
+ 
+     def i_neg(self, ins, i, o):
+-        c = self.c; sz = o[0].size; mask = 0xFF if sz == 1 else 0xFFFF
++        c = self.c; sz = o[0].size; mask = MASK[sz]
+         tb, tr, ta = self.t(), self.t(), self.t()
+         c.i32(0); c.set(ta)
+         self.read(o[0]); c.set(tb)
+         c.i32(0); c.get(tb); c.op(W.I32_SUB); c.set(tr)
+         if ins.live_out & FC:
+             c.get(tb); c.op(W.I32_EQZ); c.op(W.I32_EQZ); c.set(LC)
+-        self.set_lazy(ins, K_SUB8 if sz == 1 else K_SUB16, lambda: c.get(ta), lambda: c.get(tb), tr)
++        self.set_lazy(ins, SUB_KIND[sz], lambda: c.get(ta), lambda: c.get(tb), tr)
+         self.write(o[0], lambda: (c.get(tr), c.i32(mask), c.op(W.I32_AND)))
+ 
+     def _logic(self, ins, o, op, store=True):
+         c = self.c; sz = o[0].size; tr = self.t()
+         self.read(o[0])
+-        if o[1].type == X.X86_OP_IMM: c.i32(o[1].imm & (0xFF if sz == 1 else 0xFFFF))
++        if o[1].type == X.X86_OP_IMM: c.i32(o[1].imm & MASK[sz])
+         else: self.read(o[1], sz)
+         c.op(op); c.set(tr)
+         if ins.live_out & FC: c.i32(0); c.set(LC)
+-        self.set_lazy(ins, K_LOG8 if sz == 1 else K_LOG16, None, None, tr)
++        self.set_lazy(ins, LOG_KIND[sz], None, None, tr)
+         if store: self.write(o[0], lambda: c.get(tr))
+ 
+     def i_and(self, ins, i, o): self._logic(ins, o, W.I32_AND)
+@@ -660,9 +751,13 @@ class FuncLifter:
+     def i_test(self, ins, i, o): self._logic(ins, o, W.I32_AND, store=False)
+ 
+     def i_not(self, ins, i, o):
+-        c = self.c; mask = 0xFF if o[0].size == 1 else 0xFFFF
++        c = self.c; mask = MASK[o[0].size]
+         self.write(o[0], lambda: (self.read(o[0]), c.i32(mask), c.op(W.I32_XOR)))
+ 
++    def sign_extend(self, size):
++        if size != 4:
++            self.c.op(W.I32_EXTEND8_S if size == 1 else W.I32_EXTEND16_S)
++
+     def _count(self, o):
+         """push shift count (masked to 5 bits as on 286+)."""
+         c = self.c
+@@ -671,20 +766,26 @@ class FuncLifter:
+         else: self.read(o[1], 1); c.i32(31); c.op(W.I32_AND)
+ 
+     def _shift(self, ins, o, kind):
+-        c = self.c; sz = o[0].size; bits = 8 if sz == 1 else 16; mask = (1 << bits) - 1
++        c = self.c; sz = o[0].size; bits = sz * 8; mask = (1 << bits) - 1
+         tv, tn, tr = self.t(), self.t(), self.t()
+         self.read(o[0]); c.set(tv); self._count(o); c.set(tn)
+         dyn = not (len(o) < 2 or o[1].type == X.X86_OP_IMM)
+-        if dyn: c.get(tn); c.if_()
++        if dyn or (len(o) == 2 and (o[1].imm & 31) == 0):
++            if ins.live_out & ZSOPA:
++                self.flags_word(); c.set(FR); c.i32(K_MAT); c.set(FK)
++            if not dyn: return
++            c.get(tn); c.if_()
+         if kind == 'shl':
+             c.get(tv); c.get(tn); c.op(W.I32_SHL); c.set(tr)
+-            if ins.live_out & (FC | ZSOPA): c.get(tr); c.i32(bits); c.op(W.I32_SHR_U); c.i32(1); c.op(W.I32_AND); c.set(LC)
++            if ins.live_out & (FC | ZSOPA):
++                c.get(tv); c.i32(bits); c.get(tn); c.op(W.I32_SUB); c.op(W.I32_SHR_U)
++                c.i32(1); c.op(W.I32_AND); c.set(LC)
+         elif kind == 'shr':
+             c.get(tv); c.get(tn); c.op(W.I32_SHR_U); c.set(tr)
+             if ins.live_out & (FC | ZSOPA): c.get(tv); c.get(tn); c.i32(1); c.op(W.I32_SUB); c.op(W.I32_SHR_U); c.i32(1); c.op(W.I32_AND); c.set(LC)
+         else:  # sar
+-            c.get(tv); c.op(W.I32_EXTEND8_S if sz == 1 else W.I32_EXTEND16_S); c.get(tn); c.op(W.I32_SHR_S); c.set(tr)
+-            if ins.live_out & (FC | ZSOPA): c.get(tv); c.op(W.I32_EXTEND8_S if sz == 1 else W.I32_EXTEND16_S); c.get(tn); c.i32(1); c.op(W.I32_SUB); c.op(W.I32_SHR_S); c.i32(1); c.op(W.I32_AND); c.set(LC)
++            c.get(tv); self.sign_extend(sz); c.get(tn); c.op(W.I32_SHR_S); c.set(tr)
++            if ins.live_out & (FC | ZSOPA): c.get(tv); self.sign_extend(sz); c.get(tn); c.i32(1); c.op(W.I32_SUB); c.op(W.I32_SHR_S); c.i32(1); c.op(W.I32_AND); c.set(LC)
+         c.get(tr); c.i32(mask); c.op(W.I32_AND); c.set(tr)
+         if ins.live_out & ZSOPA:
+             # materialise Z S P from result; O: shl -> msb(r) xor CF, shr -> msb(original), sar -> 0
+@@ -706,32 +807,57 @@ class FuncLifter:
+     def i_sar(self, ins, i, o): self._shift(ins, o, 'sar')
+ 
+     def _rot(self, ins, o, kind):
+-        c = self.c; sz = o[0].size; bits = 8 if sz == 1 else 16; mask = (1 << bits) - 1
+-        tv, tn, tr = self.t(), self.t(), self.t()
+-        self.read(o[0]); c.set(tv); self._count(o); c.set(tn)
++        c = self.c; size = o[0].size; bits = size * 8; mask = MASK[size]
++        value, raw_count, count, carry = self.t(), self.t(), self.t(), self.t()
++        self.read(o[0]); c.set(value); self._count(o); c.set(raw_count)
++        if ins.live_out & ZSOPA:
++            self.flags_word(); c.set(FR); c.i32(K_MAT); c.set(FK)
++        c.get(raw_count); c.if_()
++        c.get(raw_count)
+         if kind in ('rcl', 'rcr'):
+-            # rotate through carry, one bit at a time (counts are small)
++            if size != 4: c.i32(bits + 1); c.op(W.I32_REM_U)
++            c.set(count)
+             c.block(); c.loop()
+-            c.get(tn); c.op(W.I32_EQZ); c.br_if(1)
++            c.get(count); c.op(W.I32_EQZ); c.br_if(1)
+             if kind == 'rcl':
+-                c.get(tv); c.i32(bits - 1); c.op(W.I32_SHR_U); c.i32(1); c.op(W.I32_AND); c.set(tr)
+-                c.get(tv); c.i32(1); c.op(W.I32_SHL); c.get(LC); c.op(W.I32_OR); c.i32(mask); c.op(W.I32_AND); c.set(tv)
++                c.get(value); c.i32(bits - 1); c.op(W.I32_SHR_U); c.set(carry)
++                c.get(value); c.i32(1); c.op(W.I32_SHL)
++                c.get(LC); c.op(W.I32_OR); c.i32(mask); c.op(W.I32_AND); c.set(value)
+             else:
+-                c.get(tv); c.i32(1); c.op(W.I32_AND); c.set(tr)
+-                c.get(tv); c.i32(1); c.op(W.I32_SHR_U); c.get(LC); c.i32(bits - 1); c.op(W.I32_SHL); c.op(W.I32_OR); c.set(tv)
+-            c.get(tr); c.set(LC)
+-            c.get(tn); c.i32(1); c.op(W.I32_SUB); c.set(tn); c.br(0)
++                c.get(value); c.i32(1); c.op(W.I32_AND); c.set(carry)
++                c.get(value); c.i32(1); c.op(W.I32_SHR_U)
++                c.get(LC); c.i32(bits - 1); c.op(W.I32_SHL, W.I32_OR); c.set(value)
++            c.get(carry); c.set(LC)
++            c.get(count); c.i32(1); c.op(W.I32_SUB); c.set(count); c.br(0)
+             c.end(); c.end()
+-            self.write(o[0], lambda: c.get(tv))
+-            return
+-        c.get(tn); c.i32(bits - 1); c.op(W.I32_AND); c.set(tn)
+-        if kind == 'rol':
+-            c.get(tv); c.get(tn); c.op(W.I32_SHL); c.get(tv); c.i32(bits); c.get(tn); c.op(W.I32_SUB); c.op(W.I32_SHR_U); c.op(W.I32_OR); c.i32(mask); c.op(W.I32_AND); c.set(tr)
+-            if ins.live_out & FC: c.get(tr); c.i32(1); c.op(W.I32_AND); c.set(LC)
+         else:
+-            c.get(tv); c.get(tn); c.op(W.I32_SHR_U); c.get(tv); c.i32(bits); c.get(tn); c.op(W.I32_SUB); c.op(W.I32_SHL); c.op(W.I32_OR); c.i32(mask); c.op(W.I32_AND); c.set(tr)
+-            if ins.live_out & FC: c.get(tr); c.i32(bits - 1); c.op(W.I32_SHR_U); c.set(LC)
+-        self.write(o[0], lambda: c.get(tr))
++            c.i32(bits - 1); c.op(W.I32_AND); c.set(count)
++            if size == 4:
++                c.get(value); c.get(count)
++                c.op(W.I32_ROTL if kind == 'rol' else W.I32_ROTR)
++            else:
++                op = W.I32_SHL if kind == 'rol' else W.I32_SHR_U
++                complement = W.I32_SHR_U if kind == 'rol' else W.I32_SHL
++                c.get(value); c.get(count); c.op(op)
++                c.get(value); c.i32(bits); c.get(count); c.op(W.I32_SUB, complement, W.I32_OR)
++                c.i32(mask); c.op(W.I32_AND)
++            c.set(value)
++            c.get(value)
++            if kind == 'rol': c.i32(1); c.op(W.I32_AND)
++            else: c.i32(bits - 1); c.op(W.I32_SHR_U)
++            c.set(LC)
++        if ins.live_out & FO:
++            c.get(raw_count); c.i32(1); c.op(W.I32_EQ); c.if_()
++            c.get(FR); c.i32(~0x800); c.op(W.I32_AND)
++            c.get(value); c.i32(bits - 1); c.op(W.I32_SHR_U)
++            if kind in ('rol', 'rcl'): c.get(LC)
++            else:
++                c.get(value); c.i32(bits - 2); c.op(W.I32_SHR_U)
++                c.i32(1); c.op(W.I32_AND)
++            c.op(W.I32_XOR); c.i32(11); c.op(W.I32_SHL, W.I32_OR); c.set(FR)
++            c.end()
++        self.write(o[0], lambda: c.get(value))
++        c.end()
+ 
+     def i_rol(self, ins, i, o): self._rot(ins, o, 'rol')
+     def i_ror(self, ins, i, o): self._rot(ins, o, 'ror')
+@@ -745,26 +871,47 @@ class FuncLifter:
+             sig_fn(); c.set(LC)
+             c.i32(K_MAT); c.set(FK); c.get(LC); c.i32(11); c.op(W.I32_SHL); c.set(FR)
+ 
++    def mul32(self, ins, operands, signed):
++        c = self.c
++        extend = W.I64_EXTEND_I32_S if signed else W.I64_EXTEND_I32_U
++        if len(operands) == 1: c.get(AX)
++        else: self.read(operands[-2])
++        c.op(extend); self.read(operands[-1], 4); c.op(extend)
++        c.op(W.I64_MUL); c.set(WIDE_VALUE)
++        if len(operands) == 1:
++            c.get(WIDE_VALUE); c.op(W.I32_WRAP_I64); c.set(AX)
++            c.get(WIDE_VALUE); c.i64(32); c.op(W.I64_SHR_U, W.I32_WRAP_I64); c.set(DX)
++        else:
++            self.write(operands[0], lambda: (c.get(WIDE_VALUE), c.op(W.I32_WRAP_I64)))
++        self._mulflags(ins, lambda: (c.get(WIDE_VALUE), c.op(W.I32_WRAP_I64, extend),
++                                    c.get(WIDE_VALUE), c.op(W.I64_NE)))
++
+     def i_mul(self, ins, i, o):
++        if o[0].size == 4:
++            self.mul32(ins, o, signed=False)
++            return
+         c = self.c; t = self.t()
+         if o[0].size == 1:
+-            c.get(AX); c.i32(0xFF); c.op(W.I32_AND); self.read(o[0]); c.op(W.I32_MUL); c.set(AX)
+-            self._mulflags(ins, lambda: (c.get(AX), c.i32(8), c.op(W.I32_SHR_U), c.op(W.I32_EQZ), c.op(W.I32_EQZ)))
++            self.get_word(AX); c.i32(0xFF); c.op(W.I32_AND); self.read(o[0]); c.op(W.I32_MUL); self.set_part(AX, 2)
++            self._mulflags(ins, lambda: (self.get_word(AX), c.i32(8), c.op(W.I32_SHR_U), c.op(W.I32_EQZ), c.op(W.I32_EQZ)))
+         else:
+-            c.get(AX); self.read(o[0]); c.op(W.I32_MUL); c.set(t)
+-            c.get(t); c.i32(0xFFFF); c.op(W.I32_AND); c.set(AX); c.get(t); c.i32(16); c.op(W.I32_SHR_U); c.set(DX)
+-            self._mulflags(ins, lambda: (c.get(DX), c.op(W.I32_EQZ), c.op(W.I32_EQZ)))
++            self.get_word(AX); self.read(o[0]); c.op(W.I32_MUL); c.set(t)
++            c.get(t); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(AX, 2); c.get(t); c.i32(16); c.op(W.I32_SHR_U); self.set_part(DX, 2)
++            self._mulflags(ins, lambda: (self.get_word(DX), c.op(W.I32_EQZ), c.op(W.I32_EQZ)))
+ 
+     def i_imul(self, ins, i, o):
++        if o[0].size == 4:
++            self.mul32(ins, o, signed=True)
++            return
+         c = self.c; t = self.t()
+         if len(o) == 1:
+             if o[0].size == 1:
+-                c.get(AX); c.op(W.I32_EXTEND8_S); self.read(o[0]); c.op(W.I32_EXTEND8_S); c.op(W.I32_MUL); c.tee(t)
+-                c.i32(0xFFFF); c.op(W.I32_AND); c.set(AX)
++                self.get_word(AX); c.op(W.I32_EXTEND8_S); self.read(o[0]); c.op(W.I32_EXTEND8_S); c.op(W.I32_MUL); c.tee(t)
++                c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(AX, 2)
+                 self._mulflags(ins, lambda: (c.get(t), c.op(W.I32_EXTEND8_S), c.get(t), c.op(W.I32_NE)))
+             else:
+-                c.get(AX); c.op(W.I32_EXTEND16_S); self.read(o[0]); c.op(W.I32_EXTEND16_S); c.op(W.I32_MUL); c.set(t)
+-                c.get(t); c.i32(0xFFFF); c.op(W.I32_AND); c.set(AX); c.get(t); c.i32(16); c.op(W.I32_SHR_U); c.i32(0xFFFF); c.op(W.I32_AND); c.set(DX)
++                self.get_word(AX); c.op(W.I32_EXTEND16_S); self.read(o[0]); c.op(W.I32_EXTEND16_S); c.op(W.I32_MUL); c.set(t)
++                c.get(t); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(AX, 2); c.get(t); c.i32(16); c.op(W.I32_SHR_U); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(DX, 2)
+                 self._mulflags(ins, lambda: (c.get(t), c.op(W.I32_EXTEND16_S), c.get(t), c.op(W.I32_NE)))
+             return
+         src = o[1] if len(o) == 2 else o[1]
+@@ -775,26 +922,46 @@ class FuncLifter:
+         self.write(o[0], lambda: c.get(t))
+         self._mulflags(ins, lambda: (c.get(t), c.op(W.I32_EXTEND16_S), c.get(t), c.op(W.I32_NE)))
+ 
++    def div32(self, operand, signed):
++        c = self.c
++        extend = W.I64_EXTEND_I32_S if signed else W.I64_EXTEND_I32_U
++        self.read(operand); c.op(extend); c.set(WIDE_DIVISOR)
++        c.get(WIDE_DIVISOR); c.op(W.I64_EQZ); c.if_()
++        c.i32(0); c.call(self.ctx.helper('int')); c.op(W.UNREACHABLE); c.end()
++        c.get(DX); c.op(W.I64_EXTEND_I32_U); c.i64(32); c.op(W.I64_SHL)
++        c.get(AX); c.op(W.I64_EXTEND_I32_U, W.I64_OR); c.set(WIDE_VALUE)
++        c.get(WIDE_VALUE); c.get(WIDE_DIVISOR)
++        c.op(W.I64_DIV_S if signed else W.I64_DIV_U); c.set(WIDE_RESULT)
++        c.get(WIDE_RESULT); c.op(W.I32_WRAP_I64, extend)
++        c.get(WIDE_RESULT); c.op(W.I64_NE); c.if_()
++        c.i32(0); c.call(self.ctx.helper('int')); c.op(W.UNREACHABLE); c.end()
++        c.get(WIDE_RESULT); c.op(W.I32_WRAP_I64); c.set(AX)
++        c.get(WIDE_VALUE); c.get(WIDE_DIVISOR)
++        c.op(W.I64_REM_S if signed else W.I64_REM_U, W.I32_WRAP_I64); c.set(DX)
++
+     def _div(self, ins, o, signed):
++        if o[0].size == 4:
++            self.div32(o[0], signed)
++            return
+         c = self.c; t, d = self.t(), self.t()
+         self.read(o[0]);
+         if signed: c.op(W.I32_EXTEND8_S if o[0].size == 1 else W.I32_EXTEND16_S)
+         c.set(d)
+         c.get(d); c.op(W.I32_EQZ); c.if_(); c.i32(0); c.call(self.ctx.helper('int')); c.end()
+         if o[0].size == 1:
+-            c.get(AX)
++            self.get_word(AX)
+             if signed: c.op(W.I32_EXTEND16_S)
+             c.set(t)
+             q = self.t(); r = self.t()
+             c.get(t); c.get(d); c.op(W.I32_DIV_S if signed else W.I32_DIV_U); c.set(q)
+             c.get(t); c.get(d); c.op(W.I32_REM_S if signed else W.I32_REM_U); c.set(r)
+-            c.get(q); c.i32(0xFF); c.op(W.I32_AND); c.get(r); c.i32(0xFF); c.op(W.I32_AND); c.i32(8); c.op(W.I32_SHL); c.op(W.I32_OR); c.set(AX)
++            c.get(q); c.i32(0xFF); c.op(W.I32_AND); c.get(r); c.i32(0xFF); c.op(W.I32_AND); c.i32(8); c.op(W.I32_SHL); c.op(W.I32_OR); self.set_part(AX, 2)
+         else:
+-            c.get(DX); c.i32(16); c.op(W.I32_SHL); c.get(AX); c.op(W.I32_OR); c.set(t)
++            self.get_word(DX); c.i32(16); c.op(W.I32_SHL); self.get_word(AX); c.op(W.I32_OR); c.set(t)
+             q = self.t(); r = self.t()
+             c.get(t); c.get(d); c.op(W.I32_DIV_S if signed else W.I32_DIV_U); c.set(q)
+             c.get(t); c.get(d); c.op(W.I32_REM_S if signed else W.I32_REM_U); c.set(r)
+-            c.get(q); c.i32(0xFFFF); c.op(W.I32_AND); c.set(AX); c.get(r); c.i32(0xFFFF); c.op(W.I32_AND); c.set(DX)
++            c.get(q); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(AX, 2); c.get(r); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(DX, 2)
+ 
+     def i_div(self, ins, i, o): self._div(ins, o, False)
+     def i_idiv(self, ins, i, o): self._div(ins, o, True)
+@@ -814,11 +981,11 @@ class FuncLifter:
+     def i_enter(self, ins, i, o):
+         c = self.c; size = o[0].imm & 0xFFFF; lvl = o[1].imm & 31
+         if lvl: raise Unsupported('enter level')
+-        self.push(lambda: c.get(BP)); c.get(SP); c.set(BP)
+-        if size: c.get(SP); c.i32(size); c.op(W.I32_SUB); c.i32(0xFFFF); c.op(W.I32_AND); c.set(SP)
++        self.push(lambda: self.get_word(BP)); self.get_word(SP); self.set_part(BP, 2)
++        if size: self.get_word(SP); c.i32(size); c.op(W.I32_SUB); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(SP, 2)
+ 
+     def i_leave(self, ins, i, o):
+-        c = self.c; c.get(BP); c.set(SP); self.pop(); c.set(BP)
++        c = self.c; self.get_word(BP); self.set_part(SP, 2); self.pop(); self.set_part(BP, 2)
+ 
+     # control flow
+     def i_jmp(self, ins, i, o):
+@@ -831,7 +998,7 @@ class FuncLifter:
+             # index = bx / 2 (the generated code scales bx before the jump)
+             n = len(tgts)
+             for _ in range(n + 1): c.block()
+-            c.get(BX); c.i32(1); c.op(W.I32_SHR_U)
++            self.get_word(BX); c.i32(1); c.op(W.I32_SHR_U)
+             c.br_table(list(range(n)), n)
+             for k in range(n):
+                 c.end()
+@@ -845,7 +1012,10 @@ class FuncLifter:
+             self.store_regs(c); c.i32(self.cs_sel); c.get(t); c.call(self.ctx.helper('callfar')); c.op(W.RETURN); return
+         if o[0].type == X.X86_OP_IMM:
+             tgt = o[0].imm & 0xFFFF
+-            if self.ins[tgt].block != self.cur + 1 or ins.a != self.blocks[self.cur][-1]:
++            target_block = self.ins[tgt].block
++            if tgt == ins.a + ins.size and target_block == self.cur:
++                return
++            if target_block != self.cur + 1 or ins.a != self.blocks[self.cur][-1]:
+                 self.goto(tgt)
+ 
+     def saved_return_slot(self):
+@@ -878,9 +1048,9 @@ class FuncLifter:
+         c = self.c
+         tgt = o[0].imm & 0xFFFF
+         if kind == 'jcxz':
+-            c.get(CX); c.op(W.I32_EQZ)
++            self.get_word(CX); c.op(W.I32_EQZ)
+         else:
+-            c.get(CX); c.i32(1); c.op(W.I32_SUB); c.i32(0xFFFF); c.op(W.I32_AND); c.tee(CX); c.op(W.I32_EQZ); c.op(W.I32_EQZ)
++            self.get_word(CX); c.i32(1); c.op(W.I32_SUB); c.i32(0xFFFF); c.op(W.I32_AND); self.set_part(CX, 2); self.get_word(CX); c.op(W.I32_EQZ); c.op(W.I32_EQZ)
+             if kind == 'loope': self.flag('z'); c.op(W.I32_AND)
+             if kind == 'loopne': self.flag('z'); c.op(W.I32_EQZ); c.op(W.I32_AND)
+         c.if_(); self.goto_depth_extra(tgt, 1); c.end()
+@@ -955,54 +1125,55 @@ class FuncLifter:
+         c = self.c
+         rep = ins.prefix[0] in (0xF3, 0xF2)
+         repne = ins.prefix[0] == 0xF2
++        wide = ins.prefix[3] == 0x67
++        address_size = 4 if wide else 2
++        pointer = c.get if wide else self.get_word
+         src_seg = DS
+         if ins.prefix[1]: src_seg = {0x26: ES, 0x2e: CS, 0x36: SS, 0x3e: DS}[ins.prefix[1]]
+         step = self.t(); ta, tb = self.t(), self.t()
+-        c.i32(0); c.mem(W.I32_LOAD, REG_DF); c.if_(); c.i32((-size) & 0xFFFF); c.set(step); c.else_(); c.i32(size); c.set(step); c.end()
+-        ld = W.I32_LOAD8_U if size == 1 else W.I32_LOAD16_U; st = W.I32_STORE8 if size == 1 else W.I32_STORE16
++        c.i32(0); c.mem(W.I32_LOAD, REG_DF); c.if_(); c.i32(-size); c.set(step); c.else_(); c.i32(size); c.set(step); c.end()
++        ld = LOAD[size]; st = STORE[size]
+         cmpk = kind in ('scas', 'cmps')
+         if rep:
++            if cmpk:
++                self.flags_word(); c.set(FR); c.i32(K_MAT); c.set(FK)
+             c.block(); c.loop()
+-            c.get(CX); c.op(W.I32_EQZ); c.br_if(1)
++            pointer(CX); c.op(W.I32_EQZ); c.br_if(1)
+         if kind == 'movs':
+-            c.get(ESB); c.get(DI); c.op(W.I32_ADD); c.get(SBASE[src_seg]); c.get(SI); c.op(W.I32_ADD); c.mem(ld); c.mem(st)
++            c.get(ESB); pointer(DI); c.op(W.I32_ADD); c.get(SBASE[src_seg]); pointer(SI); c.op(W.I32_ADD); c.mem(ld); c.mem(st)
+         elif kind == 'stos':
+-            c.get(ESB); c.get(DI); c.op(W.I32_ADD); c.get(AX)
++            c.get(ESB); pointer(DI); c.op(W.I32_ADD); c.get(AX)
+             if size == 1: c.i32(0xFF); c.op(W.I32_AND)
+             c.mem(st)
+         elif kind == 'lods':
+-            if size == 1:
+-                c.get(AX); c.i32(0xFF00); c.op(W.I32_AND); c.get(SBASE[src_seg]); c.get(SI); c.op(W.I32_ADD); c.mem(ld); c.op(W.I32_OR); c.set(AX)
+-            else:
+-                c.get(SBASE[src_seg]); c.get(SI); c.op(W.I32_ADD); c.mem(ld); c.set(AX)
++            c.get(SBASE[src_seg]); pointer(SI); c.op(W.I32_ADD); c.mem(ld)
++            self.set_part(AX, size)
+         elif kind == 'scas':
+-            c.get(AX)
+-            if size == 1: c.i32(0xFF); c.op(W.I32_AND)
+-            c.set(ta); c.get(ESB); c.get(DI); c.op(W.I32_ADD); c.mem(ld); c.set(tb)
++            c.get(AX); c.i32(MASK[size]); c.op(W.I32_AND)
++            c.set(ta); c.get(ESB); pointer(DI); c.op(W.I32_ADD); c.mem(ld); c.set(tb)
+         elif kind == 'cmps':
+-            c.get(SBASE[src_seg]); c.get(SI); c.op(W.I32_ADD); c.mem(ld); c.set(ta)
+-            c.get(ESB); c.get(DI); c.op(W.I32_ADD); c.mem(ld); c.set(tb)
++            c.get(SBASE[src_seg]); pointer(SI); c.op(W.I32_ADD); c.mem(ld); c.set(ta)
++            c.get(ESB); pointer(DI); c.op(W.I32_ADD); c.mem(ld); c.set(tb)
+         if kind in ('movs', 'lods', 'cmps'):
+-            c.get(SI); c.get(step); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND); c.set(SI)
++            pointer(SI); c.get(step); c.op(W.I32_ADD); self.set_part(SI, address_size)
+         if kind in ('movs', 'stos', 'scas', 'cmps'):
+-            c.get(DI); c.get(step); c.op(W.I32_ADD); c.i32(0xFFFF); c.op(W.I32_AND); c.set(DI)
++            pointer(DI); c.get(step); c.op(W.I32_ADD); self.set_part(DI, address_size)
+         if cmpk:
+-            c.i32(K_SUB8 if size == 1 else K_SUB16); c.set(FK); c.get(ta); c.set(FA); c.get(tb); c.set(FB)
+-            c.get(ta); c.get(tb); c.op(W.I32_SUB); c.tee(FR); c.i32(31); c.op(W.I32_SHR_U); c.set(LC)
++            # Materialize the new flags so zero-count REP can keep the old ones.
++            c.get(ta); c.get(tb); c.op(W.I32_LT_U); c.set(LC)
++            c.i32(SUB_KIND[size]); c.get(ta); c.get(tb)
++            c.get(ta); c.get(tb); c.op(W.I32_SUB); c.set(FR); c.get(FR)
++            c.call(self.ctx.helper('zsopa')); c.set(FR); c.i32(K_MAT); c.set(FK)
+         if rep:
+-            c.get(CX); c.i32(1); c.op(W.I32_SUB); c.i32(0xFFFF); c.op(W.I32_AND); c.set(CX)
++            pointer(CX); c.i32(1); c.op(W.I32_SUB); self.set_part(CX, address_size)
+             if cmpk:
+                 # repe: continue while equal; repne: while not equal
+-                c.get(FR); c.i32(0xFF if size == 1 else 0xFFFF); c.op(W.I32_AND); c.op(W.I32_EQZ)
++                c.get(FR); c.i32(0x40); c.op(W.I32_AND); c.op(W.I32_EQZ); c.op(W.I32_EQZ)
+                 if repne: c.op(W.I32_EQZ)
+                 c.br_if(0); c.br(1)
+             else:
+                 c.br(0)
+             c.end(); c.end()
+-        if cmpk:
+-            # flags of a rep with CX=0 stay unchanged; liveness treats as defined - fine for compiler output
+-            self.cur_ins.kind_in = frozenset([K_SUB8 if size == 1 else K_SUB16])
+-
+     def i_movsb(self, ins, i, o): self._str(ins, 'movs', 1)
+     def i_movsw(self, ins, i, o): self._str(ins, 'movs', 2)
+     def i_stosb(self, ins, i, o): self._str(ins, 'stos', 1)
+@@ -1014,6 +1185,12 @@ class FuncLifter:
+     def i_cmpsb(self, ins, i, o): self._str(ins, 'cmps', 1)
+     def i_cmpsw(self, ins, i, o): self._str(ins, 'cmps', 2)
+ 
++    def i_movsd(self, ins, i, o): self._str(ins, 'movs', 4)
++    def i_stosd(self, ins, i, o): self._str(ins, 'stos', 4)
++    def i_lodsd(self, ins, i, o): self._str(ins, 'lods', 4)
++    def i_scasd(self, ins, i, o): self._str(ins, 'scas', 4)
++    def i_cmpsd(self, ins, i, o): self._str(ins, 'cmps', 4)
++
+     # ---------- x87 ----------
+     def fpush(self, valfn):
+         c = self.c; valfn(); c.call(self.ctx.helper('fpush'))
+@@ -1151,7 +1328,7 @@ class FuncLifter:
+         self.c.call(self.ctx.helper('fxam'))
+     def i_fnstsw(self, ins, i, o):
+         c = self.c
+-        if o[0].type == X.X86_OP_REG: c.call(self.ctx.helper('fsw')); c.set(AX)
++        if o[0].type == X.X86_OP_REG: c.call(self.ctx.helper('fsw')); self.set_part(AX, 2)
+         else: self.write(o[0], lambda: c.call(self.ctx.helper('fsw')))
+     i_fstsw = i_fnstsw
+     def i_fnstcw(self, ins, i, o):

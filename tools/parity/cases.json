@@ -1,0 +1,284 @@
+[
+  {
+    "id": "world-and-character-tray",
+    "game": "castle",
+    "title": "Front room, Castle exterior, character tray and selection",
+    "browser": [
+      "castle-pick",
+      [
+        "audio",
+        20
+      ]
+    ],
+    "checks": [
+      [
+        "changed",
+        "front-room",
+        "exterior",
+        [
+          160,
+          95,
+          520,
+          425
+        ],
+        0.55
+      ],
+      [
+        "changed",
+        "exterior",
+        "tray",
+        [
+          48,
+          65,
+          123,
+          250
+        ],
+        0.35
+      ],
+      [
+        "changed",
+        "tray",
+        "selected",
+        [
+          54,
+          72,
+          95,
+          118
+        ],
+        0.05
+      ],
+      [
+        "audio",
+        0.002
+      ]
+    ],
+    "match": [
+      [
+        "front-room",
+        [
+          65,
+          51,
+          575,
+          431
+        ],
+        0.25
+      ],
+      [
+        "exterior",
+        [
+          124,
+          110,
+          622,
+          452
+        ],
+        0.2
+      ],
+      [
+        "selected",
+        [
+          45,
+          58,
+          125,
+          287
+        ],
+        0.3
+      ]
+    ],
+    "native": [
+      "native-castle-tray"
+    ]
+  },
+  {
+    "id": "world-and-character-tray",
+    "game": "isle",
+    "title": "Original intro, front room, beach, character tray and selection",
+    "browser": [
+      "isle-pick",
+      [
+        "audio",
+        20
+      ]
+    ],
+    "checks": [
+      [
+        "changed",
+        "front-room",
+        "beach",
+        [
+          160,
+          95,
+          520,
+          425
+        ],
+        0.55
+      ],
+      [
+        "changed",
+        "beach",
+        "tray",
+        [
+          50,
+          72,
+          120,
+          330
+        ],
+        0.35
+      ],
+      [
+        "changed",
+        "tray",
+        "selected",
+        [
+          61,
+          76,
+          110,
+          125
+        ],
+        0.05
+      ],
+      [
+        "audio",
+        0.002
+      ]
+    ],
+    "match": [
+      [
+        "front-room",
+        [
+          65,
+          51,
+          575,
+          431
+        ],
+        0.25
+      ],
+      [
+        "beach",
+        [
+          124,
+          110,
+          622,
+          452
+        ],
+        0.2
+      ],
+      [
+        "selected",
+        [
+          49,
+          60,
+          122,
+          285
+        ],
+        0.3
+      ]
+    ],
+    "native": [
+      "native-isle-tray"
+    ]
+  },
+  {
+    "id": "save-reopen",
+    "game": "isle",
+    "title": "Place a dragon, save slot 1 and restore after independent restart",
+    "retail": true,
+    "browser": [
+      "isle-save"
+    ],
+    "checks": [
+      [
+        "changed",
+        "selected",
+        "placed",
+        [
+          262,
+          200,
+          358,
+          326
+        ],
+        0.07
+      ],
+      [
+        "save",
+        "saved",
+        "restored"
+      ],
+      [
+        "stable",
+        "placed",
+        "restored",
+        [
+          210,
+          170,
+          389,
+          340
+        ],
+        0.11
+      ],
+      [
+        "changed",
+        "beach",
+        "restored",
+        [
+          262,
+          200,
+          358,
+          326
+        ],
+        0.07
+      ]
+    ]
+  },
+  {
+    "id": "save-reopen",
+    "game": "castle",
+    "title": "Place a dragon, save slot 1 and restore after independent restart",
+    "retail": true,
+    "browser": [
+      "castle-save"
+    ],
+    "checks": [
+      [
+        "changed",
+        "selected",
+        "placed",
+        [
+          264,
+          324,
+          367,
+          435
+        ],
+        0.06
+      ],
+      [
+        "save",
+        "saved",
+        "restored"
+      ],
+      [
+        "stable",
+        "placed",
+        "restored",
+        [
+          230,
+          308,
+          397,
+          445
+        ],
+        0.12
+      ],
+      [
+        "changed",
+        "exterior",
+        "restored",
+        [
+          264,
+          324,
+          367,
+          435
+        ],
+        0.06
+      ]
+    ]
+  }
+]

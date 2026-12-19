@@ -1,0 +1,132 @@
+import { createHash } from 'node:crypto';
+import {
+  constants, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, statSync, rmSync, writeFileSync,
+} from 'node:fs';
+import { dirname, extname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { codeForEdition, editions, mediaProfile, readJson } from './media-profile.mjs';
+import { stageVideo } from './browser-video.mjs';
+import { prepareMusic } from './browser-music.mjs';
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const [translationArg, runtimeArg, outArg, ...requested] = process.argv.slice(2);
+const translation = resolve(translationArg ?? resolve(root, 'work/translated'));
+const runtime = resolve(runtimeArg ?? resolve(root, 'work/runtime'));
+const out = resolve(outArg ?? resolve(root, 'work/browser-play'));
+const intake = resolve(process.env.MMB_INTAKE ?? resolve(root, 'work/intake'));
+const inventory = readJson(resolve(intake, 'media-inventory.json'));
+const available = requested.length ? requested : Object.keys(editions).filter(edition => {
+  const program = codeForEdition(edition);
+  return inventory[edition] && existsSync(resolve(translation, program, program + '.wasm'));
+});
+if (!available.length) throw new Error('No translated titles match the staged intake');
+const translator = readJson(resolve(translation, 'executables.json'));
+const host = readJson(resolve(runtime, 'provenance.json'));
+if (translator.robot_revision !== host.robot_revision) throw new Error('The translation and host revisions differ');
+if (existsSync(out)) throw new Error(`Choose a fresh browser output directory: ${out}`);
+
+mkdirSync(dirname(out), { recursive: true });
+const staging = mkdtempSync(join(dirname(out), 'stage-browser-'));
+const release = join(staging, 'release');
+const intermediate = join(staging, 'renditions');
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const digestFile = file => sha256(readFileSync(file));
+const fromRelease = path => '../../' + path;
+
+function stageRendition(item) {
+  const prior = join(intermediate, item.url);
+  const name = digestFile(prior) + extname(prior);
+  const directory = dirname(item.url);
+  const url = directory + '/' + name;
+  if (!existsSync(join(staging, url))) copyFileSync(prior, join(staging, url), constants.COPYFILE_FICLONE);
+  return { ...item, url: fromRelease(url) };
+}
+
+function hashTree(path) {
+  const files = readdirSync(path, { withFileTypes: true })
+    .sort((a, b) => a.name < b.name ? -1 : a.name === b.name ? 0 : 1);
+  return sha256(JSON.stringify(files.map(file => {
+    const absolute = join(path, file.name);
+    if (file.isDirectory()) return [file.name, hashTree(absolute)];
+    if (!file.isFile()) throw new Error('A browser build cannot include links or special files');
+    return [file.name, digestFile(absolute)];
+  })));
+}
+
+try {
+  cpSync(resolve(root, 'source'), release, { recursive: true });
+  cpSync(runtime, join(release, 'runtime'), { recursive: true });
+  for (const dir of ['media', 'wasm', 'versions']) mkdirSync(join(staging, dir));
+  mkdirSync(join(release, 'fonts'));
+  for (const family of ['sans', 'serif', 'mono']) {
+    const title = family[0].toUpperCase() + family.slice(1);
+    for (const weight of ['Regular', 'Bold']) {
+      const file = 'Liberation' + title + '-' + weight + '.ttf';
+      const source = '/usr/share/fonts/liberation-' + family + '-fonts/' + file;
+      if (existsSync(source)) copyFileSync(source, join(release, 'fonts', file));
+    }
+  }
+
+  const profiles = {};
+  const prepared = available.map(edition => {
+    const program = codeForEdition(edition);
+    const base = join(translation, program, program);
+    const meta = readJson(base + '.meta.json');
+    for (const patch of (meta.compiler_patches ?? []).filter(p => p.name !== 'robot-layout.patch')) {
+      if (!host.patches.some(runtimePatch => runtimePatch.sha256 === patch.sha256)) {
+        throw new Error(`Host and translator operand patches differ for ${edition}`);
+      }
+    }
+    return { base, meta, profile: mediaProfile(intake, inventory, edition, meta) };
+  });
+  const isMidi = name => name.endsWith('.MID');
+  for (const dir of ['music', 'video']) mkdirSync(join(staging, dir));
+  const midi = prepareMusic(root, intermediate, prepared.flatMap(({ profile: { localMedia } }) =>
+    [...localMedia].flatMap(([name, entry]) => isMidi(name) ? [entry] : [])));
+  for (const { base, meta, profile: { localMedia, ...profile } } of prepared) {
+    const index = {};
+    const movies = {};
+    const music = {};
+    for (const [guestPath, entry] of localMedia) {
+      const mediaName = 'media/' + entry.sha256;
+      const local = join(staging, mediaName);
+      if (!existsSync(local)) {
+        if (digestFile(entry.path) !== entry.sha256) throw new Error(`Game file differs from its inventory: ${guestPath}`);
+        copyFileSync(entry.path, local, constants.COPYFILE_FICLONE);
+      }
+      index[guestPath] = { size: entry.size, time: 0, url: fromRelease(mediaName) };
+      if (guestPath === 'D:\\RESOURCE.DAT') index[guestPath].chunkSize = 1024 * 1024;
+      if (guestPath.endsWith('.AVI')) {
+        const rendition = stageVideo(entry, intermediate, join(root, 'work/derived-video'));
+        movies[guestPath] = stageRendition({ ...rendition, size: statSync(join(intermediate, rendition.url)).size });
+      }
+      if (isMidi(guestPath)) music[guestPath] = stageRendition(midi.get(entry.sha256));
+    }
+    const wasm = 'wasm/' + meta.wasm_sha256 + '.wasm';
+    const metadata = 'wasm/' + digestFile(base + '.meta.json') + '.json';
+    if (!existsSync(join(staging, wasm))) {
+      if (digestFile(base + '.wasm') !== meta.wasm_sha256) throw new Error('Translated Wasm checksum differs from its manifest');
+      copyFileSync(base + '.wasm', join(staging, wasm));
+    }
+    if (!existsSync(join(staging, metadata))) copyFileSync(base + '.meta.json', join(staging, metadata));
+    profiles[profile.edition] = { ...profile, wasm: fromRelease(wasm), metadata: fromRelease(metadata), index, movies, music };
+  }
+  rmSync(intermediate, { recursive: true, force: true });
+  writeFileSync(join(release, 'games.json'), JSON.stringify(profiles));
+  const version = hashTree(release);
+  const prefix = 'versions/' + version + '/';
+  const template = readFileSync(join(release, 'index.html'), 'utf8');
+  if (!template.includes('href="style.css"') || !template.includes('src="player.js"') || !template.includes('href="third-party.txt"')) {
+    throw new Error('Browser launcher must identify its versioned stylesheet and module');
+  }
+  const launcher = template.replace('href="style.css"', 'href="' + prefix + 'style.css"')
+    .replace('src="player.js"', 'src="' + prefix + 'player.js"')
+    .replace('href="third-party.txt"', 'href="' + prefix + 'third-party.txt"');
+  renameSync(release, join(staging, prefix));
+  writeFileSync(join(staging, 'index.html'), launcher);
+  writeFileSync(join(staging, 'release.json'), JSON.stringify({ version, manifest: prefix + 'games.json' }) + '\n');
+  renameSync(staging, out);
+} finally {
+  rmSync(staging, { recursive: true, force: true });
+}
+console.log(out);

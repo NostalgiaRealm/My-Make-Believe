@@ -1,0 +1,97 @@
+{
+  "test_date": "2026-12-19",
+  "scope": "English PC retail, Chrome, short native play, audio and save/reopen",
+  "castle-en": {
+    "placed": "Dragon on the castle exterior path",
+    "save": "C:\\MMBC\\SAVE\\CASTLE00.MMB",
+    "save_bytes": 76449,
+    "reopened_after_browser_restart": true,
+    "evidence_directory": "work/castle-final-evidence",
+    "reopened_capture": "castle-en-reopened.png",
+    "save_log": "work/castle-final-evidence/save.log",
+    "reopen_log": "work/castle-final-evidence/reopen.log",
+    "wasm_sha256": "2d561db383095fab168e9eda73af1cd7ff8aa2b92dc888b77cc901019deb3a89"
+  },
+  "isle-en": {
+    "placed": "Dragon on the beach",
+    "save": "C:\\MMBTI\\SAVE\\ISLE00.MMB",
+    "save_bytes": 141191,
+    "reopened_after_browser_restart": true,
+    "save_log": "work/host/isle-save-final.log",
+    "reopen_log": "work/host/isle-restore-confirmed.log",
+    "reopened_capture": "work/host/isle-restore-confirmed/04.png",
+    "wasm_sha256": "5cb683ec628da26ea9a25d213384b231f7c0f6b0ff3d6435a9bc790e9c58d7a3"
+  },
+  "audio_and_intro": {
+    "scope": "Non-silent MIDI in Chrome, Isle movie completion, E, touch and simulated Western face button skip",
+    "evidence_directory": "work/multimedia"
+  },
+  "extended_parity_run": false,
+  "chrome_version": "159.0.8154.112",
+  "all_edition_launch_smoke": {
+    "log": "work/final-chrome-smoke.log",
+    "captures": "work/final-chrome-smoke",
+    "entries": [
+      {
+        "edition": "castle-en",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "isle-en",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "castle-nl",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "castle-es",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "castle-de",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "castle-pl-demo",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "isle-nl",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "isle-es",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "isle-de",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      },
+      {
+        "edition": "isle-pl-demo",
+        "state": "running",
+        "frame": "3",
+        "notice": ""
+      }
+    ]
+  }
+}

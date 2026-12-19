@@ -1,0 +1,30 @@
+[
+  {
+    "edition": "castle-en",
+    "wasmSha256": "ed38302b1f0546efcf7b8b4f199543549c10f9a78fda9cd8accc769159f2a3e2",
+    "blocks": 400,
+    "frames": 0,
+    "stop": "call to unknown far address 012f:76cc from 010f:02be"
+  },
+  {
+    "edition": "isle-en",
+    "wasmSha256": "8e005cd147216bbffe35026b6ac236c1260dd12585179ab4d15aeea17b797bb3",
+    "blocks": 19,
+    "frames": 0,
+    "stop": "trap 587 at SS:SP 0000:ffe6 ret 0147:1c80"
+  },
+  {
+    "edition": "castle-nl",
+    "wasmSha256": "130cb992496c8ae996d9f88802d3491f76effc1aa7de33a79597ad8b26cdc32a",
+    "blocks": 403,
+    "frames": 0,
+    "stop": "call to unknown far address 012f:8e84 from 010f:02be"
+  },
+  {
+    "edition": "castle-es",
+    "wasmSha256": "7c8db37add21758d982807edc2dc978f331cea2e767067fe01434fbb7f01e731",
+    "blocks": 403,
+    "frames": 0,
+    "stop": "call to unknown far address 012f:8e10 from 010f:02be"
+  }
+]

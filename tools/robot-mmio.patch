@@ -1,0 +1,125 @@
+diff --git a/source/host/mmio16.js b/source/host/mmio16.js
+new file mode 100644
+index 0000000..bbb4a7f
+--- /dev/null
++++ b/source/host/mmio16.js
+@@ -0,0 +1,99 @@
++// Win16 multimedia I/O for read-only file and memory streams. MMIOINFO16 and
++// MMCKINFO layouts follow the Windows 3.1 Multimedia Programmer's Reference.
++const MMSYSERR_INVALHANDLE = 5, MMSYSERR_INVALPARAM = 11;
++const MMIOERR_FILENOTFOUND = 257, MMIOERR_CANNOTOPEN = 259;
++const MMIOERR_CANNOTSEEK = 263, MMIOERR_CHUNKNOTFOUND = 265;
++const MEM = 0x204d454d, DOS = 0x20534f44, RIFF = 0x46464952, LIST = 0x5453494c;
++const FINDCHUNK = 0x10, FINDRIFF = 0x20, FINDLIST = 0x40;
++
++export function installMmio(m, sys) {
++  const H = m.handlers;
++  const streams = new Map();
++  let next = 1;
++
++  H['MMSYSTEM.mmioOpen'] = (filename, info, flags) => {
++    const fail = code => { if (info) m.wr16(info + 12, code); return 0; };
++    const fcc = info ? m.rd32(info + 4) : 0;
++    if ((flags & 3) || (info && m.rd32(info + 8))) return fail(MMIOERR_CANNOTOPEN);
++    let bytes;
++    if (fcc === MEM && info) {
++      const count = m.rd32(info + 16) | 0;
++      const buffer = m.rd32(info + 20);
++      if (count < 0 || !m.cpu.base(buffer >>> 16)) return fail(MMSYSERR_INVALPARAM);
++      const offset = m.lin(buffer);
++      if (offset + count > m.u8.length) return fail(MMSYSERR_INVALPARAM);
++      bytes = m.u8.subarray(offset, offset + count);
++    } else if (filename && (fcc === 0 || fcc === DOS)) {
++      bytes = sys.vfs.read(sys.vfs.norm(m.str(filename), m.dos.cwd));
++      if (!bytes) return fail(MMIOERR_FILENOTFOUND);
++    } else return fail(MMIOERR_CANNOTOPEN);
++    if (streams.size >= 0xffff) return fail(MMIOERR_CANNOTOPEN);
++    while (streams.has(next)) next = next % 0xffff + 1;
++    const handle = next;
++    next = next % 0xffff + 1;
++    streams.set(handle, { bytes, pos: 0, view: new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength) });
++    if (info) m.wr16(info + 12, 0);
++    return handle;
++  };
++
++  H['MMSYSTEM.mmioClose'] = handle => streams.delete(handle) ? 0 : MMSYSERR_INVALHANDLE;
++  H['MMSYSTEM.mmioRead'] = (handle, dst, size) => {
++    const stream = streams.get(handle);
++    if (!stream || (size | 0) < 0 || (!dst && size)) return -1;
++    const count = Math.max(0, Math.min(size, stream.bytes.length - stream.pos));
++    if (count) m.putBytes(dst, stream.bytes.subarray(stream.pos, stream.pos + count));
++    stream.pos += count;
++    return count;
++  };
++  H['MMSYSTEM.mmioSeek'] = (handle, offset, origin) => {
++    const stream = streams.get(handle);
++    if (!stream || origin > 2) return -1;
++    const pos = (offset | 0) + (origin === 2 ? stream.bytes.length : origin === 1 ? stream.pos : 0);
++    if (pos < 0 || pos > 0x7fffffff) return -1;
++    stream.pos = pos;
++    return pos;
++  };
++
++  H['MMSYSTEM.mmioDescend'] = (handle, chunk, parent, flags) => {
++    const stream = streams.get(handle);
++    if (!stream) return MMSYSERR_INVALHANDLE;
++    if (!chunk) return MMSYSERR_INVALPARAM;
++    const matchId = flags & FINDRIFF ? RIFF : flags & FINDLIST ? LIST
++      : flags & FINDCHUNK ? m.rd32(chunk) : 0;
++    const matchType = flags & (FINDRIFF | FINDLIST) ? m.rd32(chunk + 8) : 0;
++    const end = parent ? Math.min(stream.bytes.length, m.rd32(parent + 12) + m.rd32(parent + 4))
++      : stream.bytes.length;
++    const start = parent ? m.rd32(parent + 12) + 4 : 0;
++    for (let at = stream.pos; at >= start && at + 8 <= end;) {
++      const id = stream.view.getUint32(at, true);
++      const size = stream.view.getUint32(at + 4, true);
++      const data = at + 8;
++      if (size > end - data) break;
++      const container = id === RIFF || id === LIST;
++      if (container && size < 4) break;
++      const type = container ? stream.view.getUint32(data, true) : 0;
++      if ((!matchId || id === matchId) && (!matchType || type === matchType)) {
++        m.wr32(chunk, id);
++        m.wr32(chunk + 4, size);
++        m.wr32(chunk + 8, type);
++        m.wr32(chunk + 12, data);
++        m.wr32(chunk + 16, 0);
++        stream.pos = data + (container ? 4 : 0);
++        return 0;
++      }
++      at = data + size + (size & 1);
++    }
++    return MMIOERR_CHUNKNOTFOUND;
++  };
++
++  H['MMSYSTEM.mmioAscend'] = (handle, chunk) => {
++    const stream = streams.get(handle);
++    if (!stream) return MMSYSERR_INVALHANDLE;
++    if (!chunk || m.rd32(chunk + 16) & 0x10000000) return MMSYSERR_INVALPARAM; // MMIO_DIRTY
++    const size = m.rd32(chunk + 4);
++    const end = m.rd32(chunk + 12) + size + (size & 1);
++    if (end > stream.bytes.length) return MMIOERR_CANNOTSEEK;
++    stream.pos = end;
++    return 0;
++  };
++}
+diff --git a/source/host/system16.js b/source/host/system16.js
+index 440b852..258b4d9 100644
+--- a/source/host/system16.js
++++ b/source/host/system16.js
+@@ -4,6 +4,7 @@
+ import { Machine16, CP1252, toCP1252 } from './machine16.js';
+ import { Vfs } from './vfs16.js';
+ import { installKernel } from './kernel16.js';
++import { installMmio } from './mmio16.js';
+ import { Gdi } from './gdi16.js';
+ import { TextEngine } from './text16.js';
+ import { installUser } from './user16.js';
+@@ -82,6 +83,7 @@ export async function createSystem({ meta, api, module, io, nCmdShow = 1 }) {
+   sys.arrowCursor = () => { if (!arrow) arrow = m.handlers['USER.LoadCursor'](0, 0x7f00); return arrow; };
+ 
+   installKernel(m, sys);
++  installMmio(m, sys);
+   installUser(m, sys);
+   installGdi(m, sys);
+   installMenus(m, sys);

@@ -1,0 +1,325 @@
+{
+  "program": "castle-en",
+  "wasm_sha256": "ed38302b1f0546efcf7b8b4f199543549c10f9a78fda9cd8accc769159f2a3e2",
+  "functions": 876,
+  "lifted": 876,
+  "instructions": 27673,
+  "failed": [],
+  "wasm_bytes": 2826753,
+  "modules": 1,
+  "thunks": 250,
+  "boot": {
+    "edition": "castle-en",
+    "wasmSha256": "ed38302b1f0546efcf7b8b4f199543549c10f9a78fda9cd8accc769159f2a3e2",
+    "status": "stopped",
+    "reason": "call to unknown far address 012f:76cc from 010f:02be",
+    "guestLocation": "SS:SP 013f:f4a8 ret 010f:02be",
+    "nativeBlocks": 400,
+    "nativeTail": [
+      [
+        "MMBC",
+        2,
+        "02bc"
+      ],
+      [
+        "MMBC",
+        1,
+        "108c"
+      ],
+      [
+        "MMBC",
+        1,
+        "0ee6"
+      ],
+      [
+        "MMBC",
+        1,
+        "103a"
+      ],
+      [
+        "MMBC",
+        1,
+        "1082"
+      ],
+      [
+        "MMBC",
+        1,
+        "106a"
+      ],
+      [
+        "MMBC",
+        1,
+        "6300"
+      ],
+      [
+        "MMBC",
+        2,
+        "1680"
+      ],
+      [
+        "MMBC",
+        2,
+        "1656"
+      ],
+      [
+        "MMBC",
+        2,
+        "02ae"
+      ],
+      [
+        "MMBC",
+        2,
+        "02b2"
+      ],
+      [
+        "MMBC",
+        2,
+        "02bc"
+      ]
+    ],
+    "apiCalls": {
+      "KERNEL.91": 1,
+      "KERNEL.23": 1,
+      "KERNEL.3": 2,
+      "KERNEL.102": 3,
+      "KERNEL.30": 1,
+      "USER.5": 1,
+      "WIN87EM.1": 2,
+      "USER.66": 1,
+      "USER.179": 5,
+      "GDI.80": 2,
+      "GDI.91": 1,
+      "USER.68": 1,
+      "GDI.66": 5,
+      "USER.180": 4,
+      "USER.173": 2,
+      "KERNEL.15": 1,
+      "KERNEL.18": 1,
+      "KERNEL.20": 1
+    },
+    "apiTail": [
+      "USER.GetSysColor",
+      "USER.GetSysColor",
+      "GDI.CreateSolidBrush",
+      "GDI.CreateSolidBrush",
+      "GDI.CreateSolidBrush",
+      "USER.LoadCursor",
+      "USER.LoadCursor",
+      "KERNEL.GetVersion",
+      "USER.GetSystemMetrics",
+      "KERNEL.GlobalAlloc",
+      "KERNEL.GlobalLock",
+      "KERNEL.GlobalSize"
+    ],
+    "unimplementedImports": [
+      {
+        "import": "GDI.156",
+        "name": "GDI.156"
+      },
+      {
+        "import": "GDI.31",
+        "name": "GDI.31"
+      },
+      {
+        "import": "GDI.363",
+        "name": "GDI.363"
+      },
+      {
+        "import": "GDI.370",
+        "name": "GDI.370"
+      },
+      {
+        "import": "GDI.372",
+        "name": "GDI.372"
+      },
+      {
+        "import": "GDI.374",
+        "name": "GDI.374"
+      },
+      {
+        "import": "GDI.375",
+        "name": "GDI.375"
+      },
+      {
+        "import": "GDI.440",
+        "name": "GDI.440"
+      },
+      {
+        "import": "GDI.441",
+        "name": "GDI.441"
+      },
+      {
+        "import": "GDI.47",
+        "name": "GDI.47"
+      },
+      {
+        "import": "GDI.483",
+        "name": "GDI.483"
+      },
+      {
+        "import": "GDI.54",
+        "name": "GDI.54"
+      },
+      {
+        "import": "KERNEL.115",
+        "name": "KERNEL.115"
+      },
+      {
+        "import": "KERNEL.191",
+        "name": "KERNEL.191"
+      },
+      {
+        "import": "KERNEL.192",
+        "name": "KERNEL.192"
+      },
+      {
+        "import": "KERNEL.21",
+        "name": "KERNEL.21"
+      },
+      {
+        "import": "KERNEL.59",
+        "name": "KERNEL.59"
+      },
+      {
+        "import": "KERNEL.65",
+        "name": "KERNEL.65"
+      },
+      {
+        "import": "KERNEL.95",
+        "name": "KERNEL.95"
+      },
+      {
+        "import": "KERNEL.96",
+        "name": "KERNEL.96"
+      },
+      {
+        "import": "MMSYSTEM.1210",
+        "name": "MMSYSTEM.1210"
+      },
+      {
+        "import": "MMSYSTEM.1211",
+        "name": "MMSYSTEM.1211"
+      },
+      {
+        "import": "MMSYSTEM.1212",
+        "name": "MMSYSTEM.1212"
+      },
+      {
+        "import": "MMSYSTEM.1223",
+        "name": "MMSYSTEM.1223"
+      },
+      {
+        "import": "MMSYSTEM.1224",
+        "name": "MMSYSTEM.1224"
+      },
+      {
+        "import": "MMSYSTEM.204",
+        "name": "MMSYSTEM.204"
+      },
+      {
+        "import": "MMSYSTEM.205",
+        "name": "MMSYSTEM.205"
+      },
+      {
+        "import": "MMSYSTEM.208",
+        "name": "MMSYSTEM.208"
+      },
+      {
+        "import": "MMSYSTEM.404",
+        "name": "MMSYSTEM.404"
+      },
+      {
+        "import": "MMSYSTEM.405",
+        "name": "MMSYSTEM.405"
+      },
+      {
+        "import": "MMSYSTEM.406",
+        "name": "MMSYSTEM.406"
+      },
+      {
+        "import": "MMSYSTEM.407",
+        "name": "MMSYSTEM.407"
+      },
+      {
+        "import": "MMSYSTEM.408",
+        "name": "MMSYSTEM.408"
+      },
+      {
+        "import": "MMSYSTEM.411",
+        "name": "MMSYSTEM.411"
+      },
+      {
+        "import": "MMSYSTEM.504",
+        "name": "MMSYSTEM.504"
+      },
+      {
+        "import": "MMSYSTEM.505",
+        "name": "MMSYSTEM.505"
+      },
+      {
+        "import": "MMSYSTEM.506",
+        "name": "MMSYSTEM.506"
+      },
+      {
+        "import": "MMSYSTEM.507",
+        "name": "MMSYSTEM.507"
+      },
+      {
+        "import": "MMSYSTEM.508",
+        "name": "MMSYSTEM.508"
+      },
+      {
+        "import": "MMSYSTEM.509",
+        "name": "MMSYSTEM.509"
+      },
+      {
+        "import": "MMSYSTEM.511",
+        "name": "MMSYSTEM.511"
+      },
+      {
+        "import": "MMSYSTEM.702",
+        "name": "MMSYSTEM.702"
+      },
+      {
+        "import": "TOOLHELP.51",
+        "name": "TOOLHELP.51"
+      },
+      {
+        "import": "TOOLHELP.52",
+        "name": "TOOLHELP.52"
+      },
+      {
+        "import": "TOOLHELP.54",
+        "name": "TOOLHELP.54"
+      },
+      {
+        "import": "USER.13",
+        "name": "USER.13"
+      },
+      {
+        "import": "USER.70",
+        "name": "USER.70"
+      },
+      {
+        "import": "USER.75",
+        "name": "USER.75"
+      },
+      {
+        "import": "USER.79",
+        "name": "USER.79"
+      },
+      {
+        "import": "USER.80",
+        "name": "USER.80"
+      }
+    ],
+    "frames": 0,
+    "audioRequests": 0,
+    "windows": [
+      [
+        "#32769",
+        ""
+      ]
+    ]
+  }
+}

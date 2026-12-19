@@ -1,0 +1,121 @@
+name: Verify offline desktop candidates
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_tag:
+        description: Private release tag containing My-Make-Believe-browser-staging.zip
+        required: true
+        type: string
+      browser_sha256:
+        description: SHA-256 of the frozen browser staging ZIP
+        required: true
+        type: string
+      platform:
+        description: Native operating systems to verify
+        default: all
+        type: choice
+        options: [all, macos, windows, linux]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-candidates-${{ inputs.candidate_tag }}-${{ inputs.platform }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(inputs.platform == 'macos' && '{"include":[{"target":"macos-x64","runner":"macos-15-intel"},{"target":"macos-arm64","runner":"macos-15"}]}' || inputs.platform == 'windows' && '{"include":[{"target":"windows-x64","runner":"windows-2025"}]}' || inputs.platform == 'linux' && '{"include":[{"target":"linux-x64","runner":"ubuntu-24.04"}]}' || '{"include":[{"target":"macos-x64","runner":"macos-15-intel"},{"target":"macos-arm64","runner":"macos-15"},{"target":"windows-x64","runner":"windows-2025"},{"target":"linux-x64","runner":"ubuntu-24.04"}]}') }}
+    env:
+      DESKTOP_TARGET: ${{ matrix.target }}
+      CANDIDATE_TAG: ${{ inputs.candidate_tag }}
+      BROWSER_SHA256: ${{ inputs.browser_sha256 }}
+    steps:
+      - name: Check out the selected application revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+
+      - name: Download the private browser payload and verify its checksum
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          test "$(gh release view --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft -- "$CANDIDATE_TAG")" = true
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern My-Make-Believe-browser-staging.zip -- "$CANDIDATE_TAG"
+          python -I tools/verify-desktop-staging.py My-Make-Believe-browser-staging.zip candidate-site "$BROWSER_SHA256"
+
+      - name: Install native build and test dependencies
+        shell: bash
+        run: npm ci --prefix desktop --ignore-scripts
+
+      - name: Build the selected operating system's package
+        shell: bash
+        run: python -I tools/package-desktop.py --site candidate-site --target "$DESKTOP_TARGET" --out candidate-package
+
+      - name: Verify the shipped archive from a new extraction
+        shell: bash
+        run: |
+          export MMB_DESKTOP_DEPS="$GITHUB_WORKSPACE/desktop"
+          case "$DESKTOP_TARGET" in
+            macos-*)
+              ditto -x -k candidate-package/*.zip candidate-extracted
+              exe="candidate-extracted/My Make Believe/My Make Believe.app/Contents/MacOS/My Make Believe"
+              codesign --verify --deep --strict "candidate-extracted/My Make Believe/My Make Believe.app"
+              node tools/check-desktop.mjs "$exe" candidate-evidence
+              ;;
+            windows-*)
+              python -I -m zipfile -e candidate-package/*.zip candidate-extracted
+              exe="candidate-extracted/My Make Believe/My Make Believe.exe"
+              node tools/check-desktop.mjs "$exe" candidate-evidence
+              ;;
+            linux-*)
+              mkdir candidate-extracted
+              tar -xf candidate-package/*.tar.gz -C candidate-extracted
+              exe="candidate-extracted/My Make Believe/my-make-believe"
+              xvfb-run -a node tools/check-desktop.mjs "$exe" candidate-evidence
+              ;;
+          esac
+
+      - name: Retain launch evidence and integrity report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.target }}-verification
+          path: |
+            candidate-evidence/
+            candidate-package/*-integrity.json
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Attach the verified offline archive to the private draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          test "$(gh release view --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft -- "$CANDIDATE_TAG")" = true
+          shopt -s nullglob
+          archives=(candidate-package/*.zip candidate-package/*.tar.gz)
+          test "${#archives[@]}" -eq 1
+          filename="$(basename "${archives[0]}")"
+          asset="candidate-package/candidate-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$filename"
+          mv -- "${archives[0]}" "$asset"
+          gh release upload --repo "$GITHUB_REPOSITORY" -- "$CANDIDATE_TAG" "$asset"

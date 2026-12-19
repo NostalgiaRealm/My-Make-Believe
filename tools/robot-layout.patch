@@ -1,0 +1,12 @@
+diff --git a/tools/recomp/build.py b/tools/recomp/build.py
+--- a/tools/recomp/build.py
++++ b/tools/recomp/build.py
+@@ -207,7 +207,7 @@
+     tmap = bytearray(2 * max(4, 4 * len(prog.thunks)))
+     for k in range(len(prog.thunks)): struct.pack_into('<H', tmap, 8 * k, ctx.import_idx[k] + 1)
+     struct.pack_into('<I', cmt, (THUNK_SEL >> 3) * 4, cm_addr)
+     data.append((cm_addr, bytes(tmap))); cm_addr += len(tmap)
+-    assert cm_addr < 0x400000, 'code maps overflow'
++    assert cm_addr <= min(v['base'] for v in prog.segs.values()), 'code maps overlap image'
+     data.append((SELTAB, bytes(seltab))); data.append((CODEMAPTAB, bytes(cmt)))
+     data.append((FPU_CW, struct.pack('<I', 0x37F)))

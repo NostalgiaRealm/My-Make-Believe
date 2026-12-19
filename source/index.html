@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Make Believe</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="player.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>My Make Believe</h1>
+      <button id="leave" type="button" hidden>Back to games</button>
+    </header>
+    <div id="launcher">
+      <section><h2>Castle</h2><div id="castle" class="editions"></div></section>
+      <section><h2>Treasure Isle</h2><div id="isle" class="editions"></div></section>
+    </div>
+    <p id="status" role="status" hidden></p>
+    <button id="retry-download" type="button" hidden>Retry</button>
+    <div id="play" hidden>
+      <div id="stage">
+        <canvas tabindex="0" aria-label="Game screen"></canvas>
+      </div>
+      <div class="controls">
+        <button id="fullscreen" type="button">Fullscreen</button>
+      </div>
+    </div>
+    <footer><a href="third-party.txt">Third-party notices</a></footer>
+  </main>
+  <dialog id="print-preview" aria-labelledby="print-title">
+    <h2 id="print-title"></h2>
+    <div class="print-actions">
+      <button id="print-go" type="button"></button>
+      <button id="print-cancel" type="button"></button>
+    </div>
+    <div id="print-pages"></div>
+  </dialog>
+</body>
+</html>
