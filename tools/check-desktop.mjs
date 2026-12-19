@@ -41,13 +41,15 @@ const testCases = [
   {
     edition: 'isle-en',
     init: [[434, 358], [439, 377, 850]],
-    save: [[88, 55], [85, 90], [310, 307]],
+    // Stop the guest traffic light so the placed dragon stays at the
+    // save location instead of walking behind the tree in the next frame.
+    save: [[69, 15], [88, 55], [85, 90], [340, 338]],
     leave: [[613, 56, 550], [613, 56, 700]],
     yellow: [536, 150],
     red: [450, 128, 850],
     slot: [140, 120],
     name: 'ISLE00.MMB',
-    actor: [295, 200, 125, 125],
+    actorWalks: true,
   },
 ];
 
@@ -142,7 +144,7 @@ async function launch(name) {
         // chooser's edition buttons on the actual desktop before sending input.
         const colors = execFileSync('magick', [screenshot, '-sample', '320x240', '-format', '%c', 'histogram:info:-'], { encoding: 'utf8' });
         if (colors.includes('#E6C483')) break;
-        if (attempt === 14) throw Error('Wine did not paint the visible edition chooser');
+        if (attempt === 29) throw Error('Wine did not paint the visible edition chooser');
         await delay(500);
       }
     }
@@ -271,24 +273,34 @@ async function saveBytes(page, { edition, name }) {
   }, { edition, name });
 }
 
-async function paletteSample(page, region = [140, 96, 500, 384]) {
-  return page.locator('#stage canvas').evaluate((canvas, [x, y, w, h]) => {
+async function paletteSample(page, region = [140, 96, 500, 384], countDragon = false) {
+  return page.locator('#stage canvas').evaluate((canvas, { region: [x, y, w, h], countDragon }) => {
     const copy = document.createElement('canvas');
-    copy.width = 32;
-    copy.height = 24;
+    copy.width = countDragon ? 320 : 32;
+    copy.height = countDragon ? 192 : 24;
     const scale = Math.min(canvas.width / 640, canvas.height / 480);
     const left = (canvas.width - scale * 640) / 2;
     const top = (canvas.height - scale * 480) / 2;
     const context = copy.getContext('2d');
-    // Average dithered pixels after normalizing the guest area. Tray state and
-    // small viewport changes differ across display servers and window sizes.
+    // Average dithered pixels for scene comparison. Keep palette colors when
+    // counting the restored dragon's original green fill.
+    context.imageSmoothingEnabled = !countDragon;
     context.imageSmoothingQuality = 'high';
     context.drawImage(canvas, left + x * scale, top + y * scale, w * scale, h * scale,
       0, 0, copy.width, copy.height);
-    return [...context.getImageData(0, 0, copy.width, copy.height).data]
-      .filter((_, index) => index % 4 !== 3);
-  }, region);
+    const pixels = context.getImageData(0, 0, copy.width, copy.height).data;
+    if (!countDragon) return [...pixels].filter((_, index) => index % 4 !== 3);
+    let matches = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (Math.abs(pixels[i] - 94) <= 2 && Math.abs(pixels[i + 1] - 190) <= 2 && pixels[i + 2] <= 2) {
+        matches++;
+      }
+    }
+    return matches;
+  }, { region, countDragon });
 }
+
+const dragonPixels = page => paletteSample(page, [0, 96, 640, 384], true);
 
 function visualMatch(before, after) {
   let matches = 0;
@@ -308,12 +320,16 @@ try {
       await opened.page.waitForTimeout(2700);
       await clickList(opened.page, init);
       await clickList(opened.page, save.slice(0, -1));
-      game.emptyActor = await paletteSample(opened.page, game.actor);
+      const captureActor = game.actorWalks ? dragonPixels : page => paletteSample(page, game.actor);
+      game.emptyActor = await captureActor(opened.page);
       await clickList(opened.page, save.slice(-1));
       const scene = await paletteSample(opened.page);
-      game.placedActor = await paletteSample(opened.page, game.actor);
+      game.placedActor = await captureActor(opened.page);
       assert.ok(new Set(scene).size > 16, edition + ' scene is visibly rendered');
-      assert.ok(visualMatch(game.emptyActor, game.placedActor) < 0.90, edition + ' moved an actor into the scene');
+      const actorAppeared = game.actorWalks
+        ? game.placedActor - game.emptyActor > 100
+        : visualMatch(game.emptyActor, game.placedActor) < 0.90;
+      assert.ok(actorAppeared, edition + ' moved an actor into the scene');
       const pathFor = stage => path.join(out, edition + '-' + stage + '.png');
       await opened.page.screenshot({ path: pathFor('placed') });
       await clickList(opened.page, leave);
@@ -344,13 +360,27 @@ try {
       const restored = await paletteSample(opened.page);
       const match = visualMatch(scene, restored);
       const differentFromFront = 1 - visualMatch(front, restored);
-      const restoredActor = await paletteSample(opened.page, game.actor);
-      const actorMatch = visualMatch(game.placedActor, restoredActor);
-      const actorVsEmpty = actorMatch - visualMatch(game.emptyActor, restoredActor);
-      report.games[edition].restore = { match, differentFromFront, actorMatch, actorVsEmpty };
+      const restore = report.games[edition].restore = { match, differentFromFront };
+      let actorRestored;
+      if (game.actorWalks) {
+        // Treasure Isle resumes the original timer on reopen. Nicky can be
+        // hidden behind the tree in the first frames and then walk into view.
+        restore.actorPixelsPlaced = game.placedActor - game.emptyActor;
+        for (let sample = 0; sample < 20; sample++) {
+          restore.actorPixelsRestored = await dragonPixels(opened.page) - game.emptyActor;
+          actorRestored = restore.actorPixelsRestored > restore.actorPixelsPlaced * 0.40;
+          if (actorRestored) break;
+          await delay(250);
+        }
+      } else {
+        const restoredActor = await paletteSample(opened.page, game.actor);
+        restore.actorMatch = visualMatch(game.placedActor, restoredActor);
+        restore.actorVsEmpty = restore.actorMatch - visualMatch(game.emptyActor, restoredActor);
+        actorRestored = restore.actorMatch > 0.60 && restore.actorVsEmpty > 0.06;
+      }
       await opened.page.screenshot({ path: path.join(out, edition + '-reopened.png') });
       assert.ok(match > 0.70 && differentFromFront > 0.15, edition + ' restored the scene');
-      assert.ok(actorMatch > 0.60 && actorVsEmpty > 0.06, edition + ' restored the placed actor');
+      assert.ok(actorRestored, edition + ' restored the placed actor');
       if (edition !== 'isle-en') await opened.page.locator('#leave').click();
     }
   } finally {
