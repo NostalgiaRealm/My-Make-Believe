@@ -1,0 +1,79 @@
+diff --git a/source/host/gdi16.js b/source/host/gdi16.js
+--- a/source/host/gdi16.js
++++ b/source/host/gdi16.js
+@@ -365,9 +365,52 @@
+   }
+   setPixelDev(dc, x, y, color, rop2 = 13) {
+     const clip = this.clipOf(dc);
+-    if (!clip.contains(x, y)) return;
++    if (!clip.contains(x, y)) return false;
+     const i = y * dc.surf.w + x; dc.surf.bits[i] = rop2 === 13 ? color : rop2op(rop2, color, dc.surf.bits[i]);
+     if (dc.surf === this.screen) this.markDirty({ l: x, t: y, r: x + 1, b: y + 1 });
++    return true;
++  }
++  floodFillDev(dc, x, y, color, surfaceOnly) {
++    const surface = dc.surf, clip = this.clipOf(dc);
++    if (!clip.contains(x, y)) return false;
++    const { w, h, bits, bpp } = surface;
++    const deviceColor = this.devColor(dc, color);
++    const colorMatches = bpp === 1 || (color >>> 24) === 1
++      ? pixel => pixel === deviceColor
++      : pixel => this.rgbOfIndex(pixel) === this.rgbOfIndex(deviceColor);
++    if (colorMatches(bits[y * w + x]) !== surfaceOnly) return false;
++
++    // Keep an independent visited mask for patterned brushes and for fills
++    // that paint a pixel the same color as its original value.
++    const available = new Uint8Array(bits.length);
++    for (const rect of clip.rects) {
++      for (let row = rect.t; row < rect.b; row++) available.fill(1, row * w + rect.l, row * w + rect.r);
++    }
++    const matches = (column, row) => {
++      if (column < 0 || column >= w || row < 0 || row >= h) return false;
++      const offset = row * w + column;
++      return available[offset] && colorMatches(bits[offset]) === surfaceOnly;
++    };
++    const pending = [[x, y]];
++    while (pending.length) {
++      const [seed, row] = pending.pop();
++      if (!matches(seed, row)) continue;
++      let left = seed, right = seed + 1;
++      while (matches(left - 1, row)) left--;
++      while (matches(right, row)) right++;
++      available.fill(0, row * w + left, row * w + right);
++      this.patBltDev(dc, { l: left, t: row, r: right, b: row + 1 }, dc.brush, 0xf00021);
++      for (const adjacent of [row - 1, row + 1]) {
++        // Queue one seed per run that touches this span.
++        let inRun = false;
++        for (let column = left; column < right; column++) {
++          const eligible = matches(column, adjacent);
++          if (eligible && !inRun) pending.push([column, adjacent]);
++          inRun = eligible;
++        }
++      }
++    }
++    return true;
+   }
+   /** line in device coordinates with the DC's pen (end point excluded, as Windows) */
+   lineDev(dc, x0, y0, x1, y1) {
+diff --git a/source/host/gdiapi16.js b/source/host/gdiapi16.js
+--- a/source/host/gdiapi16.js
++++ b/source/host/gdiapi16.js
+@@ -388,6 +388,18 @@
+     if (!gdi.clipOf(dc).contains(dx, dy)) return 0xffffffff;
+     const v = dc.surf.bits[dy * dc.surf.w + dx];
+     return dc.surf.bpp === 1 ? (v ? 0xffffff : 0) : gdi.rgbOfIndex(v);
++  };
++  H['GDI.SetPixel'] = (h, x, y, color) => {
++    const dc = DC(h);
++    if (!dc) return 0xffffffff;
++    const pixel = gdi.devColor(dc, color);
++    if (!gdi.setPixelDev(dc, gdi.lx(dc, s16(x)), gdi.ly(dc, s16(y)), pixel)) return 0xffffffff;
++    return dc.surf.bpp === 1 ? (pixel ? 0xffffff : 0) : gdi.rgbOfIndex(pixel);
++  };
++  H['GDI.ExtFloodFill'] = (h, x, y, color, mode) => {
++    const dc = DC(h);
++    if (!dc || (mode !== 0 && mode !== 1)) return 0;
++    return Number(gdi.floodFillDev(dc, gdi.lx(dc, s16(x)), gdi.ly(dc, s16(y)), color, mode === 1));
+   };
+   H['GDI.GetNearestColor'] = (h, c) => { const dc = DC(h); return dc.surf.bpp === 1 ? (gdi.devColor(dc, c) ? 0xffffff : 0) : gdi.rgbOfIndex(gdi.devColor(dc, c)); };
+   H['USER.FillRect'] = (h, p, hbr) => {

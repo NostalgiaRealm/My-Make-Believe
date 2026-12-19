@@ -38,6 +38,8 @@ A later Castle replay changed the default renderer from GDI (`use_wing=NO`) to W
 
 An integrated repeat after the Treasure Map correction exercised 59 checked ranges. It passed the clean launch and independent save reopen, returning save update, active old worker, HTTP 429 and 503 recovery, and controlled retry after exhaustion. The report for `6ca43ed85554cdf1ea9006d1da28a3603b7da25ce1ee5d9b95f845a2ab93421b` is `work/hosting-check-integrated/report.json` with SHA-256 `3b6acec0c3a34125c3f25248cd4560be7302c68c0be583eaaf1231e0a9139633`.
 
+The final Castle callback update replayed generation `6ca43ed85554cdf1ea9006d1da28a3603b7da25ce1ee5d9b95f845a2ab93421b` to `cd9876fd13f7e3055d16508605f064ab59aa46fbaef56c25a7b2fcc4f3a4ea25` at the same HTTPS origin. Clean and returning saves, an open old worker and all four network fault cases passed again. The final report checked 59 ranged transfers and is `work/hosting-check-actors/report.json` with SHA-256 `823fea8090054f630df8f67093e3655e0b63046c3611ee4ed55b31f414bd94bf`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:

@@ -2,10 +2,30 @@ diff --git a/source/host/gdi16.js b/source/host/gdi16.js
 index 6858177..7b8cc02 100644
 --- a/source/host/gdi16.js
 +++ b/source/host/gdi16.js
-@@ -28,6 +28,51 @@ export const R = {
+@@ -28,6 +28,71 @@ export const R = {
  export class Rgn {
    constructor(rects = []) { this.rects = rects.filter(r => !R.empty(r)); }
    static rect(l, t, r, b) { return new Rgn([{ l, t, r, b }]); }
++  static ellipse(x1, y1, x2, y2) {
++    const rx = Math.abs(x2 - x1) / 2;
++    const ry = Math.abs(y2 - y1) / 2;
++    if (!rx || !ry) return new Rgn();
++    const cx = (x1 + x2) / 2;
++    const cy = (y1 + y2) / 2;
++    const rects = [];
++    // Store each pixel-center scanline as a half-open GDI span.
++    for (let y = Math.min(y1, y2); y < Math.max(y1, y2); y++) {
++      const dy = (y + 0.5 - cy) / ry;
++      const dx = rx * Math.sqrt(1 - dy * dy);
++      const l = Math.round(cx - dx);
++      const r = Math.round(cx + dx);
++      if (l === r) continue;
++      const previous = rects.at(-1);
++      if (previous?.l === l && previous.r === r && previous.b === y) previous.b++;
++      else rects.push({ l, t: y, r, b: y + 1 });
++    }
++    return new Rgn(rects);
++  }
 +  static polygon(points, winding) {
 +    if (points.length < 3) return new Rgn();
 +    const segments = [];
@@ -58,11 +78,13 @@ diff --git a/source/host/gdiapi16.js b/source/host/gdiapi16.js
 index 32dd1cd..9f89c12 100644
 --- a/source/host/gdiapi16.js
 +++ b/source/host/gdiapi16.js
-@@ -131,6 +131,42 @@ export function installGdi(m, sys) {
+@@ -131,6 +131,44 @@ export function installGdi(m, sys) {
      for (let i = 0; i < n; i++) entries.push([m.rd8(p + 4 + 4 * i), m.rd8(p + 5 + 4 * i), m.rd8(p + 6 + 4 * i), m.rd8(p + 7 + 4 * i)]);
      return gdi.createPalette(entries);
    };
 +  const region = h => { const object = gdi.get(h); return object?.type === OBJ_RGN ? object : null; };
++  H['GDI.CreateEllipticRgn'] = (l, t, r, b) =>
++    gdi.add({ type: OBJ_RGN, rgn: Rgn.ellipse(s16(l), s16(t), s16(r), s16(b)) });
 +  H['GDI.CreatePolygonRgn'] = (p, count, mode) => {
 +    if (!p || count < 0 || ![1, 2].includes(mode) || m.lin(p) + count * 4 > m.u8.length) return 0;
 +    const points = Array.from({ length: count }, (_, i) => [m.rd16s(p + 4 * i), m.rd16s(p + 4 * i + 2)]);
