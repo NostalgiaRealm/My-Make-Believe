@@ -3470,26 +3470,6 @@
 "rejected": [
 {
 "seg": 1,
-"off": 2,
-"reason": "inside_known_code",
-"evidence": [
-"codedata_farptr:1:0cb4",
-"codedata_farptr:1:0cc2",
-"codedata_farptr:1:0cd7"
-]
-},
-{
-"seg": 1,
-"off": 8,
-"reason": "inside_known_code",
-"evidence": [
-"codedata_farptr:1:0ce5",
-"codedata_farptr:1:0cf3",
-"codedata_farptr:1:0d08"
-]
-},
-{
-"seg": 1,
 "off": 583,
 "reason": "inside_known_code",
 "evidence": [
@@ -3516,6 +3496,33 @@
 "reason": "not application code (sldt) at 1c45",
 "evidence": [
 "data_farptr:5:028c"
+]
+},
+{
+"seg": 1,
+"off": 11132,
+"reason": "invalid instruction at 2b7c",
+"evidence": [
+"split_farptr:1:0cc4",
+"split_farptr:1:0cf5"
+]
+},
+{
+"seg": 1,
+"off": 11152,
+"reason": "invalid instruction at 2b90",
+"evidence": [
+"split_farptr:1:0cd9",
+"split_farptr:1:0d0a"
+]
+},
+{
+"seg": 1,
+"off": 11172,
+"reason": "invalid instruction at 2ba4",
+"evidence": [
+"split_farptr:1:0cb6",
+"split_farptr:1:0ce7"
 ]
 },
 {

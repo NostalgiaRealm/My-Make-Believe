@@ -60271,7 +60271,317 @@ switchD_1018:6ce5::caseD_30:
 1018:96c7  5f                   POP DI
 1018:96c8  c9                   LEAVE
 1018:96c9  cb                   RETF
-; undefined 774 bytes at 1018:96ca
+
+; ==== FUNCTION FUN_1018_96ca entry=1018:96ca sig=undefined __cdecl16far FUN_1018_96ca(void)
+1018:96ca  cb                   RETF
+; undefined 1 bytes at 1018:96cb
+
+; ==== FUNCTION FUN_1018_96cc entry=1018:96cc sig=undefined __cdecl16far FUN_1018_96cc(undefined4 param_1, undefined4 param_2)
+1018:96cc  55                   PUSH BP
+1018:96cd  8bec                 MOV BP,SP
+1018:96cf  57                   PUSH DI
+1018:96d0  56                   PUSH SI
+1018:96d1  666a00               PUSH 0x0
+1018:96d4  c45e06               LES BX,[BP + 0x6]
+1018:96d7  26ff7740             PUSH word ptr ES:[BX + 0x40]
+1018:96db  26ff7758             PUSH word ptr ES:[BX + 0x58]
+1018:96df  66ff760a             PUSH dword ptr [BP + 0xa]
+1018:96e3  9a4e291010           CALLF 0x1010:294e
+1018:96e8  0bc0                 OR AX,AX
+1018:96ea  747b                 JZ 0x1018:9767
+1018:96ec  c45e0a               LES BX,[BP + 0xa]
+1018:96ef  26837f2e11           CMP word ptr ES:[BX + 0x2e],0x11
+1018:96f4  7d10                 JGE 0x1018:9706
+1018:96f6  66ff7606             PUSH dword ptr [BP + 0x6]
+1018:96fa  06                   PUSH ES
+1018:96fb  53                   PUSH BX
+1018:96fc  9afc2f1010           CALLF 0x1010:2ffc
+1018:9701  8bf8                 MOV DI,AX
+1018:9703  eb03                 JMP 0x1018:9708
+; undefined 1 bytes at 1018:9705
+1018:9706  33ff                 XOR DI,DI
+1018:9708  c45e06               LES BX,[BP + 0x6]
+1018:970b  26837f2e11           CMP word ptr ES:[BX + 0x2e],0x11
+1018:9710  7d10                 JGE 0x1018:9722
+1018:9712  66ff760a             PUSH dword ptr [BP + 0xa]
+1018:9716  06                   PUSH ES
+1018:9717  53                   PUSH BX
+1018:9718  9afc2f1010           CALLF 0x1010:2ffc
+1018:971d  8bf0                 MOV SI,AX
+1018:971f  eb03                 JMP 0x1018:9724
+; undefined 1 bytes at 1018:9721
+1018:9722  33f6                 XOR SI,SI
+1018:9724  0bf6                 OR SI,SI
+1018:9726  7504                 JNZ 0x1018:972c
+1018:9728  0bff                 OR DI,DI
+1018:972a  743b                 JZ 0x1018:9767
+1018:972c  66ff7606             PUSH dword ptr [BP + 0x6]
+1018:9730  9a84081010           CALLF 0x1010:0884
+1018:9735  0bc0                 OR AX,AX
+1018:9737  752e                 JNZ 0x1018:9767
+1018:9739  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:973c  8b5e06               MOV BX,word ptr [BP + 0x6]
+1018:973f  26837f2464           CMP word ptr ES:[BX + 0x24],0x64
+1018:9744  7507                 JNZ 0x1018:974d
+1018:9746  26837f2664           CMP word ptr ES:[BX + 0x26],0x64
+1018:974b  740d                 JZ 0x1018:975a
+1018:974d  666864006400         PUSH 0x640064
+1018:9753  06                   PUSH ES
+1018:9754  53                   PUSH BX
+1018:9755  9af6381010           CALLF 0x1010:38f6
+1018:975a  66ff760a             PUSH dword ptr [BP + 0xa]
+1018:975e  66ff7606             PUSH dword ptr [BP + 0x6]
+1018:9762  9af4341010           CALLF 0x1010:34f4
+1018:9767  5e                   POP SI
+1018:9768  5f                   POP DI
+1018:9769  c9                   LEAVE
+1018:976a  cb                   RETF
+; undefined 1 bytes at 1018:976b
+
+; ==== FUNCTION FUN_1018_976c entry=1018:976c sig=undefined __cdecl16far FUN_1018_976c(int param_1, undefined2 param_2, int param_3, undefined2 param_4)
+1018:976c  c8040000             ENTER 0x4,0x0
+1018:9770  57                   PUSH DI
+1018:9771  56                   PUSH SI
+1018:9772  8b7e0a               MOV DI,word ptr [BP + 0xa]
+1018:9775  8b7606               MOV SI,word ptr [BP + 0x6]
+1018:9778  666a00               PUSH 0x0
+1018:977b  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:977e  26ff7440             PUSH word ptr ES:[SI + 0x40]
+1018:9782  26ff7458             PUSH word ptr ES:[SI + 0x58]
+1018:9786  ff760c               PUSH word ptr [BP + 0xc]
+1018:9789  57                   PUSH DI
+1018:978a  9a4e291010           CALLF 0x1010:294e
+1018:978f  0bc0                 OR AX,AX
+1018:9791  747e                 JZ 0x1018:9811
+1018:9793  8e460c               MOV ES,word ptr [BP + 0xc]
+1018:9796  26837d2e11           CMP word ptr ES:[DI + 0x2e],0x11
+1018:979b  7d11                 JGE 0x1018:97ae
+1018:979d  ff7608               PUSH word ptr [BP + 0x8]
+1018:97a0  56                   PUSH SI
+1018:97a1  06                   PUSH ES
+1018:97a2  57                   PUSH DI
+1018:97a3  9afc2f1010           CALLF 0x1010:2ffc
+1018:97a8  8946fe               MOV word ptr [BP + -0x2],AX
+1018:97ab  eb06                 JMP 0x1018:97b3
+; undefined 1 bytes at 1018:97ad
+1018:97ae  c746fe0000           MOV word ptr [BP + -0x2],0x0
+1018:97b3  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:97b6  26837c2e11           CMP word ptr ES:[SI + 0x2e],0x11
+1018:97bb  7d0f                 JGE 0x1018:97cc
+1018:97bd  ff760c               PUSH word ptr [BP + 0xc]
+1018:97c0  57                   PUSH DI
+1018:97c1  06                   PUSH ES
+1018:97c2  56                   PUSH SI
+1018:97c3  9afc2f1010           CALLF 0x1010:2ffc
+1018:97c8  8bd0                 MOV DX,AX
+1018:97ca  eb02                 JMP 0x1018:97ce
+1018:97cc  33d2                 XOR DX,DX
+1018:97ce  0bd2                 OR DX,DX
+1018:97d0  7505                 JNZ 0x1018:97d7
+1018:97d2  3956fe               CMP word ptr [BP + -0x2],DX
+1018:97d5  743a                 JZ 0x1018:9811
+1018:97d7  ff7608               PUSH word ptr [BP + 0x8]
+1018:97da  56                   PUSH SI
+1018:97db  9a84081010           CALLF 0x1010:0884
+1018:97e0  0bc0                 OR AX,AX
+1018:97e2  740e                 JZ 0x1018:97f2
+1018:97e4  ff7608               PUSH word ptr [BP + 0x8]
+1018:97e7  56                   PUSH SI
+1018:97e8  9a84081010           CALLF 0x1010:0884
+1018:97ed  3d0300               CMP AX,0x3
+1018:97f0  751f                 JNZ 0x1018:9811
+1018:97f2  8e460c               MOV ES,word ptr [BP + 0xc]
+1018:97f5  26837d4601           CMP word ptr ES:[DI + 0x46],0x1
+1018:97fa  7515                 JNZ 0x1018:9811
+1018:97fc  6a02                 PUSH 0x2
+1018:97fe  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:9801  6626ff7468           PUSH dword ptr ES:[SI + 0x68]
+1018:9806  26c45c68             LES BX,ES:[SI + 0x68]
+1018:980a  26c41f               LES BX,ES:[BX]
+1018:980d  26ff5f20             CALLF [BX + 0x20]
+1018:9811  5e                   POP SI
+1018:9812  5f                   POP DI
+1018:9813  c9                   LEAVE
+1018:9814  cb                   RETF
+; undefined 1 bytes at 1018:9815
+
+; ==== FUNCTION FUN_1018_9816 entry=1018:9816 sig=undefined __cdecl16far FUN_1018_9816(int param_1, undefined2 param_2, int param_3, undefined2 param_4)
+1018:9816  c8040000             ENTER 0x4,0x0
+1018:981a  57                   PUSH DI
+1018:981b  56                   PUSH SI
+1018:981c  8b7e0a               MOV DI,word ptr [BP + 0xa]
+1018:981f  8b7606               MOV SI,word ptr [BP + 0x6]
+1018:9822  666a00               PUSH 0x0
+1018:9825  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:9828  26ff7440             PUSH word ptr ES:[SI + 0x40]
+1018:982c  26ff7458             PUSH word ptr ES:[SI + 0x58]
+1018:9830  ff760c               PUSH word ptr [BP + 0xc]
+1018:9833  57                   PUSH DI
+1018:9834  9a4e291010           CALLF 0x1010:294e
+1018:9839  0bc0                 OR AX,AX
+1018:983b  747c                 JZ 0x1018:98b9
+1018:983d  8e460c               MOV ES,word ptr [BP + 0xc]
+1018:9840  26837d2e11           CMP word ptr ES:[DI + 0x2e],0x11
+1018:9845  7d11                 JGE 0x1018:9858
+1018:9847  ff7608               PUSH word ptr [BP + 0x8]
+1018:984a  56                   PUSH SI
+1018:984b  06                   PUSH ES
+1018:984c  57                   PUSH DI
+1018:984d  9afc2f1010           CALLF 0x1010:2ffc
+1018:9852  8946fe               MOV word ptr [BP + -0x2],AX
+1018:9855  eb06                 JMP 0x1018:985d
+; undefined 1 bytes at 1018:9857
+1018:9858  c746fe0000           MOV word ptr [BP + -0x2],0x0
+1018:985d  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:9860  26837c2e11           CMP word ptr ES:[SI + 0x2e],0x11
+1018:9865  7d0f                 JGE 0x1018:9876
+1018:9867  ff760c               PUSH word ptr [BP + 0xc]
+1018:986a  57                   PUSH DI
+1018:986b  06                   PUSH ES
+1018:986c  56                   PUSH SI
+1018:986d  9afc2f1010           CALLF 0x1010:2ffc
+1018:9872  8bd0                 MOV DX,AX
+1018:9874  eb02                 JMP 0x1018:9878
+1018:9876  33d2                 XOR DX,DX
+1018:9878  0bd2                 OR DX,DX
+1018:987a  7505                 JNZ 0x1018:9881
+1018:987c  3956fe               CMP word ptr [BP + -0x2],DX
+1018:987f  7438                 JZ 0x1018:98b9
+1018:9881  ff7608               PUSH word ptr [BP + 0x8]
+1018:9884  56                   PUSH SI
+1018:9885  9a84081010           CALLF 0x1010:0884
+1018:988a  0bc0                 OR AX,AX
+1018:988c  740c                 JZ 0x1018:989a
+1018:988e  ff7608               PUSH word ptr [BP + 0x8]
+1018:9891  56                   PUSH SI
+1018:9892  9a84081010           CALLF 0x1010:0884
+1018:9897  48                   DEC AX
+1018:9898  751f                 JNZ 0x1018:98b9
+1018:989a  8e460c               MOV ES,word ptr [BP + 0xc]
+1018:989d  26837d4601           CMP word ptr ES:[DI + 0x46],0x1
+1018:98a2  7515                 JNZ 0x1018:98b9
+1018:98a4  6a02                 PUSH 0x2
+1018:98a6  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:98a9  6626ff7468           PUSH dword ptr ES:[SI + 0x68]
+1018:98ae  26c45c68             LES BX,ES:[SI + 0x68]
+1018:98b2  26c41f               LES BX,ES:[BX]
+1018:98b5  26ff5f20             CALLF [BX + 0x20]
+1018:98b9  5e                   POP SI
+1018:98ba  5f                   POP DI
+1018:98bb  c9                   LEAVE
+1018:98bc  cb                   RETF
+; undefined 1 bytes at 1018:98bd
+
+; ==== FUNCTION FUN_1018_98be entry=1018:98be sig=undefined __cdecl16far FUN_1018_98be(int param_1, undefined2 param_2, int param_3, undefined2 param_4)
+1018:98be  c8040000             ENTER 0x4,0x0
+1018:98c2  57                   PUSH DI
+1018:98c3  56                   PUSH SI
+1018:98c4  8b7e0a               MOV DI,word ptr [BP + 0xa]
+1018:98c7  8b7606               MOV SI,word ptr [BP + 0x6]
+1018:98ca  666a00               PUSH 0x0
+1018:98cd  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:98d0  26ff7440             PUSH word ptr ES:[SI + 0x40]
+1018:98d4  26ff7458             PUSH word ptr ES:[SI + 0x58]
+1018:98d8  ff760c               PUSH word ptr [BP + 0xc]
+1018:98db  57                   PUSH DI
+1018:98dc  9a4e291010           CALLF 0x1010:294e
+1018:98e1  0bc0                 OR AX,AX
+1018:98e3  7470                 JZ 0x1018:9955
+1018:98e5  8e460c               MOV ES,word ptr [BP + 0xc]
+1018:98e8  26837d2e11           CMP word ptr ES:[DI + 0x2e],0x11
+1018:98ed  7d11                 JGE 0x1018:9900
+1018:98ef  ff7608               PUSH word ptr [BP + 0x8]
+1018:98f2  56                   PUSH SI
+1018:98f3  06                   PUSH ES
+1018:98f4  57                   PUSH DI
+1018:98f5  9afc2f1010           CALLF 0x1010:2ffc
+1018:98fa  8946fe               MOV word ptr [BP + -0x2],AX
+1018:98fd  eb06                 JMP 0x1018:9905
+; undefined 1 bytes at 1018:98ff
+1018:9900  c746fe0000           MOV word ptr [BP + -0x2],0x0
+1018:9905  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:9908  26837c2e11           CMP word ptr ES:[SI + 0x2e],0x11
+1018:990d  7d0f                 JGE 0x1018:991e
+1018:990f  ff760c               PUSH word ptr [BP + 0xc]
+1018:9912  57                   PUSH DI
+1018:9913  06                   PUSH ES
+1018:9914  56                   PUSH SI
+1018:9915  9afc2f1010           CALLF 0x1010:2ffc
+1018:991a  8bd0                 MOV DX,AX
+1018:991c  eb02                 JMP 0x1018:9920
+1018:991e  33d2                 XOR DX,DX
+1018:9920  0bd2                 OR DX,DX
+1018:9922  7505                 JNZ 0x1018:9929
+1018:9924  3956fe               CMP word ptr [BP + -0x2],DX
+1018:9927  742c                 JZ 0x1018:9955
+1018:9929  ff7608               PUSH word ptr [BP + 0x8]
+1018:992c  56                   PUSH SI
+1018:992d  9a84081010           CALLF 0x1010:0884
+1018:9932  0bc0                 OR AX,AX
+1018:9934  751f                 JNZ 0x1018:9955
+1018:9936  8e460c               MOV ES,word ptr [BP + 0xc]
+1018:9939  26837d4601           CMP word ptr ES:[DI + 0x46],0x1
+1018:993e  7515                 JNZ 0x1018:9955
+1018:9940  6a02                 PUSH 0x2
+1018:9942  8e4608               MOV ES,word ptr [BP + 0x8]
+1018:9945  6626ff7468           PUSH dword ptr ES:[SI + 0x68]
+1018:994a  26c45c68             LES BX,ES:[SI + 0x68]
+1018:994e  26c41f               LES BX,ES:[BX]
+1018:9951  26ff5f20             CALLF [BX + 0x20]
+1018:9955  5e                   POP SI
+1018:9956  5f                   POP DI
+1018:9957  c9                   LEAVE
+1018:9958  cb                   RETF
+; undefined 1 bytes at 1018:9959
+
+; ==== FUNCTION FUN_1018_995a entry=1018:995a sig=undefined __cdecl16far FUN_1018_995a(undefined4 param_1, undefined4 param_2)
+1018:995a  55                   PUSH BP
+1018:995b  8bec                 MOV BP,SP
+1018:995d  57                   PUSH DI
+1018:995e  56                   PUSH SI
+1018:995f  666a00               PUSH 0x0
+1018:9962  c45e06               LES BX,[BP + 0x6]
+1018:9965  26ff7740             PUSH word ptr ES:[BX + 0x40]
+1018:9969  26ff7758             PUSH word ptr ES:[BX + 0x58]
+1018:996d  66ff760a             PUSH dword ptr [BP + 0xa]
+1018:9971  9a4e291010           CALLF 0x1010:294e
+1018:9976  0bc0                 OR AX,AX
+1018:9978  7451                 JZ 0x1018:99cb
+1018:997a  c45e0a               LES BX,[BP + 0xa]
+1018:997d  26837f2e11           CMP word ptr ES:[BX + 0x2e],0x11
+1018:9982  7d10                 JGE 0x1018:9994
+1018:9984  66ff7606             PUSH dword ptr [BP + 0x6]
+1018:9988  06                   PUSH ES
+1018:9989  53                   PUSH BX
+1018:998a  9afc2f1010           CALLF 0x1010:2ffc
+1018:998f  8bf8                 MOV DI,AX
+1018:9991  eb03                 JMP 0x1018:9996
+; undefined 1 bytes at 1018:9993
+1018:9994  33ff                 XOR DI,DI
+1018:9996  c45e06               LES BX,[BP + 0x6]
+1018:9999  26837f2e11           CMP word ptr ES:[BX + 0x2e],0x11
+1018:999e  7d10                 JGE 0x1018:99b0
+1018:99a0  66ff760a             PUSH dword ptr [BP + 0xa]
+1018:99a4  06                   PUSH ES
+1018:99a5  53                   PUSH BX
+1018:99a6  9afc2f1010           CALLF 0x1010:2ffc
+1018:99ab  8bf0                 MOV SI,AX
+1018:99ad  eb03                 JMP 0x1018:99b2
+; undefined 1 bytes at 1018:99af
+1018:99b0  33f6                 XOR SI,SI
+1018:99b2  0bf6                 OR SI,SI
+1018:99b4  7504                 JNZ 0x1018:99ba
+1018:99b6  0bff                 OR DI,DI
+1018:99b8  7411                 JZ 0x1018:99cb
+1018:99ba  666a00               PUSH 0x0
+1018:99bd  66687a046400         PUSH 0x64047a
+1018:99c3  9aeab21010           CALLF 0x1010:b2ea
+1018:99c8  83c408               ADD SP,0x8
+1018:99cb  5e                   POP SI
+1018:99cc  5f                   POP DI
+1018:99cd  c9                   LEAVE
+1018:99ce  cb                   RETF
+; undefined 1 bytes at 1018:99cf
 
 ; ==== FUNCTION FUN_1018_99d0 entry=1018:99d0 sig=undefined __cdecl16far FUN_1018_99d0(undefined4 param_1, undefined4 param_2, undefined4 param_3)
 1018:99d0  c8040000             ENTER 0x4,0x0
