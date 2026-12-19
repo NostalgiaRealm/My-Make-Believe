@@ -64,6 +64,7 @@ export function installMultimedia(m, sys) {
   const wave = new Map(), sequences = new Map(), devices = new Map(), midiOut = new Map();
   let next = 1;
   let currentWave;
+  let playbackBlocks = 0;
   const clock = sys.clock;
   const dosPath = path => sys.vfs.norm(path, m.dos.cwd);
   const defer = [];
@@ -132,7 +133,31 @@ export function installMultimedia(m, sys) {
     const entry = device.queue[0];
     currentWave = device;
     entry.until = clock() + entry.duration;
+    playbackBlocks = 0;
+    m.pollPlayback = pollPlayback;
     sys.audio.play(entry.bytes, false);
+  }
+
+  function clearWave() {
+    currentWave = undefined;
+    m.pollPlayback = undefined;
+  }
+
+  function advanceWave(now) {
+    if (!currentWave || currentWave.queue[0].until > now) return;
+    const playing = currentWave;
+    completeWave(playing, playing.queue.shift());
+    if (playing.queue.length) startWave(playing);
+    else clearWave();
+  }
+
+  // The original SOUND16 waits on WHDR_DONE in a loop without calling USER.
+  // Advance the device during guest execution, with function callbacks still
+  // queued for the normal message pump.
+  function pollPlayback() {
+    if (++playbackBlocks < 64) return;
+    playbackBlocks = 0;
+    advanceWave(clock());
   }
 
   h['MMSYSTEM.waveOutWrite'] = (handle, header, size) => {
@@ -161,7 +186,7 @@ export function installMultimedia(m, sys) {
   h['MMSYSTEM.waveOutReset'] = handle => {
     const device = wave.get(handle);
     if (!device) return INVALID_HANDLE;
-    if (currentWave === device) { sys.audio.stop(); currentWave = undefined; }
+    if (currentWave === device) { sys.audio.stop(); clearWave(); }
     for (const entry of device.queue.splice(0)) completeWave(device, entry);
     return NO_ERROR;
   };
@@ -319,12 +344,7 @@ export function installMultimedia(m, sys) {
   function update() {
     const now = clock();
     input.update();
-    if (currentWave?.queue[0].until <= now) {
-      const playing = currentWave;
-      completeWave(playing, playing.queue.shift());
-      if (playing.queue.length) startWave(playing);
-      else currentWave = undefined;
-    }
+    advanceWave(now);
     for (const song of sequences.values()) if (song.deadline <= now) finish(song);
     for (const callback of defer.splice(0)) callback();
   }

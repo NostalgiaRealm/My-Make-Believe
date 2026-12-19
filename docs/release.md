@@ -21,7 +21,9 @@ MMB_INTAKE="$PWD/original-game-decompiled/original" node tools/stage-browser.mjs
 python tools/serve-browser.py work/browser-candidate --mount /my-make-believe/ --port 0
 ```
 
-The four retail Treasure Isle selections use one compiled artifact. Each title and edition keeps its original files and separate save drive. Original graphics and media, linked executables and Apple partitions have distinct provenance. The published runtime uses unmodified game files where consumed and locally generated WebM and Vorbis renditions where the browsers require them.
+The four retail Treasure Isle selections use one compiled artifact. Each title and edition keeps its original files and separate save drive. Original graphics and media, linked executables and Apple partitions have distinct provenance. The published runtime uses unmodified game files where consumed and locally generated WebM video and Opus audio renditions where the browsers require them.
+
+A detached source rebuild reproduced all seven linked Wasm files and all 298 original guest files indexed by the runtime. Packet-stream SHA-256 values matched for all 27 Opus music renditions and five VP9/Opus video renditions. Independent builds can stamp different container headers and compiler times. Each distributed package freezes the same exact browser tree and records the shipped archive checksum.
 
 Wine 16-bit import metadata follows the [Wine specs](https://github.com/wine-mirror/wine/tree/wine-11.21/dlls), available under the Wine project’s LGPL terms. The [bundled runtime notices](../source/third-party.txt) credit the Liberation font family and the Fluid R3 GM SoundFont. The Windows reference environment, outer disc archives, unrelated bonus titles and build-time FFmpeg and FluidSynth binaries stay outside the playable packages. Desktop archives carry Electron’s own notices.
 

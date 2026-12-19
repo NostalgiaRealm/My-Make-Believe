@@ -16,6 +16,8 @@ Castle initializes pairs of adjacent 16-bit words to store far pointers for its 
 
 Treasure Isle's map changes to night mode using `CreateEllipticRgn` for the spotlight. Its original Windows 98 capture and the translated Chrome capture have the same silhouette and obstacles, with 89.70% and 89.66% black pixels respectively in the sampled area. Castle Bedroom and Treasure Isle Pirate Banner use `ExtFloodFill` for the bucket and `SetPixel` for spray. The shared Win16 host now handles region clipping, palette colors and both flood-fill modes. Live bucket and spray actions changed the intended canvas regions in both titles and preserved the neighboring controls. [Windows region and fill API](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-extfloodfill)
 
+Rain Forest Help calls the original SOUND16 routine at `1:097a`. The guest polls `WAVEHDR.dwFlags` in native code until playback finishes. The host now advances the audio device at bounded guest block intervals while a buffer is playing. It records completed headers at the playback deadline and delivers guest function callbacks through the normal message pump. This preserves the original narration and releases the guest after playback. [Win16 audio ABI check](../tools/check-win16-audio.mjs)
+
 The English Castle build lifts all 1,498 selected functions. English Treasure Isle lifts 4,212 of 4,215 across its executable and 16 linked DLLs. Three candidates still have explicit traps in the Wasm output, for `MFC250 10:05de`, `MFC250 19:1292`, and `ANIM 1:0bac`. The targeted Chrome runs did not reach those stubs.
 
 ## Initial development probe before the fixes above

@@ -93,6 +93,23 @@ assert.equal(sys.user.nextTimerIn(), 0);
 sys.pumpInput();
 assert.deepEqual(guestCallbacks.shift(), [0x1234, 0x4567, [m.rd16(0x20), 0x03bb, 0x3456, 0x789a, 0, 0, 0, 0]]);
 
+const blockingOutput = m.rd16(0x20);
+assert.equal(invoke('waveOutPrepareHeader', blockingOutput, 0x80, 32), 0);
+assert.equal(invoke('waveOutWrite', blockingOutput, 0x80, 32), 0);
+assert.equal(played.shift()[0], 'wave');
+for (let block = 0; block < 128; block++) m.pollPlayback?.();
+assert.equal(m.rd32(0x90), 0x12);
+now += 2;
+for (let block = 0; block < 128; block++) m.pollPlayback?.();
+assert.equal(m.rd32(0x90), 3);
+assert.equal(m.pollPlayback, undefined);
+assert.deepEqual(guestCallbacks, []);
+sys.pumpInput();
+assert.deepEqual(guestCallbacks.shift(), [0x1234, 0x4567, [blockingOutput, 0x03bd, 0x3456, 0x789a, 0, 0x80, 0, 0]]);
+assert.equal(invoke('waveOutClose', blockingOutput), 0);
+sys.pumpInput();
+assert.deepEqual(guestCallbacks.shift(), [0x1234, 0x4567, [blockingOutput, 0x03bc, 0x3456, 0x789a, 0, 0, 0, 0]]);
+
 assert.equal(mci('open D:\\MIDI\\outside.mid alias music'), 0);
 assert.equal(mci('play music from 0 notify', 7), 0);
 assert.equal(played.shift()[0], 'midi');

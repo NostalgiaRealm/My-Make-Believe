@@ -442,3 +442,18 @@ index c7b2e01..e98113d 100644
      this.readOnlyDrives = new Set(['D']);
    }
    addParents(p) {
+diff --git a/source/host/machine16.js b/source/host/machine16.js
+--- a/source/host/machine16.js
++++ b/source/host/machine16.js
+@@ -53,7 +53,10 @@ export class Machine16 {
+       int: n => this.interrupt(n),
+       trap: c => { throw new Error('trap ' + c + ' at ' + this.where()); },
+       badfar: (sel, off) => this.badFar(sel, off),
+-      trace: (sel, off) => { if (this.onTrace) this.onTrace(sel, off); },
++      trace: (sel, off) => {
++        this.pollPlayback?.();
++        this.onTrace?.(sel, off);
++      },
+       throw: this.tag,
+       frame_token: () => this.frameTok++,
+       catch_site: (tok, blk) => { this.pendingCatch.set('next', { tok, blk }); },
