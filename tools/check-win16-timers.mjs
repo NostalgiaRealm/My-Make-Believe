@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [runtime] = process.argv.slice(2);
-if (!runtime) throw new Error('Usage: node tools/check-win16-timers.mjs <cover-demo runtime>');
+if (!runtime) throw new Error('Usage: node tools/check-win16-timers.mjs <staged runtime>');
 const { installUser, WM } = await import(pathToFileURL(resolve(runtime, 'host/user16.js')));
 
 const tickMs = 65536 * 1000 / 1193182;
