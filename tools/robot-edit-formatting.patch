@@ -1,0 +1,127 @@
+diff --git a/source/host/controls16.js b/source/host/controls16.js
+--- a/source/host/controls16.js
++++ b/source/host/controls16.js
+@@ -506,12 +506,24 @@
+     w.text = '';
+   }
+   const ml = w => (w.style & ES.MULTILINE) !== 0;
+-  function edMargins(w) { return { l: ml(w) ? 1 : 1, t: 0 }; }
++  function edFormatRect(w, f) {
++    const rc = clientRect(w);
++    // Win16 EDIT draws a four-pixel inset from the outside of its border.
++    // The host window already removes the outermost pixel from the client area.
++    const inset = (w.style & WS.BORDER) ? 3 : 0;
++    const rows = Math.max(0, Math.floor((rc.b - 2 * inset) / f.cell));
++    return { l: inset, t: inset, r: Math.max(inset, rc.r - inset), b: inset + rows * f.cell };
++  }
++  function edVisibleLines(w, f) {
++    const r = edFormatRect(w, f);
++    return Math.max(1, (r.b - r.t) / f.cell);
++  }
+   /** multiline layout: array of {start, end} (end excludes the line break) */
+   function edLines(w, f) {
+     const c = w.ctl, s = c.text, out = [];
+     const wrap = ml(w) && !(w.style & ES.AUTOHSCROLL);
+-    const width = clientRect(w).r - 2;
++    const r = edFormatRect(w, f);
++    const width = r.r - r.l;
+     let i = 0;
+     for (;;) {
+       let j = s.indexOf('\r\n', i); let nl = j >= 0; if (j < 0) j = s.length;
+@@ -538,7 +550,9 @@
+     const lines = edLines(w, f); let li = lines.findIndex((L, k) => pos >= L.start && (pos <= L.end || (k + 1 < lines.length && pos < lines[k + 1].start)));
+     if (li < 0) li = lines.length - 1;
+     const L = lines[li];
+-    return { x: T.extent(f, c.text.slice(L.start, Math.min(pos, L.end))) - c.x + 1, y: (li - c.top) * f.cell, line: li };
++    const r = edFormatRect(w, f);
++    return { x: T.extent(f, c.text.slice(L.start, Math.min(pos, L.end))) - c.x + r.l,
++      y: r.t + (li - c.top) * f.cell, line: li };
+   }
+   function edAlignX(w, f) {
+     const width = clientRect(w).r - 2, tw = T.extent(f, edDisplay(w, w.ctl.text));
+@@ -551,8 +565,10 @@
+     const f = edFont(w), c = w.ctl;
+     const pick = (s0, s1, px) => { let best = s0, acc = 0; for (let k = s0; k < s1; k++) { const cw = T.charWidth(f, edDisplay(w, c.text[k])); if (px < acc + cw / 2) return k; acc += cw; best = k + 1; } return best; };
+     if (!ml(w)) return pick(0, c.text.length, x + c.x - edAlignX(w, f));
+-    const lines = edLines(w, f); const li = Math.max(0, Math.min(lines.length - 1, c.top + Math.floor(y / f.cell)));
+-    return pick(lines[li].start, lines[li].end, x + c.x - 1);
++    const r = edFormatRect(w, f);
++    const lines = edLines(w, f);
++    const li = Math.max(0, Math.min(lines.length - 1, c.top + Math.floor((y - r.t) / f.cell)));
++    return pick(lines[li].start, lines[li].end, x + c.x - r.l);
+   }
+   function edScrollToCaret(w) {
+     const f = edFont(w), c = w.ctl, rc = clientRect(w);
+@@ -564,15 +580,15 @@
+       if (cx < c.x) c.x = Math.max(0, cx - Math.floor(width / 3));
+       return;
+     }
+-    const p = edPosXY(w, c.e); const vis = Math.max(1, Math.floor(rc.b / f.cell));
++    const p = edPosXY(w, c.e); const vis = edVisibleLines(w, f);
+     if (p.line < c.top) c.top = p.line; else if (p.line >= c.top + vis) c.top = p.line - vis + 1;
+     edUpdateScroll(w);
+   }
+   function edUpdateScroll(w) {
+     if (!ml(w) || !(w.style & WS.VSCROLL)) return;
+-    const f = edFont(w), n = edLines(w, f).length, vis = Math.max(1, Math.floor(clientRect(w).b / f.cell));
++    const n = edLines(w, edFont(w)).length;
+     w.scroll.v.min = 0; w.scroll.v.max = Math.max(0, n - 1); w.scroll.v.pos = w.ctl.top;
+-    if (w.style & WS.VSCROLL) redrawBar(w, 'v'); void vis;
++    redrawBar(w, 'v');
+   }
+   function edCaret(w) {
+     const c = w.ctl; if (!c.focus) return;
+@@ -655,10 +671,10 @@
+           case 0x23: if (!ml(w) || ctrl) move(c.text.length); else { const L = edLines(w, f)[edPosXY(w, c.e).line]; move(L.end); } return 0;
+           case 0x26: case 0x28: case 0x21: case 0x22: {
+             if (!ml(w)) return 0;
+-            const p = edPosXY(w, c.e), vis = Math.max(1, Math.floor(clientRect(w).b / f.cell));
++            const p = edPosXY(w, c.e), vis = edVisibleLines(w, f);
+             const d = vk === 0x26 ? -1 : vk === 0x28 ? 1 : vk === 0x21 ? -vis : vis;
+             const lines = edLines(w, f); const li = Math.max(0, Math.min(lines.length - 1, p.line + d));
+-            const y = (li - c.top) * f.cell; move(edHit(w, p.x, y)); return 0;
++            const y = edFormatRect(w, f).t + (li - c.top) * f.cell; move(edHit(w, p.x, y)); return 0;
+           }
+           case 0x2e: if (shift) { sys.clipboard.set(c.text.slice(Math.min(c.s, c.e), Math.max(c.s, c.e))); }
+             if (c.s === c.e) { if (c.e < c.text.length) { c.e += c.text.slice(c.e, c.e + 2) === '\r\n' ? 2 : 1; } else return 0; }
+@@ -689,7 +705,11 @@
+       // EM_* (WM_USER based in Windows 3.1)
+       case 0x400: return mkLong(Math.min(c.s, c.e), Math.max(c.s, c.e));                    // EM_GETSEL
+       case 0x401: { const a = lp & 0xffff, b = lp >>> 16; edSetSel(w, a, b); return 1; }       // EM_SETSEL (lParam: start, end)
+-      case 0x402: { const r = clientRect(w); U.wrRect(lp, { l: 1, t: 0, r: r.r - 1, b: r.b }); return 0; }   // EM_GETRECT
++      case 0x402: {                                                                        // EM_GETRECT
++        const r = clientRect(w);
++        U.wrRect(lp, ml(w) ? edFormatRect(w, edFont(w)) : { l: 1, t: 0, r: r.r - 1, b: r.b });
++        return 0;
++      }
+       case 0x403: case 0x404: return 0;                                                        // EM_SETRECT(NP)
+       case 0x405: return editProc(hwnd, WM.VSCROLL, wp, 0);                                    // EM_SCROLL
+       case 0x406: { c.top = Math.max(0, c.top + s16(lp & 0xffff)); edUpdateScroll(w); redraw(w); edCaret(w); return 1; }   // EM_LINESCROLL
+@@ -728,6 +748,8 @@
+     const hbr = ctlColor(w, hdc, CTL.EDIT);
+     fillBrush(dc, rc, hbr);
+     const f = useFont(w, dc);
++    const r = ml(w) ? edFormatRect(w, f) : { l: 1, t: 0, r: rc.r - 1, b: rc.b };
++    const clip = dev(dc, r);
+     const fg = enabled(w) ? dc.text : SYSCOLORS[17], bg = dc.bk;
+     const showSel = c.focus || (w.style & ES.NOHIDESEL);
+     const a = Math.min(c.s, c.e), b = Math.max(c.s, c.e);
+@@ -738,12 +760,16 @@
+         if (p1 <= p0) continue;
+         const str = edDisplay(w, c.text.slice(p0, p1)).replace(/\t/g, '        ');
+         const hi = sel && showSel;
+-        sys.drawStringDev(dc, dc.ox + x, dc.oy + y, str, gdi.devColor(dc, hi ? SYSCOLORS[14] : fg), hi ? gdi.devColor(dc, SYSCOLORS[13]) : (dc.bkMode === 2 ? gdi.devColor(dc, bg) : null), f, dev(dc, { l: 1, t: 0, r: rc.r - 1, b: rc.b }));
++        sys.drawStringDev(dc, dc.ox + x, dc.oy + y, str, gdi.devColor(dc, hi ? SYSCOLORS[14] : fg), hi ? gdi.devColor(dc, SYSCOLORS[13]) : (dc.bkMode === 2 ? gdi.devColor(dc, bg) : null), f, clip);
+         x += T.extent(f, str);
+       }
+     };
+     if (!ml(w)) drawRun(0, c.text.length, edAlignX(w, f) - c.x, edTop(w, f));
+-    else { const L = edLines(w, f); for (let li = c.top, y = 0; li < L.length && y < rc.b; li++, y += f.cell) drawRun(L[li].start, L[li].end, 1 - c.x, y); }
++    else {
++      const lines = edLines(w, f);
++      for (let li = c.top, y = r.t; li < lines.length && y < r.b; li++, y += f.cell)
++        drawRun(lines[li].start, lines[li].end, r.l - c.x, y);
++    }
+   }
+ 
+   // ---------------- LISTBOX ----------------
