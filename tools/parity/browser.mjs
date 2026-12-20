@@ -37,6 +37,22 @@ async function open() {
       return connect.call(this, target, ...args);
     };
   });
+  if (route.checks?.some(([kind]) => kind === 'wave-playback')) {
+    await page.addInitScript(() => {
+      globalThis.parityWaveCount = 0;
+      const RealWorker = Worker;
+      globalThis.Worker = class extends RealWorker {
+        constructor(...args) {
+          super(...args);
+          this.addEventListener('message', ({ data }) => {
+            if (data.type === 'audio' && data.op === 'play' && data.bytes?.byteLength) {
+              globalThis.parityWaveCount++;
+            }
+          });
+        }
+      };
+    });
+  }
   page.on('pageerror', error => errors.push({ type: 'page error', error: error.message }));
   page.on('response', response => {
     if (response.status() >= 400) errors.push({ type: 'HTTP error', url: response.url(), status: response.status() });
@@ -87,6 +103,7 @@ async function live() {
     return { state: status.dataset.state, frame: Number(status.dataset.frame ?? 0),
       notice: status.textContent, movie: movie.hidden ? null : { currentTime: movie.currentTime, duration: movie.duration },
       peak: globalThis.parityAudio(), files: filesWithHashes,
+      waveCount: globalThis.parityWaveCount,
       print: document.querySelector('#print-preview')?.open ?? false };
   }, route.edition);
 }

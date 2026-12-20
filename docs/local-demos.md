@@ -33,3 +33,7 @@ python tools/serve-browser.py work/local-demo-site --port 0
 ```
 
 Open the loopback address printed by the server. Dismiss the original demo notice. On Castle, open the toy box and enter through the toy castle. On Treasure Isle, click the original OK button, play or skip the intro, and enter the Beach through the toy ship. The original programs control the available scenes and characters. The same browser tree can feed the [offline desktop packager](../desktop/README.md#build-from-a-staged-site). The public website publishing tool rejects packages containing these local editions.
+
+## Verification
+
+The four-entry build ran in installed Chrome and Playwright Chromium, Firefox and WebKit. Each edition launched with audio from the byte-identical staged browser tree in the offline Linux desktop launcher. The German Treasure Isle demo was linked with the retail Isle Wasm after matching the full original Win16 module set. It still carried its separate demo data and kept the sampled Tree House and Cave entrances closed. The default ten-edition build matched the published v1.0.6 browser tree across all 393 files. Local build, gameplay and package verification records are under `work/cover-sampler-integration/`.

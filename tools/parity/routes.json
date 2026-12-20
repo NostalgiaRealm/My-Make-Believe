@@ -164,14 +164,39 @@
     "castle-help": [
       "castle-world",
       ["click", 20, 22],
-      ["wait", 500],
-      ["shot", "help"]
+      ["wait", 850],
+      ["shot", "help"],
+      "castle-help-picture",
+      ["wait", 21500],
+      ["shot", "help-narrated"],
+      ["click", 546, 405],
+      ["wait", 850],
+      ["click", 546, 405],
+      ["wait", 850],
+      ["shot", "help-return"],
+      ["click", 72, 45],
+      ["wait", 600],
+      ["shot", "help-return-tray"]
     ],
+    "castle-help-picture": [["click", 191, 96]],
     "isle-help": [
       "isle-world",
+      ["click", 18, 61],
+      ["wait", 600],
       ["click", 16, 22],
-      ["wait", 500],
-      ["shot", "help"]
+      ["wait", 650],
+      ["shot", "help"],
+      ["click", 574, 65],
+      ["wait", 8500],
+      ["shot", "help-narrated"],
+      ["click", 589, 445],
+      ["wait", 1000],
+      ["shot", "help-return"],
+      ["click", 156, 23],
+      ["wait", 250],
+      ["click", 524, 260],
+      ["wait", 950],
+      ["shot", "help-return-treehouse"]
     ],
     "castle-record-open": [
       "castle-place",
@@ -430,5 +455,9 @@
       ["shot", "day-after-help"]
     ]
   },
-  "editions": {}
+  "editions": {
+    "castle-es": {
+      "castle-help-picture": [["click", 295, 95]]
+    }
+  }
 }

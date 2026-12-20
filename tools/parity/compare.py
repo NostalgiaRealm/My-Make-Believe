@@ -66,6 +66,11 @@ def assert_browser(case, trace, directory):
             label = args[1] if len(args) > 1 else "whole route"
             peak = trace.get("audioWindows", {}).get(label, 0) if len(args) > 1 else trace["audioPeak"]
             verify(peak >= args[0], f"Non-silent output during {label}: peak {peak:.4f}")
+        elif kind == "wave-playback":
+            before, after, required = args
+            if exists([before, after]):
+                count = capture[after].get("waveCount", 0) - capture[before].get("waveCount", 0)
+                verify(count >= required, f"{count} original WAV playback events from {before} to {after}")
         elif kind == "video":
             if exists([args[0]]):
                 movie = capture[args[0]]["movie"]

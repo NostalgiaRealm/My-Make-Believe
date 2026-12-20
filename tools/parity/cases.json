@@ -75,17 +75,27 @@
     "id": "character-help-illustrations",
     "game": "castle",
     "retail": true,
-    "title": "Open localized illustrated instructions for placing Nicky and assigning actions",
+    "title": "Play through the localized palette narration and reopen the Castle character tray",
     "browser": ["castle-help"],
-    "checks": [["changed", "exterior", "help", [75, 113, 585, 441], 0.6]]
+    "checks": [
+      ["changed", "exterior", "help", [75, 113, 585, 441], 0.6],
+      ["wave-playback", "help", "help-narrated", 6],
+      ["stable", "exterior", "help-return", [193, 108, 559, 420], 0.16],
+      ["changed", "help-return", "help-return-tray", [46, 87, 124, 255], 0.30]
+    ]
   },
   {
     "id": "character-help-illustrations",
     "game": "isle",
     "retail": true,
-    "title": "Open localized illustrated instructions for placing Nicky and assigning actions",
+    "title": "Play the localized Nicky lesson and use the Tree House entrance after Help",
     "browser": ["isle-help"],
-    "checks": [["changed", "beach", "help", [75, 113, 585, 441], 0.6]]
+    "checks": [
+      ["changed", "beach", "help", [75, 113, 585, 441], 0.6],
+      ["wave-playback", "help", "help-narrated", 1],
+      ["stable", "beach", "help-return", [190, 100, 612, 265], 0.14],
+      ["changed", "help-return", "help-return-treehouse", [100, 96, 623, 451], 0.6]
+    ]
   },
   {
     "id": "intro-natural",
