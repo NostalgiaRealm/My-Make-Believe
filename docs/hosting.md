@@ -73,6 +73,10 @@ The rehearsal checked 36 range transfers, validators, an old open worker and ori
 
 The public switch retained the running old tab. The clean, returning and old-tab profiles each saved or restored their progress on the public build. The verification checked 12 public files and a real archive byte range. Installed Chrome and Playwright Chromium, Firefox and WebKit each passed the ten-edition public smoke checks. Installed Linux Firefox also reached running frames in all ten editions. The live report is `work/public-final-parity-update/report.json` with SHA-256 `cd3abb6e6bac4f56a03af983877a9c5f45987fc2ec709312643951102ff333b1`.
 
+## v1.0.3 printing update
+
+The upgrade from generation `291b9477b5680f76992f6dc64ceb92452439ba9a84b9751ec5dcd4217cd1ce7d` to `6d3c661d29e71e9d79360377bec2586f44b1672e1aeaebe5d238b48dac785f85` keeps the edition data, Wasm, music and video byte-identical. The local HTTPS rehearsal and the live switch checked the old running tab, returning and clean profiles, original saves and a real archive range. All ten editions passed on the candidate and live in installed Chrome and Playwright Chromium, Firefox and WebKit. Installed Linux Firefox reached running frames in all ten live editions. Reports are under `work/hosting-check-parity-1.0.3/`, `work/public-parity-1.0.3/` and `work/parity-1.0.3-live-*.log`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:

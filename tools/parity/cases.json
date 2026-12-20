@@ -432,7 +432,7 @@
     "game": "castle",
     "retail": true,
     "title": "Optional Castle room interactions",
-    "manual": "Compare the exterior drawbridge and moat, Great Hall harp reset, Dungeon key, cell and boat, and Bedroom art slots, frames and authored objects. Drag the Princess by her head onto the Great Hall throne and verify she stays seated when it moves. Check the original red-light redraw behavior. In the Bedroom, put a Stop marker in the Boy's path to the mirror and verify that the frog reflection appears and clears. Follow the coordinates in docs/activity-coverage.md and list each action reached."
+    "manual": "Compare the exterior drawbridge and moat, Dungeon key, cell and boat, and Bedroom art slots, frames and authored objects. In the Great Hall, play three different harp notes less than ten seconds apart. Wait more than ten seconds and use Play to hear all three. Play two new notes and use Play again to hear only those two. Drag the Princess by her head onto the throne and verify she stays seated when it moves. Check the original red-light redraw behavior. In the Bedroom, put a Stop marker in the Boy's path to the mirror and verify that the frog reflection appears and clears. Follow the coordinates in docs/activity-coverage.md and list each action reached."
   },
   {
     "id": "interaction-editor-special-actions",
