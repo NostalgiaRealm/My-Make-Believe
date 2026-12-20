@@ -10,7 +10,7 @@ The audited release export includes all 30 unique linked game modules. Ghidra in
 | --- | --- | --- | --- |
 | English Castle | MMBC, hybrid ISO | `MMBC.EX_` → `MMBC.EXE` | One executable. No separately linked game DLLs were found. |
 | Dutch Castle | HDK, hybrid ISO | `HDK.EX_` → `HDK.EXE` | One executable. Different hash from English Castle. |
-| Spanish Castle | MCDF, ISO | `MCDF.EX_` → `MCDF.EXE` | One executable with Spanish interface text. The disc contains English audio. English interface coverage and live switching remain unverified. |
+| Spanish Castle | MCDF, ISO | `MCDF.EX_` → `MCDF.EXE` | One bilingual executable. Original and live tests verified the front-room language switch, exterior Help and Nicky’s built-in voice. See the [paired replay](../docs/activity-coverage.md#replay-the-spanish-castle-language-switch). |
 | English Treasure Isle | MMBTI, ISO | `MMBTI.EX_` → `MMBTI.EXE` | Main executable, 15 game DLLs, bundled `MFC250.DLL`. |
 | Dutch Treasure Isle | HDE, MODE2/2352 | `HDE.EX_` → `HDE.EXE` | Same bytes as English Treasure Isle, including all 16 linked DLLs. |
 | Spanish Treasure Isle | MFIT, MODE2/2352 | `MFIT.EX_` → `MFIT.EXE` | Same bytes as English Treasure Isle, including all 16 linked DLLs. |

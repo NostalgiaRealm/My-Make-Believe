@@ -1,0 +1,76 @@
+diff --git a/source/host/gdi16.js b/source/host/gdi16.js
+--- a/source/host/gdi16.js
++++ b/source/host/gdi16.js
+@@ -238,12 +238,34 @@
+       return (r + g + b) / 3 >= 128 ? 1 : 0;
+     }
+     const pal = this.get(dc.pal) || this.get(this.defPal);
++    if (surf.colors) {
++      let rgb = cr & 0xffffff;
++      if (kind === 1 || kind === 2) {
++        const index = kind === 1 ? cr & 0xffff : this.nearestPaletteIndex(pal, rgb & 0xff, (rgb >> 8) & 0xff, rgb >> 16);
++        const entry = pal.entries[index];
++        rgb = entry ? entry[0] | (entry[1] << 8) | (entry[2] << 16) : 0;
++        if (surf.colors[index] === rgb) return index;
++      }
++      // WinG stores DIB indices. Map RGB through the selected bitmap's color table,
++      // using its first exact match rather than the system palette's index for that RGB.
++      let closest = 0, distance = Infinity;
++      for (let index = 0; index < surf.colors.length; index++) {
++        const color = surf.colors[index];
++        if (color === rgb) return index;
++        const delta = ((color & 0xff) - (rgb & 0xff)) ** 2 +
++          (((color >> 8) & 0xff) - ((rgb >> 8) & 0xff)) ** 2 + ((color >> 16) - (rgb >> 16)) ** 2;
++        if (delta < distance) { closest = index; distance = delta; }
++      }
++      return closest;
++    }
+     if (kind === 1) { const i = cr & 0xffff; return pal.map ? pal.map[i % pal.map.length] : i & 0xff; }
+     const r = cr & 0xff, g = (cr >> 8) & 0xff, b = (cr >> 16) & 0xff;
+     if (kind === 2 && pal.map) return pal.map[this.nearestPaletteIndex(pal, r, g, b)];
+     return this.nearestSys(r, g, b, 0, 256, true);
+   }
+-  rgbOfIndex(i) { return this.sysPal[i * 3] | (this.sysPal[i * 3 + 1] << 8) | (this.sysPal[i * 3 + 2] << 16); }
++  rgbOfIndex(i, surface) {
++    return surface?.colors?.[i] ?? (this.sysPal[i * 3] | (this.sysPal[i * 3 + 1] << 8) | (this.sysPal[i * 3 + 2] << 16));
++  }
+ 
+   // ---------------- palettes ----------------
+   createPalette(entries) { return this.add({ type: OBJ_PAL, entries, map: null }); }
+@@ -377,7 +399,7 @@
+     const deviceColor = this.devColor(dc, color);
+     const colorMatches = bpp === 1 || (color >>> 24) === 1
+       ? pixel => pixel === deviceColor
+-      : pixel => this.rgbOfIndex(pixel) === this.rgbOfIndex(deviceColor);
++      : pixel => this.rgbOfIndex(pixel, surface) === this.rgbOfIndex(deviceColor, surface);
+     if (colorMatches(bits[y * w + x]) !== surfaceOnly) return false;
+ 
+     // Keep an independent visited mask for patterned brushes and for fills
+diff --git a/source/host/gdiapi16.js b/source/host/gdiapi16.js
+--- a/source/host/gdiapi16.js
++++ b/source/host/gdiapi16.js
+@@ -387,21 +387,21 @@
+     const dc = DC(h); const dx = gdi.lx(dc, s16(x)), dy = gdi.ly(dc, s16(y));
+     if (!gdi.clipOf(dc).contains(dx, dy)) return 0xffffffff;
+     const v = dc.surf.bits[dy * dc.surf.w + dx];
+-    return dc.surf.bpp === 1 ? (v ? 0xffffff : 0) : gdi.rgbOfIndex(v);
++    return dc.surf.bpp === 1 ? (v ? 0xffffff : 0) : gdi.rgbOfIndex(v, dc.surf);
+   };
+   H['GDI.SetPixel'] = (h, x, y, color) => {
+     const dc = DC(h);
+     if (!dc) return 0xffffffff;
+     const pixel = gdi.devColor(dc, color);
+     if (!gdi.setPixelDev(dc, gdi.lx(dc, s16(x)), gdi.ly(dc, s16(y)), pixel)) return 0xffffffff;
+-    return dc.surf.bpp === 1 ? (pixel ? 0xffffff : 0) : gdi.rgbOfIndex(pixel);
++    return dc.surf.bpp === 1 ? (pixel ? 0xffffff : 0) : gdi.rgbOfIndex(pixel, dc.surf);
+   };
+   H['GDI.ExtFloodFill'] = (h, x, y, color, mode) => {
+     const dc = DC(h);
+     if (!dc || (mode !== 0 && mode !== 1)) return 0;
+     return Number(gdi.floodFillDev(dc, gdi.lx(dc, s16(x)), gdi.ly(dc, s16(y)), color, mode === 1));
+   };
+-  H['GDI.GetNearestColor'] = (h, c) => { const dc = DC(h); return dc.surf.bpp === 1 ? (gdi.devColor(dc, c) ? 0xffffff : 0) : gdi.rgbOfIndex(gdi.devColor(dc, c)); };
++  H['GDI.GetNearestColor'] = (h, c) => { const dc = DC(h); return dc.surf.bpp === 1 ? (gdi.devColor(dc, c) ? 0xffffff : 0) : gdi.rgbOfIndex(gdi.devColor(dc, c), dc.surf); };
+   H['USER.FillRect'] = (h, p, hbr) => {
+     const dc = DC(h); const r = rdRect(p); const d = gdi.rectL2D(dc, r.l, r.t, r.r, r.b);
+     let br = hbr; if (hbr > 0 && hbr <= 21) br = sysBrush(hbr - 1);

@@ -43,7 +43,10 @@ export function installWinG(m, sys) {
     return 1;
   });
   add('WinGCreateBitmap', 1003, ['word', 'ptr', 'ptr'], (dc, info, bitsOut) => {
-    if (!gdi.dc(dc) || !info || m.rd32(info) < 40 || m.rd16(info + 14) !== 8 || m.rd32(info + 16)) return 0;
+    if (!gdi.dc(dc) || !info || m.rd16(info + 14) !== 8 || m.rd32(info + 16)) return 0;
+    const headerSize = m.rd32(info);
+    const colorCount = m.rd32(info + 32) || 256;
+    if (headerSize < 40 || colorCount > 256 || m.lin(info) + headerSize + colorCount * 4 > m.u8.length) return 0;
     const width = m.rd32(info + 4) | 0;
     const height = -(m.rd32(info + 8) | 0);
     if (width <= 0 || height <= 0) return 0;
@@ -55,7 +58,11 @@ export function installWinG(m, sys) {
     const ptr = (m.gsel(allocation) << 16) >>> 0;
     const linear = m.lin(ptr);
     const surface = new Surface(1, 1);
-    Object.assign(surface, { w: stride, h: height, bits: m.u8.subarray(linear, linear + bytes) });
+    const colors = Uint32Array.from({ length: colorCount }, (_, index) => {
+      const entry = info + headerSize + index * 4;
+      return m.rd8(entry + 2) | (m.rd8(entry + 1) << 8) | (m.rd8(entry) << 16);
+    });
+    Object.assign(surface, { w: stride, h: height, bits: m.u8.subarray(linear, linear + bytes), colors });
     const header = m.bytes(info, 40);
     const bitmap = gdi.add({ type: OBJ_BITMAP, surf: surface, wing: { width, header, ptr, allocation } });
     if (bitsOut) m.wr32(bitsOut, ptr);

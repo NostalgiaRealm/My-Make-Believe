@@ -57,6 +57,8 @@ def stage(robot, out, baseline=False, host_patch=None, operand_patch=None):
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-defer-paint.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-paint-tools.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-edit-formatting.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-wing-surface-colors.patch"))
+            patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-courier-metrics.patch"))
         source = base / "source"
         if not baseline:
             stage_raster_modules(source / "host")

@@ -1,0 +1,65 @@
+diff --git a/source/host/text16.js b/source/host/text16.js
+--- a/source/host/text16.js
++++ b/source/host/text16.js
+@@ -30,7 +30,7 @@
+   'HELV': { css: 'PortSans', cell: 13, ascent: 11, ave: 5, raster: true },
+   'ARIAL': { css: 'PortSans' }, 'HELVETICA': { css: 'PortSans' },
+   'TIMES NEW ROMAN': { css: 'PortSerif' }, 'TMS RMN': { css: 'PortSerif' }, 'MS SERIF': { css: 'PortSerif' }, 'TIMES': { css: 'PortSerif' },
+-  'COURIER': { css: 'PortMono', fixed: true }, 'COURIER NEW': { css: 'PortMono', fixed: true }, 'FIXEDSYS': { css: 'PortMono', fixed: true, cell: 15, ascent: 12, ave: 8 },
++  'COURIER': { css: 'PortMono', fixed: true }, 'COURIER NEW': { css: 'PortMono', fixed: true, cell: 18, ascent: 13, em: 16, maskEm: 12 }, 'FIXEDSYS': { css: 'PortMono', fixed: true, cell: 15, ascent: 12, ave: 8 },
+   'TERMINAL': { css: 'PortMono', fixed: true, cell: 12, ascent: 10, ave: 8 },
+ };
+ 
+@@ -54,7 +54,7 @@
+     if (d.raster && (h === 0 || h === -11 || h === 13 || h === -(d.cell - (d.cell - d.ascent) - 2) || face === 'SYSTEM' && (h === 0 || h === 16))) { cell = d.cell; em = d.cell - 3; }
+     else if (h < 0) { em = -h; cell = Math.round(em * 1.15) + 0; }
+     else if (h > 0) { cell = h; em = Math.max(1, Math.round(h / 1.15)); }
+-    else { cell = d.cell || 16; em = cell - 3; }
++    else { cell = d.cell || 16; em = d.em || cell - 3; }
+     const bold = (lf.weight || 400) >= 600 || (d.bold && !lf.weight);
+     const rface = face === 'HELV' ? 'MS SANS SERIF' : face;
+     const rs = this.useWesternRaster && d.raster ? rasterSize(rface, cell, h < 0 ? -h : 0) : null;
+@@ -62,9 +62,13 @@
+     // a bold request on a regular raster face (SSERIFE.FON has no bold sizes) is emboldened like GDI does: the regular
+     // glyph overstruck one pixel to the right, each advance one pixel wider
+     const synthBold = !!(rs && bold && rs.weight < 600);
+-    const css = `${lf.italic ? 'italic ' : ''}${bold && !synthBold ? 'bold ' : ''}${em}px ${d.css}`;
+-    const ascent = rs ? rs.ascent : d.raster && cell === d.cell ? d.ascent : Math.round(cell * 0.8);
+-    f = { css, cell, em, ascent, descent: cell - ascent, bold, italic: !!lf.italic, underline: !!lf.underline, strike: !!lf.strike,
++    const style = `${lf.italic ? 'italic ' : ''}${bold && !synthBold ? 'bold ' : ''}`;
++    const css = `${style}${em}px ${d.css}`;
++    const ascent = rs ? rs.ascent : (d.raster || h === 0) && cell === d.cell ? d.ascent : Math.round(cell * 0.8);
++    // The fallback face has taller capitals than Win16 Courier New at its default size.
++    // Draw the smaller outlines at the original baseline and fit them to each advance.
++    const maskCss = h === 0 && d.maskEm ? `${style}${d.maskEm}px ${d.css}` : null;
++    f = { css, maskCss, cell, em, ascent, descent: cell - ascent, bold, italic: !!lf.italic, underline: !!lf.underline, strike: !!lf.strike,
+       fixed: !!d.fixed, widthReq: lf.width | 0, face: lf.face || 'System', ave: rs ? rs.ave : d.raster && cell === d.cell ? d.ave : 0, widths: new Map(),
+       adv: rs ? rs.widths : null, advDefault: rs ? rs.widths[rs.default] || rs.ave : 0, synthBold,
+       glyphs: rs && !lf.italic ? GLYPHS[rface]?.[String(rs.cell)] || null : null };
+@@ -122,11 +126,14 @@
+     if (this.cv.width < w + 8 || this.cv.height < h) { this.cv.width = Math.max(this.cv.width, w + 8); this.cv.height = Math.max(this.cv.height, h); }
+     const c = this.ctx;
+     c.clearRect(0, 0, w + 8, h);
+-    c.font = f.css; c.fillStyle = '#000'; c.textBaseline = 'alphabetic';
++    c.font = f.maskCss || f.css; c.fillStyle = '#000'; c.textBaseline = 'alphabetic';
+     let x = 0;
+     for (const ch of s) {
+       const cw = this.charWidth(f, ch);
+-      if (f.adv && ch !== ' ') {
++      if (f.maskCss && ch !== ' ') {
++        c.save(); c.translate(x, 0); c.scale(cw / Math.max(1, c.measureText(ch).width), 1);
++        c.fillText(ch, 0, f.ascent); c.restore();
++      } else if (f.adv && ch !== ' ') {
+         const mw = c.measureText(ch).width, tw = f.synthBold ? Math.max(1, cw - 1) : cw;   // room for the overstrike
+         if (mw > cw + 1.5) { c.save(); c.translate(x, 0); c.scale(tw / mw, 1); c.fillText(ch, 0, f.ascent); c.restore(); }
+         else c.fillText(ch, x + Math.max(0, Math.floor((tw - mw) / 2)), f.ascent);
+@@ -134,7 +141,8 @@
+       x += cw;
+     }
+     const img = c.getImageData(0, 0, w, h).data;
+-    for (let i = 0; i < w * h; i++) bits[i] = img[i * 4 + 3] >= 110 ? 1 : 0;
++    const threshold = f.maskCss ? 159 : 110;
++    for (let i = 0; i < w * h; i++) bits[i] = img[i * 4 + 3] >= threshold ? 1 : 0;
+     return this.finish(f, w, h, bits);
+   }
+   finish(f, w, h, bits) {
