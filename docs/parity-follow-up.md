@@ -15,6 +15,8 @@ The case blocked under Windows 3.1 passed on Windows 98. With the original case 
 
 The paired results and ordinary input replays are in local `work/parity/followup-isle-en/summary.json`.
 
+In the exact live v1.0.6 retest, the unmodified English CD installed into a private offline Windows 98 guest again reached the front room, Beach, character tray and selected Nicky through the same ordinary route. The sampled crops differed by 0.668%, 0.062% and 0.597%, with the open tray at 0.518%. The live run played audio and reported zero browser errors. Evidence is under `work/parity-win98-current.HT4NdS/`.
+
 ## Corrected system warning
 
 Castle’s Polish demo uses a system MessageBox. Its original Windows 3.1 rectangle occupied pixels `(120,149)–(522,332)`. The first browser release drew it at `(136,123)–(496,314)`, which wrapped an extra body line and placed the frame above the center. The corrected Chrome rectangle is `(120,153)–(520,328)`. The text includes the original Polish contact lines, the default OK button dismisses it, and the original game opens its front room and Castle exterior afterward. Modal frame metrics now determine the outer rectangle. The button width also accommodates the longest localized label. The Treasure Isle demo draws its own warning and retained the original rectangle.
