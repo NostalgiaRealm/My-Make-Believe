@@ -91,7 +91,8 @@ def load_build(directory, expected=None):
     if not editions:
         raise ValueError('Browser build has no editions')
     for profile in editions.values():
-        media = [entry['url'] for group in ('index', 'movies', 'music') for entry in profile[group].values()]
+        media = [entry['url'] for group in ('index', 'movies') for entry in profile[group].values()]
+        media.extend(entry['url'] for entry in profile['music'].values() if entry != {'invalid': True})
         fonts = [entry['url'] for entry in profile['fonts']]
         for url in [profile['wasm'], profile['metadata'], *media, *fonts]:
             if not url.startswith('../../') or url[6:] not in entries or url[6:].split('/')[0] not in STATIC[1:]:
