@@ -1,0 +1,48 @@
+--- a/source/host/user16.js
++++ b/source/host/user16.js
+@@ -656,10 +656,15 @@
+   }
+ 
+   // ---------------- timers ----------------
++  // Win16 selects periods in nominal 55 ms units and advances them on the 8254 system clock.
++  const timerTickMs = 65536 * 1000 / 1193182;
++
+   function setTimer(hwnd, id, ms, proc) {
+     U.timers = U.timers.filter(t => !(t.hwnd === hwnd && t.id === id));
+     if (!hwnd) id = (U.nextTimerId = (U.nextTimerId || 0x100) + 1);
+-    U.timers.push({ hwnd, id, ms: Math.max(ms, 55), next: now() + Math.max(ms, 55), proc });   // 18.2 Hz system timer granularity
++    const ticks = Math.max(1, Math.ceil(ms / 55));
++    const due = Math.floor(now() / timerTickMs) + ticks;
++    U.timers.push({ hwnd, id, ticks, due, proc });
+     return id || 1;
+   }
+   U.setTimer = setTimer;
+@@ -685,10 +690,12 @@
+     }
+     if ((!min && !max) || (WM.TIMER >= min && WM.TIMER <= max)) {
+       const t0 = now();
++      const tick = Math.floor(t0 / timerTickMs);
+       let best = null;
+-      for (const t of U.timers) if (t.next <= t0 && (!filterHwnd || t.hwnd === filterHwnd) && (!best || t.next < best.next)) best = t;
++      for (const t of U.timers) if (t.due <= tick && (!filterHwnd || t.hwnd === filterHwnd) && (!best || t.due < best.due)) best = t;
+       if (best) {
+-        if (remove) best.next = t0 + best.ms;
++        // Coalesce missed periods and preserve the original timer phase.
++        if (remove) best.due += best.ticks * (1 + Math.floor((tick - best.due) / best.ticks));
+         return { hwnd: best.hwnd, msg: WM.TIMER, wp: best.id, lp: best.proc || 0, time: t0, pt: ptPacked() };
+       }
+     }
+@@ -696,7 +703,12 @@
+   }
+   U.peek = peek;
+   /** time until the next timer is due (ms), or Infinity */
+-  U.nextTimerIn = () => { let d = Infinity; const t0 = now(); for (const t of U.timers) d = Math.min(d, t.next - t0); return d; };
++  U.nextTimerIn = () => {
++    let delay = Infinity;
++    const time = now();
++    for (const timer of U.timers) delay = Math.min(delay, timer.due * timerTickMs - time);
++    return delay;
++  };
+   /** wait (blocking the worker) until input arrives or the next timer is due */
+   U.idleWait = function (maxMs = Infinity) {
+     sys.present();

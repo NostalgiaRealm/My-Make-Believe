@@ -10,7 +10,9 @@ Rick opted in to extended functional testing. The follow-up resolved the origina
 
 The 64 additional rows cover hidden paths, later rounds and rare prop interactions. The final review resolved all 64 at their recorded route scope. Thirty-six have direct original/browser pairs. Twenty-eight use verified shared original mechanics with localized browser replays. The physical controller and paper output checks remain open, and the media search is recorded separately in the [edition notes](edition-leads.md). The local manual ledger records evidence and outstanding branches per edition, independent of the worker’s completion counter. The preserved queue and results are in `work/parity/runs/13a8e3ccc96fcfda/`. The current evidence and scope are in [the activity report](activity-coverage.md) and local `work/beach-recovery-checks/manual-audit/adjudication.tsv`.
 
-## Release run results
+A second audit joined all 134 original manual labels to follow-up evidence. It keeps the eight original print-control reviews, the 113 legacy browser-only rows, and subsequent original comparisons at their recorded scope. The audit identified the English Bedroom's original disk-save and restart as the remaining legacy manual action without paired evidence. The completed cold-save comparison is in the [follow-up report](parity-follow-up.md#castle-retail). The original snapshot stays intact, and the exact case mapping and evidence hashes are under `work/paired-english-bedroom-cold-107/historical-reconciliation.json`.
+
+## v1.0.0 release run results
 
 | Named cases | Outcome |
 | --- | --- |
@@ -71,7 +73,7 @@ The Polish discs are demos. Their original warning and the routes they actually 
 
 ## Running and pausing
 
-The executable `./parity-job` controls the local test service. Use `status` for current results, `pause` or `stop` to stop the service and its children, `resume` or `start` to continue the active snapshot, and `check` to verify dependencies without running anything. Passing a staging-directory path to `start` can select a different build once the current service has stopped. The controller records each result atomically. It can run up to two functional cases in its one controllable user service. Each stage and replay plan is copied into its run directory so edits to the project cannot change a queue in progress.
+The executable `./parity-job` controls the local test service. Use `status` for the snapshot's recorded outcomes, `pause` or `stop` to stop the service and its children, `resume` or `start` to continue the active snapshot, and `check` to verify dependencies without running anything. The status report links to the later comparisons, which have their own case ledger. Passing a staging-directory path to `start` can select a different build once the current service has stopped. The controller records each result atomically. It can run up to two functional cases in its one controllable user service. Each stage and replay plan is copied into its run directory so edits to the project cannot change a queue in progress.
 
 The first live pause preserved the English Castle result’s SHA-256, stopped the service and removed its entire control group, and set aside the interrupted Dutch attempt. Resuming started Dutch Castle from the beginning with the English result checksum unchanged. The proof files are under `work/parity/control-proof/`.
 

@@ -1,9 +1,9 @@
 # My Make Believe Castle and Treasure Isle
 
-[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.7) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.7)
+[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.8) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.8)
 
-**v1.0.7 lets Treasure Isle’s intro finish before handing control back to the original game.** The [expanded activity report](docs/activity-coverage.md) and [parity run](docs/extended-parity.md) cover all 64 added checks for hidden paths, later rounds and rare interactions. [Release notes](docs/releases/1.0.7.md)
+**v1.0.8 restores Castle’s rounded Bedroom eraser.** Treasure Isle’s intro plays through to the decoder's natural end. [Release notes](docs/releases/1.0.8.md)
 
-The [196-case baseline](docs/extended-parity.md) and [v1.0.1 follow-up](docs/parity-follow-up.md) remain available. The later activity audit also includes all 61 Tangram layouts.
+**Extended parity recorded all 260 planned rows.** The [expanded activity report](docs/activity-coverage.md) covers the 64 added checks for hidden paths, later rounds and rare interactions, including all 61 Tangram layouts. Later comparisons are in the [parity report](docs/functional-parity.md) and [test history](docs/extended-parity.md). Physical controller and paper output checks remain open.
 
 The collection recompiles the original Win16 game programs and DLLs to WebAssembly at build time. The launcher includes both retail games in English, Dutch, Spanish and German, plus two Polish demos. See the [build and release guide](docs/release.md), the [original game code and data index](original-game-decompiled/LLM_GUIDE.md), and the [edition research](docs/edition-leads.md). The [local demo build](docs/local-demos.md) adds four PC cover-disc entries from the original media.

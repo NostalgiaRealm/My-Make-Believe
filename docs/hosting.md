@@ -95,6 +95,12 @@ The update from generation `d915a30b270206616dbb16c20c0ce70b02bcb54b234d0b3911a2
 
 The live swap retained the old worker and a requested 1,048,576-byte archive range. Returning, clean and open-tab profiles each reopened an original save in the new generation. Installed Chrome and Firefox, plus Playwright Chromium, Firefox and WebKit, passed all ten startup checks. Chrome and the three Playwright engines played the restored music. Live evidence is under `work/beach-recovery-checks/`.
 
+## v1.0.7 intro completion
+
+The update from generation `bb230467cd00427ad264b3ca47171968fd5e1afdab8a6cd9ee1f024779e00aec` to `5fca3dab30a0155f761be58d5ffadaedb8045ecfc0b8b4f0f17c2dc43eb0e9b6` delivers the video decoder's completion to the original Treasure Isle program. The frozen releases share the same original game content, WebAssembly and video renditions. The local HTTPS rehearsal checked 59 ranged transfers, four controlled retry scenarios and original save reopen. The live upgrade kept the old tab running and fetched an independent 1,048,576-byte range from the retained archive. Old-tab, returning and clean profiles saved and reopened original game files. Both builds served all ten editions in installed Chrome and Firefox, and in Playwright Chromium, Firefox and WebKit.
+
+The targeted Chrome test served 503 and 429 for the intro and recovered automatically. It then exhausted the controlled retry sequence, verified playback through the decoder's natural end after clicking Retry, and separately used the skip key during a denied download. The live build played all five Treasure Isle intros to their natural end and accepted both a touch skip and a standard virtual controller's West button. Evidence is under `work/intro-completion-107/`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:

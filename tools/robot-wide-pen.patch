@@ -1,0 +1,51 @@
+diff --git a/source/host/gdi16.js b/source/host/gdi16.js
+--- a/source/host/gdi16.js
++++ b/source/host/gdi16.js
+@@ -434,10 +434,46 @@
+     }
+     return true;
+   }
+-  /** line in device coordinates with the DC's pen (end point excluded, as Windows) */
++  /** Sweep the rounded device-pixel footprint of a Win16 eight-pixel pen. */
++  wideCopyLine8(dc, x0, y0, x1, y1, color) {
++    // Measured on Win3.1. The bottom rows are wider than the top rows.
++    const inset = [3, 2, 1, 0, 0, 0, 1, 2];
++    if (y1 < y0) { [x0, x1] = [x1, x0]; [y0, y1] = [y1, y0]; }
++    const height = y1 - y0;
++    const dx = x1 - x0;
++    const top = Math.max(0, y0 - 4);
++    const bottom = Math.min(dc.surf.h, y1 + 4);
++    for (let y = top; y < bottom; y++) {
++      let left, right;
++      if (height === 0) {
++        const margin = inset[y - y0 + 4];
++        left = Math.min(x0, x1) - 4 + margin;
++        right = Math.max(x0, x1) + 3 - margin;
++      } else {
++        // The cap edges are piecewise linear. Extremes on a scanline
++        // occur at a cap row or where the line meets either endpoint.
++        let min = Infinity, max = -Infinity;
++        for (let offset = Math.max(-4, y - y1); offset <= Math.min(3, y - y0); offset++) {
++          const margin = inset[offset + 4];
++          const position = x0 * height + (y - y0 - offset) * dx;
++          min = Math.min(min, position + (margin - 4) * height);
++          max = Math.max(max, position + (3 - margin) * height);
++        }
++        left = Math.ceil(min / height);
++        right = Math.floor(max / height);
++      }
++      this.fillRectDev(dc, { l: left, t: y, r: right + 1, b: y + 1 }, color);
++    }
++  }
++
++  /** Line in device coordinates with the DC's pen. A narrow line excludes its endpoint. */
+   lineDev(dc, x0, y0, x1, y1) {
+     const pen = this.get(dc.pen); if (!pen || pen.style === 5) return;
+     const col = this.devColor(dc, pen.color), w = Math.max(1, pen.width | 0);
++    if (w === 8 && pen.style === 0 && dc.rop2 === 13) {
++      this.wideCopyLine8(dc, x0, y0, x1, y1, col);
++      return;
++    }
+     const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+     let err = dx - dy, x = x0, y = y0, n = 0;
+     const dash = pen.style >= 1 && pen.style <= 4 ? [[6, 2], [2, 2], [6, 2, 2, 2], [6, 2, 2, 2, 2, 2]][pen.style - 1] : null;
