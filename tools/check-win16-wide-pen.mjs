@@ -6,13 +6,19 @@ import { pathToFileURL } from 'node:url';
 const [runtime] = process.argv.slice(2);
 if (!runtime) throw new Error('Usage: node tools/check-win16-wide-pen.mjs <staged runtime>');
 const { Gdi, Rgn, Surface } = await import(pathToFileURL(resolve(runtime, 'host/gdi16.js')));
+const { installGdi } = await import(pathToFileURL(resolve(runtime, 'host/gdiapi16.js')));
 
 function draw(lines, { width = 8, height = 64, columns = 64, rop2 = 13, clip = null } = {}) {
   const gdi = new Gdi();
   const surface = new Surface(columns, height);
-  const pen = gdi.add({ style: 0, width, color: 0xffffff });
-  const dc = gdi.dc(gdi.newDC(surface, { pen, rop2, clip }));
-  for (const line of lines) gdi.lineDev(dc, ...line);
+  const handle = gdi.newDC(surface, { rop2, clip });
+  const handlers = {};
+  installGdi({ handlers }, { gdi, user: {}, text: {} });
+  gdi.dc(handle).pen = handlers['GDI.CreatePen'](0, width, 0xffffff);
+  for (const [x0, y0, x1, y1] of lines) {
+    handlers['GDI.MoveTo'](handle, x0, y0);
+    handlers['GDI.LineTo'](handle, x1, y1);
+  }
   return surface.bits.map(pixel => Number(pixel !== 0));
 }
 
@@ -29,6 +35,18 @@ for (const [label, line, expected] of [
   const [x0, y0, x1, y1] = line;
   assert.equal(hash(draw([line])), expected, label);
   assert.equal(hash(draw([[x1, y1, x0, y0]])), expected, `reversed ${label}`);
+}
+
+// The shallow slope crosses both wide-pen scanline conventions in normal
+// CreatePen/MoveTo/LineTo calls, using each wide width selected by Castle.
+for (const [width, expected] of [
+  [2, 'f83600b1dd8ab6af58c06665949f91956320ca5f4a79d499f2e9a460e5a7f9dd'],
+  [3, 'fa432ddc52f84325ae6ede7d4c326ccdbdaf70e0c55f38f378c6aecdebacb29f'],
+  [4, 'a7cd98cb19c218812328a7927bf1ceb6e078e7ab48427905f842821cd9117ca6'],
+  [8, 'f010de13f26dcf36014b6b9734114f5b58d40cc6d6f1deac4b2fccfa40c379cd'],
+]) {
+  assert.equal(hash(draw([[16, 16, 45, 34]], { width })), expected, `shallow width ${width}`);
+  assert.equal(hash(draw([[45, 34, 16, 16]], { width })), expected, `reverse shallow width ${width}`);
 }
 
 // The sampled eraser input from the original English Castle Bedroom.
@@ -55,4 +73,4 @@ assert.deepEqual([...narrow.subarray(16 * 64 + 15, 16 * 64 + 20)], [0, 1, 1, 0, 
 const xor = [16, 16, 17, 16];
 assert.equal(draw([xor], { rop2: 7 }).reduce((sum, pixel) => sum + pixel), 64);
 assert.equal(draw([xor, xor], { rop2: 7 }).some(Boolean), false);
-console.log('Win16 width-eight pen passed the native masks, Bedroom eraser, clipping and existing pen paths');
+console.log('Win16 wide pens passed the native masks, Bedroom eraser, clipping and existing pen paths');

@@ -271,7 +271,6 @@ try {
   const immutable = profiles['isle-en'].index['D:\\RESOURCE.DAT'].url.slice(6);
   const stable = await request(url, immutable, { Range: 'bytes=16-31' });
   const returned = await browser('returning');
-  const open = await browser('open-tab');
   const pre = Date.now() / 1000;
   await start(returned, url, oldRelease);
   await playable(returned.page);
@@ -279,6 +278,7 @@ try {
   const returningSave = await saveCastle(returned.page, 'returning-before');
   await returned.page.locator('#leave').click();
   await returned.close();
+  const open = await browser('open-tab');
   await start(open, url, oldRelease);
   await playable(open.page);
   report.paths.before = { returningSave, openWorker: open.workers[0], requests: summarize(serverLog().filter(r => r.time >= pre), archivePath.split('/').pop()) };

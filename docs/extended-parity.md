@@ -23,7 +23,7 @@ A second audit joined all 134 original manual labels to follow-up evidence. It k
 
 The 196-case run finished with no queued or running cases. The final count includes 110 verified scripted browser results from the graphics candidate and four Cave Map retests that passed on waveform-completion generation `e73975b2`. Those retests superseded four failed assertions from the earlier snapshot. The case-by-case review added 23 browser results and three original Windows comparisons for the English Pirate Banner, Tree House and Rain Forest activities. Seven further original Windows comparisons passed through the automated route. The combined local report is `work/parity/release-adjudication.json`.
 
-The English Treasure Isle Windows 3.1 comparator returned to DOS after the toy ship was selected. A separate Windows 98 original ran the game and provided the activity comparisons below. Open manual work includes additional activity variants and localized paths, full Cave Map and Tangram completions, physical recording and printer paths, and the complete Polish demo limits.
+The English Treasure Isle Windows 3.1 comparator returned to DOS after the toy ship was selected. A separate Windows 98 original ran the game and provided the activity comparisons below. At this baseline, the manual work still included additional activity variants and localized paths, Cave Map and Tangram completions, recording and printing, and the Polish demo limits. See the [expanded run](#expanded-run) and [current parity report](functional-parity.md) for subsequent results.
 
 ## Original evidence
 
