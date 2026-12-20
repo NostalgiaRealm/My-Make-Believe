@@ -32,8 +32,25 @@ const intermediate = join(staging, 'renditions');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const digestFile = file => sha256(readFileSync(file));
 const fromRelease = path => '../../' + path;
-// The English CD's BEACH.MID has a zero-filled tail. Windows 3.1 MCI rejects these exact bytes.
-const INVALID_BEACH_MIDI_SHA256 = '7bdfbd52beaf69ec1bd27bbdcaa66ade696bfb94f502c37b00cc70d5e8055b14';
+const BEACH_MIDI = 'D:\\MIDI\\BEACH.MID';
+const DAMAGED_BEACH_MIDI_SHA256 = '7bdfbd52beaf69ec1bd27bbdcaa66ade696bfb94f502c37b00cc70d5e8055b14';
+const INTACT_BEACH_MIDI_SHA256 = 'fa63f06abf11be480adfe3b7a8fb79bb7330232d6d1da5024c0cb63daaf6f979';
+
+function intactBeachMidi() {
+  // Four original editions have the same complete track, including every
+  // surviving byte and the total size recorded on the damaged English disc.
+  for (const [edition, info] of Object.entries(inventory)) {
+    if (editions[edition]?.game !== 'isle') continue;
+    for (const [member, entry] of Object.entries(info.pc_files)) {
+      if (entry.sha256 !== INTACT_BEACH_MIDI_SHA256) continue;
+      const path = resolve(intake, edition, 'pc', member);
+      if (!existsSync(path)) continue;
+      if (digestFile(path) !== entry.sha256) throw new Error(`Game file differs from its inventory: ${path}`);
+      return { path, sha256: entry.sha256 };
+    }
+  }
+  return null;
+}
 
 function stageRendition(item) {
   const prior = join(intermediate, item.url);
@@ -85,9 +102,16 @@ try {
     return { base, meta, profile: mediaProfile(intake, inventory, edition, meta) };
   });
   const isMidi = name => name.endsWith('.MID');
+  const damagedBeachMidi = entry => entry?.sha256 === DAMAGED_BEACH_MIDI_SHA256;
+  const beachMidi = prepared.some(({ profile }) => damagedBeachMidi(profile.localMedia.get(BEACH_MIDI)))
+    ? intactBeachMidi() : null;
   for (const dir of ['music', 'video']) mkdirSync(join(staging, dir));
-  const midi = prepareMusic(root, intermediate, prepared.flatMap(({ profile: { localMedia } }) =>
-    [...localMedia].flatMap(([name, entry]) => isMidi(name) && entry.sha256 !== INVALID_BEACH_MIDI_SHA256 ? [entry] : [])));
+  const midiSources = prepared.flatMap(({ profile: { localMedia } }) => [...localMedia].flatMap(([name, entry]) => {
+    if (!isMidi(name)) return [];
+    if (name !== BEACH_MIDI || !damagedBeachMidi(entry)) return [entry];
+    return beachMidi ? [beachMidi] : [];
+  }));
+  const midi = prepareMusic(root, intermediate, midiSources);
   for (const { base, meta, profile: { localMedia, ...profile } } of prepared) {
     const index = {};
     const movies = {};
@@ -106,9 +130,13 @@ try {
         movies[guestPath] = stageRendition({ ...rendition, size: statSync(join(intermediate, rendition.url)).size });
       }
       if (isMidi(guestPath)) {
-        music[guestPath] = entry.sha256 === INVALID_BEACH_MIDI_SHA256
-          ? { invalid: true }
-          : stageRendition(midi.get(entry.sha256));
+        if (guestPath === BEACH_MIDI && damagedBeachMidi(entry)) {
+          music[guestPath] = beachMidi
+            ? stageRendition({ ...midi.get(beachMidi.sha256), sourceSha256: beachMidi.sha256 })
+            : { invalid: true };
+        } else {
+          music[guestPath] = stageRendition(midi.get(entry.sha256));
+        }
       }
     }
     const wasm = 'wasm/' + meta.wasm_sha256 + '.wasm';
