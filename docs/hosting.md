@@ -65,6 +65,14 @@ The same-origin HTTPS rehearsal passed clean, returning and open-tab checks, ori
 
 Across the live switch, the old worker stayed playable and created a save. The returning, old-tab and clean profiles each reopened their saves in the new build. The open-tab session captured no new archive transfer, so a separate public request verified the retained archive with a 1,048,576-byte HTTP 206 response. The live report is `work/public-firefox-hotfix-update/report.json` with SHA-256 `48ded329b944f02c15de67acd1d09dfa822f20b9d464afeec6d2e39fd2283ae2`.
 
+## v1.0.2 parity update
+
+The same-origin HTTPS rehearsal upgraded the Obstacle Course browser generation `8161f8446a86493416febb4f13f02052eafea642b2b7dc3a4fd1ab225d3843d1` to `291b9477b5680f76992f6dc64ceb92452439ba9a84b9751ec5dcd4217cd1ce7d`. The updated build preserves the edition manifest and the content-addressed game files. It changes the Win16 multiline edit layout used by the Treasure Isle bottle messages.
+
+The rehearsal checked 36 range transfers, validators, an old open worker and original saves from returning and clean profiles. The unchanged download client had already passed the controlled 429 and 503 checks. The rehearsal is `work/hosting-check-final-parity-editor/report.json` with SHA-256 `db791d1b690864e2eb64dc163bc9e96e685065e75d6d3e004aa3c4f476d677a5`.
+
+The public switch retained the running old tab. The clean, returning and old-tab profiles each saved or restored their progress on the public build. The verification checked 12 public files and a real archive byte range. Installed Chrome and Playwright Chromium, Firefox and WebKit each passed the ten-edition public smoke checks. The live report is `work/public-final-parity-update/report.json` with SHA-256 `cd3abb6e6bac4f56a03af983877a9c5f45987fc2ec709312643951102ff333b1`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:
