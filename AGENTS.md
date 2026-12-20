@@ -6,6 +6,18 @@
 
 Continue through the agreed milestones without routine pauses, following the [standing port instructions](/home/rick/Documents/Work/Ports/AGENTS.md). A successful Wasm build, startup trace or newly identified compatibility defect is an intermediate result. Keep fixing and retesting when evidence points to an authorized next step. For the first playable Chrome milestone, verify a real native-derived interaction, audible output and save/reopen with one retail edition of each title. Use short smoke checks during development. Full functional parity and extended jobs stay opt-in.
 
+## Testing scope
+
+[The shared testing rule](/home/rick/Documents/Work/Ports/preferences/functional-parity.md) (Rick, 2026-12-20) sets the scope and overrides older parity requirements, including `docs/request.txt`. A release needs:
+
+* **Shared layers:** the focused checks under [Entry points](#entry-points) (operands, CRT dispatch, timers, wide pen) and `tools/browser-smoke.mjs`.
+* **Played through:** in English Castle and English Treasure Isle from a fresh profile, a room walk from the front room, one activity to completion (Castle Dungeon brick match; Treasure Isle Beach Rhythm) with one wrong action, then save with the yellow pig flag, close, relaunch and reopen the slot with the red flag.
+* **Smoke-loaded:** all ten public entries start to the front room with sound and take an interaction; each room of both English games opens.
+* **Configurations:** Playwright Chromium, Firefox and WebKit; Android Chrome with touch, both orientations and resize; each desktop package to a visible first screen, Windows in a fresh Wine prefix; fullscreen and resize.
+* **Website releases:** the upgrade from the previous release with one returning profile and one open tab, plus the 429/503 request-limit test. Heap headroom and the slow Android CPU check on a representative scene.
+
+Record differences you notice in [the parity report](docs/functional-parity.md). Earlier matrices stay as evidence; untested rows are not open work. README and release notes state plainly what was tested and never claim full parity.
+
 ## Entry points
 
 - [Media and PC executable index](original-game-decompiled/LLM_GUIDE.md) covers edition mapping, paths and provenance. The two Polish inputs are demos.
@@ -38,9 +50,9 @@ An archived copy of the tested inventory tool lives under `/mnt/Storage/Cloud/Yo
 
 Use the [standing port preferences](/home/rick/Documents/Work/Ports/preferences/) for language and data sharing, mobile and dialogue controls, printing, performance, the two heap checks, website upgrades, download recovery, Wine startup and platform packaging. Keep all verified obtainable full editions and label demos separately. Continue the Wasm route independently for each game. Record emulation blockers and runtime selection per edition. Keep saves and recordings on the player's device, apart from original media.
 
-Before starting a CPU-heavy or uninterrupted run, Rick authorizes and directs coordination with the other active game chats. Check load and active jobs, agree on non-overlapping quiet benchmark windows, and leave other projects' files and processes alone. Use the standing test-coordination procedure. Full functional parity and other extended automated jobs require Rick's opt-in. If authorized, provide a `./parity-job` with status, pause, resume and check. Preserve completed results. Update the bold README status, record differences and fixes in the parity report, and offer the full parity test to Rick after release.
+Before starting a CPU-heavy or uninterrupted run, Rick authorizes and directs coordination with the other active game chats. Check load and active jobs, agree on non-overlapping quiet benchmark windows, and leave other projects' files and processes alone. Use the standing test-coordination procedure. Full functional parity and other extended automated jobs require Rick's opt-in. If authorized, provide a `./parity-job` with status, pause, resume and check. Preserve completed results and record differences and fixes in the parity report. Do not offer the full parity test after a release.
 
-Use the [activity inventory](docs/activity-coverage.md) when planning or continuing functional parity. Discover activities in original resources, code, documentation and gameplay. Include all hidden and bonus activities, all authored rounds and variants, and rare or apparently unreachable routes. Use reproducible controlled entry in disposable copies when an original activity exists and ordinary access is unknown. Record controlled gameplay and normal unlocks separately, and verify completion, rewards and return paths. Compare language editions where original code, data, assets or cues differ.
+Only when Rick asks for deeper testing, use the [activity inventory](docs/activity-coverage.md) to plan it. Discover activities in original resources, code, documentation and gameplay. Include all hidden and bonus activities, all authored rounds and variants, and rare or apparently unreachable routes. Use reproducible controlled entry in disposable copies when an original activity exists and ordinary access is unknown. Record controlled gameplay and normal unlocks separately, and verify completion, rewards and return paths. Compare language editions where original code, data, assets or cues differ.
 
 Confirm the proposed `https://games.nostalgiarealm.com/my-make-believe/` deployment, the GitHub `NostalgiaRealm` and GitLab `Nostalgia_Realm` repository paths and the prior version or first-release rollback before publishing. Retain the previous site artifacts and versioned assets for open tabs. Use a single revision for browser and offline Windows, Linux and macOS builds. Verify clean-profile and offline first launch with sound, original save reopen, staged old tabs and returning profiles, actual transfer sizes, 429/503 recovery and visible startup for each Windows package in a fresh Wine prefix. Publish authorized packages with checksums, source notices and recorded runtime choices. Confirm the reused runtime terms and guest-component distribution rights before they appear in releases.
 
