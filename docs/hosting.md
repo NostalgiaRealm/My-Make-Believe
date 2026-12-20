@@ -101,6 +101,12 @@ The update from generation `bb230467cd00427ad264b3ca47171968fd5e1afdab8a6cd9ee1f
 
 The targeted Chrome test served 503 and 429 for the intro and recovered automatically. It then exhausted the controlled retry sequence, verified playback through the decoder's natural end after clicking Retry, and separately used the skip key during a denied download. The live build played all five Treasure Isle intros to their natural end and accepted both a touch skip and a standard virtual controller's West button. Evidence is under `work/intro-completion-107/`.
 
+## v1.0.8 Bedroom eraser
+
+The v1.0.8 same-origin rehearsal upgraded generation `5fca3dab30a0155f761be58d5ffadaedb8045ecfc0b8b4f0f17c2dc43eb0e9b6` to `0d104f356e87672fe2f41f440a7b0fe0048d893ac1e9f92654d7972c0af2a2c7`. All 349 game media and Wasm objects kept their v1.0.7 hashes. The local rehearsal checked 59 ranged transfers, four controlled 429 and 503 retry scenarios, and original save reopen with a clean profile, a returning profile and an existing tab whose old worker stayed live. Candidate startup passed all ten public editions in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Evidence is under `work/bedroom-108/hosting/` and `work/bedroom-108/candidate-browser/`.
+
+The production switch retained the running old worker and a separate 1,048,576-byte archive request returned HTTP 206. The old tab saved while its v1.0.7 worker was still active. The returning, old-tab and clean profiles each reopened an original Castle save in the new generation. The server verified all 393 input files and the public check validated 12 served files, including an archive range. All ten editions also passed the live replay in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Evidence is under `work/bedroom-108/live-upgrade-r2/` and `work/bedroom-108/live-browser/`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:
