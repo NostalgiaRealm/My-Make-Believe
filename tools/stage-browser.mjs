@@ -32,6 +32,8 @@ const intermediate = join(staging, 'renditions');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const digestFile = file => sha256(readFileSync(file));
 const fromRelease = path => '../../' + path;
+// The English CD's BEACH.MID has a zero-filled tail. Windows 3.1 MCI rejects these exact bytes.
+const INVALID_BEACH_MIDI_SHA256 = '7bdfbd52beaf69ec1bd27bbdcaa66ade696bfb94f502c37b00cc70d5e8055b14';
 
 function stageRendition(item) {
   const prior = join(intermediate, item.url);
@@ -85,7 +87,7 @@ try {
   const isMidi = name => name.endsWith('.MID');
   for (const dir of ['music', 'video']) mkdirSync(join(staging, dir));
   const midi = prepareMusic(root, intermediate, prepared.flatMap(({ profile: { localMedia } }) =>
-    [...localMedia].flatMap(([name, entry]) => isMidi(name) ? [entry] : [])));
+    [...localMedia].flatMap(([name, entry]) => isMidi(name) && entry.sha256 !== INVALID_BEACH_MIDI_SHA256 ? [entry] : [])));
   for (const { base, meta, profile: { localMedia, ...profile } } of prepared) {
     const index = {};
     const movies = {};
@@ -103,7 +105,11 @@ try {
         const rendition = stageVideo(entry, intermediate, join(root, 'work/derived-video'));
         movies[guestPath] = stageRendition({ ...rendition, size: statSync(join(intermediate, rendition.url)).size });
       }
-      if (isMidi(guestPath)) music[guestPath] = stageRendition(midi.get(entry.sha256));
+      if (isMidi(guestPath)) {
+        music[guestPath] = entry.sha256 === INVALID_BEACH_MIDI_SHA256
+          ? { invalid: true }
+          : stageRendition(midi.get(entry.sha256));
+      }
     }
     const wasm = 'wasm/' + meta.wasm_sha256 + '.wasm';
     const metadata = 'wasm/' + digestFile(base + '.meta.json') + '.json';

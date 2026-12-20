@@ -26,6 +26,7 @@ const MCI_INVALID_DEVICE_ID = 257;
 const MCI_UNRECOGNIZED_COMMAND = 261;
 const MCI_UNSUPPORTED_FUNCTION = 274;
 const MCI_FILE_NOT_FOUND = 275;
+const MCI_INVALID_FILE = 296;
 const MCI_DEVICE_OPEN = 265;
 
 function riffWave(format, pcm) {
@@ -254,6 +255,7 @@ export function installMultimedia(m, sys) {
     const kind = /\.MID$/i.test(path) ? 'midi' : /\.WAV$/i.test(path) ? 'wave' : /\.AVI$/i.test(path) ? 'movie' : undefined;
     if (!kind) return MCI_UNSUPPORTED_FUNCTION;
     if (!sys.vfs.stat(path)) return MCI_FILE_NOT_FOUND;
+    if (kind === 'midi' && sys.audio.isInvalidMusic?.(path)) return MCI_INVALID_FILE;
     const video = kind === 'movie' ? sys.io.video?.describe(path) : undefined;
     if (kind === 'movie' && !(video?.durationMs > 0)) return MCI_UNSUPPORTED_FUNCTION;
     const aliasIndex = tokens.findIndex(token => token.toLowerCase() === 'alias');

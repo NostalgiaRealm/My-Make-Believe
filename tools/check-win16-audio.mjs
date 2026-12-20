@@ -24,6 +24,7 @@ const audio = {
   available: true,
   play: (bytes, loop) => played.push(['wave', bytes, loop]),
   stop: () => played.push(['stopWave']),
+  isInvalidMusic: path => path === 'D:\\MIDI\\BEACH.MID',
   loadMusic: path => path === 'D:\\MIDI\\OUTSIDE.MID'
     ? { bytes: new Uint8Array([0x4f, 0x67, 0x67, 0x53]), durationMs: 1200 } : null,
   playMusic: (bytes, ms) => played.push(['midi', bytes, ms]),
@@ -110,6 +111,9 @@ assert.equal(invoke('waveOutClose', blockingOutput), 0);
 sys.pumpInput();
 assert.deepEqual(guestCallbacks.shift(), [0x1234, 0x4567, [blockingOutput, 0x03bc, 0x3456, 0x789a, 0, 0, 0, 0]]);
 
+assert.equal(mci('open D:\\MIDI\\beach.mid type sequencer alias music'), 296);
+assert.equal(mci('play music notify', 7), 257);
+assert.deepEqual(played, []);
 assert.equal(mci('open D:\\MIDI\\outside.mid alias music'), 0);
 assert.equal(mci('play music from 0 notify', 7), 0);
 assert.equal(played.shift()[0], 'midi');

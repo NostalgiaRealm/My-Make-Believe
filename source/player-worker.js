@@ -90,6 +90,7 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
         self.postMessage({ type: 'audio', op: 'play', bytes, loop }, [bytes.buffer]);
       },
       stop: () => self.postMessage({ type: 'audio', op: 'stop' }),
+      isInvalidMusic: key => profile.music[key]?.invalid === true,
       loadMusic: key => {
         if (!loadedMusic.has(key)) {
           const rendition = profile.music[key];
