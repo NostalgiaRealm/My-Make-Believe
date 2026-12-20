@@ -77,6 +77,10 @@ The public switch retained the running old tab. The clean, returning and old-tab
 
 The upgrade from generation `291b9477b5680f76992f6dc64ceb92452439ba9a84b9751ec5dcd4217cd1ce7d` to `6d3c661d29e71e9d79360377bec2586f44b1672e1aeaebe5d238b48dac785f85` keeps the edition data, Wasm, music and video byte-identical. The local HTTPS rehearsal and the live switch checked the old running tab, returning and clean profiles, original saves and a real archive range. All ten editions passed on the candidate and live in installed Chrome and Playwright Chromium, Firefox and WebKit. Installed Linux Firefox reached running frames in all ten live editions. Reports are under `work/hosting-check-parity-1.0.3/`, `work/public-parity-1.0.3/` and `work/parity-1.0.3-live-*.log`.
 
+## v1.0.4 Beach music update
+
+The upgrade from generation `6d3c661d29e71e9d79360377bec2586f44b1672e1aeaebe5d238b48dac785f85` to `a8bfb8a00dffa67620750d446f751df82faeb624e14ff534da397399faf111cf` keeps the original game data and records the invalid English Beach MIDI in the edition manifest. The same-origin rehearsal and public transition verified the old running tab, returning and clean profiles, original saves and a real archive range. Installed Chrome and Playwright Chromium, Firefox and WebKit passed the ten-edition candidate and public checks. Installed Linux Firefox reached running frames on all ten live editions. The targeted live replay verified that English skipped the invalid song and the other three retail editions played their Beach music. Reports are under `work/hosting-check-parity-1.0.4/`, `work/public-parity-1.0.4/` and `work/parity-final-beach-music/`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:
