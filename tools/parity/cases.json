@@ -497,7 +497,7 @@
     "game": "isle",
     "retail": true,
     "title": "Tree House picture, shape, size and reward variants",
-    "manual": "Exercise every difficulty and piece shape and both guide modes. Complete each distinct picture reward and use the reward after returning to the room. Keep configuration checks separate from completed pictures."
+    "manual": "Exercise every difficulty and piece shape and both guide modes. Check that dragging the clear corner of an easy triangle leaves it in place and dragging its painted interior grabs it. Complete each distinct picture reward and use the reward after returning to the room. Keep configuration checks separate from completed pictures."
   },
   {
     "id": "rain-forest-all-difficulties",
@@ -511,7 +511,7 @@
     "game": "isle",
     "retail": true,
     "title": "Lagoon Tangram board and hint variants",
-    "manual": "Exercise each authored board, the three hint modes, forward and reverse wraparound, original rotation and snap behavior, and the final award. Save board-level results."
+    "manual": "Exercise each authored board, all three hint modes, forward and reverse wraparound, and the original rotation and snap behavior. On silhouette board 14 (zero-based), place the two large green triangles with a horizontal seam and the other pieces in their standard positions. Check the original completion cue, next board and return to the Lagoon. Save board-level results."
   },
   {
     "id": "beach-rhythm-arrangements",
