@@ -2,6 +2,12 @@
 
 [The request](docs/request.txt) governs the collection. Deliver original Win16 game code recompiled during the build and executed live in WebAssembly against a shared Win16 host. The original media are immutable. Use the Windows 3.1 reference to confirm the intended behavior. Discuss substantial duplication of existing Dutch browser playback with Rick before proceeding with such work.
 
+## Public source builds and independent hosting
+
+For each release, verify a fresh clone of the public GitHub tag can build a playable browser export and personal Windows, Linux and macOS packages using its documented public inputs. Keep the GitLab mirror equivalent. Include the required runtime assets, dependency locks, packaging configuration and restoration steps. Check large inputs by hash. Document any missing public inputs or unverified platforms. Keep personal packaging independent of maintainer credentials, signing and upload steps.
+
+Document how to serve the complete browser export on a separate website. Record the output directory, base path and required MIME types, HTTPS, ranges, headers and cache settings. Test the export from a separate origin with a clean profile through a real gameplay action with sound and save/reopen where supported. Verify the same files are served without depending on the maintainer’s site or original CD. Link the build commands, hosting steps and evidence from README.md and the release notes. [Shared porting rule](/home/rick/Documents/Work/Ports/preferences/source-builds-and-self-hosting.md)
+
 ## Milestone completion
 
 Continue through the agreed milestones without routine pauses, following the [standing port instructions](/home/rick/Documents/Work/Ports/AGENTS.md). A successful Wasm build, startup trace or newly identified compatibility defect is an intermediate result. Keep fixing and retesting when evidence points to an authorized next step. For the first playable Chrome milestone, verify a real native-derived interaction, audible output and save/reopen with one retail edition of each title. Use short smoke checks during development. Full functional parity and extended jobs stay opt-in.
