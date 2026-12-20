@@ -35,6 +35,8 @@ All 16 Castle rows were paired against the original Windows 3.1 game. Dutch, Spa
 
 All four Castle retail editions placed Nicky, walked, paused, resumed, reopened the scene, edited the actor, animated a roller-skate interaction, and removed the action marker and actor with the in-game scissors. Actor removal brought the crop back within 0.51% of the original empty scene including the native cursor. Selected Chrome replays recorded zero errors. Local measurements and replay paths are in `work/parity/followup-castle/report.json` and `wall-redraw-after-save.json` in the same folder.
 
+The exact live v1.0.6 English Dungeon Memory retest passed against the original Windows 3.1 game. Both independently shuffled boards rejected a wrong pair, hid the two mismatched tiles, and retained all ten tiles face up after five correct matches. Input traces and completion frames are under `work/paired-english-castle-games-106/castle-en/dungeon-memory/`.
+
 ## Polish demos
 
 Both warning flows and the playable boundaries were compared against the respective Polish originals. Castle shows its Polish front room and exterior. The interior doorway and Bedroom painting route are restricted. A later paired replay established that the exterior crest editor is playable and applies Polish lettering to the outside banner. The original helped with all six `HLPTOPS*.WAV` clips in order. Chrome emitted the original bytes and normalized waveform correlation against Windows 3.1 ranged from 0.970 to 0.994.
