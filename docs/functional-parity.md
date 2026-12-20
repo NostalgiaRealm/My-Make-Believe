@@ -18,6 +18,7 @@ The [compatibility report](compatibility.md) records the startup, cursor and add
 
 ## Recent verification
 
+- The [final Castle room replays](activity-coverage.md#replay-the-final-castle-room-checks) confirmed throne seating and transport, the Woods branch breaking and restoring, and the Bedroom's frog reflection against the original Windows 3.1 game. The existing v1.0.2 build already reproduced all three behaviors.
 - The v1.0.2 check covered the Castle course's wrong-tool stop and restart, Treasure Isle's digging and chest use, and further rare room interactions. It corrected the bottle editor's multiline layout and verified saving six accented messages in each retail language. See the [expanded parity evidence](activity-coverage.md) and [release notes](releases/1.0.2.md) for the exact build, comparisons and remaining coverage.
 
 - All eight retail editions accepted recording from a synthetic browser microphone. The original games stopped capture, saved the scene and replayed the same 19,566–20,272-byte recording after an independent Chrome restart. The tested recording hashes and routes are in the extended report. Win16 ABI checks also covered resampling, headers, callbacks and failed capture. Print preview rendered and cancelled a test document, and Linux's native print dialog produced a one-page A4 PDF via Print to File. An original player-facing print route remains unverified.

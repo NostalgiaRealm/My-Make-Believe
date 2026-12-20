@@ -418,7 +418,7 @@
     "game": "castle",
     "retail": true,
     "title": "Woods elves, brook and hidden objects",
-    "manual": "Find the elves under the ferns, move a stone into the brook, and verify authored climb, hiding and branch behaviors against the original."
+    "manual": "Find the elves under the ferns, move a stone into the brook, and verify authored climb and hiding. Seat Nicky alone on the intact branch. Pause, add the Princess to the branch, then resume and compare the break and both characters falling. Click the hanging limb to restore it. Follow the coordinates in docs/activity-coverage.md."
   },
   {
     "id": "catapult-weight-branches",
@@ -432,7 +432,7 @@
     "game": "castle",
     "retail": true,
     "title": "Optional Castle room interactions",
-    "manual": "Compare the exterior drawbridge and moat, Great Hall throne and harp reset, dungeon key, cell and boat, and Bedroom art slots, frames and authored objects. List each action reached."
+    "manual": "Compare the exterior drawbridge and moat, Great Hall harp reset, Dungeon key, cell and boat, and Bedroom art slots, frames and authored objects. Drag the Princess by her head onto the Great Hall throne and verify she stays seated when it moves. Check the original red-light redraw behavior. In the Bedroom, put a Stop marker in the Boy's path to the mirror and verify that the frog reflection appears and clears. Follow the coordinates in docs/activity-coverage.md and list each action reached."
   },
   {
     "id": "interaction-editor-special-actions",
