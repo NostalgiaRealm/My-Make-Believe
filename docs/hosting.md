@@ -81,6 +81,12 @@ The upgrade from generation `291b9477b5680f76992f6dc64ceb92452439ba9a84b9751ec5d
 
 The upgrade from generation `6d3c661d29e71e9d79360377bec2586f44b1672e1aeaebe5d238b48dac785f85` to `a8bfb8a00dffa67620750d446f751df82faeb624e14ff534da397399faf111cf` keeps the original game data and records the invalid English Beach MIDI in the edition manifest. The same-origin rehearsal and public transition verified the old running tab, returning and clean profiles, original saves and a real archive range. Installed Chrome and Playwright Chromium, Firefox and WebKit passed the ten-edition candidate and public checks. Installed Linux Firefox reached running frames on all ten live editions. The targeted live replay verified that English skipped the invalid song and the other three retail editions played their Beach music. The first live WebKit pass timed out on Polish Castle. It passed a clean standalone retry and a fresh live sweep of all ten entries. That sweep is recorded in `work/parity-final-webkit-recheck.log`. Deployment and audio evidence is under `work/hosting-check-parity-1.0.4/`, `work/public-parity-1.0.4/` and `work/parity-final-beach-music/`.
 
+## v1.0.5 crest update
+
+The candidate changes the Win16 renderer and preserves the exact original media, compiled game programs, music and video from v1.0.4. The same-origin rehearsal on generation `d915a30b270206616dbb16c20c0ce70b02bcb54b234d0b3911a213c10c1b1759` checked a running old tab, returning and clean profiles, original saves, archive ranges and controlled 429/503 recovery. All ten editions completed candidate checks in installed Chrome and Playwright Chromium, Firefox and WebKit. Installed Linux Firefox also dismissed both Polish preview notices and reached playable frames. [Offline candidate workflow](https://github.com/NostalgiaRealm/My-Make-Believe/actions/runs/50573950310)
+
+The local reports are `work/hosting-check-parity-1.0.5-final/report.json` and `work/hosting-check-parity-1.0.5-faults/report.json`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:
