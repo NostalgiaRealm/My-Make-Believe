@@ -71,7 +71,7 @@ The same-origin HTTPS rehearsal upgraded the Obstacle Course browser generation 
 
 The rehearsal checked 36 range transfers, validators, an old open worker and original saves from returning and clean profiles. The unchanged download client had already passed the controlled 429 and 503 checks. The rehearsal is `work/hosting-check-final-parity-editor/report.json` with SHA-256 `db791d1b690864e2eb64dc163bc9e96e685065e75d6d3e004aa3c4f476d677a5`.
 
-The public switch retained the running old tab. The clean, returning and old-tab profiles each saved or restored their progress on the public build. The verification checked 12 public files and a real archive byte range. Installed Chrome and Playwright Chromium, Firefox and WebKit each passed the ten-edition public smoke checks. The live report is `work/public-final-parity-update/report.json` with SHA-256 `cd3abb6e6bac4f56a03af983877a9c5f45987fc2ec709312643951102ff333b1`.
+The public switch retained the running old tab. The clean, returning and old-tab profiles each saved or restored their progress on the public build. The verification checked 12 public files and a real archive byte range. Installed Chrome and Playwright Chromium, Firefox and WebKit each passed the ten-edition public smoke checks. Installed Linux Firefox also reached running frames in all ten editions. The live report is `work/public-final-parity-update/report.json` with SHA-256 `cd3abb6e6bac4f56a03af983877a9c5f45987fc2ec709312643951102ff333b1`.
 
 ## Debian release
 

@@ -411,7 +411,7 @@
     "game": "castle",
     "retail": true,
     "title": "Hidden Obstacle Course",
-    "manual": "Compare randomized original boards. Assign valid and invalid actions, start the race, verify obstacle traversal, celebrate past the flag, and exercise both the start and finish tunnels. Record the obstacle families and voices actually covered."
+    "manual": "Compare the original first and later course layouts. Try a wrong Splash on a brick, replace it with Jump, select the arrow and click the stopped character to resume. Also try removing and re-adding the character at the start. Verify the finish and both tunnels. Include the cow, gate, barrel and windmill from later wins, and record an ordinary unlock and any controlled win-counter entry separately."
   },
   {
     "id": "woods-hidden-props",
@@ -480,7 +480,7 @@
     "game": "isle",
     "retail": true,
     "title": "Hard Cave map, dark clues and treasure rewards",
-    "manual": "Try an incorrect solution and repair it, use the night clues, complete a ten-obstacle hard board, return to the Cave and exercise the earned treasure. Compare alternate avatars and localized audio."
+    "manual": "Try an incorrect solution and repair it, use the night clues, and complete compact and ten-obstacle hard boards. Resume play in the Cave, click the chest while it is visible after the dig, and send a different character across the revealed potion. Open a later chest and record the selected potion and effect. Compare alternate avatars and localized audio."
   },
   {
     "id": "treehouse-shapes-and-rewards",
@@ -529,6 +529,6 @@
     "game": "isle",
     "retail": true,
     "title": "Optional Treasure Isle scene interactions",
-    "manual": "Compare authored free-play objects in every scene, including the Beach percussion, Tree House props, Cave bats and snake, Forest traps and Lagoon swimming and hidden objects. List each tested action."
+    "manual": "Compare authored free play in every scene. In the Cave, hide the palette, click all three hanging bats and uncover and enter the center snake passage. In the Lagoon, crowd enough swimmers to surface the monster. Exercise the Forest leaf trap and quicksand, Beach percussion and water, and Tree House and Ship props. Use real pointer input and list each observed effect."
   }
 ]
