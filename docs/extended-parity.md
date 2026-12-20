@@ -4,6 +4,12 @@ The [v1.0.1 follow-up](parity-follow-up.md) records the subsequent manual compar
 
 The collection has 196 named cases across four retail languages per game and the two Polish demos. The automated runs cover 114 browser scenarios, eight paired original-route checks and 74 cases with documented manual criteria. The case-by-case status is in local `work/parity/PROGRESS.md`, with screenshots, action logs, measured audio samples and save-file hashes beneath `work/parity/runs/`. [Case matrix](../tools/parity/cases.json) · [Input routes](../tools/parity/routes.json)
 
+## Expanded run
+
+Rick opted in to extended functional testing. The follow-up resolved the original 48 manual rows and the Windows 3.1 blocked case. The expanded worker then recorded all 260 planned rows. It logged 117 browser verifications, seven direct comparisons, 134 manual review entries, one replay failure and one blocked original replay. The blocked English Treasure Isle case was rerun on Windows 98. The Dutch Cave difficulty retry was rerun in all four retail browser locales from a fresh map after the original exhibited the same input timing.
+
+The 64 additional rows cover hidden paths, later rounds and rare prop interactions. The local manual ledger records evidence and outstanding branches per edition, independent of the worker’s completion counter. The preserved queue and results are in `work/parity/runs/13a8e3ccc96fcfda/`. The current evidence and scope are in [the activity report](activity-coverage.md) and local `work/beach-recovery-checks/manual-audit/adjudication.tsv`.
+
 ## Release run results
 
 | Named cases | Outcome |
