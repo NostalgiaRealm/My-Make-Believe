@@ -35,7 +35,7 @@ All four Castle retail editions placed Nicky, walked, paused, resumed, reopened 
 
 ## Polish demos
 
-Both warning flows and the playable boundaries were compared against the respective Polish originals. Castle shows its Polish front room and exterior. The interior doorway and editing controls restrict play at the original demo boundary. The original helped with all six `HLPTOPS*.WAV` clips in order. Chrome emitted the original bytes and normalized waveform correlation against Windows 3.1 ranged from 0.970 to 0.994.
+Both warning flows and the playable boundaries were compared against the respective Polish originals. Castle shows its Polish front room and exterior. The interior doorway and Bedroom painting route are restricted. A later paired replay established that the exterior crest editor is playable and applies Polish lettering to the outside banner. The original helped with all six `HLPTOPS*.WAV` clips in order. Chrome emitted the original bytes and normalized waveform correlation against Windows 3.1 ranged from 0.970 to 0.994.
 
 Treasure Isle shows its own Polish warning, the beach, and the playable Rhythm editor. The original question-mark control played 4.816 seconds of localized instruction. The browser PCM matched the 106,195 original bytes from `RESOURCE.DAT`. The two audio recordings correlated at 0.9654. The tested attempts to save and print in the two demos yielded no game save or print preview. The Polish exit confirmation behaved the same in both environments. NIE returned to the front room, and TAK closed the game. Local measurements are in `work/parity/followup-polish/`.
 

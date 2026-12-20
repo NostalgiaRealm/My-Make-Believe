@@ -1,6 +1,6 @@
 # Additional editions and source leads
 
-Follow-up search on 2026-12-19. Checked local game and archive folders by English and localized titles, publisher catalogs, period reviews, indexed preservation sites and collector listings. The search added Spanish Castle, the German discs for both games, and the Polish Castle demo.
+Follow-up searches on December 19 and 20, 2026. Checked local game and archive folders by English and localized titles, publisher catalogs, period reviews, indexed preservation sites and collector listings. The search added Spanish Castle, the German discs for both games, and the Polish Castle demo.
 
 ## Obtained and verified
 
@@ -70,9 +70,11 @@ Both English preview payloads are preserved locally under `sources/castle-en-cov
 
 LCSI reported supplying *Mi Isla de Fantasía* with MicroMundos Pro to about 1,200 Bogotá public schools in May 2000. The Bogotá education policy corroborates the school distribution. Its media and any differences from the preserved Spanish retail disc remain unverified. [LCSI announcement](https://www.microworlds.com/company/news/bogota.html) · [Bogotá education policy](https://repositoriosed.educacionbogota.edu.co/server/api/core/bitstreams/5fe5b916-f999-4078-b877-703ff0700ed8/content#page=59)
 
+LCSI also advertised a school-to-home purchase program in November 1997. It offered generic packaging through participating schools and specifically listed Spanish and Portuguese copies of both games. Media from that distribution channel remain unidentified. [Publisher announcement](https://www.micromundos.com/reality-sub/news/home_vers.html)
+
 ## English Treasure Isle comparison disc
 
-The Canton Public Library announced its English *My Make Believe Treasure Isle* CD-ROM in February 1998. A second English disc would let us check the damaged `BEACH.MID` found on the preserved one. The current public catalog presented an access challenge on 2026-12-20 at 02:46 UTC. The provider is suspended under the shared acquisition rules and present holdings remain unknown. [1998 library announcement](https://archive.cantonpl.org/observer/1998/02_Feb%201998/02-26-1998.pdf#page=2) · [Current catalog](https://www.cantonpl.org/catalog-and-my-account/)
+The Canton Public Library announced its English *My Make Believe Treasure Isle* CD-ROM in February 1998. A second English disc would let us check the damaged `BEACH.MID` found on the preserved one. The BiblioCommons catalog presented an access challenge on 2026-12-20 at 02:46 UTC. Present holdings remain unknown. The shared acquisition queue records 2026-12-21 at 02:46:49 UTC as the earliest manual recheck. [1998 library announcement](https://archive.cantonpl.org/observer/1998/02_Feb%201998/02-26-1998.pdf#page=2) · [Current catalog](https://www.cantonpl.org/catalog-and-my-account/)
 
 ## Classic Macintosh editions and later adaptation
 

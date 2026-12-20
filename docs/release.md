@@ -56,3 +56,5 @@ The [one-way mirror](https://gitlab.com/Nostalgia_Realm/github-sync/-/pipelines/
 The [v1.0.5 native workflow](https://github.com/NostalgiaRealm/My-Make-Believe/actions/runs/50573950310) passed on Windows x64, Linux x64, Intel macOS and Apple silicon macOS. Their archive hashes match those returned by the native workflow. The SHA-256 of the shared checksum manifest is `abde4d904520115d46d25db6437e7ed03f9ef978037a8f1bd99b4ecf25fad607`. The final browser tree and all four native archives use generation `d915a30b270206616dbb16c20c0ce70b02bcb54b234d0b3911a213c10c1b1759`.
 
 The exact v1.0.5 Windows ZIP passed two fresh visible launches, a returning launch, audio and original save restoration in a fresh Wine prefix. Evidence is under `work/desktop-parity-1.0.5/`.
+
+The [one-way mirror](https://gitlab.com/Nostalgia_Realm/github-sync/-/pipelines/3223783929) published v1.0.5 at `2f042a18424334141e152177236a04277917c4a2`. Signed-out clients retrieved all four archives and the same checksum manifest on both hosts. Both public source tarballs passed the full audit for 30 modules.
