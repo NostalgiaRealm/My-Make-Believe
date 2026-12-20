@@ -87,6 +87,12 @@ The candidate changes the Win16 renderer and preserves the exact original media,
 
 The public switch kept the old tab running and preserved original saves across the returning and clean-profile replays. Installed Chrome, installed Linux Firefox and Playwright Chromium, Firefox and WebKit reached running frames in all ten editions on the deployed version. The local reports are `work/hosting-check-parity-1.0.5-final/report.json`, `work/hosting-check-parity-1.0.5-faults/report.json` and `work/public-parity-1.0.5/report.json`.
 
+## v1.0.6 Beach music restoration
+
+The update from generation `d915a30b270206616dbb16c20c0ce70b02bcb54b234d0b3911a213c10c1b1759` to `bb230467cd00427ad264b3ca47171968fd5e1afdab8a6cd9ee1f024779e00aec` keeps the original game data and Wasm unchanged. It points English Treasure Isle’s Beach music at the verified existing rendition. The local HTTPS rehearsal exercised returning, clean and open-tab profiles, original saves, checked byte ranges and the four controlled retry scenarios. Results are in `work/hosting-check-beach-recovery/report.json`.
+
+The live swap retained the old worker and a requested 1,048,576-byte archive range. Returning, clean and open-tab profiles each reopened an original save in the new generation. Installed Chrome and Firefox, plus Playwright Chromium, Firefox and WebKit, passed all ten startup checks. Chrome and the three Playwright engines played the restored music. Live evidence is under `work/beach-recovery-checks/`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:

@@ -58,3 +58,7 @@ The [v1.0.5 native workflow](https://github.com/NostalgiaRealm/My-Make-Believe/a
 The exact v1.0.5 Windows ZIP passed two fresh visible launches, a returning launch, audio and original save restoration in a fresh Wine prefix. Evidence is under `work/desktop-parity-1.0.5/`.
 
 The [one-way mirror](https://gitlab.com/Nostalgia_Realm/github-sync/-/pipelines/3223783929) published v1.0.5 at `2f042a18424334141e152177236a04277917c4a2`. Signed-out clients retrieved all four archives and the same checksum manifest on both hosts. Both public source tarballs passed the full audit for 30 modules.
+
+The [v1.0.6 native workflow](https://github.com/NostalgiaRealm/My-Make-Believe/actions/runs/50579831458) verified the Windows x64, Linux x64, Intel macOS and Apple silicon macOS packages from `f343fb532091719830f8369c1cc70613ce371785`. That exact commit is the v1.0.6 source tag. The site and all four packages use generation `bb230467cd00427ad264b3ca47171968fd5e1afdab8a6cd9ee1f024779e00aec`. The shared checksum manifest SHA-256 is `15e040b83f1aa6d50805a61199f87c2843061618164766c34a1a4d477b10db1b`.
+
+The exact Windows package passed visible startup twice and original save restoration on a returning Wine profile. The exact Linux package played the English Beach track with Chromium offline and its network disabled. Local evidence is under `work/beach-recovery-checks/desktop/`.
