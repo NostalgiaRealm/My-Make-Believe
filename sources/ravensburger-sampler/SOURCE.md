@@ -12,3 +12,5 @@ The hybrid Windows and Macintosh sampler was bundled with the German *Pink Panth
 | Original Director selector | `DEMO.DXR` and `SPIELBAR.DXR` |
 
 The downloaded ISO is stored locally as a read-only source. The extraction manifests, resource forks and private Windows compatibility evidence are under `work/edition-sampler-periodical-followup/`. See the [edition research](../../docs/edition-leads.md) for the comparison with the retail discs.
+
+The Classic Macintosh demo's read-only resource fork launched under Mac OS 9.0.4. The original German and English Help text, drawbridge and Woods gate were verified. The Mac launch with playable scenes reported Sound Manager error −205 and was silent. A second setup played a system alert but failed as the game started. Local original-launch and sound recovery evidence are under `work/german-mac-reference/`.

@@ -121,15 +121,43 @@ async function start(profile) {
       }, downloadText[profile.language]?.[1]);
     }
     if (data.type === 'movie') {
-      if (data.movie) {
-        const playMovie = () => video.play(data.movie, data.startMs, data.rect, network);
-        playMovie().catch(error => {
-          if (error.name === 'AbortError') return;
-          announce(error.message);
-          if (error.name === 'DownloadError') allowRetry(playMovie, downloadText[profile.language]?.[1]);
-        });
+      if (session.movie && retryAction === session.movie.play) {
+        allowRetry();
+        announce();
       }
-      else video.stop();
+      session.movie = undefined;
+      if (data.movie) {
+        let position = data.startMs;
+        let retryMessage;
+        const current = () => active === session && session.movie === playback;
+        const complete = failed => {
+          if (current()) {
+            session.ring.command({ cmd: 'movieFinished', playbackId: data.playbackId, failed });
+          }
+        };
+        const playback = {
+          async play() {
+            if (!current()) return;
+            if (retryMessage && status.textContent === retryMessage) announce();
+            try {
+              await video.play(data.movie, position, data.rect, network);
+              complete(false);
+            } catch (error) {
+              if (!current() || error.name === 'AbortError') return;
+              announce(error.message);
+              if (error.name === 'DownloadError') {
+                position = Math.max(position, video.positionMs);
+                retryMessage = error.message;
+                allowRetry(playback.play, downloadText[profile.language]?.[1]);
+              } else {
+                complete(true);
+              }
+            }
+          },
+        };
+        session.movie = playback;
+        playback.play();
+      } else video.stop();
     }
     if (data.type === 'audio') {
       if (data.op === 'play') sound.play(data.bytes, data.loop);
@@ -146,6 +174,7 @@ async function start(profile) {
     if (data.type === 'error') {
       session.microphone.stop();
       status.dataset.state = 'error';
+      session.movie = undefined;
       video.stop();
       music.stop();
       announce(data.message);
@@ -158,6 +187,7 @@ async function start(profile) {
     if (data.type === 'exit') {
       session.microphone.stop();
       status.dataset.state = 'exited';
+      session.movie = undefined;
       video.stop();
       music.stop();
       announce(data.code ? 'Windows closed the game with status ' + data.code + '.' : 'Game closed.');
@@ -226,10 +256,10 @@ new ResizeObserver(resize).observe(stage);
 function draw() {
   requestAnimationFrame(draw);
   if (!active) return;
-  if (video.visible || skipGamepadHeld) {
+  if (active.movie || skipGamepadHeld) {
     const held = Array.from(navigator.getGamepads?.() ?? [])
       .some(pad => pad?.mapping === 'standard' && pad.buttons[2]?.pressed);
-    if (video.visible && held && !skipGamepadHeld) skipMovie();
+    if (active.movie && held && !skipGamepadHeld) skipMovie();
     skipGamepadHeld = held;
   }
   active.ring.flush();
@@ -256,7 +286,7 @@ function pointer(event, type) {
   const py = (event.clientY - area.top) * canvas.height / area.height - box.y;
   if (type === 'down' && (px < 0 || py < 0 || px >= box.w || py >= box.h)) return;
   event.preventDefault();
-  if (type === 'down' && video.visible && event.pointerType === 'touch') {
+  if (type === 'down' && active.movie && event.pointerType === 'touch') {
     active.skipPointer = event.pointerId;
     canvas.setPointerCapture(event.pointerId);
     skipMovie();
@@ -293,7 +323,7 @@ canvas.addEventListener('contextmenu', event => event.preventDefault());
 for (const type of ['keydown', 'keyup']) {
   canvas.addEventListener(type, event => {
     if (!active || event.code === 'F11' || event.code === 'F12') return;
-    if (event.code === 'KeyE' && (video.visible || active.skipKey)) {
+    if (event.code === 'KeyE' && (active.movie || active.skipKey)) {
       if (type === 'keydown' && !active.skipKey && !event.repeat) skipMovie();
       active.skipKey = type === 'keydown';
       event.preventDefault();

@@ -22,8 +22,10 @@ const MCI_NOTIFY = 0x03b9;
 const MCI_NOTIFY_SUCCESSFUL = 1;
 const MCI_NOTIFY_SUPERSEDED = 2;
 const MCI_NOTIFY_ABORTED = 4;
+const MCI_NOTIFY_FAILURE = 8;
 const MCI_INVALID_DEVICE_ID = 257;
 const MCI_UNRECOGNIZED_COMMAND = 261;
+const MCI_HARDWARE = 262;
 const MCI_UNSUPPORTED_FUNCTION = 274;
 const MCI_FILE_NOT_FOUND = 275;
 const MCI_INVALID_FILE = 296;
@@ -64,6 +66,8 @@ export function installMultimedia(m, sys) {
   const h = m.handlers;
   const wave = new Map(), sequences = new Map(), devices = new Map(), midiOut = new Map();
   let next = 1;
+  let nextMovieId = 0;
+  let activeMovie;
   let currentWave;
   let playbackBlocks = 0;
   const clock = sys.clock;
@@ -240,11 +244,13 @@ export function installMultimedia(m, sys) {
   }
 
   function stop(song, keepPosition = false) {
-    if (song.deadline !== undefined) {
+    if (song.deadline !== undefined || activeMovie?.song === song) {
       if (keepPosition) song.position = Math.min(song.duration, song.position + clock() - song.started);
       if (song.kind === 'midi') sys.audio.stopMusic?.();
-      else if (song.kind === 'movie') sys.io.video?.stop();
-      else sys.audio.stop();
+      else if (song.kind === 'movie') {
+        activeMovie = undefined;
+        sys.io.video.stop();
+      } else sys.audio.stop();
       delete song.deadline;
     }
     if (!keepPosition) song.position = 0;
@@ -317,18 +323,36 @@ export function installMultimedia(m, sys) {
     if (song.position >= clip.durationMs) song.position = 0;
     song.duration = clip.durationMs;
     song.started = clock();
-    song.deadline = song.started + song.duration - song.position;
     song.notify = options.includes('notify') ? callback : 0;
-    if (song.kind === 'midi') sys.audio.playMusic?.(clip.bytes, song.position);
-    else if (song.kind === 'movie') {
+    if (song.kind === 'movie') {
+      if (activeMovie) {
+        const previous = activeMovie.song;
+        stop(previous);
+        notify(previous, MCI_NOTIFY_ABORTED);
+      }
+      const playback = { id: ++nextMovieId, song, failed: false };
+      activeMovie = playback;
       const client = song.window ? sys.user.W(song.window)?.client : undefined;
       const rect = song.rect ?? {
         x: 0, y: 0, width: client ? client.r - client.l : 640, height: client ? client.b - client.t : 480,
       };
       sys.io.video.play(song.path, song.position, {
         ...rect, x: rect.x + (client?.l ?? 0), y: rect.y + (client?.t ?? 0),
-      });
-    } else sys.audio.play(clip.bytes, false);
+      }, playback.id);
+      // The decoder reports completion after the last actual frame, including time lost to buffering.
+      if (options.includes('wait')) {
+        sys.present();
+        while (activeMovie === playback) {
+          sys.waitInput(265);
+          sys.pumpInput();
+        }
+      }
+      return playback.failed ? MCI_HARDWARE : NO_ERROR;
+    }
+
+    song.deadline = song.started + song.duration - song.position;
+    if (song.kind === 'midi') sys.audio.playMusic?.(clip.bytes, song.position);
+    else sys.audio.play(clip.bytes, false);
     if (options.includes('wait')) {
       sys.sleep(song.deadline - clock());
       update();
@@ -339,8 +363,16 @@ export function installMultimedia(m, sys) {
   function finish(song) {
     song.position = song.duration;
     delete song.deadline;
-    if (song.kind === 'movie') sys.io.video.stop();
     notify(song, MCI_NOTIFY_SUCCESSFUL);
+  }
+
+  function finishMovie(failed) {
+    const playback = activeMovie;
+    activeMovie = undefined;
+    playback.failed = failed;
+    playback.song.position = failed ? 0 : playback.song.duration;
+    sys.io.video.stop();
+    notify(playback.song, failed ? MCI_NOTIFY_FAILURE : MCI_NOTIFY_SUCCESSFUL);
   }
 
   function update() {
@@ -363,9 +395,13 @@ export function installMultimedia(m, sys) {
 
   return {
     skipMovie() {
-      const song = [...sequences.values()].find(media => media.kind === 'movie' && media.deadline !== undefined);
-      if (!song) return false;
-      finish(song);
+      if (!activeMovie) return false;
+      finishMovie(false);
+      return true;
+    },
+    movieFinished(id, failed) {
+      if (!activeMovie || activeMovie.id !== id) return false;
+      finishMovie(failed);
       return true;
     },
   };

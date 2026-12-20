@@ -12,7 +12,7 @@ export class VideoPlayer {
     this.stage.append(this.element);
   }
 
-  get visible() { return !this.element.hidden; }
+  get positionMs() { return this.element.currentTime * 1000; }
 
   resize() {
     if (!this.rect) return;

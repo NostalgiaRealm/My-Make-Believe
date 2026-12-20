@@ -3,10 +3,14 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-const usage = 'node tools/browser-smoke.mjs [--browser chrome|chromium|firefox|webkit] <URL> <evidence directory> [editions ...]';
+const usage = 'node tools/browser-smoke.mjs [--browser chrome|chromium|firefox|webkit] [--finish-intro] <URL> <evidence directory> [editions ...]';
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { browser: { type: 'string', default: 'chrome' }, help: { type: 'boolean', short: 'h' } },
+  options: {
+    browser: { type: 'string', default: 'chrome' },
+    'finish-intro': { type: 'boolean' },
+    help: { type: 'boolean', short: 'h' },
+  },
 });
 if (values.help) {
   console.log(usage);
@@ -15,6 +19,7 @@ if (values.help) {
 }
 
 const { browser: engine } = values;
+const finishIntro = values['finish-intro'];
 const [url, outArg, ...requested] = positionals;
 if (!url || !outArg || !['chrome', 'chromium', 'firefox', 'webkit'].includes(engine)) throw new Error(usage);
 const target = new URL(url);
@@ -87,6 +92,7 @@ try {
     const video = page.locator('video');
     const errors = [];
     let introSkipped = false;
+    let introCompleted;
     let interaction;
     let result;
     let chooserVerified = false;
@@ -99,17 +105,32 @@ try {
       if (response.status() >= 400) errors.push('HTTP ' + response.status() + ' ' + response.url());
     });
     try {
+      if (finishIntro && edition.startsWith('isle-')) {
+        await page.addInitScript(() => {
+          document.addEventListener('ended', event => {
+            if (event.target instanceof HTMLVideoElement) {
+              const { currentTime, duration } = event.target;
+              window.completedIntro = { currentTime, duration };
+            }
+          }, true);
+        });
+      }
       await page.goto(target.href, { timeout });
       const editionButton = page.locator('[data-edition="' + edition + '"]');
       await editionButton.click({ timeout });
       if (edition.endsWith('-demo')) {
         await waitForGame(page, 1);
-        if (edition === 'isle-pl-demo') await clickGuest(page, 320, 322);
+        if (edition.startsWith('isle-')) await clickGuest(page, 320, 322);
         else await page.keyboard.press('Enter');
       }
       if (edition.startsWith('isle-')) {
         await waitForGame(page, 3, true);
-        if (await video.isVisible()) {
+        if (finishIntro) {
+          if (!await video.isVisible()) throw new Error('The original intro did not start.');
+          await video.waitFor({ state: 'hidden', timeout: 90000 });
+          introCompleted = await page.evaluate(() => window.completedIntro);
+          if (!introCompleted) throw new Error('The guest closed the intro before the decoder reported completion.');
+        } else if (await video.isVisible()) {
           await page.keyboard.press('KeyE');
           await video.waitFor({ state: 'hidden', timeout });
           introSkipped = true;
@@ -146,7 +167,7 @@ try {
         state: element.dataset.state, frame: Number(element.dataset.frame ?? 0), notice: element.textContent,
       }), undefined, { timeout: 1000 }).catch(() => ({}));
       console.log(JSON.stringify({
-        edition, ...result, introSkipped, interaction, chooserVerified,
+        edition, ...result, introSkipped, introCompleted, interaction, chooserVerified,
         ...(failure ? { failure, errors: [...new Set(errors)].slice(-30) } : {}),
       }));
       await context.close();

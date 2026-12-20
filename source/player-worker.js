@@ -79,7 +79,10 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
       const input = [];
       for (let msg; (msg = ring.next());) {
         if (msg.kind === 'event') input.push({ ...msg.value, time: clock() });
-        if (msg.kind === 'cmd' && msg.value.cmd === 'skipMovie') multimedia.skipMovie();
+        else if (msg.kind === 'cmd') {
+          if (msg.value.cmd === 'skipMovie') multimedia.skipMovie();
+          if (msg.value.cmd === 'movieFinished') multimedia.movieFinished(msg.value.playbackId, msg.value.failed);
+        }
       }
       return input;
     },
@@ -109,7 +112,9 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
     },
     video: {
       describe: key => profile.movies[key] ?? null,
-      play: (key, startMs, rect) => self.postMessage({ type: 'movie', movie: profile.movies[key], startMs, rect }),
+      play: (key, startMs, rect, playbackId) => {
+        self.postMessage({ type: 'movie', movie: profile.movies[key], startMs, rect, playbackId });
+      },
       stop: () => self.postMessage({ type: 'movie' }),
     },
     beep: () => self.postMessage({ type: 'beep' }),

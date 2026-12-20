@@ -22,6 +22,8 @@ done
 
 By default the smoke test opens both English games, verifies rendered frames, skips the Treasure Isle intro, tests an in-game menu interaction and returns to the chooser. Pass edition IDs after the evidence directory to check additional languages. Set `MMB_PLAYWRIGHT` to your Playwright `index.mjs` if it is installed outside the Robot Spot checkout. Install the matching Playwright browsers and their operating system dependencies on the test host.
 
+Use `--finish-intro` for the full Treasure Isle intro check. The replay waits for the video decoder to finish, then verifies that the original game accepts input. Run this mode in Chromium, Firefox and WebKit when changing the intro or its download recovery.
+
 For the first release, stage a separate build with only the two English selections and test its transition to the complete candidate. The rehearsal uses persistent disposable Chrome profiles and real requests on a loopback HTTPS server. The target directory must be new. Use `--update-only` for a new build with an unchanged, already-tested download client. It holds the report, server response trace, browser profiles, screenshots and one combined staging site. Keep the temporary private key and browser profiles out of commits, public uploads and evidence bundles. The public file tree comes only from the staged browser build.
 
 ## HTTP service
