@@ -6,4 +6,4 @@
 
 The [196-case baseline](docs/extended-parity.md) and [v1.0.1 follow-up](docs/parity-follow-up.md) remain available. The later activity audit also includes all 61 Tangram layouts.
 
-The collection recompiles the original Win16 game programs and DLLs to WebAssembly at build time. The launcher includes both retail games in English, Dutch, Spanish and German, plus two Polish demos. See the [build and release guide](docs/release.md), the [original game code and data index](original-game-decompiled/LLM_GUIDE.md), and the [edition research](docs/edition-leads.md).
+The collection recompiles the original Win16 game programs and DLLs to WebAssembly at build time. The launcher includes both retail games in English, Dutch, Spanish and German, plus two Polish demos. See the [build and release guide](docs/release.md), the [original game code and data index](original-game-decompiled/LLM_GUIDE.md), and the [edition research](docs/edition-leads.md). The [local demo build](docs/local-demos.md) adds four PC cover-disc entries from the original media.

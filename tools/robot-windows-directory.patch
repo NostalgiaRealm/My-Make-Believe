@@ -1,0 +1,11 @@
+--- a/source/host/kernel16.js
++++ b/source/host/kernel16.js
+@@ -104,2 +104,8 @@
+   H['KERNEL.WaitEvent'] = () => 0;
++  H['KERNEL.GetWindowsDirectory'] = (buffer, size) => {
++    const directory = 'C:\\WINDOWS';
++    if (size <= directory.length) return directory.length + 1;
++    return m.putStr(buffer, directory, size);
++  };
++
+   H['KERNEL.GetVersion'] = () => 0x05000a03;       // Windows 3.10 on MS-DOS 5.0 (the ready-to-play install)

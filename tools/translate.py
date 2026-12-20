@@ -8,10 +8,10 @@ import struct
 import sys
 from tempfile import TemporaryDirectory
 
-from inventory import ROOT, describe
+from inventory import COVER_DEMOS, ROOT, describe
 import robot_snapshot
 PROGRAMS = ("castle-en", "castle-nl", "castle-es", "castle-de", "castle-pl-demo",
-            "isle-en", "isle-pl-demo")
+            "isle-en", "isle-pl-demo", "castle-de-demo", *COVER_DEMOS)
 
 
 def runtime_modules(edition, intake, info):

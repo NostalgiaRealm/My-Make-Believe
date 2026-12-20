@@ -32,7 +32,7 @@ def stage_raster_modules(host):
     text_path.write_text(text, encoding="utf-8")
 
 
-def stage(robot, out, baseline=False, host_patch=None, operand_patch=None):
+def stage(robot, out, baseline=False, host_patch=None, operand_patch=None, castle_cover_demos=False):
     if out.exists():
         raise FileExistsError(f"Choose a fresh runtime directory: {out}")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -59,6 +59,8 @@ def stage(robot, out, baseline=False, host_patch=None, operand_patch=None):
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-edit-formatting.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-wing-surface-colors.patch"))
             patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-courier-metrics.patch"))
+            if castle_cover_demos:
+                patches.append(robot_snapshot.apply(base, ROOT / "tools" / "robot-windows-directory.patch"))
         source = base / "source"
         if not baseline:
             stage_raster_modules(source / "host")
@@ -77,8 +79,13 @@ def main():
     parser.add_argument("--baseline", action="store_true", help="Use the unpatched Robot Spot host")
     parser.add_argument("--host-patch", type=Path, help="Use a development version of the host patch")
     parser.add_argument("--compiler-patch", type=Path, help="Override the collection compiler patch")
+    parser.add_argument("--castle-cover-demos", action="store_true",
+                        help="Include the extra Win16 API required by the local Castle trial")
     args = parser.parse_args()
-    stage(args.robot, args.out, args.baseline, args.host_patch, args.compiler_patch)
+    if args.baseline and args.castle_cover_demos:
+        parser.error("--castle-cover-demos requires the collection host")
+    stage(args.robot, args.out, args.baseline, args.host_patch, args.compiler_patch,
+          castle_cover_demos=args.castle_cover_demos)
 
 
 if __name__ == "__main__":

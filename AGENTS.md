@@ -43,7 +43,7 @@ Use the [activity inventory](docs/activity-coverage.md) when planning or continu
 
 Confirm the proposed `https://games.nostalgiarealm.com/my-make-believe/` deployment, the GitHub `NostalgiaRealm` and GitLab `Nostalgia_Realm` repository paths and the prior version or first-release rollback before publishing. Retain the previous site artifacts and versioned assets for open tabs. Use a single revision for browser and offline Windows, Linux and macOS builds. Verify clean-profile and offline first launch with sound, original save reopen, staged old tabs and returning profiles, actual transfer sizes, 429/503 recovery and visible startup for each Windows package in a fresh Wine prefix. Publish authorized packages with checksums, source notices and recorded runtime choices. Confirm the reused runtime terms and guest-component distribution rights before they appear in releases.
 
-The [release guide](docs/release.md) gives the build from the published game files, without an original CD. The [extended test guide](docs/extended-parity.md) records the opt-in for this release and the pausable queue. Use the [hosting guide](docs/hosting.md) for staging and rollback, and the [desktop guide](desktop/README.md) for platform evidence.
+The [release guide](docs/release.md) gives the build from the published game files, without an original CD. The [local demo guide](docs/local-demos.md) builds the verified magazine and Ravensburger selections from owner-supplied media and verifies them separately. The [extended test guide](docs/extended-parity.md) records the opt-in for this release and the pausable queue. Use the [hosting guide](docs/hosting.md) for staging and rollback, and the [desktop guide](desktop/README.md) for platform evidence.
 
 ## Source download limits
 

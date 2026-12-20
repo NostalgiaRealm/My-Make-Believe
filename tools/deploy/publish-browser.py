@@ -91,6 +91,8 @@ def load_build(directory, expected=None):
     if not editions:
         raise ValueError('Browser build has no editions')
     for profile in editions.values():
+        if profile.get('localOnly'):
+            raise ValueError(f'Edition {profile["edition"]} uses local media and is excluded from publication')
         media = [entry['url'] for group in ('index', 'movies') for entry in profile[group].values()]
         media.extend(entry['url'] for entry in profile['music'].values() if entry != {'invalid': True})
         fonts = [entry['url'] for entry in profile['fonts']]

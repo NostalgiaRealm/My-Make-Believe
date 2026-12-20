@@ -17,12 +17,16 @@ const intake = resolve(process.env.MMB_INTAKE ?? resolve(root, 'work/intake'));
 const inventory = readJson(resolve(intake, 'media-inventory.json'));
 const available = requested.length ? requested : Object.keys(editions).filter(edition => {
   const program = codeForEdition(edition);
-  return inventory[edition] && existsSync(resolve(translation, program, program + '.wasm'));
+  return !editions[edition].localOnly && inventory[edition]
+    && existsSync(resolve(translation, program, program + '.wasm'));
 });
 if (!available.length) throw new Error('No translated titles match the staged intake');
 const translator = readJson(resolve(translation, 'executables.json'));
 const host = readJson(resolve(runtime, 'provenance.json'));
 if (translator.robot_revision !== host.robot_revision) throw new Error('The translation and host revisions differ');
+if (available.includes('castle-en-cdrt-trial') && !host.patches.some(patch => patch.name === 'robot-windows-directory.patch')) {
+  throw new Error('Stage the host with --castle-cover-demos for the local Castle trial');
+}
 if (existsSync(out)) throw new Error(`Choose a fresh browser output directory: ${out}`);
 
 mkdirSync(dirname(out), { recursive: true });

@@ -7,11 +7,15 @@ export const editions = {
   'castle-es': { game: 'castle', language: 'Español', title: 'Mi Castillo de Fantasía' },
   'castle-de': { game: 'castle', language: 'Deutsch', title: 'Meine Traumburg' },
   'castle-pl-demo': { game: 'castle', language: 'Polski', title: 'Smok Anatol i Tajemniczy Zamek (demo)' },
+  'castle-en-revista-demo': { game: 'castle', language: 'English', title: 'Castle (Revista CD-ROM demo)', localOnly: true },
+  'castle-en-cdrt-trial': { game: 'castle', language: 'English', title: 'Castle (CD-ROM Today trial)', localOnly: true },
+  'castle-de-demo': { game: 'castle', language: 'Deutsch', title: 'Meine Traumburg (Ravensburger-Demo)', localOnly: true },
   'isle-en': { game: 'isle', language: 'English', title: 'My Make Believe Treasure Isle' },
   'isle-nl': { game: 'isle', language: 'Nederlands', title: 'Het Drakeneiland' },
   'isle-es': { game: 'isle', language: 'Español', title: 'Mi Fantástica Isla del Tesoro' },
   'isle-de': { game: 'isle', language: 'Deutsch', title: 'Meine Schatzinsel' },
   'isle-pl-demo': { game: 'isle', language: 'Polski', title: 'Smok Anatol na Wyspie Gula Gula (demo)' },
+  'isle-de-demo': { game: 'isle', language: 'Deutsch', title: 'Meine Schatzinsel (Ravensburger-Demo)', localOnly: true },
 };
 
 export function readJson(path) {
@@ -19,7 +23,7 @@ export function readJson(path) {
 }
 
 export function codeForEdition(edition) {
-  return ['isle-nl', 'isle-es', 'isle-de'].includes(edition) ? 'isle-en' : edition;
+  return ['isle-nl', 'isle-es', 'isle-de', 'isle-de-demo'].includes(edition) ? 'isle-en' : edition;
 }
 
 function readInstalledNames(text) {
@@ -39,9 +43,10 @@ export function mediaProfile(intake, inventory, edition, meta) {
   const expandedGame = info.expanded_szdd[info.game_executable];
   const gameFile = basename(expandedGame.path).toUpperCase();
   const app = basename(gameFile, extname(gameFile));
+  const directDirectory = info.layout?.direct_directory;
   const mediaDir = posix.dirname(info.game_executable);
   const fromRoot = member => posix.join(mediaDir, member);
-  const workingDirectory = 'C:\\' + app;
+  const workingDirectory = 'C:\\' + (directDirectory ?? app);
   const localMedia = new Map();
   const expandedByName = new Map();
   for (const [member, entry] of Object.entries(info.expanded_szdd)) {
@@ -74,21 +79,25 @@ export function mediaProfile(intake, inventory, edition, meta) {
     add('D:\\' + mod.file, native, 'expanded', native.path);
   }
 
-  const setup = info.expanded_szdd[fromRoot('SETUP.IN_')];
-  if (!setup) throw new Error(`No SETUP.IN for ${edition}`);
-  for (const name of readInstalledNames(readFileSync(join(root, 'expanded', setup.path), 'latin1'))) {
-    const path = workingDirectory + '\\' + name;
-    if (localMedia.has(path)) continue;
-    const entry = expandedByName.get(name.slice(0, -1));
-    if (entry) add(path, entry, 'expanded', entry.path);
-    else add(path, info.pc_files[fromRoot(name)], 'pc', fromRoot(name));
-    localMedia.set('D:\\' + name, localMedia.get(path));
+  if (!directDirectory) {
+    const setup = info.expanded_szdd[fromRoot('SETUP.IN_')];
+    if (!setup) throw new Error(`No SETUP.IN for ${edition}`);
+    for (const name of readInstalledNames(readFileSync(join(root, 'expanded', setup.path), 'latin1'))) {
+      const path = workingDirectory + '\\' + name;
+      if (localMedia.has(path)) continue;
+      const entry = expandedByName.get(name.slice(0, -1));
+      if (entry) add(path, entry, 'expanded', entry.path);
+      else add(path, info.pc_files[fromRoot(name)], 'pc', fromRoot(name));
+      localMedia.set('D:\\' + name, localMedia.get(path));
+    }
   }
   for (const [member, entry] of Object.entries(info.pc_files)) {
     const name = posix.relative(mediaDir, member).toUpperCase();
-    if (name === 'RESOURCE.DAT' || /^MIDI\/[^/]+\.(MID|WAV)$/.test(name)) {
-      add('D:\\' + name.replaceAll('/', '\\'), entry, 'pc', member);
+    const guestName = name.replaceAll('/', '\\');
+    if (directDirectory || name === 'RESOURCE.DAT' || /^MIDI\/[^/]+\.(MID|WAV)$/.test(name)) {
+      add('D:\\' + guestName, entry, 'pc', member);
     }
+    if (directDirectory) add(workingDirectory + '\\' + guestName, entry, 'pc', member);
   }
 
   const resource = localMedia.get('D:\\RESOURCE.DAT');
@@ -108,7 +117,8 @@ export function mediaProfile(intake, inventory, edition, meta) {
   if (definition.game === 'isle' && codeForEdition(edition) !== edition) {
     // All four retail releases share a Win16 binary that looks for config in
     // MMBTI.INI even when their installer uses a localized executable basename.
-    initialFiles.push({ path: 'C:\\WINDOWS\\MMBTI.INI', text: '[config]\r\nuse_wing=NO\r\n' });
+    const text = directDirectory ? ini.text : '[config]\r\nuse_wing=NO\r\n';
+    initialFiles.push({ path: 'C:\\WINDOWS\\MMBTI.INI', text });
   }
   return {
     ...definition, edition, useWinG, workingDirectory, modulePaths, initialDirectories: [save],

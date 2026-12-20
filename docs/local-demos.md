@@ -1,0 +1,35 @@
+# Build the Windows cover-disc demos locally
+
+The collection can build four additional Win16 releases from verified local media. Each entry has its own chooser label and save storage. The discs, extracted game files and generated local packages stay in the local collection. [Edition research](edition-leads.md)
+
+| Chooser entry | Original input |
+| --- | --- |
+| Castle (Revista CD-ROM demo) | The complete `INFANTIL/CASTLE` folder from *Revista do CD-ROM* no. 16, saved as `sources/castle-en-cover-demos/revista16-Castle`. |
+| Castle (CD-ROM Today trial) | The complete `CASTLE` folder from *CD-ROM Today* no. 17, saved as `sources/castle-en-cover-demos/cdrt17-Castle`. |
+| Meine Traumburg (Ravensburger-Demo) | The `MTB` folder from the verified German sampler ISO. |
+| Meine Schatzinsel (Ravensburger-Demo) | The `SCHATZ` folder and `VW/MFC250.DLL` from the same ISO. The original executable and DLLs share the English retail translation. The German demo supplies its own scenes, tables, MIDI and intro. |
+
+Keep the files inside the two magazine folders in their original layout and preserve their names. Both folders and the sampler image are checked against the preserved originals during intake. The sampler uses `xorriso` for direct extraction from the ISO9660 filesystem. Its separate Macintosh Castle application and original resource forks are documented with the source. [Ravensburger source record](../sources/ravensburger-sampler/SOURCE.md)
+
+From the collection root, choose fresh output directories and use the same pinned translator, Capstone environment and media tools as the main build. This example stages the four local editions. To build just the magazine editions, omit the sampler input, omit `castle-de-demo` and `isle-en` from the translation command, and request only the two English entries in the staging command. To build just the sampler editions, omit the magazine input and the English Castle editions and use the default host.
+
+```sh
+python tools/inventory.py \
+  --castle-cover-demos "$PWD/sources/castle-en-cover-demos" \
+  --ravensburger-sampler "$PWD/sources/ravensburger-sampler/RAVENSBURGER.ISO" \
+  --out work/local-demo-intake
+
+/home/rick/.local/share/reverse-engineering/python-analysis/bin/python tools/translate.py \
+  --intake work/local-demo-intake --out work/local-demo-translation \
+  --build castle-en-revista-demo castle-en-cdrt-trial castle-de-demo isle-en
+
+python tools/stage-host.py --castle-cover-demos --out work/local-demo-runtime
+
+MMB_INTAKE="$PWD/work/local-demo-intake" node tools/stage-browser.mjs \
+  work/local-demo-translation work/local-demo-runtime work/local-demo-site \
+  castle-en-revista-demo castle-en-cdrt-trial castle-de-demo isle-de-demo
+
+python tools/serve-browser.py work/local-demo-site --port 0
+```
+
+Open the loopback address printed by the server. Dismiss the original demo notice. On Castle, open the toy box and enter through the toy castle. On Treasure Isle, click the original OK button, play or skip the intro, and enter the Beach through the toy ship. The original programs control the available scenes and characters. The same browser tree can feed the [offline desktop packager](../desktop/README.md#build-from-a-staged-site). The public website publishing tool rejects packages containing these local editions.

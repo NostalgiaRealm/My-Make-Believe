@@ -57,6 +57,20 @@ LOCAL_EDITIONS = {
     },
 }
 
+COVER_DEMOS = {
+    "castle-en-revista-demo": (
+        "revista16-Castle", "32e6d3bdf31ca758096c5bb80a33fee217d8ce820fb2599aad19047bae3f817a",
+    ),
+    "castle-en-cdrt-trial": (
+        "cdrt17-Castle", "ee955159327bf5f5f6883751f3b68c35e9d883ab0e0da0bd6fefc5874511bb01",
+    ),
+}
+RAVENSBURGER_EDITIONS = {
+    "castle-de-demo": ("MTB", "MTB.EXE"),
+    "isle-de-demo": ("SCHATZ", "MSDEMO.EXE"),
+}
+RAVENSBURGER_SHA256 = "9e1846489c6e48bcb44f6bd0bf2b21e42c4a0bab5c70af4bf1f6d7794a6bfe6a"
+
 SYNC = bytes.fromhex("00 ff ff ff ff ff ff ff ff ff ff 00")
 SZDD = bytes.fromhex("53 5a 44 44 88 f0 27 33")
 
@@ -228,6 +242,62 @@ def stage_local(edition, source, directory):
     }
 
 
+def stage_cover_demo(edition, source, directory):
+    folder, expected = COVER_DEMOS[edition]
+    disc = directory / "pc"
+    shutil.copytree(source / folder, disc)
+    result = inventory_disc(disc, directory / "expanded", "MMBC.EX_")
+    canonical = json.dumps(result["pc_files"], sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(canonical).hexdigest() != expected:
+        raise ValueError(f"{source / folder}: files do not match the verified cover-disc payload")
+    return {
+        "archive": {"path": folder, "sha256": expected, "format": "File manifest"},
+        "media_files": {}, "layout": {"format": "Installer directory", "demo": True}, **result,
+    }
+
+
+def stage_ravensburger_sampler(image, intake):
+    original = describe(image)
+    if original["sha256"] != RAVENSBURGER_SHA256:
+        raise ValueError(f"{image}: image does not match the verified Ravensburger sampler")
+    layout = iso_info(image)
+    result = {}
+    with TemporaryDirectory(prefix="ravensburger-", dir=intake.parent) as temp:
+        source = Path(temp)
+        subprocess.run(["xorriso", "-osirrox", "on", "-indev", str(image),
+                        "-extract", "/MTB", str(source / "MTB"),
+                        "-extract", "/SCHATZ", str(source / "SCHATZ"),
+                        "-extract", "/VW/MFC250.DLL", str(source / "MFC250.DLL")],
+                       check=True, stdout=subprocess.DEVNULL)
+        for edition, (folder, executable) in RAVENSBURGER_EDITIONS.items():
+            edition_dir = intake / edition
+            expanded = edition_dir / "expanded"
+            expanded.mkdir(parents=True)
+            disc = edition_dir / "pc"
+            shutil.copytree(source / folder, disc)
+            for path in disc.iterdir():
+                if path.is_file() and path.suffix.upper() in {".EXE", ".DLL"}:
+                    shutil.copyfile(path, expanded / path.name)
+            if edition == "isle-de-demo":
+                (expanded / "SYSTEM").mkdir()
+                shutil.copyfile(source / "MFC250.DLL", expanded / "SYSTEM" / "MFC250.DLL")
+            inputs = {}
+            for path in sorted(expanded.rglob("*")):
+                if path.is_file():
+                    name = path.relative_to(expanded).as_posix()
+                    inputs[name] = {"path": name, **describe(path)}
+            result[edition] = {
+                "archive": {"path": image.name, **original},
+                "media_files": {image.name: original},
+                "layout": {**layout, "demo": True, "direct_directory": folder},
+                "game_executable": executable,
+                "expanded_szdd": inputs,
+                "pc_files": {path.relative_to(disc).as_posix(): describe(path)
+                             for path in sorted(disc.rglob("*")) if path.is_file()},
+            }
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--games", type=Path, default=GAMES)
@@ -236,6 +306,10 @@ def main():
                         help="Directory holding the acquired edition-specific sources")
     parser.add_argument("--spanish-castle", type=Path,
                         help="Directory holding the acquired Spanish Castle RAR and ISO")
+    parser.add_argument("--castle-cover-demos", type=Path,
+                        help="Opt in to verified English cover-demo folders from local media")
+    parser.add_argument("--ravensburger-sampler", type=Path,
+                        help="Opt in to the two German demo editions from the verified sampler ISO")
     args = parser.parse_args()
     args.out = args.out.resolve()
     if args.out.exists():
@@ -250,6 +324,14 @@ def main():
             source = override if override is not None else args.local_sources / edition
             if override is not None or (source / spec["file"]).is_file():
                 inventory[edition] = stage_local(edition, source, staging / edition)
+        if args.castle_cover_demos:
+            for edition, (folder, _) in COVER_DEMOS.items():
+                if (args.castle_cover_demos / folder).is_dir():
+                    inventory[edition] = stage_cover_demo(edition, args.castle_cover_demos, staging / edition)
+            if not any(edition in inventory for edition in COVER_DEMOS):
+                parser.error("--castle-cover-demos must contain revista16-Castle or cdrt17-Castle")
+        if args.ravensburger_sampler:
+            inventory.update(stage_ravensburger_sampler(args.ravensburger_sampler, staging))
         (staging / "media-inventory.json").write_text(json.dumps(inventory, indent=2) + "\n")
         staging.rename(args.out)
     for edition, info in inventory.items():
