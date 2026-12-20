@@ -85,7 +85,7 @@ The upgrade from generation `6d3c661d29e71e9d79360377bec2586f44b1672e1aeaebe5d23
 
 The candidate changes the Win16 renderer and preserves the exact original media, compiled game programs, music and video from v1.0.4. The same-origin rehearsal on generation `d915a30b270206616dbb16c20c0ce70b02bcb54b234d0b3911a213c10c1b1759` checked a running old tab, returning and clean profiles, original saves, archive ranges and controlled 429/503 recovery. All ten editions completed candidate checks in installed Chrome and Playwright Chromium, Firefox and WebKit. Installed Linux Firefox also dismissed both Polish preview notices and reached playable frames. [Offline candidate workflow](https://github.com/NostalgiaRealm/My-Make-Believe/actions/runs/50573950310)
 
-The local reports are `work/hosting-check-parity-1.0.5-final/report.json` and `work/hosting-check-parity-1.0.5-faults/report.json`.
+The public switch kept the old tab running and preserved original saves across the returning and clean-profile replays. Installed Chrome, installed Linux Firefox and Playwright Chromium, Firefox and WebKit reached running frames in all ten editions on the deployed version. The local reports are `work/hosting-check-parity-1.0.5-final/report.json`, `work/hosting-check-parity-1.0.5-faults/report.json` and `work/public-parity-1.0.5/report.json`.
 
 ## Debian release
 
