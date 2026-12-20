@@ -1,8 +1,8 @@
 # My Make Believe Castle and Treasure Isle
 
-[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.8) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.8)
+[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.9) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.9)
 
-**v1.0.8 restores Castle’s rounded Bedroom eraser.** Treasure Isle’s intro plays through to the decoder's natural end. [Release notes](docs/releases/1.0.8.md)
+**v1.0.9 matches the original Win16 brush strokes in Castle’s Bedroom.** The multilingual browser version and offline Windows, Linux and macOS builds are from the same revision. [Release notes](docs/releases/1.0.9.md)
 
 **Extended parity recorded all 260 planned rows.** The [expanded activity report](docs/activity-coverage.md) covers the 64 added checks for hidden paths, later rounds and rare interactions, including all 61 Tangram layouts. Later comparisons are in the [parity report](docs/functional-parity.md) and [test history](docs/extended-parity.md). Physical controller and paper output checks remain open.
 

@@ -107,6 +107,12 @@ The v1.0.8 same-origin rehearsal upgraded generation `5fca3dab30a0155f761be58d5f
 
 The production switch retained the running old worker and a separate 1,048,576-byte archive request returned HTTP 206. The old tab saved while its v1.0.7 worker was still active. The returning, old-tab and clean profiles each reopened an original Castle save in the new generation. The server verified all 393 input files and the public check validated 12 served files, including an archive range. All ten editions also passed the live replay in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Evidence is under `work/bedroom-108/live-upgrade-r2/` and `work/bedroom-108/live-browser/`.
 
+## v1.0.9 wide pen update
+
+The same-origin HTTPS rehearsal upgraded generation `0d104f356e87672fe2f41f440a7b0fe0048d893ac1e9f92654d7972c0af2a2c7` to `66ca0290416b9321bc54ffc4d2c270f97cb2eff3edcb1d5cc389c0762707ffbc`. The two host drawing modules and runtime provenance changed. All 349 game media and Wasm files retained their hashes. The local rehearsal checked 59 ranged transfers, four controlled 429 and 503 retry scenarios, and clean, returning and open-tab saves. The local old tab fetched unread archive data and continued with its existing worker. Evidence is under `work/gdi-line-109/hosting/`.
+
+The production update kept the old tab’s v1.0.8 worker active and let it save. The returning, old-tab and clean profiles each reopened an original Castle save in the new generation. A separate public range request returned exactly 1,048,576 bytes as HTTP 206. The server verified all 393 input files and the public check validated 12 served files. All ten editions reached running frames on the candidate and live in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Evidence is under `work/gdi-line-109/live-upgrade/`, `work/gdi-line-109/candidate-browser/` and `work/gdi-line-109/live-browser/`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:
