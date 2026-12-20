@@ -457,3 +457,17 @@ diff --git a/source/host/machine16.js b/source/host/machine16.js
        throw: this.tag,
        frame_token: () => this.frameTok++,
        catch_site: (tok, blk) => { this.pendingCatch.set('next', { tok, blk }); },
+diff --git a/source/host/print16.js b/source/host/print16.js
+--- a/source/host/print16.js
++++ b/source/host/print16.js
+@@ -67,6 +67,9 @@ export function installPrinting(m, sys) {
+     }
+     return 0;
+   };
+-  function dirtyPage(dc) { const w = white(); const b = dc.surf.bits; for (let i = 0; i < b.length; i += 97) if (b[i] !== w) return true; return false; }
++  function dirtyPage(dc) {
++    const paper = white();
++    return dc.surf.bits.some(pixel => pixel !== paper);
++  }
+   const U_wrRect = (p, r) => { if (!p) return; m.wr16(p, r.l); m.wr16(p + 2, r.t); m.wr16(p + 4, r.r); m.wr16(p + 6, r.b); };
+   void SCREEN_W;
