@@ -113,6 +113,12 @@ The same-origin HTTPS rehearsal upgraded generation `0d104f356e87672fe2f41f440a7
 
 The production update kept the old tab’s v1.0.8 worker active and let it save. The returning, old-tab and clean profiles each reopened an original Castle save in the new generation. A separate public range request returned exactly 1,048,576 bytes as HTTP 206. The server verified all 393 input files and the public check validated 12 served files. All ten editions reached running frames on the candidate and live in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Evidence is under `work/gdi-line-109/live-upgrade/`, `work/gdi-line-109/candidate-browser/` and `work/gdi-line-109/live-browser/`.
 
+## v1.0.10 Win16 timer update
+
+The same-origin HTTPS rehearsal upgraded generation `66ca0290416b9321bc54ffc4d2c270f97cb2eff3edcb1d5cc389c0762707ffbc` to `1b7b4a7c5b52f20594dfa617890c66a43fa853ebde7e498647263345cdb72782`. The timer module and runtime provenance changed. All 349 game media and Wasm files retained their hashes. The local rehearsal checked 59 ranged transfers, four controlled 429 and 503 retry scenarios, and clean, returning and open-tab saves.
+
+A v1.0.9 worker stayed live through the production switch, entered Castle and saved. The returning and old-tab profiles each reopened the original save on v1.0.10. All three profiles saved again and reopened after cold restart. A separate replay of the retained v1.0.9 bootstrap on the public origin recorded the old worker fetching bytes 1048576–2097151 as HTTP 206 from its Castle archive on scene entry. Chromium received exactly 1,048,576 bytes with the same archive validator and no full-file response. The server verified all 393 input files and the public check validated 12 served files. All ten entries passed on the candidate and live in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Evidence is under `work/win16-timer-110/hosting/`, `work/win16-timer-110/live-upgrade/`, `work/win16-timer-110/live-upgrade-reopen/` and `work/win16-timer-110/live-browser/`.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:
