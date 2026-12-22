@@ -260,14 +260,14 @@ With the dragon active in Castle at 800 × 360 and DPR 2, 8× CPU slowdown, Chro
 
 The [live game](https://games.nostalgiarealm.com/my-make-believe/) switched from 1.0.10 to `0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb`. The old open worker read an additional 1,048,576 bytes, then saved. It did not download the full Castle archive. The clean, returning and formerly open profiles saved and reopened at the same origin. Returning profiles reused all earlier startup archive ranges. The live checker compared 31 range transfers. A separate signed-out verification checked all 397 files and the directory URL. The Ready to Play card still linked to this route and served its 640 × 480 courtyard gameplay screenshot.
 
-| Live startup | Requests | Body bytes | Archive bytes |
+| Live startup before the compression update | Requests | Body bytes | Archive bytes |
 | --- | ---: | ---: | ---: |
 | Clean Castle | 60 | 14,048,400 | 5,213,440 |
 | Returning Castle | 42 | 423,077 | 0 |
 | Formerly open Castle tab | 42 | 423,077 | 0 |
 | Treasure Isle | 62 | 19,438,781 | 8,388,608 |
 
-[Sanitized request records](playroom/network.json) cover the staging and production transitions and the separate server probes. The HTTP/1.1 and HTTP/2 production checks each recorded 42 complete responses, 23 partial responses, two validated 304s, 32 missing-file 404s and 23 end-of-file 416s. All errors had a single no-store directive, no Expires and accurate encoding. Successful content and range bytes matched. Production compressed the sampled 7,791,670-byte Wasm to 701,362 bytes. Staging transferred 542,344 bytes under the proposed policy.
+The [initial production checks](playroom/network.json) (`production-h1` and `production-h2`) found two differences from staging. The launcher lacked `Vary: Accept-Encoding`, and the sampled font, program and table transferred uncompressed. Both protocols already passed the content, range and error checks. The following sections record the fix and the public retest.
 
 ### Debian compression rehearsal
 
@@ -275,4 +275,30 @@ On December 22 we ran the proposed game route in a temporary Nginx 1.26.3 proces
 
 Both HTTP/1.1 and HTTP/2 passed 119 requests each across 16 files. Each run returned 45 complete responses, 20 exact ranges, two successful revalidations, 32 missing-file errors and 20 end-of-file errors. All errors had a single `no-store` directive and no `Expires`. The launcher, font, program and table samples negotiated gzip with `Vary: Accept-Encoding`. The same Wasm file took 545,220 bytes with this server’s gzip implementation. The [request records](playroom/network.json) label these runs `route-staging/h1` and `route-staging/h2`.
 
-**Open production configuration check.** Both live protocols still showed the previous compression settings. Negotiated HTML lacked Vary on Accept-Encoding. The font, program and table samples remained uncompressed and lacked Vary. The strict compression check remains open until the Debian update above runs and the two public probes pass. The local HTTPS export passed both the new compression policy and the independent identity-only policy.
+### Live compression verification
+
+On December 22, 2026 at 10:34 UTC the installed game route matched the rehearsed SHA-256 above. Nginx was active, the configuration test passed and the server still pointed to the same 1.0.11 generation. A fresh public verification matched all 397 files and the directory URL against the frozen export.
+
+The [public retests](playroom/network.json) (`live-current-h1` and `live-current-h2`) passed all 119 requests per protocol. Each returned 45 complete responses, 20 byte ranges, two successful revalidations, 32 missing-file errors and 20 end-of-file errors. All compressed samples negotiated `Vary: Accept-Encoding` and decoded to the exported bytes. Seekable archives and movies stayed uncompressed. Each range matched the requested bytes and total length. Every 404 and 416 had exactly one `Cache-Control: no-store`, no `Expires` and a correctly labeled body. Each 416 reported its file’s exact size.
+
+| Sample with gzip accepted | Previous body bytes | Current body bytes |
+| --- | ---: | ---: |
+| Launcher HTML | 1,267 | 1,185 |
+| Castle WebAssembly | 701,362 | 545,220 |
+| Castle `MMBC.EXE` | 4,904,576 | 2,892,775 |
+| Treasure Isle `TABLES.DAT` | 705,335 | 136,875 |
+| TrueType font | 393,576 | 212,135 |
+
+### Browser checks after activation
+
+We repeated all ten launches against the updated public site in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Chrome and the three Playwright engines also passed the nine layouts, sound, game input and return to the chooser. The previous 1.0.10 worker remained available at its original URL and matched the prior export byte for byte.
+
+Chrome 159 recorded the following HTTP/2 body bytes through the first playable frame, including requests from the game worker. We used fresh profiles for the first launch of each game, saved a dragon in the original slot, closed the browser and reopened that slot in the same profile. Both saves kept their SHA-256 digests. The Castle profile also kept its hidden Skip button and visible frame counter. All 17 observed archive range transfers matched the export.
+
+| Production startup | Requests | Body bytes | Archive bytes |
+| --- | ---: | ---: | ---: |
+| Clean Castle | 60 | 10,768,281 | 5,213,440 |
+| Returning Castle on the same release | 1 | 1,185 | 0 |
+| Clean Treasure Isle | 62 | 17,416,607 | 8,388,608 |
+
+The two clean Castle samples used the same game generation, request count and archive bytes. Compression reduced the transferred bodies by 3,280,119 bytes (23.35%). The returning run reused a 1.0.11 cache, while the earlier upgrade run started with a 1.0.10 cache. Treasure Isle’s movie buffering can change its transfer total. The [sanitized results](playroom/network.json) include the post-update browser runs under `liveAfterActivation`.

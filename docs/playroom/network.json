@@ -8582,7 +8582,9 @@
             ]
           }
         }
-      ]
+      ],
+      "scope": "Production HTTPS before Nginx activation",
+      "protocol": "1.1"
     },
     "production-h2": {
       "utc": "2026-12-22T02:49:49.633179+00:00",
@@ -11225,7 +11227,9 @@
             ]
           }
         }
-      ]
+      ],
+      "scope": "Production HTTPS before Nginx activation",
+      "protocol": "2"
     },
     "route-staging/h1": {
       "utc": "2026-12-22T03:16:10.511913+00:00",
@@ -16396,6 +16400,5671 @@
       "scope": "Debian Nginx isolated TLS loopback",
       "protocol": "2",
       "routeSha256": "a6978422f080f78bf8d2a9c010f9569121ac4e3c5550da6ebba39e44312cd6df"
+    },
+    "live-current-h1": {
+      "utc": "2026-12-22T10:34:52.792286+00:00",
+      "version": "0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb",
+      "ok": true,
+      "samples": [
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 3293,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": "bytes=3293-",
+          "wire": 3293,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 1185,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=3293-",
+          "wire": 1185,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 177,
+          "decoded": 177,
+          "decodedSha256": "d986d7f48ecc6e38a721eeea5fd031d16e6826c8eee5b5ca99d342fa40b7fd2d",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=88-176",
+          "wire": 89,
+          "decoded": 89,
+          "decodedSha256": "92b44e53e860d66902f08b02072f9082f2cb2873667810c0b30a567375cc79c8",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Content-Range": [
+              "bytes 88-176/177"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=177-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */177"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 177,
+          "decoded": 177,
+          "decodedSha256": "d986d7f48ecc6e38a721eeea5fd031d16e6826c8eee5b5ca99d342fa40b7fd2d",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=88-176",
+          "wire": 89,
+          "decoded": 89,
+          "decodedSha256": "92b44e53e860d66902f08b02072f9082f2cb2873667810c0b30a567375cc79c8",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Content-Range": [
+              "bytes 88-176/177"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=177-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */177"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 15477,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 304,
+          "accept": "identity",
+          "range": null,
+          "wire": 0,
+          "decoded": 0,
+          "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2b366523c6aa75390db5c58a3c587e24acbfe3a2c82fca6caafdf2eebbaccf2e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/15477"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=15477-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */15477"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 4660,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 304,
+          "accept": "gzip",
+          "range": null,
+          "wire": 0,
+          "decoded": 0,
+          "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=15477-",
+          "wire": 4660,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip;q=0, identity",
+          "range": null,
+          "wire": 15477,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 7746,
+          "decoded": 7746,
+          "decodedSha256": "c07cc4f0cd724e1d0732de27386e953f258b24ed0b1378bc9af9bd9437a22924",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "fb7a0cfe32d891fa805f52414c79f19f1a8dfec6aeb6b4c02b6087e85115e2ae",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/7746"
+            ],
+            "ETag": [
+              "\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=7746-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */7746"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 2755,
+          "decoded": 7746,
+          "decodedSha256": "c07cc4f0cd724e1d0732de27386e953f258b24ed0b1378bc9af9bd9437a22924",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=7746-",
+          "wire": 2755,
+          "decoded": 7746,
+          "decodedSha256": "c07cc4f0cd724e1d0732de27386e953f258b24ed0b1378bc9af9bd9437a22924",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 10424,
+          "decoded": 10424,
+          "decodedSha256": "aed8248925df387273176318a49f280e939d428ecfc1babd9b9272bd0a577f82",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-style.css",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "bf3dde19d597ca599152ece0e14fd19202c8ff0d1977694304ad17870f660eda",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/10424"
+            ],
+            "ETag": [
+              "\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=10424-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */10424"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 3441,
+          "decoded": 10424,
+          "decodedSha256": "aed8248925df387273176318a49f280e939d428ecfc1babd9b9272bd0a577f82",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-style.css",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=10424-",
+          "wire": 3441,
+          "decoded": 10424,
+          "decodedSha256": "aed8248925df387273176318a49f280e939d428ecfc1babd9b9272bd0a577f82",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 145011,
+          "decoded": 145011,
+          "decodedSha256": "b67ef56bed2f9ecdfe456920c0a7784b43eddc2ec8f0a05b19ae29e6461409a5",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-games.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "809d6028b29bb1726a489867a396fc1245ac47cafd194b2e36383433883a5980",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/145011"
+            ],
+            "ETag": [
+              "\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=145011-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */145011"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 26907,
+          "decoded": 145011,
+          "decodedSha256": "b67ef56bed2f9ecdfe456920c0a7784b43eddc2ec8f0a05b19ae29e6461409a5",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-games.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=145011-",
+          "wire": 26907,
+          "decoded": 145011,
+          "decodedSha256": "b67ef56bed2f9ecdfe456920c0a7784b43eddc2ec8f0a05b19ae29e6461409a5",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 206558,
+          "decoded": 206558,
+          "decodedSha256": "910e1b877828fe6dc6e6cf0d6c7787e9f4bcd53c6e725c07009789084ce9e1c1",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/absent-art.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "994602f330ba26ec9f59da9cba14225680496429de33a51b0b1f97fc795646e2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/206558"
+            ],
+            "ETag": [
+              "\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=206558-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */206558"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 155698,
+          "decoded": 206558,
+          "decodedSha256": "910e1b877828fe6dc6e6cf0d6c7787e9f4bcd53c6e725c07009789084ce9e1c1",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/absent-art.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=206558-",
+          "wire": 155698,
+          "decoded": 206558,
+          "decodedSha256": "910e1b877828fe6dc6e6cf0d6c7787e9f4bcd53c6e725c07009789084ce9e1c1",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 7791670,
+          "decoded": 7791670,
+          "decodedSha256": "8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/744f596e075ac1f2d8d4489f9696df91874c40831a8baf10f0d9e0ec16e020ca.wasm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "521224561de89a43d5e21bc5ed642939ed14dd6fe70d01801840a887772eda9b",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/7791670"
+            ],
+            "ETag": [
+              "\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=7791670-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */7791670"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 545220,
+          "decoded": 7791670,
+          "decodedSha256": "8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/744f596e075ac1f2d8d4489f9696df91874c40831a8baf10f0d9e0ec16e020ca.wasm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=7791670-",
+          "wire": 545220,
+          "decoded": 7791670,
+          "decodedSha256": "8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 15485,
+          "decoded": 15485,
+          "decodedSha256": "b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/681ce851483ba97d5737954610271da755079b19ee72df14a50fab715e66f78a.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "74d04eca1644bf415bfdc9711d059dd715e7684f3bbc989479b8cccfcf499cca",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/15485"
+            ],
+            "ETag": [
+              "\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=15485-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */15485"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 4269,
+          "decoded": 15485,
+          "decodedSha256": "b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/681ce851483ba97d5737954610271da755079b19ee72df14a50fab715e66f78a.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=15485-",
+          "wire": 4269,
+          "decoded": 15485,
+          "decodedSha256": "b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 11504896,
+          "decoded": 11504896,
+          "decodedSha256": "62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/3e5b6228e9308f90084b306b4c9a7b31f90a8a3c04eb51cca10bc2d1a9c14795",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a2df28e52b07767b92e9a974096255cb757cc1c9c9825edcb4db2698e0b971df",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/11504896"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=11504896-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */11504896"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 11504896,
+          "decoded": 11504896,
+          "decodedSha256": "62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/3e5b6228e9308f90084b306b4c9a7b31f90a8a3c04eb51cca10bc2d1a9c14795",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a2df28e52b07767b92e9a974096255cb757cc1c9c9825edcb4db2698e0b971df",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/11504896"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=11504896-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */11504896"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 1854429,
+          "decoded": 1854429,
+          "decodedSha256": "18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/6ae0204303cce1c6d61ccead512049e8fc042c2401bd5b820eb069392515fb92",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2b8a9d48bf800ac95471b46c9e8ff9ea41de0011b37574f0fb9332ddffc671dd",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/1854429"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=1854429-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */1854429"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 1854429,
+          "decoded": 1854429,
+          "decodedSha256": "18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/6ae0204303cce1c6d61ccead512049e8fc042c2401bd5b820eb069392515fb92",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2b8a9d48bf800ac95471b46c9e8ff9ea41de0011b37574f0fb9332ddffc671dd",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/1854429"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=1854429-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */1854429"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 705335,
+          "decoded": 705335,
+          "decodedSha256": "9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/fe2d5009d7c227ebeb96e78921571bba0847d603576a57105cfc9107bb633cce",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "8a42427325c23231f48e0593410374afb21b3a02a60e116a241a5abe96bd63e3",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/705335"
+            ],
+            "ETag": [
+              "\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=705335-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */705335"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 136875,
+          "decoded": 705335,
+          "decodedSha256": "9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/fe2d5009d7c227ebeb96e78921571bba0847d603576a57105cfc9107bb633cce",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=705335-",
+          "wire": 136875,
+          "decoded": 705335,
+          "decodedSha256": "9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 4904576,
+          "decoded": 4904576,
+          "decodedSha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/bfab939475af665aacd37436417f598fe1257a5e95d2e8b23f097ef0d80b5424",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "66126b7379a3930cffdb15d0e7e5f8c53d2b4fe1ce9494c3690e6efb80cb3f5e",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/4904576"
+            ],
+            "ETag": [
+              "\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=4904576-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */4904576"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 2892775,
+          "decoded": 4904576,
+          "decodedSha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/bfab939475af665aacd37436417f598fe1257a5e95d2e8b23f097ef0d80b5424",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=4904576-",
+          "wire": 2892775,
+          "decoded": 4904576,
+          "decodedSha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 393576,
+          "decoded": 393576,
+          "decodedSha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/ca4d49b8cc23b2ccf457aac4cc0e3b6c073f131974d9d360d4d33a236528f4e4.ttf",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2aaacf6932c6752fb706e36bc96845f7d78fef6ecf3e175d79db557906c40ce0",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/393576"
+            ],
+            "ETag": [
+              "\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=393576-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */393576"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 212135,
+          "decoded": 393576,
+          "decodedSha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/ca4d49b8cc23b2ccf457aac4cc0e3b6c073f131974d9d360d4d33a236528f4e4.ttf",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=393576-",
+          "wire": 212135,
+          "decoded": 393576,
+          "decodedSha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 529310,
+          "decoded": 529310,
+          "decodedSha256": "04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/music/d0dc6968c323e1d0fd6fd5f2e99f2a94e4b627bc9e814b92608f838b48dcc012.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "d69ba34e1df0c73cea40cbf711df3cb947b13a855841f988358769efe7986de3",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/529310"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=529310-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */529310"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 529310,
+          "decoded": 529310,
+          "decodedSha256": "04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/music/d0dc6968c323e1d0fd6fd5f2e99f2a94e4b627bc9e814b92608f838b48dcc012.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "d69ba34e1df0c73cea40cbf711df3cb947b13a855841f988358769efe7986de3",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/529310"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=529310-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */529310"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 5946930,
+          "decoded": 5946930,
+          "decodedSha256": "510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/video/f220e04b66cc8ac1cf3f9e3958f06b2ffe6971ed12f625e39f3d0843c23917f3.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a8c2e179caa75b07863ec76ba010b1cac9c901912d9768ab0cbf8226cead6dbe",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/5946930"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=5946930-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */5946930"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 5946930,
+          "decoded": 5946930,
+          "decodedSha256": "510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/video/f220e04b66cc8ac1cf3f9e3958f06b2ffe6971ed12f625e39f3d0843c23917f3.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a8c2e179caa75b07863ec76ba010b1cac9c901912d9768ab0cbf8226cead6dbe",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/5946930"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=5946930-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */5946930"
+            ]
+          }
+        }
+      ],
+      "scope": "Production HTTPS after Nginx activation",
+      "protocol": "1.1",
+      "routeSha256": "a6978422f080f78bf8d2a9c010f9569121ac4e3c5550da6ebba39e44312cd6df"
+    },
+    "live-current-h2": {
+      "utc": "2026-12-22T10:34:55.898884+00:00",
+      "version": "0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb",
+      "ok": true,
+      "samples": [
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 3293,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": "bytes=3293-",
+          "wire": 3293,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 1185,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=3293-",
+          "wire": 1185,
+          "decoded": 3293,
+          "decodedSha256": "a5db21b9c919b7fbae1117580b620a5828a7e630b748c9fb26228f166cea0c23",
+          "path": "/my-make-believe/index.html",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 177,
+          "decoded": 177,
+          "decodedSha256": "d986d7f48ecc6e38a721eeea5fd031d16e6826c8eee5b5ca99d342fa40b7fd2d",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=88-176",
+          "wire": 89,
+          "decoded": 89,
+          "decodedSha256": "92b44e53e860d66902f08b02072f9082f2cb2873667810c0b30a567375cc79c8",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Content-Range": [
+              "bytes 88-176/177"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=177-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */177"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 177,
+          "decoded": 177,
+          "decodedSha256": "d986d7f48ecc6e38a721eeea5fd031d16e6826c8eee5b5ca99d342fa40b7fd2d",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/absent-release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=88-176",
+          "wire": 89,
+          "decoded": 89,
+          "decodedSha256": "92b44e53e860d66902f08b02072f9082f2cb2873667810c0b30a567375cc79c8",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-cache"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Content-Range": [
+              "bytes 88-176/177"
+            ],
+            "ETag": [
+              "\"6b29de3f-b1\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=177-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/release.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */177"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 15477,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 304,
+          "accept": "identity",
+          "range": null,
+          "wire": 0,
+          "decoded": 0,
+          "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2b366523c6aa75390db5c58a3c587e24acbfe3a2c82fca6caafdf2eebbaccf2e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/15477"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=15477-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */15477"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 4660,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 304,
+          "accept": "gzip",
+          "range": null,
+          "wire": 0,
+          "decoded": 0,
+          "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=15477-",
+          "wire": 4660,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip;q=0, identity",
+          "range": null,
+          "wire": 15477,
+          "decoded": 15477,
+          "decodedSha256": "66fd1888825d1e6de52660ae9a46a526af058ea5489647df6bb8fb891caa68b2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-3c75\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 7746,
+          "decoded": 7746,
+          "decodedSha256": "c07cc4f0cd724e1d0732de27386e953f258b24ed0b1378bc9af9bd9437a22924",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "fb7a0cfe32d891fa805f52414c79f19f1a8dfec6aeb6b4c02b6087e85115e2ae",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/7746"
+            ],
+            "ETag": [
+              "\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=7746-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */7746"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 2755,
+          "decoded": 7746,
+          "decodedSha256": "c07cc4f0cd724e1d0732de27386e953f258b24ed0b1378bc9af9bd9437a22924",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=7746-",
+          "wire": 2755,
+          "decoded": 7746,
+          "decodedSha256": "c07cc4f0cd724e1d0732de27386e953f258b24ed0b1378bc9af9bd9437a22924",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/player-worker.js",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/javascript"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-1e42\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 10424,
+          "decoded": 10424,
+          "decodedSha256": "aed8248925df387273176318a49f280e939d428ecfc1babd9b9272bd0a577f82",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-style.css",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "bf3dde19d597ca599152ece0e14fd19202c8ff0d1977694304ad17870f660eda",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/10424"
+            ],
+            "ETag": [
+              "\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=10424-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */10424"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 3441,
+          "decoded": 10424,
+          "decodedSha256": "aed8248925df387273176318a49f280e939d428ecfc1babd9b9272bd0a577f82",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-style.css",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=10424-",
+          "wire": 3441,
+          "decoded": 10424,
+          "decodedSha256": "aed8248925df387273176318a49f280e939d428ecfc1babd9b9272bd0a577f82",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/style.css",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/css"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-28b8\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 145011,
+          "decoded": 145011,
+          "decodedSha256": "b67ef56bed2f9ecdfe456920c0a7784b43eddc2ec8f0a05b19ae29e6461409a5",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-games.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "809d6028b29bb1726a489867a396fc1245ac47cafd194b2e36383433883a5980",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/145011"
+            ],
+            "ETag": [
+              "\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=145011-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */145011"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 26907,
+          "decoded": 145011,
+          "decodedSha256": "b67ef56bed2f9ecdfe456920c0a7784b43eddc2ec8f0a05b19ae29e6461409a5",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/absent-games.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=145011-",
+          "wire": 26907,
+          "decoded": 145011,
+          "decodedSha256": "b67ef56bed2f9ecdfe456920c0a7784b43eddc2ec8f0a05b19ae29e6461409a5",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/games.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3f-23673\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 206558,
+          "decoded": 206558,
+          "decodedSha256": "910e1b877828fe6dc6e6cf0d6c7787e9f4bcd53c6e725c07009789084ce9e1c1",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/absent-art.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "994602f330ba26ec9f59da9cba14225680496429de33a51b0b1f97fc795646e2",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/206558"
+            ],
+            "ETag": [
+              "\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=206558-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */206558"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 155698,
+          "decoded": 206558,
+          "decodedSha256": "910e1b877828fe6dc6e6cf0d6c7787e9f4bcd53c6e725c07009789084ce9e1c1",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/absent-art.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=206558-",
+          "wire": 155698,
+          "decoded": 206558,
+          "decodedSha256": "910e1b877828fe6dc6e6cf0d6c7787e9f4bcd53c6e725c07009789084ce9e1c1",
+          "path": "/my-make-believe/versions/0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb/chooser/art.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b29de3d-326de\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 7791670,
+          "decoded": 7791670,
+          "decodedSha256": "8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/744f596e075ac1f2d8d4489f9696df91874c40831a8baf10f0d9e0ec16e020ca.wasm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "521224561de89a43d5e21bc5ed642939ed14dd6fe70d01801840a887772eda9b",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/7791670"
+            ],
+            "ETag": [
+              "\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=7791670-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */7791670"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 545220,
+          "decoded": 7791670,
+          "decodedSha256": "8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/744f596e075ac1f2d8d4489f9696df91874c40831a8baf10f0d9e0ec16e020ca.wasm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=7791670-",
+          "wire": 545220,
+          "decoded": 7791670,
+          "decodedSha256": "8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2",
+          "path": "/my-make-believe/wasm/8cbc248939e78e1988bfe6451990b4317985cd64c36bd8c861ffb2f3799cc1e2.wasm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/wasm"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-76e436\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 15485,
+          "decoded": 15485,
+          "decodedSha256": "b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/681ce851483ba97d5737954610271da755079b19ee72df14a50fab715e66f78a.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "74d04eca1644bf415bfdc9711d059dd715e7684f3bbc989479b8cccfcf499cca",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/15485"
+            ],
+            "ETag": [
+              "\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=15485-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */15485"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 4269,
+          "decoded": 15485,
+          "decodedSha256": "b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/wasm/681ce851483ba97d5737954610271da755079b19ee72df14a50fab715e66f78a.json",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=15485-",
+          "wire": 4269,
+          "decoded": 15485,
+          "decodedSha256": "b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936",
+          "path": "/my-make-believe/wasm/b534c5c7641198872f100202991a9f515943dc0758166e74c1aea1b7ae704936.json",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/json"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b270f45-3c7d\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 11504896,
+          "decoded": 11504896,
+          "decodedSha256": "62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/3e5b6228e9308f90084b306b4c9a7b31f90a8a3c04eb51cca10bc2d1a9c14795",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a2df28e52b07767b92e9a974096255cb757cc1c9c9825edcb4db2698e0b971df",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/11504896"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=11504896-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */11504896"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 11504896,
+          "decoded": 11504896,
+          "decodedSha256": "62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/3e5b6228e9308f90084b306b4c9a7b31f90a8a3c04eb51cca10bc2d1a9c14795",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a2df28e52b07767b92e9a974096255cb757cc1c9c9825edcb4db2698e0b971df",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/11504896"
+            ],
+            "ETag": [
+              "\"6b26f674-af8d00\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=11504896-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/62fe9d76e436148bc25f486c9ed989d045ebb1d0c793af57f7f5c562da0920a3",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */11504896"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 1854429,
+          "decoded": 1854429,
+          "decodedSha256": "18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/6ae0204303cce1c6d61ccead512049e8fc042c2401bd5b820eb069392515fb92",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2b8a9d48bf800ac95471b46c9e8ff9ea41de0011b37574f0fb9332ddffc671dd",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/1854429"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=1854429-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */1854429"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 1854429,
+          "decoded": 1854429,
+          "decodedSha256": "18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/6ae0204303cce1c6d61ccead512049e8fc042c2401bd5b820eb069392515fb92",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2b8a9d48bf800ac95471b46c9e8ff9ea41de0011b37574f0fb9332ddffc671dd",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/1854429"
+            ],
+            "ETag": [
+              "\"6b29de3d-1c4bdd\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=1854429-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/18c90cb10376b24053275f093c67bac36bfa6dcf22550d77f77cdd224302c5e0",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */1854429"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 705335,
+          "decoded": 705335,
+          "decodedSha256": "9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/fe2d5009d7c227ebeb96e78921571bba0847d603576a57105cfc9107bb633cce",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "8a42427325c23231f48e0593410374afb21b3a02a60e116a241a5abe96bd63e3",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/705335"
+            ],
+            "ETag": [
+              "\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=705335-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */705335"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 136875,
+          "decoded": 705335,
+          "decodedSha256": "9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/fe2d5009d7c227ebeb96e78921571bba0847d603576a57105cfc9107bb633cce",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=705335-",
+          "wire": 136875,
+          "decoded": 705335,
+          "decodedSha256": "9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "path": "/my-make-believe/media/9eb7daa0786b5ce3591b81e23d9225f9c3213ba2fd338685226ae0f3698bb444",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f674-ac337\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 4904576,
+          "decoded": 4904576,
+          "decodedSha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/bfab939475af665aacd37436417f598fe1257a5e95d2e8b23f097ef0d80b5424",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "66126b7379a3930cffdb15d0e7e5f8c53d2b4fe1ce9494c3690e6efb80cb3f5e",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/4904576"
+            ],
+            "ETag": [
+              "\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=4904576-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */4904576"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 2892775,
+          "decoded": 4904576,
+          "decodedSha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/bfab939475af665aacd37436417f598fe1257a5e95d2e8b23f097ef0d80b5424",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=4904576-",
+          "wire": 2892775,
+          "decoded": 4904576,
+          "decodedSha256": "db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "path": "/my-make-believe/media/db355fcf91bcb1d8b2dcbf345b817ad6660b04b83f55ea6964e0838e6ba1b36c",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "application/octet-stream"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-4ad680\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 393576,
+          "decoded": 393576,
+          "decodedSha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/ca4d49b8cc23b2ccf457aac4cc0e3b6c073f131974d9d360d4d33a236528f4e4.ttf",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "2aaacf6932c6752fb706e36bc96845f7d78fef6ecf3e175d79db557906c40ce0",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/393576"
+            ],
+            "ETag": [
+              "\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=393576-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */393576"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 212135,
+          "decoded": 393576,
+          "decodedSha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/media/ca4d49b8cc23b2ccf457aac4cc0e3b6c073f131974d9d360d4d33a236528f4e4.ttf",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": "bytes=393576-",
+          "wire": 212135,
+          "decoded": 393576,
+          "decodedSha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+          "path": "/my-make-believe/media/058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74.ttf",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "font/ttf"
+            ],
+            "Vary": [
+              "Accept-Encoding"
+            ],
+            "ETag": [
+              "W/\"6b26f673-60168\""
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 529310,
+          "decoded": 529310,
+          "decodedSha256": "04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/music/d0dc6968c323e1d0fd6fd5f2e99f2a94e4b627bc9e814b92608f838b48dcc012.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "d69ba34e1df0c73cea40cbf711df3cb947b13a855841f988358769efe7986de3",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/529310"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=529310-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */529310"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 529310,
+          "decoded": 529310,
+          "decodedSha256": "04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/music/d0dc6968c323e1d0fd6fd5f2e99f2a94e4b627bc9e814b92608f838b48dcc012.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "d69ba34e1df0c73cea40cbf711df3cb947b13a855841f988358769efe7986de3",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "audio/ogg"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/529310"
+            ],
+            "ETag": [
+              "\"6b26f673-8139e\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=529310-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/music/04834bcf966e6eb6df848af5b9add302490b14d3f9e7ff59a093491e1c4ca5a9.ogg",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */529310"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "identity",
+          "range": null,
+          "wire": 5946930,
+          "decoded": 5946930,
+          "decodedSha256": "510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "identity",
+          "range": null,
+          "wire": 153,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/video/f220e04b66cc8ac1cf3f9e3958f06b2ffe6971ed12f625e39f3d0843c23917f3.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "identity",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a8c2e179caa75b07863ec76ba010b1cac9c901912d9768ab0cbf8226cead6dbe",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/5946930"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "identity",
+          "range": "bytes=5946930-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */5946930"
+            ]
+          }
+        },
+        {
+          "status": 200,
+          "accept": "gzip",
+          "range": null,
+          "wire": 5946930,
+          "decoded": 5946930,
+          "decodedSha256": "510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 404,
+          "accept": "gzip",
+          "range": null,
+          "wire": 114,
+          "decoded": 153,
+          "decodedSha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+          "path": "/my-make-believe/video/f220e04b66cc8ac1cf3f9e3958f06b2ffe6971ed12f625e39f3d0843c23917f3.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Encoding": [
+              "gzip"
+            ],
+            "Content-Type": [
+              "text/html"
+            ]
+          }
+        },
+        {
+          "status": 206,
+          "accept": "gzip",
+          "range": "bytes=2048-3071",
+          "wire": 1024,
+          "decoded": 1024,
+          "decodedSha256": "a8c2e179caa75b07863ec76ba010b1cac9c901912d9768ab0cbf8226cead6dbe",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "public, max-age=31536000, immutable"
+            ],
+            "Content-Type": [
+              "video/webm"
+            ],
+            "Content-Range": [
+              "bytes 2048-3071/5946930"
+            ],
+            "ETag": [
+              "\"6b26f674-5abe32\""
+            ]
+          }
+        },
+        {
+          "status": 416,
+          "accept": "gzip",
+          "range": "bytes=5946930-",
+          "wire": 197,
+          "decoded": 197,
+          "decodedSha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+          "path": "/my-make-believe/video/510fe80e72ad5bd35cb144ebb70b0bace23c778b2be4b28a126c55113cfe97e2.webm",
+          "headers": {
+            "Cache-Control": [
+              "no-store"
+            ],
+            "Content-Type": [
+              "text/html"
+            ],
+            "Content-Range": [
+              "bytes */5946930"
+            ]
+          }
+        }
+      ],
+      "scope": "Production HTTPS after Nginx activation",
+      "protocol": "2",
+      "routeSha256": "a6978422f080f78bf8d2a9c010f9569121ac4e3c5550da6ebba39e44312cd6df"
+    }
+  },
+  "liveAfterActivation": {
+    "scope": "Production after Nginx activation, unchanged game generation",
+    "version": "0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb",
+    "chrome": "Google Chrome 159.0.8154.112",
+    "status": "complete",
+    "ranges": {
+      "castle": 6,
+      "isle": 11,
+      "checkedTransfers": 17
+    },
+    "export": {
+      "version": "0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb",
+      "status": "verified",
+      "fileChecks": 398,
+      "checkedByteRange": "media/d4f8b7d42ff98eb0fb8e262bc94352a552e7077bea614816dd78325e1329f531"
+    },
+    "paths": {
+      "clean": {
+        "initialSettings": {
+          "skip": true,
+          "fps": false
+        },
+        "savedSettings": {
+          "skip": false,
+          "fps": true
+        },
+        "save": {
+          "name": "C:\\MMBC\\SAVE\\CASTLE00.MMB",
+          "length": 74329,
+          "sha256": "165074f42b00f66465cad5d1abf9bf374b9f92e1798891a03731b1691f44ca6c"
+        },
+        "startup": {
+          "requests": 60,
+          "bytes": 10768281,
+          "archiveBytes": 5213440,
+          "archiveRequests": [
+            {
+              "status": 206,
+              "range": "bytes=10485760-11504895",
+              "etag": "\"6b26f674-af8d00\"",
+              "ifRange": null,
+              "bytes": 1019136
+            },
+            {
+              "status": 206,
+              "range": "bytes=5242880-6291455",
+              "etag": "\"6b26f674-af8d00\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=6291456-7340031",
+              "etag": "\"6b26f674-af8d00\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=4194304-5242879",
+              "etag": "\"6b26f674-af8d00\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=8388608-9437183",
+              "etag": "\"6b26f674-af8d00\"",
+              "ifRange": null,
+              "bytes": 1048576
+            }
+          ]
+        }
+      },
+      "returning": {
+        "initialSettings": {
+          "skip": false,
+          "fps": true
+        },
+        "savedSettings": {
+          "skip": false,
+          "fps": true
+        },
+        "save": {
+          "name": "C:\\MMBC\\SAVE\\CASTLE00.MMB",
+          "length": 74329,
+          "sha256": "165074f42b00f66465cad5d1abf9bf374b9f92e1798891a03731b1691f44ca6c"
+        },
+        "saveReopened": true,
+        "startup": {
+          "requests": 1,
+          "bytes": 1185,
+          "archiveBytes": 0,
+          "archiveRequests": []
+        }
+      },
+      "isle": {
+        "save": {
+          "name": "C:\\MMBTI\\SAVE\\ISLE00.MMB",
+          "length": 141191,
+          "sha256": "0c2ebe5e5a8d7bd78be67410ffb5b4004a4412184dfed699b949367710d74fd6"
+        },
+        "moviePlaying": {
+          "time": 0.203821,
+          "muted": false,
+          "volume": 1
+        },
+        "saveReopened": true,
+        "startup": {
+          "requests": 62,
+          "bytes": 17416607,
+          "archiveBytes": 8388608,
+          "archiveRequests": [
+            {
+              "status": 206,
+              "range": "bytes=12582912-13631487",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=20971520-22020095",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=9437184-10485759",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=8388608-9437183",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=7340032-8388607",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=11534336-12582911",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=10485760-11534335",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            },
+            {
+              "status": 206,
+              "range": "bytes=38797312-39845887",
+              "etag": "\"6b26f674-316a8b9\"",
+              "ifRange": null,
+              "bytes": 1048576
+            }
+          ]
+        }
+      }
+    },
+    "browsers": {
+      "chrome": {
+        "version": "159.0.8154.112",
+        "layoutCount": 9,
+        "editions": [
+          {
+            "edition": "castle-en",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-nl",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-es",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-de",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-pl-demo",
+            "peak": 0.11853355914354324,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-en",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-nl",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-es",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-de",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-pl-demo",
+            "peak": 0.10441446304321289,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          }
+        ]
+      },
+      "chromium": {
+        "version": "145.0.7632.6",
+        "layoutCount": 9,
+        "editions": [
+          {
+            "edition": "castle-en",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-nl",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-es",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-de",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-pl-demo",
+            "peak": 0.11853349953889847,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-en",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-nl",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-es",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-de",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-pl-demo",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          }
+        ]
+      },
+      "firefox": {
+        "version": "146.0.1",
+        "layoutCount": 9,
+        "editions": [
+          {
+            "edition": "castle-en",
+            "peak": 0.08695662766695023,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-nl",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-es",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-de",
+            "peak": 0.08695662766695023,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-pl-demo",
+            "peak": 0.11849449574947357,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-en",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-nl",
+            "peak": 0.08695662766695023,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-es",
+            "peak": 0.08695662766695023,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-de",
+            "peak": 0.09506456553936005,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-pl-demo",
+            "peak": 0.10441446304321289,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          }
+        ]
+      },
+      "webkit": {
+        "version": "26.0",
+        "layoutCount": 9,
+        "editions": [
+          {
+            "edition": "castle-en",
+            "peak": 0.08695875853300095,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-nl",
+            "peak": 0.08695875853300095,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-es",
+            "peak": 0.08695875853300095,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-de",
+            "peak": 0.08695875853300095,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "castle-pl-demo",
+            "peak": 0.11982981860637665,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-en",
+            "peak": 0.08695875853300095,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-nl",
+            "peak": 0.08695875853300095,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-es",
+            "peak": 0.0809926986694336,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-de",
+            "peak": 0.08695875853300095,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          },
+          {
+            "edition": "isle-pl-demo",
+            "peak": 0.1043991893529892,
+            "interaction": "guest menu click",
+            "chooserVerified": true,
+            "state": "running"
+          }
+        ]
+      },
+      "installedFirefox": {
+        "version": "Firefox 162.0",
+        "running": [
+          "castle-en",
+          "castle-nl",
+          "castle-es",
+          "castle-de",
+          "castle-pl-demo",
+          "isle-en",
+          "isle-nl",
+          "isle-es",
+          "isle-de",
+          "isle-pl-demo"
+        ]
+      }
     }
   }
 }
