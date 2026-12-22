@@ -45,6 +45,15 @@ The heap test observes the private worker in a loopback profile. It samples ever
 
 The guest has 64 MiB total. These measurements do not cover every scene or the browser’s native memory use.
 
+
+### Release verification on the live site and offline
+
+The public site passed all ten selections in Chrome 159, installed Firefox and Playwright Chromium, Firefox and WebKit. Each Playwright engine and installed Chrome sampled nonzero audio, verified a guest action and returned to the chooser. Installed Firefox used a separate WebDriver BiDi launch. The [upgrade evidence](hosting.md#production-switch-to-1011) includes old-tab, returning and cold profiles, staged refusal tests, separate HTTP/1.1 and HTTP/2 results and the remaining production gzip configuration differences.
+
+[Native verification](https://github.com/NostalgiaRealm/My-Make-Believe/actions/runs/50956435380) matched every one of the 397 game files in the four final archives, then exercised the actual executables offline. Windows and Linux x64 and both macOS architectures passed the ten choices, including the original Polish notices, localized room entry and audio. English saves reopened and the settings survived relaunch. Both Mac packages passed strict ad-hoc signature checks. Initial macOS testing stalled after package verification. The final check waits for the native fullscreen animation to settle and uses the toolbar to leave fullscreen. The harness now logs stages and bounds teardown.
+
+The final Windows ZIP (SHA-256 `93ea111ce58b873a91e854a7de296e826f7824c84d26b159062b6cc8dd23d27c`) ran as `wine "My Make Believe.exe"` on Fedora with Wine 11.23 Staging, a fresh win64 prefix, isolated Xvfb and a loopback-only network namespace. The chooser was visible by the eight-second sample on each of two new-profile and two returning-profile starts before input. The separate interaction run verified all ten choices and English saves. Xvfb reported missing DRI3 support. These runs establish functionality. Hardware acceleration was not verified under Xvfb. The final Linux package also passed offline in a loopback-only namespace and reached playable input after the full unskipped Treasure Isle film. See the [package checks](../desktop/README.md#test-an-extracted-package).
+
 ## Recent verification
 
 - The English Castle original and v1.0.10 installed Chrome showed Todd climb to the exterior parapet and walk behind it. Aligning the browser input to the original guest's observed pointer positions resolved an apparent difference on the lower approach. Playwright Chromium, Firefox and WebKit passed the same aligned interaction. Firefox emitted a nonfatal warning about the legacy WebAssembly `try` instruction. The engine results are under `work/castle-exterior-ladder-110/trial-b-aligned/` and `trial-b-calibrated/`.

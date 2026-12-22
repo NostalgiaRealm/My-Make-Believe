@@ -255,3 +255,18 @@ The cold Castle route saved 3,230,057 transfer bytes and 1.86 seconds to the inp
 In Isle, the cold wait between tapping Skip and reaching the first game frame was 3.22 seconds with the current policy and 3.24 seconds under the old policy. Cached waits were 0.71 and 0.69 seconds. The returning video player buffered 2,818,048 and 2,621,440 bytes respectively. The cold-start savings favored level 5. We saw no consistent warm improvement.
 
 With the dragon active in Castle at 800 × 360 and DPR 2, 8× CPU slowdown, Chrome produced 301 presentation callbacks in 5.007 seconds. The guest supplied 46 visible updates in that span. The 95th percentile presentation interval was 16.67 ms. The two rates describe different work. The original game advances its animation with Win16 timers. No other workload crossed 15% of a logical CPU in the two-second host samples during these pairs.
+
+### Production switch to 1.0.11
+
+The [live game](https://games.nostalgiarealm.com/my-make-believe/) switched from 1.0.10 to `0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb`. The old open worker read an additional 1,048,576 bytes, then saved. It did not download the full Castle archive. The clean, returning and formerly open profiles saved and reopened at the same origin. Returning profiles reused all earlier startup archive ranges. The live checker compared 31 range transfers. A separate signed-out verification checked all 397 files and the directory URL. The Ready to Play card still linked to this route and served its 640 × 480 courtyard gameplay screenshot.
+
+| Live startup | Requests | Body bytes | Archive bytes |
+| --- | ---: | ---: | ---: |
+| Clean Castle | 60 | 14,048,400 | 5,213,440 |
+| Returning Castle | 42 | 423,077 | 0 |
+| Formerly open Castle tab | 42 | 423,077 | 0 |
+| Treasure Isle | 62 | 19,438,781 | 8,388,608 |
+
+[Sanitized request records](playroom/network.json) cover the staging and production transitions and the separate server probes. The HTTP/1.1 and HTTP/2 production checks each recorded 42 complete responses, 23 partial responses, two validated 304s, 32 missing-file 404s and 23 end-of-file 416s. All errors had a single no-store directive, no Expires and accurate encoding. Successful content and range bytes matched. Production compressed the sampled 7,791,670-byte Wasm to 701,362 bytes. Staging transferred 542,344 bytes under the proposed policy.
+
+**Open production configuration check.** Both live protocols still showed the previous compression settings. Negotiated HTML lacked Vary on Accept-Encoding. The font, program and table samples remained uncompressed and lacked Vary. The strict compression check remains open until the Debian update above runs and the two public probes pass. The local HTTPS export passed both the new compression policy and the independent identity-only policy.
