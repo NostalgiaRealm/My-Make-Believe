@@ -20,6 +20,18 @@ const wine = process.env.MMB_WINE === '1';
 const exe = path.resolve(exeArg);
 const out = path.resolve(evidenceArg);
 const evidenceProfile = process.env.MMB_DESKTOP_PROFILE;
+// Bound the entire native check, including application teardown, which
+// is outside the individual Playwright locator deadlines.
+let stage = 'preflight';
+function checkpoint(name) {
+  stage = name;
+  console.log(new Date().toISOString(), name);
+}
+const watchdog = setTimeout(() => {
+  console.error('Desktop verification stalled at ' + stage);
+  process.exit(1);
+}, 210000);
+watchdog.unref();
 const report = { platform: process.platform, arch: process.arch, exe, starts: [], games: {} };
 const site = process.platform === 'darwin'
   ? path.resolve(path.dirname(exe), '../Resources/game')
@@ -161,6 +173,7 @@ async function launchWine(name, env) {
 }
 
 async function launch(name) {
+  checkpoint(name);
   const env = { ...process.env, MMB_USER_DATA: profileForApp };
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.MMB_DESKTOP_SITE;
@@ -170,6 +183,7 @@ async function launch(name) {
   const app = wineApp?.app ?? await _electron.launch({ executablePath: exe, env, args, timeout: 60000 });
   let page;
   try {
+    checkpoint(name + " first window");
     page = wineApp?.page ?? await app.firstWindow({ timeout: 30000 });
     await page.locator('[data-edition="castle-en"]').waitFor({ timeout: wine ? 22000 : 15000 });
     const details = wineApp?.details ?? await app.evaluate(async ({ app, BrowserWindow }) => {
@@ -238,6 +252,7 @@ async function launch(name) {
 }
 
 async function closeWindow(app, page) {
+  checkpoint('Close ' + report.starts.at(-1)?.name);
   if (wine) return app.closeWindow();
   const window = await app.browserWindow(page);
   try {
@@ -323,6 +338,7 @@ async function checkIntroSettings(page, firstLaunch) {
 }
 
 async function startEdition(page, edition, verifyAudio) {
+  checkpoint('Start ' + edition);
   const start = Date.now();
   await page.locator('[data-edition="' + edition + '"]').click();
   if (edition === 'isle-en') {
@@ -347,15 +363,22 @@ async function startEdition(page, edition, verifyAudio) {
 }
 
 async function checkFullscreen(page) {
+  checkpoint('Enter fullscreen');
   const original = await page.evaluate(() => [innerWidth, innerHeight]);
   await page.locator('#fullscreen').click();
   await page.waitForFunction(() => Boolean(document.fullscreenElement), null, { timeout: 5000 });
-  await page.screenshot({ path: path.join(out, 'castle-fullscreen.png') });
-  await page.evaluate(() => document.exitFullscreen());
+  // On macOS, the renderer changes fullscreenElement before the native
+  // Space has finished animating. Wait for the window before toggling back.
+  if (process.platform === 'darwin') await delay(1800);
+  checkpoint('Capture fullscreen');
+  await page.screenshot({ path: path.join(out, 'castle-fullscreen.png'), timeout: 10000 });
+  checkpoint('Leave fullscreen using the toolbar');
+  await page.locator('#fullscreen').click({ timeout: 10000 });
   await page.waitForFunction(([w, h]) => !document.fullscreenElement && innerWidth === w && innerHeight === h,
     original, { timeout: 8000 });
   await page.locator('#fullscreen').waitFor();
   report.fullscreenRestored = true;
+  checkpoint('Restored the original viewport');
 }
 
 async function clickList(page, steps) {
@@ -436,6 +459,7 @@ function visualMatch(before, after) {
 }
 
 async function smokeEdition(page, edition) {
+  checkpoint('Smoke ' + edition);
   const profile = profiles[edition];
   const castle = profile.game === 'castle';
   const status = page.locator('#status');
@@ -621,9 +645,11 @@ try {
     await closeWindow(opened.app, opened.page);
   }
   report.result = 'passed';
+  checkpoint('All ten offline choices passed');
 } catch (error) {
   report.result = 'failed';
   report.error = error.message;
+  console.error('Failure during ' + stage, error);
   throw error;
 } finally {
   if (!evidenceProfile) await rm(profile, { recursive: true, force: true });

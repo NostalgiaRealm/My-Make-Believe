@@ -28,6 +28,23 @@ Chrome 159 and Playwright Chromium, Firefox and WebKit each passed ten launches 
 
 The toolbar accepts F9 through press and release, controller and two-finger restoration, mute, an opt-in frame counter, hidden or visible skip controls and localized labels. The original guest still owns its choices. The audio checks cover 446 Help records, the blocking and queued Castle paths, stale clip identifiers, ordinary effects and recording. No new haptic effects were identified. The 30 distinct linked EXEs and DLLs in these Windows editions had no imports of Win16 MMSYSTEM joystick ordinals 101–107 or 109–111. The [publisher’s platform list](https://www.microworlds.com/solutions/mmb.html) and the [Castle](https://www.mobygames.com/game/197455/my-make-believe-castle/) and [Treasure Isle](https://ogdb.eu/index.php?section=title&titleid=75715) catalogue leads yielded no matching console release with vibration. Controller automation uses a simulated standard pad. The earlier physical Xbox and Epson checks apply to 1.0.10.
 
+### Browser checks and memory
+
+The frozen browser generation is `0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb`. The English room checks compared coarse screen regions with Windows 3.1 references to distinguish a room from an unfinished transition. They reached the front room, exterior, courtyard, hall, bedroom, Dungeon and Woods in Castle. Treasure Isle reached the front room, Beach, Tree House, Cave, Rain Forest, Lagoon and Pirate Ship. These are room checks. The release exercise did not repeat the older exhaustive collection of activity variants.
+
+The Help interaction test consumed six Castle lines and seven Isle lines, including a Rain Forest prompt. It covered a held and repeated E, a touch, the button and a simulated controller, with both visible and hidden controls. Playwright checked nine layouts from 320 × 568 to 1152 × 800. The two-finger gesture was exercised through Chrome and Chromium touch input. The [screenshots and control guide](playroom/README.md) show how to restore the overlay.
+
+Android 16 Chrome 134.0.6998.135 ran on an isolated x86-64 emulator with host graphics, two virtual cores and a two-core host limit. At DPR 2.625 the ten chooser targets fit 411 × 810 portrait and 914 × 307 landscape with browser bars. The Castle editor opened via Shift tap. Rotating through 914 × 411 and 411 × 914 in fullscreen preserved the session. English and German Isle controls, mute, FPS, skip visibility and touch skipping worked. The first software-graphics emulator process crashed before a test could start. These results are from the replacement host-graphics run.
+
+The heap test observes the private worker in a loopback profile. It samples every linear allocation and checks local bytes, globals and GDI handles after ten visually verified returns. The test originally took one click at the Castle crest door. The first click opens the door and the second leaves. The fixed runner checks the returned scene before counting the cycle.
+
+| Activity repeated ten times | Peak live linear bytes | Remaining contiguous bytes after 64 KiB reserve | Retained growth |
+| --- | ---: | ---: | --- |
+| Castle crest | 18,808,736 | 43,494,400 | 0 bytes or handles |
+| Treasure Isle Tree House puzzle | 7,093,968 | 49,984,128 | 0 bytes or handles |
+
+The guest has 64 MiB total. These measurements do not cover every scene or the browser’s native memory use.
+
 ## Recent verification
 
 - The English Castle original and v1.0.10 installed Chrome showed Todd climb to the exterior parapet and walk behind it. Aligning the browser input to the original guest's observed pointer positions resolved an apparent difference on the lower approach. Playwright Chromium, Firefox and WebKit passed the same aligned interaction. Firefox emitted a nonfatal warning about the legacy WebAssembly `try` instruction. The engine results are under `work/castle-exterior-ladder-110/trial-b-aligned/` and `trial-b-calibrated/`.

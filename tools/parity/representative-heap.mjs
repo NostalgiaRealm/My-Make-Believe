@@ -66,7 +66,8 @@ async function setup(page, report) {
       + 'const sampleHeap = (' + watch.toString() + ')(Machine16);\n'
       + original.replace(hook, hook + '\n      sampleHeap(m, sys, frame, clock());');
     await route.fulfill({ contentType: 'text/javascript', body, headers: {
-      'Cross-Origin-Resource-Policy': 'same-origin', 'Cache-Control': 'no-store',
+      'Cross-Origin-Resource-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp',
+      'Cross-Origin-Opener-Policy': 'same-origin', 'Cache-Control': 'no-store',
     } });
   });
 }
@@ -80,14 +81,17 @@ async function cycles({ page, game, report, route, click, snapshot }) {
   for (let n = 1; n <= 10; n++) {
     if (castle) {
       await page.keyboard.down('Shift');
-      await click(283, 231, 470);
+      await click(283, 231, 850);
       await page.keyboard.up('Shift');
-    } else await click(557, 130, 470);
+    } else await click(557, 130, 850);
     const panel = await snapshot(n === 1 || n === 10 ? 'activity-' + n : null);
     const opened = delta(initial.rgb, panel.rgb);
     assert.ok(opened > 15, 'Activity did not open on cycle ' + n);
-    if (castle) await click(572, 405, 540);
-    else await click(604, 460, 540);
+    // Original doors have an intermediate open state. Only take the
+    // second step if the activity remains on screen after the first click.
+    const [x,y] = castle ? [574,405] : [604,460];
+    await click(x, y, 780);
+    if (delta(initial.rgb, (await snapshot()).rgb) >= 5) await click(x, y, 950);
     const after = await snapshot(n === 1 || n === 10 ? 'return-' + n : null, room);
     assert.ok(after.frame > panel.frame && delta(initial.rgb, after.rgb) < 5, 'Room did not return');
     // Wait until the worker has polled again after returning to the room.

@@ -219,3 +219,39 @@ The upload verifies every staged file against the local hashes. Activation keeps
 The live checker verifies the active generation before and after the switch, plays the old worker into new content, then checks original saves and settings across the update and restart in returning, old-tab and clean profiles. The previous v1.0.10 player has no settings cog, so the first preference change for that upgrade occurs in the new version. Check for `"status": "complete"` in `work/check-live/report.json`. The filtered `http2.json` records HTTP/2 DATA lengths including worker requests that the page’s DevTools session can miss. The checker repeats distinct Castle and Treasure Isle archive reads to compare the actual URL and interval with the export. Keep the unfiltered Chrome network logs and profiles private.
 
 If the still-current version fails, use `python3 tools/deploy/publish-browser.py rollback work/browser-candidate`. A first-release rollback returns the route to 404. Subsequent rollbacks select the recorded prior generation. The incoming package remains private. Existing tabs can still reach assets in the immutable pool.
+
+### Staging results for the 1.0.11 playroom
+
+The release export passed 120 HTTPS requests under a subpath and 131 identity-only requests at a separate root, covering the launcher, worker, chooser bundle, WebAssembly, fonts, whole programs, tables, range archives, video and sound. Real 404 and 416 responses sent a single no-store directive, no Expires and correctly labeled bodies. The same-origin upgrade rehearsal checked 66 range transfers. An old tab and returning profile retained their saves. Castle startup transferred 10,773,091 body bytes over 60 requests for a clean profile and 377,813 over 42 requests for each warm profile.
+
+The local server refused one chooser artwork request with 503. It also issued four 429s without Retry-After, four 429s with seconds, seven 503s with a date, seven consecutive refusals to exercise manual retry and two movie refusals. The client resumed, loaded the selected game and remained playable. No live server was intentionally overloaded.
+
+A separate cold Chrome profile switched editions without clearing cache. The readings include requests through the toy box and first scene and depend on video buffering.
+
+| Selection in order | Requests received by server | Body bytes | Wasm and metadata bytes |
+| --- | ---: | ---: | ---: |
+| English Castle | 60 | 10,773,091 | 546,573 |
+| Dutch Castle | 7 | 6,387,537 | 555,617 |
+| German Castle | 7 | 5,351,076 | 545,880 |
+| English Castle again | 0 | 0 | 0 |
+| English Isle | 15 | 17,068,714 | 1,105,857 |
+| Dutch Isle | 4 | 7,258,518 | 0 |
+| German Isle | 3 | 6,222,929 | 0 |
+| English Isle again | 0 | 0 | 0 |
+
+### Android compression comparison
+
+The emulator used Android 16 Chrome 134, two vCPUs and a two-core host limit covering Chrome and its workers. The page also used 8× CDP CPU throttling. The loopback server imposed a 130 ms request delay and a shared 1,562,500 bytes per second. We compared the same 1.0.11 export under the old level 1 policy and the new level 5 policy including fonts, programs and whole tables. Both keep video and seekable objects in their original byte layout. These are individual samples. Streaming movie buffers can vary.
+
+| Game and policy | Cold requests | Cold body bytes | Chooser | First input response | Cached response | Cold scene change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Castle, prior | 60 | 14,003,148 | 1.44 s | 15.74 s | 2.50 s | 0.30 s |
+| Castle, current | 60 | 10,773,091 | 1.41 s | 13.88 s | 2.63 s | 0.34 s |
+| Isle, prior | 64 | 18,431,033 | 1.45 s | 17.69 s | 3.21 s | 0.28 s |
+| Isle, current | 64 | 16,496,810 | 1.86 s | 16.72 s | 3.36 s | 0.29 s |
+
+The cold Castle route saved 3,230,057 transfer bytes and 1.86 seconds to the input response. The warm replay revalidated the launcher with no body transfer. The cold page’s sampled JavaScript heap peak was 3,597,016 bytes with the new policy and 4,192,764 with the old one. CDP main-thread task time was 0.98 and 1.02 seconds respectively. These counters exclude decoder and worker processes. A separate run of the preceding 1.0.10 export with its previous policy took 15.79 seconds to first input and transferred 13,832,585 bytes.
+
+In Isle, the cold wait between tapping Skip and reaching the first game frame was 3.22 seconds with the current policy and 3.24 seconds under the old policy. Cached waits were 0.71 and 0.69 seconds. The returning video player buffered 2,818,048 and 2,621,440 bytes respectively. The cold-start savings favored level 5. We saw no consistent warm improvement.
+
+With the dragon active in Castle at 800 × 360 and DPR 2, 8× CPU slowdown, Chrome produced 301 presentation callbacks in 5.007 seconds. The guest supplied 46 visible updates in that span. The 95th percentile presentation interval was 16.67 ms. The two rates describe different work. The original game advances its animation with Win16 timers. No other workload crossed 15% of a logical CPU in the two-second host samples during these pairs.

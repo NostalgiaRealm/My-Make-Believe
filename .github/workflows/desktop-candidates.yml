@@ -94,6 +94,7 @@ jobs:
         run: python -I tools/package-desktop.py --site candidate-site --target "$DESKTOP_TARGET" --out candidate-package
 
       - name: Verify the shipped archive from a new extraction
+        timeout-minutes: 6
         shell: bash
         run: |
           export MMB_DESKTOP_DEPS="$GITHUB_WORKSPACE/desktop"
@@ -117,6 +118,7 @@ jobs:
               runner=(xvfb-run -a)
               ;;
           esac
+          echo "Finished extraction and signature checks"
           source_tree="$(python -I tools/verify-desktop-staging.py --fingerprint candidate-site)"
           shipped_tree="$(python -I tools/verify-desktop-staging.py --fingerprint "$game")"
           test "$shipped_tree" = "$source_tree"
