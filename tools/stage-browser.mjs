@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { codeForEdition, editions, mediaProfile, readJson } from './media-profile.mjs';
 import { stageVideo } from './browser-video.mjs';
 import { prepareMusic } from './browser-music.mjs';
+import { shareArchives } from './share-archives.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const [translationArg, runtimeArg, outArg, ...requested] = process.argv.slice(2);
@@ -78,6 +79,14 @@ function hashTree(path) {
 
 try {
   cpSync(resolve(root, 'source'), release, { recursive: true });
+  // One small retryable request for the entire wall, even on limited hosts.
+  const artwork = {};
+  for (const name of ['castle', 'isle', 'dragon', 'bow', 'wall', 'boards']) {
+    const path = join(release, 'chooser', name + '.png');
+    artwork[name] = 'data:image/png;base64,' + readFileSync(path).toString('base64');
+    rmSync(path);
+  }
+  writeFileSync(join(release, 'chooser/art.json'), JSON.stringify(artwork));
   cpSync(runtime, join(release, 'runtime'), { recursive: true });
   for (const dir of ['media', 'wasm', 'versions']) mkdirSync(join(staging, dir));
   const fonts = [];
@@ -116,11 +125,18 @@ try {
     return beachMidi ? [beachMidi] : [];
   }));
   const midi = prepareMusic(root, intermediate, midiSources);
+  const archives = shareArchives(prepared, join(staging, 'media'));
   for (const { base, meta, profile: { localMedia, ...profile } } of prepared) {
     const index = {};
     const movies = {};
     const music = {};
+    const archive = archives.get(profile.edition);
     for (const [guestPath, entry] of localMedia) {
+      // Some direct-install demos also expose an alias on the writable drive.
+      if (archive && entry.sha256 === archive.sha256) {
+        index[guestPath] = archive;
+        continue;
+      }
       const mediaName = 'media/' + entry.sha256;
       const local = join(staging, mediaName);
       if (!existsSync(local)) {

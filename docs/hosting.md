@@ -4,7 +4,7 @@ The collection route is [games.nostalgiarealm.com/my-make-believe/](https://game
 
 ## Build and rehearse
 
-Build into a fresh output directory with `tools/stage-browser.mjs` as described in [AGENTS.md](../AGENTS.md). `index.html` points to one generation under `versions/<sha256>/`. `release.json` identifies that generation and its edition manifest. Original game media, translated WebAssembly, translation metadata, prepared audio and video, and fonts use filenames derived from their bytes. The browser serves the game's own save files from a separate IndexedDB drive for each edition and origin.
+Follow the [public source build](../README.md#build-from-source) to make `work/browser-candidate/` in a fresh directory. `index.html` points to one generation under `versions/<sha256>/`. `release.json` identifies that generation and its edition manifest. Original game media, translated WebAssembly, translation metadata, prepared audio and video, and fonts use filenames derived from their bytes. The browser serves the game's own save files from a separate IndexedDB drive for each edition and origin.
 
 For local development, provide the staged folder to `tools/serve-browser.py`. Use `--mount /my-make-believe/` to reproduce the public path and supply `--tls-cert` and `--tls-key` for HTTPS. With two independent staged browser builds, rehearse a switch at one origin using:
 
@@ -28,11 +28,55 @@ For the first release, stage a separate build with only the two English selectio
 
 ## HTTP service
 
-Revalidate the mutable launcher `index.html` and `release.json` with `Cache-Control: no-cache`. Assign a one-year immutable cache policy to the versioned files and content-addressed objects. Keep every supported old generation reachable while players may have its tab open. A hosting update first installs old-compatible immutable objects, then switches the mutable launcher. Reusing an immutable filename requires identical bytes.
+Upload the **contents** of `work/browser-candidate/` to an HTTPS static document root or to a subdirectory such as `https://example.org/games/mmb/`. Copy `index.html`, `release.json` and all five folders (`versions/`, `media/`, `music/`, `video/` and `wasm/`). Point the directory index at `index.html` and redirect a request for `/games/mmb` to `/games/mmb/`. All game paths are relative. The static export needs neither a CD nor an application server. The game and its worker load their resources from the new origin. Saves on another domain remain there.
 
-Send `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp` and `Cross-Origin-Resource-Policy: same-origin`. The original microphone activity requires `Permissions-Policy: microphone=(self), camera=()`. Serve `.wasm` as `application/wasm`, `.js` as JavaScript, and `.webm` as `video/webm`. Enable byte ranges for original resource archives and videos. Include query strings in any cache key. The archive block parameter gives each byte interval its own cache entry so a changed validator for one block does not make Chrome download the entire archive to fetch another block. Keep archives and videos uncompressed so byte offsets remain meaningful. JavaScript, JSON, CSS and Wasm can be gzip compressed.
+Configure these response headers on the game directory, including its workers and range responses.
+
+```http
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: microphone=(self), camera=()
+```
+
+Revalidate `index.html` and `release.json` with `Cache-Control: no-cache`. Serve the versioned files and content-addressed objects with `Cache-Control: public, max-age=31536000, immutable`. Install new immutable files first, keep existing objects for old workers, then switch the two mutable files together. Preserve an ETag or modification date only when bytes are identical. Avoid reusing a timestamp and size for different content on servers deriving ETags from both.
+
+| Extensions | Content-Type | Negotiated compression |
+|---|---|---|
+| `.html`, `.js`, `.css`, `.json`, `.txt` | `text/html`, `text/javascript` or `application/javascript`, `text/css`, `application/json`, `text/plain` | gzip |
+| `.wasm`, `.ttf`, `.svg` | `application/wasm`, `font/ttf`, `image/svg+xml` | gzip |
+| `.webm`, `.ogg`, `.png` | `video/webm`, `audio/ogg`, `image/png` | identity |
+| Extensionless `media/<sha256>` objects in [whole-media.txt](../tools/deploy/whole-media.txt) | `application/octet-stream` | gzip |
+| All other extensionless objects, including both games’ seekable archives | `application/octet-stream` | identity |
+
+Use dynamic gzip at level 5 for eligible files of 1,024 bytes or more. No precompression step is needed. Serve both encodings from the same URL with `Vary: Accept-Encoding` and label only compressed responses `Content-Encoding: gzip`. Clients declining gzip must receive the original bytes. A static host without compression also works. The [loopback reference server](../tools/serve-browser.py) implements the negotiated and plain configurations. Use `--no-gzip` to test the latter. For a transfer comparison, `--legacy-gzip` approximates the earlier level 1 policy with uncompressed fonts and original game objects.
+
+The v1.0.11 whole-file list contains 45 distinct SHA-256 filenames for the ten public entries. These identify seven executables, 23 DLLs and 15 data files including `BITMAPS.DAT`, `FRAMES.DAT`, `SPLASH.DAT` and `TABLES.DAT`. To reproduce the release policy on another server, match the **entire** `media/<sha256>` path under the game directory for each listed name. Apply gzip to `application/octet-stream` only for those matches. Leave other binary media uncompressed. The list is server configuration input and does not belong in the static export. A host without path-specific compression can serve the binary objects unchanged.
+
+Support single byte ranges on archives and videos. Include the query string in cache keys. The archive block parameter gives each interval its own cache entry so a changed validator for one block does not make Chrome download the entire archive to fetch another block. Return the exact `206` interval and total from the uncompressed resource. Exclude these paths from blanket binary compression and HTML fallbacks.
 
 The player loads the selected edition on demand. A short cold launch of the English titles requests the page and worker modules, fonts, Wasm, a few original files and only the archive blocks that the Win16 program opens. An unusually low request limit can make the game wait while loading. Host operators can give this game path a higher allowance. The request gate waits on HTTP 429 or 503, honors `Retry-After` in seconds or as a date up to 60 seconds, and falls back to timed waits of 1, 2, 4, 8, 16 and 30 seconds. Exhausted startup attempts allow another attempt without removing saved files. If an in-game archive or audio read reaches the same limit, Retry continues in the active game. Back to games also stays available. Browser-managed page script imports and CSS happen before the game can give the same treatment. The browser video element uses native HTTP ranges and probes through the gate on an initial source error. See the [parity evidence](functional-parity.md) for measured request counts and tested recovery behavior.
+
+## Check errors and successful transfers
+
+Reply to a missing asset with **404**. A request for `bytes=N-` on a range-capable file of N bytes must return **416** with `Content-Range: bytes */N`. Both errors need exactly one `Cache-Control: no-store`, no `Expires` and accurate encoding. A plain error body carrying a gzip label fails. Preserve the isolation headers and the separate success cache policies.
+
+On Nginx, check the effective location including regex, nested and conditional rules. A local `error_page` for any status masks all inherited mappings. Keep both error handlers in effect at every overriding level. Clear any asset expiry, cache policy and encoding already set before the range error. Simply removing `always` from an asset header can leave the error cacheable. The Nostalgia Realm host already supplies both shared handlers at the server level. The game route inherits them. Other hosts can implement equivalent responses with their own server features.
+
+Run the signed-out checks on staging before publication and at the actual URLs after every deployment or rollback. The first command starts an isolated HTTPS server with a temporary certificate. The second tests a plain static export at the domain root. The remaining commands test the chosen deployment. Use a new evidence directory each time, and match the export to the active build. The checker needs Python 3, OpenSSL and curl with HTTP/2 support for the last command.
+
+```sh
+site=work/browser-candidate
+python3 tools/check-hosting-http.py "$site" work/http-stage
+python3 tools/check-hosting-http.py "$site" work/http-root --mount / --no-gzip
+url=https://example.org/games/mmb/
+python3 tools/check-hosting-http.py "$site" work/http-live --url "$url"
+python3 tools/check-hosting-http.py "$site" work/http-live-h2 --url "$url" --http2
+```
+
+For private staging add `--ca-file` with the trusted CA bundle. For an identity-only website add `--no-gzip`. Check the exit status and `report.json`. The checker samples the mutable shell, immutable game and worker code, chooser art, manifest, media, fonts, WebAssembly and metadata. It saves raw headers and bodies separately, records lengths and hashes, checks MIME, isolation, cache and validators, compares decoded bytes with the export, and requests nonzero ranges, missing siblings and reads at EOF with identity and gzip accepted. It records full responses from dynamic compression or an HTML social preview filter separately. Those responses cannot substitute for an archive or movie range. Keep raw captures private and link sanitized results from the [parity report](functional-parity.md).
+
+On the independent host, also open a clean profile. Play an action with sound in each title, save using the yellow pig flag, close the browser, relaunch and reopen with the red flag. Confirm the network log only uses that host for game assets and worker scripts.
 
 ## HTTPS rehearsal evidence
 
@@ -119,9 +163,28 @@ The same-origin HTTPS rehearsal upgraded generation `66ca0290416b9321bc54ffc4d2c
 
 A v1.0.9 worker stayed live through the production switch, entered Castle and saved. The returning and old-tab profiles each reopened the original save on v1.0.10. All three profiles saved again and reopened after cold restart. A separate replay of the retained v1.0.9 bootstrap on the public origin recorded the old worker fetching bytes 1048576–2097151 as HTTP 206 from its Castle archive on scene entry. Chromium received exactly 1,048,576 bytes with the same archive validator and no full-file response. The server verified all 393 input files and the public check validated 12 served files. All ten entries passed on the candidate and live in installed Chrome and Firefox and Playwright Chromium, Firefox and WebKit. Evidence is under `work/win16-timer-110/hosting/`, `work/win16-timer-110/live-upgrade/`, `work/win16-timer-110/live-upgrade-reopen/` and `work/win16-timer-110/live-browser/`.
 
+## v1.0.11 hosting and rollback
+
+Use the v1.0.10 export as `work/browser-prior` for the update checks. Its generation is `1b7b4a7c5b52f20594dfa617890c66a43fa853ebde7e498647263345cdb72782`. Keep that release and its immutable objects available for open tabs and rollback. Use a fresh v1.0.11 export for `work/browser-candidate`. The two exports have different launchers. Confirm that the chooser art loads from the new generation and the older worker can still fetch an unread archive block.
+
+The staging tool packs six chooser images into `versions/<sha256>/chooser/art.json`. Serve that file as `application/json` under the normal versioned cache and gzip policy. The player fetches it through the same retry mechanism as the edition manifest. In the full local hosting rehearsal, verify that a temporary 503 for this request recovers before the player selects a language. Keep refusal tests on the local server.
+
+For the ten public entries, compare the whole-file list with the edition manifest in `versions/<sha256>/games.json`. The HTTP checker verifies that each complete EXE, DLL and DAT file is listed and that no object marked `chunkSize` is listed. Repeat the check when adding or changing editions. Never assign gzip to `RESOURCE.DAT`, even when its filename or edition changes. Keep the public and hosted checks separate from the optional cover-disc demos.
+
 ## Debian release
 
-The one-time [server setup](../tools/deploy/setup-server.py) was prepared against the live site's exact configuration hash and syntax-checked with Debian's Nginx. The administrator ran it to create the game paths and its isolated route. Subsequent content releases use the existing Rick-owned namespace:
+The one-time [server setup](../tools/deploy/setup-server.py) created the game paths and its isolated route. For the v1.0.11 compression update, transfer `tools/deploy/setup-server.py` and `tools/deploy/whole-media.txt` from the same revision into the same private directory on Debian. The script checks the list’s SHA-256 before building the snippet. Keep both files out of the web root.
+
+The first media rule matches the reviewed whole-file names and hashed `.ttf` fonts before the wider immutable route. Only this narrow rule adds `application/octet-stream` to the gzip types. The broader route covers versioned files and the remaining content-addressed objects. The mutable launcher also varies on `Accept-Encoding`. All three inherit the shared error handlers.
+
+Run these commands from that private directory on Debian when updating the snippet. The first validates the proposed route without installing it. Routine content releases use the existing route.
+
+```sh
+sudo python3 setup-server.py --update-route --check
+sudo python3 setup-server.py --update-route
+```
+
+The update verifies the old snippet and shared handler includes, saves a dated backup, updates only this game’s snippet, tests the configuration with `nginx -t`, and restores the original if validation or reload fails. Retest HTTPS after a change. To revert the route manually, restore the saved snippet, validate the configuration and reload before testing again. Content releases use the existing Rick-owned namespace.
 
 ```text
 /var/www/games.nostalgiarealm.com/my-make-believe/
@@ -133,14 +196,26 @@ The one-time [server setup](../tools/deploy/setup-server.py) was prepared agains
   current -> releases/<generation>
 ```
 
-After the local release checks pass, the release operator uses:
+After the local release checks pass, upload the candidate to private staging. For an update, start the live check in one terminal with the exact previous and new exports. This mode observes the production URL. It never uploads files, changes a server setting or injects network faults.
 
 ```bash
 python3 tools/deploy/publish-browser.py upload work/browser-candidate
-python3 tools/deploy/publish-browser.py activate work/browser-candidate
-python3 tools/deploy/publish-browser.py verify work/browser-candidate
+node tools/check-hosting.mjs work/browser-prior work/browser-candidate work/check-live --live
 ```
 
-The upload verifies every staged file against the local hashes. Activation keeps all old immutable objects, refuses an immutable file with changed bytes, and switches the launcher atomically under the game's deployment lock. Verification compares public runtime bytes, notices, isolation and caching headers, Wasm MIME type and an actual archive range. Use `verify --full` to check every public asset. Open the public route in a clean browser and check both games, audio, saves and reload. For an update, prepare returning profiles and live old tabs before the switch and repeat the staging scenarios against the real site.
+Wait for `work/check-live/ready.json`. This indicates that a returning profile has saved a Castle scene and a separate old tab has its worker running. In another terminal, activate the staged export and signal the checker within eight minutes. On a first launch, skip the live upgrade command and the marker, and run the fresh profile and HTTP checks.
+
+```bash
+python3 tools/deploy/publish-browser.py activate work/browser-candidate
+touch work/check-live/activated
+python3 tools/deploy/publish-browser.py verify work/browser-candidate
+url=https://games.nostalgiarealm.com/my-make-believe/
+python3 tools/check-hosting-http.py work/browser-candidate work/http-public --url "$url"
+python3 tools/check-hosting-http.py work/browser-candidate work/http-public-h2 --url "$url" --http2
+```
+
+The upload verifies every staged file against the local hashes. Activation keeps all old immutable objects, refuses an immutable file with changed bytes, and switches the launcher atomically under the game's deployment lock. Verification compares public runtime bytes, notices, isolation and caching headers, Wasm MIME type and an actual archive range. Use `verify --full` to check every public asset. Open the public route in a clean browser and check both games, audio, saves and reload.
+
+The live checker verifies the active generation before and after the switch, plays the old worker into new content, then checks original saves and settings across the update and restart in returning, old-tab and clean profiles. The previous v1.0.10 player has no settings cog, so the first preference change for that upgrade occurs in the new version. Check for `"status": "complete"` in `work/check-live/report.json`. The filtered `http2.json` records HTTP/2 DATA lengths including worker requests that the page’s DevTools session can miss. The checker repeats distinct Castle and Treasure Isle archive reads to compare the actual URL and interval with the export. Keep the unfiltered Chrome network logs and profiles private.
 
 If the still-current version fails, use `python3 tools/deploy/publish-browser.py rollback work/browser-candidate`. A first-release rollback returns the route to 404. Subsequent rollbacks select the recorded prior generation. The incoming package remains private. Existing tabs can still reach assets in the immutable pool.

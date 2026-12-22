@@ -12,5 +12,9 @@ Choose a game and language in the launcher. Save and reopen scenes from inside
 the game. The desktop app keeps these saves in its local profile, independently
 of browser saves and of the archive.
 
+Use the settings cogwheel to show or hide Skip and the FPS counter. Press F9
+to hide the port's controls and press it again to restore them. E, a tap or
+Square (Xbox X) still skips the Treasure Isle intro while Skip is hidden.
+
 The Electron and Chromium notices are included next to the executable
 or in the app bundle's Resources folder.

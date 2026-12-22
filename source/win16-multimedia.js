@@ -73,6 +73,26 @@ export function installMultimedia(m, sys) {
   const clock = sys.clock;
   const dosPath = path => sys.vfs.norm(path, m.dos.cwd);
   const defer = [];
+  const speech = sys.io.speech;
+  let speechId = 0, speaking;
+
+  function beginSpeech(clip) {
+    if (!speech) return;
+    speaking = clip;
+    speech.show(++speechId);
+  }
+
+  function endSpeech(clip) {
+    if (speaking !== clip) return;
+    speaking = undefined;
+    speech.show(0);
+  }
+
+  function skipped(clip) {
+    if (speaking !== clip || !speech.takeSkip(speechId)) return false;
+    sys.audio.stop();
+    return true;
+  }
 
   function allocate(table, entry) {
     for (let count = 0; count < 0xfffe; count++) {
@@ -141,6 +161,7 @@ export function installMultimedia(m, sys) {
     playbackBlocks = 0;
     m.pollPlayback = pollPlayback;
     sys.audio.play(entry.bytes, false);
+    if (entry.help) beginSpeech(entry);
   }
 
   function clearWave() {
@@ -149,8 +170,9 @@ export function installMultimedia(m, sys) {
   }
 
   function advanceWave(now) {
-    if (!currentWave || currentWave.queue[0].until > now) return;
+    if (!currentWave) return;
     const playing = currentWave;
+    if (playing.queue[0].until > now && !skipped(playing.queue[0])) return;
     completeWave(playing, playing.queue.shift());
     if (playing.queue.length) startWave(playing);
     else clearWave();
@@ -177,12 +199,15 @@ export function installMultimedia(m, sys) {
     const length = m.rd32(header + 4);
     if (!length || m.lin(m.rd32(header)) + length > m.u8.length) return INVALID_PARAM;
     m.wr32(header + 16, (flags & ~HEADER_DONE) | HEADER_IN_QUEUE);
-    device.queue.push({ header, bytes: riffWave(device.format, m.bytes(m.rd32(header), length)), duration: length / device.byteRate * 1000 });
+    const pcm = m.bytes(m.rd32(header), length);
+    device.queue.push({ header, bytes: riffWave(device.format, pcm),
+      duration: length / device.byteRate * 1000, help: speech?.isHelpWave(pcm) });
     if (device.queue.length === 1) startWave(device);
     return NO_ERROR;
   };
 
   function completeWave(device, entry) {
+    endSpeech(entry);
     const header = entry.header;
     m.wr32(header + 16, (m.rd32(header + 16) & ~HEADER_IN_QUEUE) | HEADER_DONE);
     waveNotify(device, WOM_DONE, header);
@@ -244,6 +269,7 @@ export function installMultimedia(m, sys) {
   }
 
   function stop(song, keepPosition = false) {
+    endSpeech(song);
     if (song.deadline !== undefined || activeMovie?.song === song) {
       if (keepPosition) song.position = Math.min(song.duration, song.position + clock() - song.started);
       if (song.kind === 'midi') sys.audio.stopMusic?.();
@@ -352,15 +378,27 @@ export function installMultimedia(m, sys) {
 
     song.deadline = song.started + song.duration - song.position;
     if (song.kind === 'midi') sys.audio.playMusic?.(clip.bytes, song.position);
-    else sys.audio.play(clip.bytes, false);
+    else {
+      sys.audio.play(clip.bytes, false);
+      if (/^D:\\MIDI\\(?:HLP[A-Z]{3}[SA]\d|CUTSPEA[K2])\.WAV$/i.test(song.path)) beginSpeech(song);
+    }
     if (options.includes('wait')) {
-      sys.sleep(song.deadline - clock());
-      update();
+      if (speaking === song) {
+        sys.present();
+        while (song.deadline !== undefined) {
+          sys.waitInput(Math.min(50, song.deadline - clock()));
+          sys.pumpInput();
+        }
+      } else {
+        sys.sleep(song.deadline - clock());
+        update();
+      }
     }
     return NO_ERROR;
   };
 
   function finish(song) {
+    endSpeech(song);
     song.position = song.duration;
     delete song.deadline;
     notify(song, MCI_NOTIFY_SUCCESSFUL);
@@ -379,7 +417,7 @@ export function installMultimedia(m, sys) {
     const now = clock();
     input.update();
     advanceWave(now);
-    for (const song of sequences.values()) if (song.deadline <= now) finish(song);
+    for (const song of sequences.values()) if (song.deadline <= now || skipped(song)) finish(song);
     for (const callback of defer.splice(0)) callback();
   }
 

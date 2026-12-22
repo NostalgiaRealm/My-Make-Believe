@@ -78,3 +78,23 @@ The [v1.0.10 native workflow](https://github.com/NostalgiaRealm/My-Make-Believe/
 The [one-way release mirror](https://gitlab.com/Nostalgia_Realm/github-sync/-/pipelines/3224527236) carried the v1.0.10 tag and desktop downloads from GitHub to GitLab. Both public tags resolve to the same source revision. The four named assets have identical sizes and SHA-256 digests on both hosts. Signed-out clients retrieved the shared `SHA256SUMS.txt` with digest `61bffa6428e062f2d9ed3e29d0cb447ea194a092584941b9739f05ab70f32340`. [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.10) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.10)
 
 A fresh signed-out download of the GitHub v1.0.10 source archive passed the original-input audit and built all seven Wasm programs and the ten-entry static site using the first build recipe above. We served the new site under `/my-make-believe/` and verified the isolation headers, WebAssembly MIME type, a real resource byte range and live interactions in both English games. The same source-built site produced the Linux x64 and Windows x64 portable packages using the desktop packager.
+
+## Verifying the playroom and shared archives
+
+Use a fresh export and the pinned dependencies under `desktop/`. Set `url` to the preview origin, including its trailing slash. Use fresh evidence directories for each run. Run the installed browser checks and the Playwright matrix in [README](../README.md#check-a-local-build). Repeat the representative cases below after an affected fix.
+
+```sh
+node tools/share-archives.mjs --check
+python tools/check-edition-sharing.py work/browser-candidate > work/sharing.json
+node tools/check-win16-audio.mjs
+node --test desktop/protocol.test.mjs
+node tools/check-playroom.mjs "$url" work/playroom chrome
+node tools/check-speech.mjs "$url" work/help-lines
+node tools/parity/representative.mjs "$url" work/activities
+node tools/parity/rooms.mjs "$url" work/rooms
+node tools/parity/representative-heap.mjs "$url" work/heap
+```
+
+The room and heap runners use installed Chrome. Keep allocation instrumentation on a local disposable origin. The representative cases exercise English Castle Dungeon and Treasure Isle Beach Rhythm including a wrong action, completion and original-format save, close, relaunch and reopen. Check both orientations, touch, rotation, settings and fullscreen on Android Chrome. Record a cold and warm throttled load, a scene change and a separate active-play sample. Compare desktop packages against the complete release fingerprint and test all entries offline. Use fresh Wine prefixes and visible desktop captures for the Windows ZIP.
+
+Follow the [hosting procedure](hosting.md) for staging and live upgrades. Rehearse request limits including the chooser bundle, and verify 404 and 416 responses have a single no-store directive, no Expires and correct encoding. Compare real 200 and 206 bytes with the export on staging and production. Keep the prior entry point and old assets available for rollback and existing workers. Build from the signed-out public tag and verify the site on a separate origin. Confirm that the public listing, gameplay screenshot, Play link, release notes, tags and download digests agree after the one-way mirror runs. Record the scope and any exceptions.

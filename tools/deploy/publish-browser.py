@@ -94,6 +94,7 @@ def load_build(directory, expected=None):
         if profile.get('localOnly'):
             raise ValueError(f'Edition {profile["edition"]} uses local media and is excluded from publication')
         media = [entry['url'] for group in ('index', 'movies') for entry in profile[group].values()]
+        media.extend(entry['shared']['baseUrl'] for entry in profile['index'].values() if 'shared' in entry)
         media.extend(entry['url'] for entry in profile['music'].values() if entry != {'invalid': True})
         fonts = [entry['url'] for entry in profile['fonts']]
         for url in [profile['wasm'], profile['metadata'], *media, *fonts]:

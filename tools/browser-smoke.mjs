@@ -30,7 +30,7 @@ for (const edition of editions) {
 }
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const playwright = resolve(process.env.MMB_PLAYWRIGHT ?? resolve(root, '../Zoeken naar Robot Spot/node_modules/playwright/index.mjs'));
+const playwright = resolve(process.env.MMB_PLAYWRIGHT ?? resolve(root, 'desktop/node_modules/playwright/index.mjs'));
 const engines = await import(pathToFileURL(playwright));
 const launcher = engines[engine === 'chrome' ? 'chromium' : engine];
 const executablePath = process.env.MMB_BROWSER_EXECUTABLE
@@ -91,6 +91,23 @@ try {
     const status = page.locator('#status');
     const video = page.locator('video');
     const errors = [];
+    await page.addInitScript(() => {
+      const connect = AudioNode.prototype.connect;
+      window.peak = 0;
+      AudioNode.prototype.connect = function(target, ...args) {
+        if (target === this.context.destination) {
+          const analyser = this.context.createAnalyser();
+          connect.call(this, analyser);
+          const samples = new Float32Array(analyser.fftSize);
+          setInterval(() => {
+            if (analyser.context.state !== 'running') return;
+            analyser.getFloatTimeDomainData(samples);
+            for (const sample of samples) window.peak = Math.max(window.peak, Math.abs(sample));
+          }, 40);
+        }
+        return connect.call(this, target, ...args);
+      };
+    });
     let introSkipped = false;
     let introCompleted;
     let interaction;
@@ -141,15 +158,24 @@ try {
       if (new Set(canvas).size < 4) throw new Error('The rendered game canvas has fewer than four sampled colors.');
       await page.screenshot({ path: resolve(out, edition + '.png'), timeout });
       screenshotSaved = true;
-      if (!edition.endsWith('-demo')) {
+      {
+        if (edition.endsWith('-demo')) await page.waitForTimeout(900);
         const frame = Number(await status.getAttribute('data-frame'));
         const castle = edition.startsWith('castle-');
         await clickGuest(page, castle ? 440 : 434, castle ? 360 : 358);
+        if (edition === 'isle-pl-demo') {
+          // The demo opens on the furniture. Open the toy box to enter the Beach.
+          await page.waitForTimeout(700);
+          await clickGuest(page, 439, 377);
+        }
         await waitForGame(page, frame + 1);
         await page.waitForFunction(sampleCanvas, canvas, { timeout });
         interaction = 'guest menu click';
       }
+      await page.waitForFunction(() => window.peak > .001, null, {timeout:5000});
+      if (await page.locator('html').getAttribute('lang') !== edition.split('-')[1]) throw new Error('Wrong language');
       result = await status.evaluate(element => ({
+        peak:window.peak, title:document.title,
         state: element.dataset.state, frame: Number(element.dataset.frame ?? 0), notice: element.textContent,
       }));
       await page.locator('#leave').click({ timeout });

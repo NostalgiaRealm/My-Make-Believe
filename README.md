@@ -1,13 +1,16 @@
 # My Make Believe Castle and Treasure Isle
 
-[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.10) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.10)
+[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.11) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.11)
 
 A browser and offline desktop port of LCSI’s *My Make Believe Castle* (1995) and *My Make Believe Treasure Isle* (1996). Both full games are available in English, Dutch, German and Spanish. The launcher also includes two separately labeled Polish demos.
 
 ## What the port adds
 
-- A single game and language chooser, with browser play and self-contained offline desktop packages.
-- Fullscreen, display scaling and touch input. In Treasure Isle, press `E`, tap the video or press Xbox `X` or PlayStation `Square` to skip the intro with a standard-mapped controller.
+![Castle and Treasure Isle language chooser with Nicky in the front room](docs/playroom/chooser-1152x800.png)
+
+- [The playroom](docs/playroom/README.md) puts five language pennants beneath each original title picture. Choose with a mouse, touch, keyboard or standard controller. Save in the game before returning to **Games** to change languages.
+- Fullscreen, display scaling and touch input. The cogwheel remembers whether to show the Skip button and an optional frame counter. The speaker remembers mute. Press **F9** to hide or restore the port controls. A two-finger tap or a right-stick click can also restore them.
+- Skip a Help line or Treasure Isle intro with **E**, a tap on the game, Xbox **X** or PlayStation **Square**. These controls keep working when the button is hidden.
 - Original in-game saves and recordings stored on this device. Each edition has its own save space, and the browser and desktop app have separate profiles.
 - Restored English Beach music using the intact original MIDI shared by the Dutch, German, Spanish and Polish demo editions. The archived English file is preserved in the source.
 
@@ -17,7 +20,15 @@ The build recompiles the original x86 Win16 executables and their required DLLs 
 
 The build uses FluidSynth to render the original MIDI and FFmpeg to turn the original AVI movies into VP9/Opus WebM. Editions share verified identical code and media. The Electron desktop app serves the same static game files locally, so it can play offline. The repository includes the [original inputs, executable analysis and provenance](original-game-decompiled/LLM_GUIDE.md). See the [third-party notices](source/third-party.txt) for the runtime, fonts and SoundFont.
 
+For version 1.0.11 the worker can read matching sections of the resource archives from a shared copy and combine them with each edition’s own data. This saves another 195 MB across the installed games. [Archive verification and size measurements](docs/playroom/README.md#shared-resources) cover the ten choices.
+
 ## Parity and release testing
+
+In 1.0.11 we completed English Castle’s Dungeon Memory after a mismatch and played and reset a wrong beat in English Treasure Isle’s Beach Rhythm before completing one four-hit pattern. Both games reopened the original save after a browser restart. The other activities were not systematically replayed for this update.
+
+All ten selections started in installed Chrome and Firefox. We checked sound, interaction and a return to the chooser in Chrome and Playwright Chromium, Firefox and WebKit. Each engine covered nine screen sizes, settings, skip controls and fullscreen. The offline Linux preview entered both games and all localized selections. [Current checks and scope](docs/functional-parity.md)
+
+### Earlier release evidence through 1.0.10
 
 - English Castle’s Dungeon Memory test rejected a wrong pair and matched all five correct pairs. Treasure Isle’s Beach Rhythm was played with authored patterns, instrument and tempo changes, and stop and reset. Both English games played audible sound and reopened original-format saves after an independent restart.
 - All ten public entries passed startup and interaction checks in installed Chrome and Firefox and in Playwright Chromium, Firefox and WebKit. Android Chrome covered touch, rotation and fullscreen. The original-game comparisons used Windows 3.1 and Windows 98 where applicable.
@@ -35,7 +46,7 @@ Use a Linux build machine. The commands below use the Fedora layout with Git, Py
 Clone the released source and create a Python environment.
 
 ```sh
-git clone --depth 1 --branch v1.0.10 https://github.com/NostalgiaRealm/My-Make-Believe.git
+git clone --depth 1 --branch v1.0.11 https://github.com/NostalgiaRealm/My-Make-Believe.git
 cd My-Make-Believe
 python3 -m venv .venv
 . .venv/bin/activate
@@ -99,7 +110,10 @@ desktop/node_modules/.bin/playwright install chromium firefox webkit
 for engine in chromium firefox webkit; do
   MMB_PLAYWRIGHT="$PWD/desktop/node_modules/playwright/index.mjs" \
     node tools/browser-smoke.mjs --browser "$engine" \
-    http://127.0.0.1:4190/ "work/smoke-$engine" castle-en isle-en
+    http://127.0.0.1:4190/ "work/smoke-$engine" \
+    castle-en castle-nl castle-es castle-de castle-pl-demo \
+    isle-en isle-nl isle-es isle-de isle-pl-demo
+  node tools/check-playroom.mjs http://127.0.0.1:4190/ "work/chooser-$engine" "$engine"
 done
 ```
 

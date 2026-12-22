@@ -85,7 +85,9 @@ jobs:
 
       - name: Install native build and test dependencies
         shell: bash
-        run: npm ci --prefix desktop --ignore-scripts
+        run: |
+          npm ci --prefix desktop --ignore-scripts
+          node --test desktop/protocol.test.mjs
 
       - name: Build the selected operating system's package
         shell: bash
@@ -95,25 +97,40 @@ jobs:
         shell: bash
         run: |
           export MMB_DESKTOP_DEPS="$GITHUB_WORKSPACE/desktop"
+          game="candidate-extracted/My Make Believe/resources/game"
+          runner=()
           case "$DESKTOP_TARGET" in
             macos-*)
               ditto -x -k candidate-package/*.zip candidate-extracted
               exe="candidate-extracted/My Make Believe/My Make Believe.app/Contents/MacOS/My Make Believe"
+              game="candidate-extracted/My Make Believe/My Make Believe.app/Contents/Resources/game"
               codesign --verify --deep --strict "candidate-extracted/My Make Believe/My Make Believe.app"
-              node tools/check-desktop.mjs "$exe" candidate-evidence
               ;;
             windows-*)
               python -I -m zipfile -e candidate-package/*.zip candidate-extracted
               exe="candidate-extracted/My Make Believe/My Make Believe.exe"
-              node tools/check-desktop.mjs "$exe" candidate-evidence
               ;;
             linux-*)
               mkdir candidate-extracted
               tar -xf candidate-package/*.tar.gz -C candidate-extracted
               exe="candidate-extracted/My Make Believe/my-make-believe"
-              DEBUG=pw:browser xvfb-run -a node tools/check-desktop.mjs "$exe" candidate-evidence
+              runner=(xvfb-run -a)
               ;;
           esac
+          source_tree="$(python -I tools/verify-desktop-staging.py --fingerprint candidate-site)"
+          shipped_tree="$(python -I tools/verify-desktop-staging.py --fingerprint "$game")"
+          test "$shipped_tree" = "$source_tree"
+          echo "Verified packaged browser file tree $shipped_tree"
+          "${runner[@]}" node tools/check-desktop.mjs "$exe" candidate-evidence
+          python -I - <<'PY'
+          import json, pathlib
+          summary = json.loads(pathlib.Path("candidate-evidence/summary.json").read_text(encoding="utf-8"))
+          print("Generation", summary["browserGeneration"])
+          print("Launches", [(entry["name"], entry["elapsedMs"]) for entry in summary["starts"]])
+          print("Selections", summary["starts"][0]["editions"])
+          print("F9 and E", summary["hiddenOverlays"], "after restart", summary["reopenedPreferences"])
+          print("Fullscreen restored", summary["fullscreenRestored"], "audio and save results", summary["games"])
+          PY
 
       - name: Retain launch evidence and integrity report
         if: always() && github.event.repository.private

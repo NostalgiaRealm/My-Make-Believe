@@ -1,10 +1,12 @@
 import { createSystem } from './runtime/host/system16.js';
 import { CTL, H, RingReader, SLOT, W } from './runtime/channel.js';
 import { installMultimedia } from './win16-multimedia.js';
+import { createIsleHelpTracker } from './help-audio.js';
 import { editionAnsi } from './ansi.js';
 import { installWinG } from './win16-wing.js';
 
-import { createNetwork, RangedFile, readMedia } from './network.js';
+import { createNetwork, readMedia } from './network.js';
+import { openArchive } from './shared-archive.js';
 
 const assetURL = path => new URL(path, import.meta.url);
 
@@ -35,14 +37,20 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
   const api = await network.fetch(assetURL('runtime/host/win16-api.json')).then(r => r.json());
   await loadFonts(network, profile.fonts);
   const ctl = new Int32Array(channel.ctl);
+  const help = profile.game === 'isle' ? createIsleHelpTracker() : null;
   const buffer = new Uint8Array(channel.frame);
   const ring = new RingReader(channel);
   const begin = performance.now();
   const clock = () => performance.now() - begin;
   const trace = [];
   const loadedMusic = new Map();
-  const rangedFiles = new Map(Object.entries(profile.index).flatMap(([name, file]) =>
-    file.chunkSize ? [[name, new RangedFile(network, assetURL(file.url), file.size, file.chunkSize)]] : []));
+  const rangedFiles = new Map(), archives = new Map();
+  for (const [name, file] of Object.entries(profile.index)) {
+    if (!file.chunkSize) continue;
+    const key = file.sha256 ?? file.url;
+    if (!archives.has(key)) archives.set(key, openArchive(network, file, assetURL));
+    rangedFiles.set(name, archives.get(key));
+  }
   let frame = 0;
   let palette = -1;
   let caretVisible = null;
@@ -85,6 +93,12 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
         }
       }
       return input;
+    },
+    speech: {
+      show: id => self.postMessage({ type: 'speech', id }),
+      // The Win16 sound driver can wait for WHDR_DONE without calling USER.
+      takeSkip: id => Atomics.compareExchange(ctl, 8, id, 0) === id,
+      isHelpWave: pcm => help?.matches(pcm),
     },
     audio: {
       available: audio,
@@ -133,10 +147,16 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
       fetchFile: key => {
         const file = profile.index[key];
         const ranged = rangedFiles.get(key);
-        return ranged ? ranged.read(0, file.size) : readMedia(network, assetURL(file.url), file.size);
+        const bytes = ranged ? ranged.read(0, file.size) : readMedia(network, assetURL(file.url), file.size);
+        if (key.endsWith('\\TABLES.DAT')) help?.tables(bytes);
+        return bytes;
       },
       supportsRange: key => rangedFiles.has(key),
-      fetchRange: (key, offset, length) => rangedFiles.get(key).read(offset, length),
+      fetchRange: (key, offset, length) => {
+        const bytes = rangedFiles.get(key).read(offset, length);
+        if (key === 'D:\\RESOURCE.DAT') help?.read(offset, bytes);
+        return bytes;
+      },
       onChange: (path, entry) => self.postMessage({ type: 'file', path, entry }),
     },
   } });

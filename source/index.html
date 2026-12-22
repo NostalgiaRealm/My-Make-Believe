@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>My Make Believe</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -10,26 +10,49 @@
 </head>
 <body>
   <main>
-    <header>
-      <h1>My Make Believe</h1>
-      <button id="leave" type="button" hidden>Back to games</button>
-    </header>
+    <h1 class="sr">My Make Believe</h1>
     <div id="launcher">
-      <section><h2>Castle</h2><div id="castle" class="editions"></div></section>
-      <section><h2>Treasure Isle</h2><div id="isle" class="editions"></div></section>
+      <section>
+        <h2 class="portrait"><span>My Make Believe Castle</span></h2>
+        <div id="castle" class="editions" role="group" aria-label="Castle"></div>
+      </section>
+      <section>
+        <h2 class="portrait"><span>My Make Believe Treasure Isle</span></h2>
+        <div id="isle" class="editions" role="group" aria-label="Treasure Isle"></div>
+      </section>
+      <div class="dragon" aria-hidden="true"></div>
+      <footer><a href="third-party.txt">Third-party notices</a></footer>
     </div>
-    <p id="status" role="status" hidden></p>
-    <button id="retry-download" type="button" hidden>Retry</button>
     <div id="play" hidden>
       <div id="stage">
         <canvas tabindex="0" aria-label="Game screen"></canvas>
       </div>
-      <div class="controls">
-        <button id="fullscreen" type="button">Fullscreen</button>
+      <div id="toolbar" class="overlay">
+        <button id="leave" type="button" hidden>Back to games</button>
         <button id="shift-tap" type="button" aria-pressed="false" hidden>Shift tap</button>
+        <button id="skip" type="button" hidden>Skip</button>
+        <output id="fps" aria-live="off" hidden>– FPS</output>
+        <button id="mute" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="loud" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="quiet" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button id="fullscreen" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+        <button id="settings" type="button" aria-controls="settings-panel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.7 2-.6 2.5-2 .9-2.2-1.2-2.6 4.5 2 1.7v3.2l-2 1.7 2.6 4.5 2.2-1.2 2 .9.6 2.5h4.6l.6-2.5 2-.9 2.2 1.2 2.6-4.5-2-1.7v-3.2l2-1.7-2.6-4.5-2.2 1.2-2-.9-.6-2.5Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <div id="settings-panel" role="group" aria-labelledby="settings-heading" hidden>
+          <strong id="settings-heading"></strong>
+          <label><input id="show-skip" type="checkbox" checked><span></span></label>
+          <label><input id="show-fps" type="checkbox"><span></span></label>
+          <small id="restore-hint"></small>
+        </div>
       </div>
     </div>
-    <footer><a href="third-party.txt">Third-party notices</a></footer>
+    <aside id="notice" class="overlay">
+      <p id="status" role="status" hidden></p>
+      <button id="retry-download" type="button" hidden>Retry</button>
+    </aside>
   </main>
   <dialog id="print-preview" aria-labelledby="print-title">
     <h2 id="print-title"></h2>

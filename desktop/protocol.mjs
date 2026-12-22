@@ -97,7 +97,7 @@ export async function makeGameHandler(directory) {
     const isHead = request.method === 'HEAD';
     const error = (status, message, headers) => new Response(isHead ? null : message, {
       status,
-      headers: { ...security, 'Content-Type': 'text/plain; charset=utf-8', ...headers },
+      headers: { ...security, 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8', ...headers },
     });
     if (request.method !== 'GET' && !isHead) return error(405, 'Method not allowed', { Allow: 'GET, HEAD' });
 

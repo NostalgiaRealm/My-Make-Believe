@@ -97,6 +97,46 @@ def manifest(root):
     return files
 
 
+def check_release(site, files):
+    """Reject partial transfers or mixed browser generations before fetching Electron."""
+    release = json.loads((site / 'release.json').read_text(encoding='utf-8'))
+    version = release.get('version')
+    if not isinstance(version, str) or not re.fullmatch(r'[0-9a-f]{64}', version):
+        raise ValueError('Invalid release.json version')
+    prefix = f'versions/{version}/'
+    if release.get('manifest') != prefix + 'games.json' or release['manifest'] not in files:
+        raise ValueError('Missing or mismatched release manifest')
+    if prefix + 'player.js' not in (site / 'index.html').read_text(encoding='utf-8'):
+        raise ValueError('Launcher and release.json refer to different versions')
+
+    def tree_hash(directory):
+        # Match hashTree in stage-browser.mjs using the digests already collected.
+        entries = []
+        for path in sorted(directory.iterdir(), key=lambda file: file.name):
+            checksum = (tree_hash(path) if path.is_dir()
+                        else files[path.relative_to(site).as_posix()]['sha256'])
+            entries.append([path.name, checksum])
+        encoded = json.dumps(entries, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        return hashlib.sha256(encoded).hexdigest()
+
+    if tree_hash(site / prefix) != version:
+        raise ValueError(f'Incomplete or changed versioned files in {prefix}')
+
+    profiles = json.loads((site / release['manifest']).read_text(encoding='utf-8'))
+    if not profiles:
+        raise ValueError('Missing game editions')
+    for edition, profile in profiles.items():
+        resources = [*profile['fonts'], *profile['index'].values(),
+                     *profile['movies'].values(), *profile['music'].values()]
+        urls = [profile['wasm'], profile['metadata']]
+        urls.extend(entry['url'] for entry in resources if not entry.get('invalid'))
+        for url in urls:
+            relative = url.removeprefix('../../')
+            entry = files.get(relative)
+            if not entry or PurePosixPath(relative).stem != entry['sha256']:
+                raise ValueError(f'Missing or changed asset for {edition}: {url}')
+
+
 def browser_contents(site):
     if not (site / 'index.html').is_file():
         raise ValueError(f'Missing index.html in {site}')
@@ -105,6 +145,8 @@ def browser_contents(site):
     files = manifest(site)
     if not any(name.endswith('.wasm') for name in files):
         raise ValueError(f'Missing translated programs in {site}')
+    if 'release.json' in files:
+        check_release(site, files)
     return files
 
 
@@ -201,6 +243,8 @@ def write_archive(archive, unpacked, target):
 
 
 def package(args):
+    if args.out.is_relative_to(args.site):
+        raise ValueError('Choose a package output directory outside the browser export.')
     asset_files = browser_contents(args.site)
     mac = args.target.startswith('macos-')
     if mac and sys.platform != 'darwin' and not args.inspect_unsigned_mac:
@@ -254,6 +298,7 @@ def package(args):
         'target': args.target,
         'productVersion': args.version,
         'electron': ELECTRON,
+        'electronSha256': TARGETS[args.target][1],
         'launcher': binary.relative_to(unpacked).as_posix(),
         'signing': signing,
         'archive': None if args.unpacked_only else {

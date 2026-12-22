@@ -37,7 +37,7 @@ The Spanish Anaya Castle disc was obtained in the edition follow-up. Its distinc
 
 Castle also imports TOOLHELP, and Treasure Isle introduces game DLL initialization and additional multimedia dependencies. The Node probe found 50 Castle and 110 Isle import bindings without host handlers. Those counts describe static gaps in the current host, including paths the boot test did not reach. Prioritize observed calls. The Win16 decoder currently excludes the instruction variants shown above, and the lifter needs width-correct registers, flags and stack operations. Compare the supported instruction forms against an x86 reference and rerun these boot traces before pursuing media or UI work.
 
-English, Dutch and Spanish Treasure Isle share 716,208 bytes of source executable and DLLs per edition. Naming that code once avoids two duplicate sets totaling 1,432,416 source bytes. The distinct intro, resource and table files each keep their edition identity. A linked Wasm module should be shared using input hashes and a canonical name mapping. Actual web and package savings remain to be measured.
+English, Dutch and Spanish Treasure Isle share 716,208 bytes of source executable and DLLs per edition. Naming that code once avoids two duplicate sets totaling 1,432,416 source bytes. The distinct intro, resource and table files each keep their edition identity. A linked Wasm module should be shared using input hashes and a canonical name mapping. See the [shared archive measurements](playroom/README.md#shared-resources) for the combined payload.
 
 ## Original Windows reference
 

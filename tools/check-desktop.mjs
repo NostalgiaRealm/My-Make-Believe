@@ -20,12 +20,18 @@ const wine = process.env.MMB_WINE === '1';
 const exe = path.resolve(exeArg);
 const out = path.resolve(evidenceArg);
 const evidenceProfile = process.env.MMB_DESKTOP_PROFILE;
+const report = { platform: process.platform, arch: process.arch, exe, starts: [], games: {} };
+const site = process.platform === 'darwin'
+  ? path.resolve(path.dirname(exe), '../Resources/game')
+  : path.join(path.dirname(exe), 'resources', 'game');
+const release = JSON.parse(await readFile(path.join(site, 'release.json'), 'utf8'));
+const profiles = JSON.parse(await readFile(path.join(site, release.manifest), 'utf8'));
+report.browserGeneration = release.version;
 const profile = evidenceProfile ? path.resolve(evidenceProfile) : await mkdtemp(path.join(tmpdir(), 'mmb-desktop-profile-'));
 if (evidenceProfile) await mkdir(profile, { recursive: false });
 const profileForApp = wine
   ? execFileSync('winepath', ['-w', profile], { encoding: 'utf8' }).trim()
   : profile;
-const report = { platform: process.platform, arch: process.arch, exe, starts: [], games: {} };
 const testCases = [
   {
     edition: 'castle-en',
@@ -59,8 +65,14 @@ async function captureWineChooser(name) {
   const screenshot = path.join(out, name + '-desktop-before-input.png');
   for (let attempt = 0; attempt < 30; attempt++) {
     execFileSync('import', ['-window', 'root', screenshot]);
-    const colors = execFileSync('magick', [screenshot, '-sample', '320x240', '-format', '%c', 'histogram:info:-'], { encoding: 'utf8' });
-    if (colors.includes('#E6C483')) return;
+    // Let the packaged art paint before CDP attaches. check-desktop-wine.py
+    // compares the pre-input desktop against the verified chooser afterwards.
+    const colors = execFileSync('magick', [screenshot, '-sample', '320x240', '-format', '%k', 'info:'], { encoding: 'utf8' });
+    if (Number(colors) > 100) {
+      await delay(500);
+      execFileSync('import', ['-window', 'root', screenshot]);
+      return;
+    }
     await delay(500);
   }
   throw Error('Wine did not paint the visible edition chooser');
@@ -170,8 +182,26 @@ async function launch(name) {
         arch: process.arch, platform: process.platform, visible: window.isVisible(),
       };
     });
-    const editions = await page.locator('[data-edition]').evaluateAll(nodes => nodes.map(node => node.dataset.edition));
-    report.starts.push({ name, ...details, elapsedMs: Date.now() - started, editions });
+    const editions = await page.locator('#launcher [data-edition]').evaluateAll(nodes =>
+      nodes.filter(node => !node.disabled && node.checkVisibility()).map(node => node.dataset.edition));
+    assert.deepEqual([...editions].sort(), Object.keys(profiles).sort(), 'Every edition is directly selectable');
+    // Chromium omits custom protocol transfers from Resource Timing on
+    // some platforms. Compare the actual pictures with this package instead.
+    const expectedArt = JSON.parse(await readFile(path.join(site, 'versions', release.version, 'chooser/art.json'), 'utf8'));
+    const chooserArt = await page.evaluate(async expected => {
+      await document.fonts.ready;
+      const root = document.querySelector('#launcher');
+      const images = [...root.querySelectorAll('img')];
+      await Promise.all(images.map(img => img.decode()));
+      return Object.keys(expected).filter(key => {
+        if (key === 'castle' || key === 'isle') {
+          return images.some(img => img.naturalWidth && img.currentSrc === expected[key]);
+        }
+        return getComputedStyle(root).getPropertyValue('--' + key).includes(expected[key]);
+      }).sort();
+    }, expectedArt);
+    assert.deepEqual(chooserArt, ['boards','bow','castle','dragon','isle','wall'], 'Packaged chooser artwork');
+    report.starts.push({ name, ...details, elapsedMs: Date.now() - started, editions, chooserArt });
     await page.screenshot({ path: path.join(out, name + '-before-input.png') });
     if (!wine && process.env.MMB_DESKTOP_CAPTURE === '1') {
       execFileSync('import', ['-window', 'root', path.join(out, name + '-desktop-before-input.png')]);
@@ -251,27 +281,81 @@ async function installAudioMonitor(page) {
   });
 }
 
+async function checkIntroSettings(page, firstLaunch) {
+  const settings = page.locator('#settings');
+  const skip = page.locator('#skip');
+  const fps = page.locator('#fps');
+  const showSkip = page.locator('#show-skip');
+  const showFps = page.locator('#show-fps');
+  assert.equal(await skip.isVisible(), firstLaunch, 'Skip visibility matches the saved setting');
+  await settings.click();
+  assert.equal(await showSkip.isChecked(), firstLaunch);
+  assert.equal(await showFps.isChecked(), !firstLaunch);
+  if (firstLaunch) {
+    await showSkip.uncheck();
+    await showFps.check();
+  }
+  await settings.click();
+  await skip.waitFor({ state: 'hidden' });
+  await fps.waitFor();
+  if (firstLaunch) {
+    await page.keyboard.down('F9');
+    await page.keyboard.down('F9');
+    await page.keyboard.up('F9');
+    for (const selector of ['#settings', '#skip', '#fps', '#fullscreen', '#leave']) {
+      assert.equal(await page.locator(selector).isVisible(), false, selector + ' hidden after holding F9');
+    }
+    assert.ok(await page.locator('video').isVisible(), 'The original movie stays visible');
+    await page.screenshot({ path: path.join(out, 'isle-intro-f9.png') });
+  }
+  await page.locator('#stage canvas').focus();
+  await page.keyboard.press('KeyE');
+  await page.locator('video').waitFor({ state: 'hidden', timeout: 8000 });
+  if (firstLaunch) {
+    assert.equal(await settings.isVisible(), false, 'Ending the intro must not reveal hidden controls');
+    await page.keyboard.press('F9');
+  }
+  await settings.waitFor();
+  await fps.waitFor();
+  assert.equal(await skip.isVisible(), false, 'Completed movie must not have a Skip button');
+  await page.screenshot({ path: path.join(out, firstLaunch ? 'isle-restored.png' : 'isle-preferences-reopened.png') });
+  report[firstLaunch ? 'hiddenOverlays' : 'reopenedPreferences'] = { skip: false, fps: true, skippedWithE: true };
+}
+
 async function startEdition(page, edition, verifyAudio) {
+  const start = Date.now();
   await page.locator('[data-edition="' + edition + '"]').click();
   if (edition === 'isle-en') {
     await page.waitForFunction(() => {
       const video = document.querySelector('video');
       return video && !video.hidden && video.currentTime > 0.25 && !video.muted;
     }, null, { timeout: 18000 });
-    await page.locator('#stage canvas').focus();
-    await page.keyboard.press('KeyE');
-    await page.locator('video').waitFor({ state: 'hidden', timeout: 8000 });
+    report.starts.at(-1).introMs = Date.now() - start;
+    await checkIntroSettings(page, verifyAudio);
   }
   await page.waitForFunction(() => {
     const status = document.querySelector('#status');
     return status.dataset.state === 'running' && Number(status.dataset.frame) >= 3;
   }, null, { timeout: 16000 });
+  if (edition === 'castle-en') report.starts.at(-1).castleRunningMs = Date.now() - start;
   if (!verifyAudio) return null;
   const evidence = await page.waitForFunction(() => {
     const audio = window.desktopAudioEvidence();
     return audio.peak > 0.003 ? audio : false;
   }, null, { timeout: 14000 });
   return evidence.jsonValue();
+}
+
+async function checkFullscreen(page) {
+  const original = await page.evaluate(() => [innerWidth, innerHeight]);
+  await page.locator('#fullscreen').click();
+  await page.waitForFunction(() => Boolean(document.fullscreenElement), null, { timeout: 5000 });
+  await page.screenshot({ path: path.join(out, 'castle-fullscreen.png') });
+  await page.evaluate(() => document.exitFullscreen());
+  await page.waitForFunction(([w, h]) => !document.fullscreenElement && innerWidth === w && innerHeight === h,
+    original, { timeout: 8000 });
+  await page.locator('#fullscreen').waitFor();
+  report.fullscreenRestored = true;
 }
 
 async function clickList(page, steps) {
@@ -351,6 +435,96 @@ function visualMatch(before, after) {
   return matches / before.length;
 }
 
+async function smokeEdition(page, edition) {
+  const profile = profiles[edition];
+  const castle = profile.game === 'castle';
+  const status = page.locator('#status');
+  const video = page.locator('video');
+  const button = page.locator('[data-edition="' + edition + '"]');
+  const canvas = page.locator('#stage canvas');
+  const result = { edition };
+  report.editions.push(result);
+  const waitForFrame = async (minimum, allowIntro = false) => {
+    await page.waitForFunction(({ minimum, allowIntro }) => {
+      const { state, frame } = document.querySelector('#status').dataset;
+      const intro = !document.querySelector('video').hidden;
+      return state === 'error' || state === 'exited' ||
+        (state === 'running' && (intro ? allowIntro : Number(frame) >= minimum));
+    }, { minimum, allowIntro }, { timeout: 15000 });
+    assert.equal(await status.getAttribute('data-state'), 'running', edition + ' ' + await status.textContent());
+  };
+  // The renderer and audio context survive switching. Ignore the previous
+  // game's analyser tail until this edition starts a new audio buffer.
+  await page.evaluate(() => {
+    const baseline = desktopAudioEvidence().bufferSources;
+    window.editionAudio = { peak: 0, sources: 0 };
+    window.editionSampler = setInterval(() => {
+      const { peak, bufferSources } = desktopAudioEvidence();
+      editionAudio.sources = bufferSources - baseline;
+      if (editionAudio.sources > 0) editionAudio.peak = Math.max(editionAudio.peak, peak);
+    }, 40);
+  });
+  try {
+    await button.click();
+    if (edition.endsWith('-demo')) {
+      await waitForFrame(1);
+      if (castle) {
+        await canvas.focus();
+        await page.keyboard.press('Enter');
+      } else await clickList(page, [[320, 322, 150]]);
+    }
+    if (!castle) {
+      await waitForFrame(3, true);
+      if (await video.isVisible()) {
+        // The returning profile has Show skip button disabled.
+        await canvas.focus();
+        await page.keyboard.press('KeyE');
+        await video.waitFor({ state: 'hidden', timeout: 8000 });
+      }
+    }
+    await waitForFrame(3);
+    result.title = await page.title();
+    result.lang = await page.locator('html').getAttribute('lang');
+    assert.equal(result.title, profile.title, edition + ' localized title');
+    assert.equal(result.lang, edition.split('-')[1], edition + ' language');
+    await page.waitForTimeout(900);
+    const before = await paletteSample(page);
+    result.initialFrame = Number(await status.getAttribute('data-frame'));
+    // Dismiss the opening image and use the toy in the front room. The
+    // Polish Treasure Isle demo also needs the second click on the toy box.
+    await clickList(page, [castle ? [440, 360, 700] : [434, 358, 700], [439, 377, 400]]);
+    await waitForFrame(result.initialFrame + 1);
+    // Compare the play area below the toolbar against this package's English
+    // session. The actor placed in English and localized details can differ.
+    const reference = testCases.find(game => game.edition === profile.game + '-en').scene;
+    result.room = castle ? 'exterior' : 'beach';
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const scene = await paletteSample(page);
+      result.changed = 1 - visualMatch(before, scene);
+      result.sceneMatch = visualMatch(reference, scene);
+      if (result.changed > .15 && result.sceneMatch > .65) break;
+      await delay(150);
+    }
+    assert.ok(result.changed > .15 && result.sceneMatch > .65, edition + ' did not enter the ' + result.room);
+    await page.waitForFunction(() => editionAudio.peak > .001, null, { timeout: 5000 });
+    Object.assign(result, await status.evaluate(el => ({
+      state: el.dataset.state, frame: Number(el.dataset.frame), notice: el.textContent, audio: window.editionAudio,
+    })));
+    assert.equal(result.state, 'running');
+    await page.screenshot({ path: path.join(out, edition + '-' + result.room + '.png') });
+    await page.locator('#leave').click();
+    await button.waitFor({ state: 'visible' });
+    assert.equal(await status.getAttribute('data-state'), 'chooser');
+    result.chooserVerified = true;
+  } catch (error) {
+    result.failure = error.message;
+    await page.screenshot({ path: path.join(out, edition + '-failure.png'), timeout: 3000 }).catch(() => {});
+    throw error;
+  } finally {
+    await page.evaluate(() => clearInterval(window.editionSampler)).catch(() => {});
+  }
+}
+
 try {
   let opened = await launch('01-new-profile');
   try {
@@ -359,6 +533,7 @@ try {
       const { edition, init, save, leave, yellow, slot } = game;
       const audio = await startEdition(opened.page, edition, true);
       await opened.page.waitForTimeout(2700);
+      if (edition === 'castle-en') await checkFullscreen(opened.page);
       await clickList(opened.page, init);
       await clickList(opened.page, save.slice(0, -1));
       const captureActor = game.actorWalks ? dragonPixels : page => paletteSample(page, game.actor);
@@ -431,34 +606,16 @@ try {
   opened = await launch('03-cold-launch');
   try {
     report.editions = [];
-    for (const edition of report.starts[0].editions) {
+    for (const game of ['castle', 'isle']) {
+      for (const language of ['nl', 'es', 'de', 'pl-demo']) {
+        const edition = game + '-' + language;
+        assert.ok(report.starts.at(-1).editions.includes(edition), 'Missing offline edition ' + edition);
+      }
+    }
+    await installAudioMonitor(opened.page);
+    for (const edition of report.starts.at(-1).editions) {
       if (testCases.some(game => game.edition === edition)) continue;
-      await opened.page.locator('[data-edition="' + edition + '"]').click();
-      await opened.page.waitForFunction(() => document.querySelector('#status').dataset.state !== 'chooser');
-      if (edition.endsWith('-demo')) {
-        await opened.page.waitForFunction(() => Number(document.querySelector('#status').dataset.frame) >= 1);
-        if (edition === 'isle-pl-demo') await clickList(opened.page, [[320, 320, 300]]);
-        else await opened.page.keyboard.press('Enter');
-      }
-      if (edition.startsWith('isle-')) {
-        await opened.page.waitForFunction(() => {
-          const status = document.querySelector('#status');
-          return !document.querySelector('video').hidden || status.dataset.state === 'error'
-            || Number(status.dataset.frame) >= 3;
-        }, null, { timeout: 10000 });
-        if (await opened.page.locator('video').isVisible()) await opened.page.keyboard.press('KeyE');
-      }
-      const result = await opened.page.waitForFunction(() => {
-        const status = document.querySelector('#status');
-        return ['error', 'exited'].includes(status.dataset.state)
-          || (status.dataset.state === 'running' && Number(status.dataset.frame) >= 3)
-          ? { state: status.dataset.state, frame: Number(status.dataset.frame), notice: status.textContent }
-          : false;
-      }, null, { timeout: 10000 }).then(result => result.jsonValue());
-      report.editions.push({ edition, ...result });
-      assert.equal(result.state, 'running', edition + ' should boot offline');
-      assert.ok(result.frame >= 3, edition + ' should display original frames');
-      await opened.page.locator('#leave').click();
+      await smokeEdition(opened.page, edition);
     }
   } finally {
     await closeWindow(opened.app, opened.page);

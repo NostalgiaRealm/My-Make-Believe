@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { closeSync, openSync, readFileSync, readSync } from 'node:fs';
 import { installMultimedia } from '../source/win16-multimedia.js';
+import { createIsleHelpTracker, isleHelpClips } from '../source/help-audio.js';
 import { MIC, microphoneViews } from '../source/microphone-buffer.js';
 
 const memory = new Uint8Array(0x10000);
@@ -41,8 +43,16 @@ const microphone = {
   start: buffer => { recording = microphoneViews(buffer); },
   stop: () => { stopped++; },
 };
+const help = createIsleHelpTracker();
+const skip = new Int32Array(new SharedArrayBuffer(9 * 4));
+const prompts = [];
+const speech = {
+  show: id => prompts.push(id),
+  takeSkip: id => Atomics.compareExchange(skip, 8, id, 0) === id,
+  isHelpWave: pcm => help.matches(pcm),
+};
 const sys = {
-  audio, io: { video, microphone }, clock: () => now,
+  audio, io: { video, microphone, speech }, clock: () => now,
   pumpInput() {},
   user: {
     post: (...args) => notifications.push(args),
@@ -184,4 +194,101 @@ assert.deepEqual(notifications.shift(), [0x31, 0x03c0, input, 0x80]);
 assert.equal(invoke('waveInUnprepareHeader', input, 0x80, 32), 0);
 assert.equal(invoke('waveInClose', input), 0);
 assert.deepEqual(notifications.shift(), [0x31, 0x03bf, input, 0]);
-console.log('Win16 PCM playback and recording, MIDI MCI and AVI MCI ABI checks passed');
+assert.deepEqual(prompts, [], 'Music, effects and recording should not offer a speech skip');
+
+// Check both language banks. Each full game has 46 scene and 5 activity
+// cues per language. The demo omits sounds for inaccessible rooms.
+for (const edition of ['en', 'nl', 'de', 'es', 'pl-demo']) {
+  const root = new URL('../original-game-decompiled/original/isle-' + edition + '/', import.meta.url);
+  const path = edition === 'pl-demo' ? 'Wyspa/' : '';
+  const index = readFileSync(new URL('expanded/' + path + 'TABLES.DA', root));
+  const entries = isleHelpClips(index);
+  assert.equal(entries.size, edition === 'pl-demo' ? 38 : 102, edition + ' Help count');
+  help.tables(index);
+  const file = openSync(new URL('pc/' + path + 'RESOURCE.DAT', root), 'r');
+  try {
+    for (const [at, size] of entries) {
+      const wav = Buffer.alloc(size);
+      assert.equal(readSync(file, wav, 0, size, at), size);
+      assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+      const data = wav.indexOf('data');
+      assert.ok(data >= 12);
+      for (let p = 0; p < size; p += 32768) help.read(at + p, wav.subarray(p, p + 32768));
+      const pcm = wav.subarray(data + 8, data + 8 + wav.readUInt32LE(data + 4));
+      assert.ok(help.matches(pcm), edition + ' Help at ' + at);
+    }
+  } finally { closeSync(file); }
+}
+
+// Original Treasure Isle palette Help, sound 171. Send the actual PCM
+// through the waveOut busy loop and verify the Win16 completion signal.
+const original = new URL('../original-game-decompiled/original/isle-en/', import.meta.url);
+const tables = readFileSync(new URL('expanded/TABLES.DA', original));
+const clips = isleHelpClips(tables);
+const offset = 38244174;
+assert.equal(clips.get(offset), 52396);
+const bytes = Buffer.alloc(clips.get(offset));
+const archive = openSync(new URL('pc/RESOURCE.DAT', original), 'r');
+try { assert.equal(readSync(archive, bytes, 0, bytes.length, offset), bytes.length); }
+finally { closeSync(archive); }
+help.tables(tables);
+function readLesson() {
+  help.read(offset, bytes.subarray(0, 32768));
+  help.read(offset + 32768, bytes.subarray(32768));
+}
+memory.set(bytes.subarray(20, 36), 0x40);
+memory.set(bytes.subarray(44), 0x200);
+m.wr32(0x84, bytes.readUInt32LE(40));
+assert.equal(invoke('waveOutOpen', 0x20, 0xffff, 0x40, 0x33, 0, 0x10000), 0);
+const lesson = m.rd16(0x20);
+assert.deepEqual(notifications.shift(), [0x33, 0x03bb, lesson, 0]);
+assert.equal(invoke('waveOutPrepareHeader', lesson, 0x80, 32), 0);
+readLesson();
+assert.equal(invoke('waveOutWrite', lesson, 0x80, 32), 0);
+assert.equal(played.shift()[0], 'wave');
+const first = prompts.shift();
+assert.ok(first > 0);
+Atomics.store(skip, 8, first);
+for (let block = 0; block < 128; block++) m.pollPlayback?.();
+assert.equal(m.rd32(0x90), 3);
+assert.equal(prompts.shift(), 0);
+assert.deepEqual(played.shift(), ['stopWave']);
+assert.deepEqual(notifications.shift(), [0x33, 0x03bd, lesson, 0x80]);
+readLesson();
+assert.equal(invoke('waveOutWrite', lesson, 0x80, 32), 0);
+const second = prompts.shift();
+assert.ok(second > first);
+Atomics.store(skip, 8, first); // delayed repeat from the previous sentence
+sys.pumpInput();
+assert.equal(m.rd32(0x90), 0x12);
+now += 3000;
+sys.pumpInput();
+assert.equal(prompts.shift(), 0);
+assert.deepEqual(played.map(([op]) => op), ['wave']);
+played.length = 0;
+assert.deepEqual(notifications.shift(), [0x33, 0x03bd, lesson, 0x80]);
+readLesson();
+memory[0x207] ^= 1;
+assert.equal(invoke('waveOutWrite', lesson, 0x80, 32), 0);
+assert.deepEqual(prompts, [], 'Different PCM must stay unskippable even with the same byte count');
+assert.equal(invoke('waveOutReset', lesson), 0);
+assert.equal(invoke('waveOutClose', lesson), 0);
+notifications.length = played.length = 0;
+
+// Castle's MCI speech should complete normally once, including PLAY WAIT.
+sys.vfs.read = () => bytes;
+sys.present = () => {};
+sys.waitInput = ms => { now += ms; Atomics.store(skip, 8, prompts.at(-1)); };
+assert.equal(mci('open D:\\MIDI\\HLPTOPS1.WAV alias help'), 0);
+assert.equal(mci('play help wait notify', 7), 0);
+assert.ok(prompts.shift() > second);
+assert.deepEqual(prompts.splice(0), [0]);
+assert.deepEqual(played.splice(0).map(([op]) => op), ['wave', 'stopWave']);
+assert.deepEqual(notifications.shift().slice(0, 3), [7, 0x03b9, 1]);
+assert.equal(mci('close help'), 0);
+assert.equal(mci('open C:\\SAVE\\HLPTOPS1.WAV alias user'), 0);
+assert.equal(mci('play user'), 0);
+assert.deepEqual(prompts, [], 'User WAV must stay unskippable');
+assert.equal(mci('close user'), 0);
+assert.deepEqual(notifications, []);
+console.log('Win16 PCM playback and recording, Help skip, MIDI MCI and AVI MCI ABI checks passed');

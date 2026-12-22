@@ -1,3 +1,4 @@
+import { makeChooser, toolbar, setSkip, toggleOverlays, countFrames, pollPads } from './playroom.js';
 import { Audio } from './runtime/page/audio.js';
 import { translateKey } from './runtime/page/keys.js';
 import { Renderer2D } from './runtime/page/renderer.js';
@@ -25,7 +26,11 @@ const music = new MidiPlayer(sound);
 const renderer = new Renderer2D(canvas);
 const video = new VideoPlayer(stage, canvas, renderer);
 let active;
-let skipGamepadHeld = false;
+const configure = toolbar(sound, video, skipContent);
+let launching = false;
+let heldE = false;
+const touches = new Set();
+let pendingTap;
 let retryAction;
 const shiftLabels = {
   English: 'Shift tap', Nederlands: 'Shift-tik', Español: 'Toque con Mayús',
@@ -83,7 +88,11 @@ async function start(profile) {
   const downloads = new SharedArrayBuffer(networkStateBytes);
   const onNetwork = details => announceNetwork(details, profile.language);
   const network = createNetwork(downloads, onNetwork);
-  const drive = await openDrive(profile);
+  if (launching) return;
+  launching = true;
+  let drive;
+  try { drive = await openDrive(profile); }
+  finally { launching = false; }
   const worker = new Worker(new URL('./player-worker.js', import.meta.url), { type: 'module' });
   const session = {
     profile,
@@ -101,7 +110,8 @@ async function start(profile) {
   play.hidden = false;
   leave.hidden = false;
   canvas.focus();
-  announce('Starting ' + profile.title + '…');
+  session.startMessage = configure(profile);
+  announce(session.startMessage);
   worker.onmessage = ({ data }) => {
     if (active !== session) return;
     if (data.type === 'ready') status.dataset.state = 'running';
@@ -119,6 +129,10 @@ async function start(profile) {
         onNetwork({});
         network.resume();
       }, downloadText[profile.language]?.[1]);
+    }
+    if (data.type === 'speech') {
+      session.speech = data.id;
+      setSkip(Boolean(data.id || session.movie));
     }
     if (data.type === 'movie') {
       if (session.movie && retryAction === session.movie.play) {
@@ -156,8 +170,10 @@ async function start(profile) {
           },
         };
         session.movie = playback;
+        session.movie.id = data.playbackId;
+        setSkip(true);
         playback.play();
-      } else video.stop();
+      } else { video.stop(); setSkip(false); }
     }
     if (data.type === 'audio') {
       if (data.op === 'play') sound.play(data.bytes, data.loop);
@@ -175,6 +191,7 @@ async function start(profile) {
       session.microphone.stop();
       status.dataset.state = 'error';
       session.movie = undefined;
+      setSkip(false);
       video.stop();
       music.stop();
       announce(data.message);
@@ -188,6 +205,7 @@ async function start(profile) {
       session.microphone.stop();
       status.dataset.state = 'exited';
       session.movie = undefined;
+      setSkip(false);
       video.stop();
       music.stop();
       announce(data.code ? 'Windows closed the game with status ' + data.code + '.' : 'Game closed.');
@@ -195,6 +213,7 @@ async function start(profile) {
   };
   worker.onerror = event => {
     session.microphone.stop();
+    setSkip(false);
     status.dataset.state = 'error';
     announce(event.message || 'The game worker could not start.');
   };
@@ -227,9 +246,13 @@ async function stopGame() {
   music.stop();
   video.stop();
   canvas.style.cursor = 'default';
+  if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+  touches.clear();
+  pendingTap = undefined;
   play.hidden = true;
   leave.hidden = true;
   launcher.hidden = false;
+  configure();
   announce();
   allowRetry();
   status.dataset.state = 'chooser';
@@ -239,7 +262,7 @@ leave.addEventListener('click', stopGame);
 document.querySelector('#fullscreen').addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else await stage.requestFullscreen();
+    else await document.querySelector('main').requestFullscreen();
     canvas.focus();
   } catch (error) { announce(error.message); }
 });
@@ -253,29 +276,32 @@ function resize() {
 }
 new ResizeObserver(resize).observe(stage);
 
-function draw() {
+function draw(now) {
   requestAnimationFrame(draw);
+  pollPads(skipContent);
   if (!active) return;
-  if (active.movie || skipGamepadHeld) {
-    const held = Array.from(navigator.getGamepads?.() ?? [])
-      .some(pad => pad?.mapping === 'standard' && pad.buttons[2]?.pressed);
-    if (active.movie && held && !skipGamepadHeld) skipMovie();
-    skipGamepadHeld = held;
-  }
   active.ring.flush();
   const number = Atomics.load(active.ctl, CTL.FRAME_SEQ);
+  countFrames(video.element, number && number !== active.drawn, now);
   if (number === active.drawn || !number) return;
   const pos = (number & 1) * SLOT;
   renderer.upload(active.frame.subarray(pos, pos + SLOT));
   renderer.draw();
   active.drawn = number;
   status.dataset.frame = number;
-  if (status.dataset.state === 'running' && status.textContent.startsWith('Starting ')) announce();
+  if (status.dataset.state === 'running' && status.textContent === active.startMessage) announce();
 }
 requestAnimationFrame(draw);
 
-function skipMovie() {
-  active.ring.command({ cmd: 'skipMovie' });
+function skipContent() {
+  if (active?.speech) {
+    Atomics.store(active.ctl, 8, active.speech);
+    active.ring.wake();
+    return;
+  }
+  if (!active?.movie || active.movie.skipping) return;
+  active.movie.skipping = true;
+  active.ring.command({ cmd: 'movieFinished', playbackId: active.movie.id, failed: false });
 }
 
 function pointer(event, type) {
@@ -286,10 +312,12 @@ function pointer(event, type) {
   const py = (event.clientY - area.top) * canvas.height / area.height - box.y;
   if (type === 'down' && (px < 0 || py < 0 || px >= box.w || py >= box.h)) return;
   event.preventDefault();
-  if (type === 'down' && active.movie && event.pointerType === 'touch') {
+  if (type === 'down' && !canvas.hasPointerCapture(event.pointerId)) {
+    try { canvas.setPointerCapture(event.pointerId); } catch { /* Deferred touch already ended. */ }
+  }
+  if (type === 'down' && (active.movie || active.speech) && event.pointerType === 'touch') {
     active.skipPointer = event.pointerId;
-    canvas.setPointerCapture(event.pointerId);
-    skipMovie();
+    skipContent();
     return;
   }
   if (active.skipPointer === event.pointerId) {
@@ -298,7 +326,6 @@ function pointer(event, type) {
   }
   if (type === 'down') {
     sound.unlock();
-    canvas.setPointerCapture(event.pointerId);
     canvas.focus();
     if (event.pointerType === 'touch' && active.shiftTap) {
       active.shiftTap = false;
@@ -316,19 +343,52 @@ function pointer(event, type) {
   }
 }
 
+// When the toolbar is hidden, distinguish a two-finger restore from a
+// single tap before passing either the down or up event to the guest.
+function touchPointer(event, type) {
+  if (event.pointerType !== 'touch') return pointer(event, type);
+  const id = event.pointerId;
+  if (type === 'down' && document.body.classList.contains('overlays-hidden')) {
+    touches.add(id);
+    canvas.setPointerCapture(id);
+    event.preventDefault();
+    if (touches.size > 1) {
+      pendingTap = undefined;
+      toggleOverlays();
+    } else pendingTap = event;
+    return;
+  }
+  if (touches.has(id)) {
+    event.preventDefault();
+    if (type === 'up') touches.delete(id);
+    if (!pendingTap || event.type === 'pointercancel') { pendingTap = undefined; return; }
+    if (type === 'move' && Math.hypot(event.clientX-pendingTap.clientX,event.clientY-pendingTap.clientY) < 6) return;
+    pointer(pendingTap, 'down');
+    pendingTap = undefined;
+    touches.delete(id);
+  }
+  pointer(event, type);
+}
 for (const [name, type] of [['pointermove', 'move'], ['pointerdown', 'down'], ['pointerup', 'up'], ['pointercancel', 'up']]) {
-  canvas.addEventListener(name, event => pointer(event, type));
+  canvas.addEventListener(name, event => touchPointer(event, type));
 }
 canvas.addEventListener('contextmenu', event => event.preventDefault());
 for (const type of ['keydown', 'keyup']) {
+  document.addEventListener(type, event => {
+    if (!active || document.querySelector('dialog[open]')) return;
+    if (event.code === 'F9') {
+      event.preventDefault();
+      event.stopPropagation();
+      if (type === 'keydown' && !event.repeat) toggleOverlays();
+    } else if (event.code === 'KeyE' && (active.movie || active.speech || heldE)) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (type === 'keydown' && !heldE && !event.repeat) skipContent();
+      heldE = type === 'keydown';
+    }
+  }, true);
   canvas.addEventListener(type, event => {
     if (!active || event.code === 'F11' || event.code === 'F12') return;
-    if (event.code === 'KeyE' && (active.movie || active.skipKey)) {
-      if (type === 'keydown' && !active.skipKey && !event.repeat) skipMovie();
-      active.skipKey = type === 'keydown';
-      event.preventDefault();
-      return;
-    }
     const guest = translateKey(event, active.ansi?.encodeChar);
     if (!guest) return;
     active.ring.event({ ...guest, type, repeat: event.repeat });
@@ -336,22 +396,15 @@ for (const type of ['keydown', 'keyup']) {
   });
 }
 
+window.addEventListener('blur', () => { heldE = false; });
+
 async function loadProfiles() {
   const network = createNetwork(null, details => announceNetwork(details));
   try {
     const res = await network.fetch(new URL('./games.json', import.meta.url));
     const profiles = await res.json();
-    for (const profile of Object.values(profiles)) {
-      const button = document.createElement('button');
-      const language = document.createElement('span');
-      button.type = 'button';
-      button.dataset.edition = profile.edition;
-      button.textContent = profile.title;
-      language.textContent = profile.language;
-      button.append(language);
-      button.addEventListener('click', () => start(profile).catch(error => announce(error.message)));
-      document.querySelector('#' + profile.game).append(button);
-    }
+    const artwork = await network.fetch(new URL('./chooser/art.json', import.meta.url));
+    makeChooser(Object.values(profiles), await artwork.json(), profile => start(profile).catch(error => announce(error.message)));
     status.dataset.state = 'chooser';
   } catch (error) {
     announce(error.message);

@@ -18,12 +18,30 @@ from threading import Lock
 from time import time
 from urllib.parse import unquote, urlsplit
 
+WHOLE = frozenset((Path(__file__).parent / 'deploy/whole-media.txt').read_text().splitlines())
 IMMUTABLE = re.compile(r"(?:versions/[a-f0-9]{64}/|(?:media|music|video|wasm)/[a-f0-9]{64}(?:\.[a-z0-9]+)?$)")
 RANGE = re.compile(r"bytes=(\d*)-(\d*)")
 TYPES = {".wasm": "application/wasm", ".js": "text/javascript", ".webm": "video/webm",
-         ".ogg": "audio/ogg", ".ttf": "font/ttf"}
+         ".ogg": "audio/ogg", ".ttf": "font/ttf", ".svg": "image/svg+xml"}
 TRACE_LOCK = Lock()
-COMPRESSED = {"application/json", "text/javascript", "application/javascript", "text/css", "application/wasm"}
+PREVIOUS_TYPES = {"text/html", "application/json", "text/javascript", "application/javascript",
+                  "text/css", "application/wasm"}
+COMPRESSED = PREVIOUS_TYPES | {"text/plain", "image/svg+xml", "font/ttf"}
+
+
+def accepts_gzip(header):
+    """Only choose gzip when it is explicitly accepted with a positive weight."""
+    for item in header.lower().split(","):
+        coding, _, params = item.strip().partition(";")
+        if coding.strip() == "gzip":
+            name, _, value = params.partition("=")
+            if not name.strip():
+                return True
+            try:
+                return name.strip() == "q" and 0 < float(value) <= 1
+            except ValueError:
+                return False
+    return False
 
 
 def date_epoch(header):
@@ -52,9 +70,10 @@ def byte_range(header, size):
 class Handler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
-    def __init__(self, *args, mount="/", trace=None, directory=None, **kwargs):
+    def __init__(self, *args, mount="/", trace=None, directory=None, compression="current", **kwargs):
         self.mount = mount
         self.trace = trace
+        self.compression = compression
         self.root = Path(directory)
         super().__init__(*args, directory=directory, **kwargs)
 
@@ -82,7 +101,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Permissions-Policy", "microphone=(self), camera=()")
         if "Cache-Control" not in self.response_info:
             immutable = getattr(self, "immutable", False) and self.status in (200, 206, 304)
-            self.send_header("Cache-Control", "public, max-age=31536000, immutable" if immutable else "no-cache")
+            mutable = "no-store" if self.status in (404, 416) else "no-cache"
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable" if immutable else mutable)
         super().end_headers()
 
     def finish_request(self):
@@ -90,6 +110,8 @@ class Handler(SimpleHTTPRequestHandler):
             return
         report = {"time": time(), "method": self.command, "url": self.path, "status": self.status,
                   "range": self.headers.get("Range"), "ifRange": self.headers.get("If-Range"),
+                  "acceptEncoding": self.headers.get("Accept-Encoding"),
+                  "vary": self.response_info.get("Vary"), "cacheControl": self.response_info.get("Cache-Control"),
                   "ifNoneMatch": self.headers.get("If-None-Match"),
                   "ifModifiedSince": self.headers.get("If-Modified-Since"),
                   "etag": self.response_info.get("ETag"), "lastModified": self.response_info.get("Last-Modified"),
@@ -139,9 +161,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
         content_type = TYPES.get(path.suffix) or self.guess_type(str(path))
-        varies = stat.st_size >= 1024 and content_type in COMPRESSED
+        eligible = PREVIOUS_TYPES if self.compression == "legacy" else COMPRESSED
+        varies = self.compression != "off" and stat.st_size >= 1024 and (content_type in eligible or (self.compression == "current" and path.name in WHOLE))
         range_header = self.headers.get("Range") if self.command == "GET" else None
-        compress = varies and not range_header and "gzip" in self.headers.get("Accept-Encoding", "")
+        compress = varies and not range_header and accepts_gzip(self.headers.get("Accept-Encoding", ""))
         etag = f'"{stat.st_mtime_ns:x}-{stat.st_size:x}"'
         response_etag = "W/" + etag if compress else etag
         modified = int(stat.st_mtime)
@@ -178,7 +201,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_response(HTTPStatus.OK)
             self.remaining = stat.st_size
             if compress:
-                encoded = gzip.compress(stream.read(), compresslevel=5, mtime=0)
+                level = 1 if self.compression == "legacy" else 5
+                encoded = gzip.compress(stream.read(), compresslevel=level, mtime=0)
                 stream.close()
                 stream = BytesIO(encoded)
                 self.remaining = len(encoded)
@@ -232,6 +256,12 @@ def main():
     parser.add_argument("--tls-cert", type=Path)
     parser.add_argument("--tls-key", type=Path)
     parser.add_argument("--trace", type=Path, help="Record request and transfer details as JSON Lines")
+    compression = parser.add_mutually_exclusive_group()
+    compression.add_argument("--legacy-gzip", dest="compression", action="store_const", const="legacy",
+                             help="Compare the previous level 1 compression policy without font compression")
+    compression.add_argument("--no-gzip", dest="compression", action="store_const", const="off",
+                             help="Model a static host with only identity responses")
+    parser.set_defaults(compression="current")
     args = parser.parse_args()
     if not any((args.site / file).is_file() for file in ("release.json", "games.json")):
         parser.error("Choose a staged browser directory")
@@ -239,7 +269,8 @@ def main():
         parser.error("Use a mount like /my-make-believe/")
     if bool(args.tls_cert) != bool(args.tls_key):
         parser.error("Supply both TLS files")
-    handler = partial(Handler, directory=str(args.site), mount=args.mount, trace=args.trace)
+    handler = partial(Handler, directory=str(args.site), mount=args.mount, trace=args.trace,
+                      compression=args.compression)
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         scheme = "http"
         if args.tls_cert:
