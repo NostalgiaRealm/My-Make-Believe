@@ -269,4 +269,10 @@ The [live game](https://games.nostalgiarealm.com/my-make-believe/) switched from
 
 [Sanitized request records](playroom/network.json) cover the staging and production transitions and the separate server probes. The HTTP/1.1 and HTTP/2 production checks each recorded 42 complete responses, 23 partial responses, two validated 304s, 32 missing-file 404s and 23 end-of-file 416s. All errors had a single no-store directive, no Expires and accurate encoding. Successful content and range bytes matched. Production compressed the sampled 7,791,670-byte Wasm to 701,362 bytes. Staging transferred 542,344 bytes under the proposed policy.
 
+### Debian compression rehearsal
+
+On December 22 we ran the proposed game route in a temporary Nginx 1.26.3 process listening only on Debian’s loopback interface. It used the deployed game files, the host’s HTML preview filter and its shared error handlers. The route’s SHA-256 was `a6978422f080f78bf8d2a9c010f9569121ac4e3c5550da6ebba39e44312cd6df`. The process closed after testing without changing the public server.
+
+Both HTTP/1.1 and HTTP/2 passed 119 requests each across 16 files. Each run returned 45 complete responses, 20 exact ranges, two successful revalidations, 32 missing-file errors and 20 end-of-file errors. All errors had a single `no-store` directive and no `Expires`. The launcher, font, program and table samples negotiated gzip with `Vary: Accept-Encoding`. The same Wasm file took 545,220 bytes with this server’s gzip implementation. The [request records](playroom/network.json) label these runs `route-staging/h1` and `route-staging/h2`.
+
 **Open production configuration check.** Both live protocols still showed the previous compression settings. Negotiated HTML lacked Vary on Accept-Encoding. The font, program and table samples remained uncompressed and lacked Vary. The strict compression check remains open until the Debian update above runs and the two public probes pass. The local HTTPS export passed both the new compression policy and the independent identity-only policy.
