@@ -33,8 +33,10 @@ async function jsonBody(response) {
   catch { return cutShort; }
 }
 
+// Not compiled while it arrives (compileStreaming): Firefox gives no answer at all when a program ends early.
 async function programBody(response) {
-  try { return await WebAssembly.compileStreaming(response); }
+  const bytes = await response.arrayBuffer();
+  try { return await WebAssembly.compile(bytes); }
   catch (error) {
     if (error instanceof WebAssembly.CompileError) return cutShort;
     throw error;
