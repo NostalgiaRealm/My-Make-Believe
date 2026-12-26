@@ -401,10 +401,9 @@ window.addEventListener('blur', () => { heldE = false; });
 async function loadProfiles() {
   const network = createNetwork(null, details => announceNetwork(details));
   try {
-    const res = await network.fetch(new URL('./games.json', import.meta.url));
-    const profiles = await res.json();
-    const artwork = await network.fetch(new URL('./chooser/art.json', import.meta.url));
-    makeChooser(Object.values(profiles), await artwork.json(), profile => start(profile).catch(error => announce(error.message)));
+    const profiles = await network.json(new URL('./games.json', import.meta.url));
+    const artwork = await network.json(new URL('./chooser/art.json', import.meta.url));
+    makeChooser(Object.values(profiles), artwork, profile => start(profile).catch(error => announce(error.message)));
     status.dataset.state = 'chooser';
   } catch (error) {
     announce(error.message);

@@ -144,3 +144,11 @@ The final Windows ZIP (SHA-256 `93ea111ce58b873a91e854a7de296e826f7824c84d26b159
 - Ten repeated open/close cycles of the Castle crest editor and Treasure Isle Tree House puzzle kept guest global allocations and handle counts stable in an instrumented copy of the translated actor build. Of 64 MiB of Wasm memory, the minimum free tail was 43,559,936 bytes for Castle with WinG and 50,049,664 bytes for Treasure Isle. These samples cover the guest heap at message-loop polls. See `work/actors-heap-report.json`.
 - The candidate manifests used 495,978,867 unique bytes of game content, Wasm, metadata and fonts for all ten editions. Treating those same files as separate independent editions would total 635,198,324 bytes. Shared files removed 139,219,457 bytes, or about 22 percent by uncompressed size.
 - The [hosting report](hosting.md) records persistent Chrome profiles, old-tab and returning-player updates, exact ranges, cache reuse, HTTP 429/503 recovery and restoring in-progress scene edits after Retry.
+
+## Downloads that end early (26 December 2026)
+
+- Symptom: A download that ended early (a 200 or 206 with too few bytes, or a broken connection) was not asked for again by itself. The port stopped with an error, asked the player or used the short data. Servers that limit requests cause this: Chromium joins a cached piece with a refused one and reports no error.
+- Correction: Too few bytes now count as a refusal: all downloads wait 1, 2, 4, 8, 16 and 30 seconds (or as long as Retry-After asks) and the file is asked for again, past the browser's cache. The player is asked only after the last attempt. Synchronous reads add `retry=...` to the address, because they cannot pass the cache in every browser.
+- Check: `node tools/check-short-answers.mjs [chromium|firefox|webkit]` runs the port's own download functions against a local server that cuts the first one or three answers. Passed in Playwright Chromium, Firefox and WebKit.
+- In the game: The staged 1.0.11 site with the changed files opened Castle and Treasure Isle to their guest menus with three data answers cut in half in each (local server, Chromium).
+- Not released yet.

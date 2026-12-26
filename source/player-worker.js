@@ -12,8 +12,7 @@ const assetURL = path => new URL(path, import.meta.url);
 
 async function loadFonts(network, fonts) {
   for (const { family, weight, url } of fonts) {
-    const response = await network.fetch(assetURL(url));
-    const font = new FontFace(family, await response.arrayBuffer(), { weight });
+    const font = new FontFace(family, await network.bytes(assetURL(url)), { weight });
     self.fonts.add(await font.load());
   }
 }
@@ -32,9 +31,9 @@ async function start({ profile, channel, downloads, files, audio, microphone, de
   const network = createNetwork(downloads,
     details => self.postMessage({ type: 'network', details }),
     error => self.postMessage({ type: 'download-paused', message: error.message }));
-  const meta = await network.fetch(assetURL(profile.metadata)).then(r => r.json());
-  const module = await WebAssembly.compileStreaming(network.fetch(assetURL(profile.wasm)));
-  const api = await network.fetch(assetURL('runtime/host/win16-api.json')).then(r => r.json());
+  const meta = await network.json(assetURL(profile.metadata));
+  const module = await network.program(assetURL(profile.wasm));
+  const api = await network.json(assetURL('runtime/host/win16-api.json'));
   await loadFonts(network, profile.fonts);
   const ctl = new Int32Array(channel.ctl);
   const help = profile.game === 'isle' ? createIsleHelpTracker() : null;
