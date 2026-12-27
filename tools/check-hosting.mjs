@@ -491,7 +491,7 @@ try {
       const refused = entries.filter(r => r.status === plan.status);
       assert(refused.length > 0, 'Fixture did not actually refuse ' + label);
       for (const denial of refused) {
-        const resumed = entries.find(r => r.time > denial.time && r.url === denial.url && r.range === denial.range && r.status < 300);
+        const resumed = entries.find(r => r.time > denial.time && r.url.replace(/[?&]retry=[^&]*$/, '') === denial.url.replace(/[?&]retry=[^&]*$/, '') && r.range === denial.range && r.status < 300);
         assert(resumed, 'Request did not recover ' + denial.url);
         const minimum = plan.retry === 'date' ? Date.parse(denial.retryAfter) / 1000 - denial.time : 1;
         assert(resumed.time - denial.time >= minimum - 0.035, 'Retry was too early');
