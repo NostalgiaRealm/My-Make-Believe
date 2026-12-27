@@ -1,6 +1,6 @@
 # My Make Believe Castle and Treasure Isle
 
-[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.11) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.11)
+[Play in your browser](https://games.nostalgiarealm.com/my-make-believe/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/My-Make-Believe/releases/tag/v1.0.12) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/My-Make-Believe/-/releases/v1.0.12)
 
 A browser and offline desktop port of LCSI’s *My Make Believe Castle* (1995) and *My Make Believe Treasure Isle* (1996). Both full games are available in English, Dutch, German and Spanish. The launcher also includes two separately labeled Polish demos.
 
@@ -24,6 +24,8 @@ For version 1.0.11 the worker can read matching sections of the resource archive
 
 ## Parity and release testing
 
+Version 1.0.12 waits and asks again by itself when a download ends early. The games are the same as in 1.0.11. [What was checked](docs/functional-parity.md#downloads-that-end-early-26-december-2026)
+
 In 1.0.11 we completed English Castle’s Dungeon Memory after a mismatch and played and reset a wrong beat in English Treasure Isle’s Beach Rhythm before completing one four-hit pattern. Both games reopened the original save after a browser restart. The other activities were not systematically replayed for this update.
 
 All ten selections started in installed Chrome and Firefox. We checked sound, interaction and a return to the chooser in Chrome and Playwright Chromium, Firefox and WebKit. Each engine covered nine screen sizes, settings, skip controls and fullscreen. The [four packaged apps](https://github.com/NostalgiaRealm/My-Make-Believe/actions/runs/50956435380) passed all ten offline selections, sound and English save/reopen on native runners. The final Windows ZIP also passed fresh Wine checks. Android Chrome covered touch, rotation and fullscreen. The website update retained saves from a returning profile and an open tab. After the compression update, the [live hosting checks](docs/hosting.md#live-compression-verification) passed all 238 HTTP/1.1 and HTTP/2 requests. [Current checks and scope](docs/functional-parity.md)
@@ -46,7 +48,7 @@ Use a Linux build machine. The commands below use the Fedora layout with Git, Py
 Clone the released source and create a Python environment.
 
 ```sh
-git clone --depth 1 --branch v1.0.11 https://github.com/NostalgiaRealm/My-Make-Believe.git
+git clone --depth 1 --branch v1.0.12 https://github.com/NostalgiaRealm/My-Make-Believe.git
 cd My-Make-Believe
 python3 -m venv .venv
 . .venv/bin/activate
@@ -117,6 +119,6 @@ for engine in chromium firefox webkit; do
 done
 ```
 
-[Independent build results](docs/release.md#public-rebuild-of-1011) · [1.0.11 release notes](docs/releases/1.0.11.md)
+[Independent build results](docs/release.md#public-rebuild-of-1011) · [1.0.12 release notes](docs/releases/1.0.12.md)
 
 The [build and release guide](docs/release.md) covers the exact published packages and source verification. The [edition notes](docs/edition-leads.md) record the original media and outstanding preservation leads.

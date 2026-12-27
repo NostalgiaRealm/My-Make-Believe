@@ -171,6 +171,10 @@ The staging tool packs six chooser images into `versions/<sha256>/chooser/art.js
 
 For the ten public entries, compare the whole-file list with the edition manifest in `versions/<sha256>/games.json`. The HTTP checker verifies that each complete EXE, DLL and DAT file is listed and that no object marked `chunkSize` is listed. Repeat the check when adding or changing editions. Never assign gzip to `RESOURCE.DAT`, even when its filename or edition changes. Keep the public and hosted checks separate from the optional cover-disc demos.
 
+## v1.0.12 download update
+
+Version 1.0.12 changes three player files (`network.js`, `player.js` and `player-worker.js`). Its generation is `77559e188cf5f81222e1c792264561423c3fb0d597d3c70d1bfbe14f9432764d`. The game media, Wasm programs, runtime and chooser art keep the hashes of 1.0.11, `0d9d0d35486949d776cce419fadea097e69525150cb9203649da2589741832bb`, which stays available for open tabs and rollback. The server route needs no change.
+
 ## Debian release
 
 The one-time [server setup](../tools/deploy/setup-server.py) created the game paths and its isolated route. For the v1.0.11 compression update, transfer `tools/deploy/setup-server.py` and `tools/deploy/whole-media.txt` from the same revision into the same private directory on Debian. The script checks the list’s SHA-256 before building the snippet. Keep both files out of the web root.

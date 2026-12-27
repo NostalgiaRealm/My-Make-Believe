@@ -152,4 +152,4 @@ The final Windows ZIP (SHA-256 `93ea111ce58b873a91e854a7de296e826f7824c84d26b159
 - Check: `node tools/check-short-answers.mjs [chromium|firefox|webkit]` runs the port's own download functions against a local server that cuts the first one or three answers. Passed in Playwright Chromium, Firefox and WebKit.
 - In the game: The staged 1.0.11 site with the changed files opened Castle and Treasure Isle to their guest menus with three data answers cut in half in each (local server, Chromium).
 - Second round, start-up files: The first check used one data file only and missed this. A cut program was not noticed. It is now validated and asked for again. Check: the first answer of every whole data file was cut half-way without a length, or refused with 429 or 503 (Chromium), or the connection was broken (Chromium and Firefox). The port asked for each again by itself and started. Cut answers were tested in Playwright Chromium, Firefox and WebKit. Tested on the staged site with this source. Local server. Desktop, Android and an update from the released version were not tested.
-- Not released yet.
+- Released in 1.0.12.

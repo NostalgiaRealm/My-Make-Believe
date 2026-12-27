@@ -21,10 +21,10 @@ Extract the entire archive on the target machine before starting it. Keep the la
 
 | Target | Archive in `work/desktop-release/` | Launch from the extracted `My Make Believe` folder |
 | --- | --- | --- |
-| Linux x64 | `My-Make-Believe-1.0.11-linux-x64.tar.gz` | `./my-make-believe` |
-| Windows x64 | `My-Make-Believe-1.0.11-windows-x64.zip` | `My Make Believe.exe` |
-| macOS Apple silicon | `My-Make-Believe-1.0.11-macos-arm64.zip` | `My Make Believe.app` |
-| macOS Intel | `My-Make-Believe-1.0.11-macos-x64.zip` | `My Make Believe.app` |
+| Linux x64 | `My-Make-Believe-1.0.12-linux-x64.tar.gz` | `./my-make-believe` |
+| Windows x64 | `My-Make-Believe-1.0.12-windows-x64.zip` | `My Make Believe.exe` |
+| macOS Apple silicon | `My-Make-Believe-1.0.12-macos-arm64.zip` | `My Make Believe.app` |
+| macOS Intel | `My-Make-Believe-1.0.12-macos-x64.zip` | `My Make Believe.app` |
 
 ### macOS
 
@@ -39,7 +39,7 @@ python tools/verify-desktop-staging.py --fingerprint work/browser-candidate > wo
 On the Mac use Python 3.12 or newer, Node.js 24 with npm, and Apple's command-line tools including `codesign` and `ditto`. Get the matching source, then copy `browser.zip`, `browser.sha256` and `browser-tree.sha256` into `work/` in this checkout.
 
 ```sh
-git clone --depth 1 --branch v1.0.11 https://github.com/NostalgiaRealm/My-Make-Believe.git
+git clone --depth 1 --branch v1.0.12 https://github.com/NostalgiaRealm/My-Make-Believe.git
 cd My-Make-Believe
 mkdir -p work
 ```
@@ -71,7 +71,7 @@ On Linux, verify the Windows portable archive with Wine, Pillow, ImageMagick 7 a
 
 ```sh
 unshare -Urn sh -c 'ip link set lo up && exec env MMB_XVFB_ISOLATED=1 xvfb-run -a --server-args="-screen 0 1280x1024x24" python tools/check-desktop-wine.py "$1" "$2"' sh \
-  work/desktop-release/My-Make-Believe-1.0.11-windows-x64.zip work/desktop-release/wine-evidence
+  work/desktop-release/My-Make-Believe-1.0.12-windows-x64.zip work/desktop-release/wine-evidence
 ```
 
 ## Verification on native runners
